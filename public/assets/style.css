@@ -83,3 +83,13 @@ footer.site a{color:var(--mute)}footer.site a:hover{color:var(--gold2)}
 .ss-c .lt{color:var(--mute);font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums}
 .ss-note{color:var(--mute);font-size:12px;margin-top:10px}
 @media(max-width:760px){.ss-grid{grid-template-columns:repeat(2,1fr)}}
+
+.mnav{display:none;border-top:1px solid var(--line)}
+.mnav summary{list-style:none;cursor:pointer;padding:10px 24px;color:var(--gold2);font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:10px}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary:before{content:"\2630";font-size:18px}
+.mnav summary span:after{content:"Menu"}
+.mnav-list{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 16px;padding:4px 24px 14px}
+.mnav-list a{color:var(--text);padding:10px 0;font-size:15.5px;border-bottom:1px solid var(--line)}
+.mnav-list a.on{color:var(--gold2)}
+@media(max-width:900px){.mnav{display:block}}

@@ -34,7 +34,8 @@ def page(fn,title,desc,body,on=None):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 5h16l7 20H1z' fill='%23e6b73c'/%3E%3Crect x='11' y='12' width='3' height='8' fill='%231a1204'/%3E%3Crect x='18' y='14' width='3' height='6' fill='%231a1204'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="brand" href="index.html">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a>
-<nav class="main">{nav}<a class="btn" href="{APP}">Open the inspector</a></nav></div></header>
+<nav class="main">{nav}<a class="btn" href="{APP}">Open the inspector</a></nav></div>
+<details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}</div></details></header>
 {RIBBON}{SESSIONS_CARD if fn=='index.html' else ''}
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
