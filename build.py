@@ -1,6 +1,8 @@
 import os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),"public"))
 APP="https://app.goldstrategyinspector.com"
+SITE="https://www.goldstrategyinspector.com"
+PAGES=[]
 LOGO='''<svg viewBox="-185 -190 395 330" aria-hidden="true"><defs><linearGradient id="gm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A3"/><stop offset=".45" stop-color="#E9B949"/><stop offset="1" stop-color="#B7862A"/></linearGradient><linearGradient id="gm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset="1" stop-color="#E2B04A"/></linearGradient></defs><polygon points="-170,-95 -142,-120 -114,-95 -114,95 -142,120 -170,95" fill="url(#gm1)"/><polygon points="-92,-110 -70,-130 -48,-110 -48,-30 -70,-10 -92,-30" fill="url(#gm2)"/><polygon points="-26,-125 2,-150 30,-125 30,105 2,130 -26,105" fill="url(#gm1)"/><polygon points="52,-140 74,-160 96,-140 96,-60 74,-40 52,-60" fill="url(#gm2)"/><g stroke="#F3CF73" stroke-width="5" stroke-opacity=".85" fill="none"><line x1="140" y1="-150" x2="175" y2="-110"/><line x1="140" y1="-150" x2="190" y2="-170"/><line x1="175" y1="-110" x2="190" y2="-170"/></g><circle cx="140" cy="-150" r="12" fill="url(#gm2)"/><circle cx="175" cy="-110" r="9" fill="url(#gm1)"/><circle cx="190" cy="-170" r="9" fill="url(#gm1)"/></svg>'''
 NAV=[("index.html","Home"),("features.html","Features"),("how-it-works.html","How it works"),("scripts.html","Scripts"),("pricing.html","Pricing")]
 SOCIALS=[("TradingView","https://www.tradingview.com/u/markdemillionairex/"),("YouTube","https://www.youtube.com/@markdemillionairex"),("Instagram","https://www.instagram.com/markdemillionairex"),("Facebook","https://facebook.com/markdemillionairex"),("X","https://x.com/markdemillion")]
@@ -9,7 +11,8 @@ def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta name="theme-color" content="#0f141c">
+<link rel="canonical" href="{SITE}/{'' if fn=='index.html' else fn}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="Gold Strategy Lab"><meta property="og:url" content="{SITE}/{'' if fn=='index.html' else fn}"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#0f141c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 5h16l7 20H1z' fill='%23e6b73c'/%3E%3Crect x='11' y='12' width='3' height='8' fill='%231a1204'/%3E%3Crect x='18' y='14' width='3' height='6' fill='%231a1204'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="brand" href="index.html">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a>
@@ -23,6 +26,7 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a></div></div>
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></footer></body></html>'''
     open(fn,"w",encoding="utf8").write(html)
+    PAGES.append(fn)
 
 page("index.html","Gold Strategy Lab | Audit your TradingView Pine Script strategies","Upload a Pine Script or trade export and get an evidence-based audit: repainting and look-ahead checks, strategy logic review, and performance statistics for any market.",f'''
 <section class="hero"><div class="wrap"><div class="cols"><div>
@@ -133,3 +137,8 @@ _body=('<section class="hero" style="padding-bottom:30px"><div class="wrap"><div
  '<section class="alt"><div class="wrap"><h2>Indicators</h2><div class="rule"></div><div class="grid g2">'+_ind+'</div></div></section>'
  '<section><div class="wrap"><div class="banner"><b>Read this first.</b> These scripts are analysis tools, not advice or signals. Backtest results are historical and do not show that a strategy is or will be profitable. Trading carries a high risk of loss. Scripts run on TradingView and are not affiliated with or endorsed by it. See the <a href="disclaimer.html">risk disclaimer</a>.</div></div></section>')
 page("scripts.html","Scripts | Gold Strategy Lab","TradingView strategies and indicators by Gold Strategy Lab: Aurum Matrix 20, k-NN 5 Day, Smart Entry Zones, Karat Liquidity Map and Gold Heat Clock.",_body)
+
+# robots.txt and sitemap.xml (generated from the pages built above)
+open("robots.txt","w",encoding="utf8").write("User-agent: *\nAllow: /\n\nSitemap: "+SITE+"/sitemap.xml\n")
+_urls="".join("<url><loc>%s/%s</loc></url>" % (SITE, "" if p=="index.html" else p) for p in PAGES)
+open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
