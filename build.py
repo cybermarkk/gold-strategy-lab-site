@@ -6,8 +6,8 @@ def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta name="theme-color" content="#0b0f17">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e0b44c'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='800' text-anchor='middle' fill='%232a1f05' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta name="theme-color" content="#06080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300e68a'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='800' text-anchor='middle' fill='%2304130c' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="brand" href="index.html"><span class="logo">G</span>Gold Strategy Lab</a>
 <nav class="main">{nav}<a class="btn" href="{APP}">Open the inspector</a></nav></div></header>
@@ -21,7 +21,7 @@ def page(fn,title,desc,body,on=None):
 
 page("index.html","Gold Strategy Lab | Audit your TradingView Pine Script strategies","Upload a Pine Script or trade export and get an evidence-based audit: repainting and look-ahead checks, strategy logic review, and performance statistics for any market.",f'''
 <section class="hero"><div class="wrap"><div class="eyebrow">Pine Script auditing for any market</div>
-<h1>Know what your strategy is really doing before you trust it.</h1>
+<h1>Know what your strategy is <em>really doing</em> before you trust it.</h1>
 <p class="lead">Upload a TradingView Pine Script and your trade export. Get a traceable audit of repainting and look-ahead risks, logic problems and performance statistics, with every finding tied to a line and a rule.</p>
 <div class="cta"><a class="btn" href="{APP}">Try the inspector free</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div>
 <p class="note">Free during beta. No sign-up needed. Your files are analysed in memory and never modified.</p></div></section>
