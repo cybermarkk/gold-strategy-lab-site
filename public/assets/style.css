@@ -63,3 +63,4 @@ footer.site a{color:var(--mute)}footer.site a:hover{color:var(--gold2)}
 .doc{max-width:760px}.doc h2{margin-top:38px;font-size:24px}.doc p,.doc li{color:#cdd5e2}
 .draft{font-size:13px}
 @media(max-width:480px){.brand{font-size:15px;gap:8px}.brand svg{width:36px;height:30px}.brand small{display:none}nav.main .btn{padding:8px 12px;font-size:12px;white-space:nowrap}header.site .wrap{padding:0 14px}.wrap{padding:0 18px}.step{gap:14px}}
+@media(max-width:480px){.brand{letter-spacing:.05em;font-size:12px}.brand svg{width:34px;height:28px}nav.main .btn{padding:7px 10px;font-size:11.5px}}
