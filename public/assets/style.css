@@ -93,3 +93,14 @@ footer.site a{color:var(--mute)}footer.site a:hover{color:var(--gold2)}
 .mnav-list a{color:var(--text);padding:10px 0;font-size:15.5px;border-bottom:1px solid var(--line)}
 .mnav-list a.on{color:var(--gold2)}
 @media(max-width:900px){.mnav{display:block}}
+.ribbon{height:50px;max-height:50px}
+.ribbon .tradingview-widget-container,.ribbon iframe{height:50px!important}
+
+.ss-c.asia{border-left:3px solid #4aa3ff}.ss-c.west{border-left:3px solid var(--gold)}
+.ss-c.asia.open{border-color:#4aa3ff;background:#0e1a2b}.ss-c.west.open{border-color:var(--gold);background:#221b0c}
+.ss-c.asia .n:before,.ss-c.west .n:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.ss-c.asia .n:before{background:#4aa3ff}.ss-c.west .n:before{background:var(--gold)}
+.ss-c.asia.open .st{color:#7cc0ff}.ss-c.west.open .st{color:var(--gold2)}
+.ss-c .kz{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line2);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ss-c .kz b{color:var(--text);font-weight:600;display:block}
+.ss-c.kzon .kz{color:var(--ok)}

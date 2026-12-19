@@ -19,10 +19,12 @@ _TAPE=[("OANDA:XAUUSD","XAUUSD"),("CAPITALCOM:US500","SPX"),("CAPITALCOM:US100",
 _cfg=_json.dumps({"symbols":[{"proName":p,"title":t} for p,t in _TAPE],"showSymbolLogo":False,"isTransparent":True,"displayMode":"adaptive","colorTheme":"dark","locale":"en"})
 RIBBON=('<div class="ribbon" aria-label="Live markets"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>'
  '<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>'+_cfg+'</script></div></div>')
-_SESS=[("Sydney","Australia/Sydney"),("Tokyo","Asia/Tokyo"),("London","Europe/London"),("New York","America/New_York")]
+# name, time zone, colour group, killzone in New York wall-clock hours (ICT style), killzone label
+_SESS=[("Sydney","Australia/Sydney","asia","20-24","Asian killzone"),("Tokyo","Asia/Tokyo","asia","20-24","Asian killzone"),
+       ("London","Europe/London","west","2-5","London killzone"),("New York","America/New_York","west","7-10","New York killzone")]
 SESSIONS_CARD=('<section class="sess"><div class="wrap"><div class="ss"><div class="ss-top"><div class="ss-ttl">Market sessions</div><div><span class="ss-utc" id="utc">--:--:--</span><small class="ss-utcd" id="utcd"></small></div></div>'
- '<div class="ss-grid">'+"".join('<div class="ss-c closed c" data-tz="%s"><div class="n">%s</div><div class="st">Loading</div><div class="lt"></div></div>'%(tz,n) for n,tz in _SESS)+'</div>'
- '<div class="ss-note">Open = weekdays 08:00 to 17:00 local time in each city (daylight saving is followed). A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.</div></div></div></section>'
+ '<div class="ss-grid">'+"".join('<div class="ss-c %s closed c" data-tz="%s" data-kz="%s"><div class="n">%s</div><div class="st">Loading</div><div class="lt"></div><div class="kz"><b>%s</b> <span></span></div></div>'%(g,tz,kz,n,kl) for n,tz,g,kz,kl in _SESS)+'</div>'
+ '<div class="ss-note">Open = weekdays 08:00 to 17:00 local time in each city (daylight saving is followed). Killzones are the common ICT windows (Asian 8pm-midnight, London 2-5am, New York 7-10am, New York time) converted to Philippine time (PHT, UTC+8); they shift by one hour when US daylight saving changes. Asia = Sydney and Tokyo, West = London and New York. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.</div></div></div></section>'
  '<script src="assets/sessions.js" defer></script>')
 
 def page(fn,title,desc,body,on=None):
@@ -35,8 +37,9 @@ def page(fn,title,desc,body,on=None):
 <link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="brand" href="index.html">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a>
 <nav class="main">{nav}<a class="btn" href="{APP}">Open the inspector</a></nav></div>
-<details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}</div></details></header>
-{RIBBON}{SESSIONS_CARD if fn=='index.html' else ''}
+<details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}</div></details>
+{RIBBON}</header>
+{SESSIONS_CARD if fn=='index.html' else ''}
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="brand" href="index.html">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
