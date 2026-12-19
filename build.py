@@ -1,0 +1,99 @@
+import os
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),"public"))
+APP="https://app.goldstrategyinspector.com"
+NAV=[("index.html","Home"),("features.html","Features"),("how-it-works.html","How it works"),("pricing.html","Pricing")]
+def page(fn,title,desc,body,on=None):
+    nav="".join(f'<a href="{h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
+    html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e0b44c'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='800' text-anchor='middle' fill='%232a1f05' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="index.html"><span class="logo">G</span>Gold Strategy Lab</a>
+<nav class="main">{nav}<a class="btn" href="{APP}">Open the inspector</a></nav></div></header>
+{body}
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="brand" href="index.html"><span class="logo">G</span>Gold Strategy Lab</a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
+<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="{APP}">Open the inspector</a></div>
+<div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a></div></div>
+<div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></footer></body></html>'''
+    open(fn,"w",encoding="utf8").write(html)
+
+page("index.html","Gold Strategy Lab | Audit your TradingView Pine Script strategies","Upload a Pine Script or trade export and get an evidence-based audit: repainting and look-ahead checks, strategy logic review, and performance statistics for any market.",f'''
+<section class="hero"><div class="wrap"><div class="eyebrow">Pine Script auditing for any market</div>
+<h1>Know what your strategy is really doing before you trust it.</h1>
+<p class="lead">Upload a TradingView Pine Script and your trade export. Get a traceable audit of repainting and look-ahead risks, logic problems and performance statistics, with every finding tied to a line and a rule.</p>
+<div class="cta"><a class="btn" href="{APP}">Try the inspector free</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div>
+<p class="note">Free during beta. No sign-up needed. Your files are analysed in memory and never modified.</p></div></section>
+<section class="alt"><div class="wrap"><div class="grid g3">
+<div class="card"><h3>Honest by design</h3><p>Findings are labelled <span class="tag t-conf">Confirmed</span> or <span class="tag t-pot">Potential</span> so you can tell a proven defect from a warning. Unsupported features are listed, never silently skipped.</p></div>
+<div class="card"><h3>Reproducible</h3><p>The same file always gives the same result. Each report carries the file hash, the ruleset version and a manifest, so you can trace any number back to its source.</p></div>
+<div class="card"><h3>Any market</h3><p>Forex, metals, indices, stocks, crypto, futures. The engine makes no market assumptions; you set instrument, sessions, costs and contract details.</p></div></div></div></section>
+<section><div class="wrap"><h2>What you get</h2><p class="lead" style="margin-bottom:30px">Seven tools in one place, built for traders and for people who sell or share strategies.</p>
+<div class="grid g3">
+<div class="card"><h3>Pine Inspector</h3><p>Version, declaration and syntax checks, unused inputs, version-specific pitfalls and unsupported constructs.</p></div>
+<div class="card"><h3>Integrity analyzer</h3><p>Look-ahead and repainting risks in <code>request.security</code>, realtime-only logic, negative offsets and more.</p></div>
+<div class="card"><h3>Strategy logic audit</h3><p>Position sizing, order and exit handling, alert wording and risk controls reviewed against your code.</p></div>
+<div class="card"><h3>Performance analyzer</h3><p>Load a TradingView trade export: win rate, profit factor, drawdown, monthly results, costs and slippage you control.</p></div>
+<div class="card"><h3>XAUUSD advanced analysis</h3><p>Session, timeframe and engine breakdowns for gold. Only applied to gold, never assumed for other markets.</p></div>
+<div class="card"><h3>Compare and report</h3><p>Compare two versions side by side and export a PDF or Excel audit report.</p></div></div>
+<p style="margin-top:28px"><a class="btn ghost" href="features.html">All features</a></p></div></section>
+<section class="alt"><div class="wrap"><div class="banner"><b>Backtests are not proof.</b> The inspector reports what happened in historical data and what your code does. It never claims a strategy is or will be profitable, and it is not a replacement for the TradingView compiler or for forward testing.</div></div></section>
+<section><div class="wrap" style="text-align:center"><h2>Audit your first script in a few minutes</h2><p class="lead" style="margin:0 auto 26px">No account, no installation. Open it in your browser.</p><a class="btn" href="{APP}">Open the inspector</a></div></section>''')
+
+page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity analyzer, strategy audit, performance analyzer, XAUUSD module, comparison and PDF/Excel reports.",f'''
+<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Features</div><h1>Everything needed to audit a Pine strategy</h1>
+<p class="lead">Each tool shows its evidence and its limits. Nothing is guessed, and nothing is changed in your code.</p></div></section>
+<section><div class="wrap"><div class="grid g2">
+<div class="card"><h3>1. Pine Inspector</h3><p>Reads Pine Script v5 and v6 indicators, strategies and libraries. Checks version and declaration, bracket balance, deprecated or invalid names, unused inputs and unsupported constructs. Comments and strings are ignored so line numbers stay exact.</p></div>
+<div class="card"><h3>2. Integrity analyzer</h3><p>Flags look-ahead and repainting risks: <code>request.security</code> with and without offsets, <code>lookahead_on</code> misuse, realtime-only logic in trading code, <code>timenow</code>, negative plot offsets and unconfirmed pivots. Safe patterns are reported as information, not as problems.</p></div>
+<div class="card"><h3>3. Strategy logic auditor</h3><p>Reviews how orders, exits, sizing and alerts are built. Dynamic alert text and once-per-bar-close alerts are understood, so you get fewer false alarms.</p></div>
+<div class="card"><h3>4. Performance analyzer</h3><p>Loads the TradingView "List of trades" export or a simple CSV/Excel file. Net profit, win rate, profit factor, average trade, drawdown on closed trades and monthly results. A minimum of 30 trades is required before a performance rating is given.</p></div>
+<div class="card"><h3>5. XAUUSD advanced analysis</h3><p>For gold only: results by session (Asia, London, New York), timeframe and entry engine, plus market exposure. Other markets get no gold assumptions.</p></div>
+<div class="card"><h3>6. Version comparison</h3><p>Compare two script versions or two result sets and see what changed in findings and in statistics.</p></div>
+<div class="card"><h3>7. Audit reports</h3><p>Download a PDF or Excel report with the file hash, ruleset version, every finding with its line, certainty and recommendation, and a manifest for reproducibility.</p></div>
+<div class="card"><h3>Market profile</h3><p>Set asset class, symbol, exchange, timeframe, sessions, tick size, point value, commission and slippage. Costs default to zero so nothing is hidden.</p></div></div></div></section>
+<section class="alt"><div class="wrap"><h2>How findings are labelled</h2><div class="grid g2" style="margin-top:20px">
+<div class="card"><p><span class="tag t-conf">Confirmed</span> A defect the code itself proves, such as a look-ahead call with no offset.</p></div>
+<div class="card"><p><span class="tag t-pot">Potential</span> A pattern that is risky depending on context. Review it, it may be fine.</p></div>
+<div class="card"><p><span class="tag t-info">Info</span> A safe pattern or a note. No action needed.</p></div>
+<div class="card"><p><span class="tag t-uns">Unsupported</span> A feature the inspector cannot analyse. It is listed so you know what was not checked.</p></div></div></div></section>
+<section><div class="wrap" style="text-align:center"><a class="btn" href="{APP}">Open the inspector</a></div></section>''')
+
+page("how-it-works.html","How it works | Gold Strategy Lab","Upload, inspect, review and export. How the Gold Strategy Lab inspector audits Pine Script and trade results.",f'''
+<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">How it works</div><h1>From upload to audit report in four steps</h1></div></section>
+<section><div class="wrap"><div class="steps" style="max-width:760px">
+<div class="step"><div><h3>Upload your Pine Script</h3><p style="color:var(--mute);margin:0">Add one or more <code>.pine</code> or <code>.txt</code> files. They are analysed as they are and never edited.</p></div></div>
+<div class="step"><div><h3>Review the findings</h3><p style="color:var(--mute);margin:0">Each finding has a rule id, line number, certainty level and a recommendation. Integrity and logic ratings are rule-based, so you can see exactly why a score is what it is.</p></div></div>
+<div class="step"><div><h3>Add your trade export</h3><p style="color:var(--mute);margin:0">Export "List of trades" from TradingView's Strategy Tester and upload it. Choose your market profile and costs.</p></div></div>
+<div class="step"><div><h3>Download the report</h3><p style="color:var(--mute);margin:0">Get a PDF or Excel audit with a file hash and manifest, so anyone can reproduce your result.</p></div></div></div></div></section>
+<section class="alt"><div class="wrap"><h2>Our rules</h2><ul class="tick"><li>Your source code is never modified.</li><li>Confirmed errors are kept apart from potential problems.</li><li>We never claim a strategy is profitable from a historical backtest.</li><li>Missing data is reported as missing, never made up.</li><li>Unsupported Pine features are listed, not ignored.</li><li>We do not publish scripts or place trades for you.</li></ul></div></section>
+<section><div class="wrap"><h2>Limits you should know</h2><p class="lead">Static analysis reads code; it does not run it. It cannot replace the TradingView compiler or forward testing. Drawdown is measured on closed trades, so it is usually lower than TradingView's intrabar figure.</p><p style="margin-top:26px"><a class="btn" href="{APP}">Try it now</a></p></div></section>''')
+
+page("pricing.html","Pricing | Gold Strategy Lab","Free during beta. Paid plans will be announced once the service is proven reliable.",f'''
+<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Pricing</div><h1>Free while we are in beta</h1><p class="lead">Use everything today at no cost. Paid plans will come later, and will be announced well before anything changes.</p></div></section>
+<section><div class="wrap"><div class="grid g2" style="max-width:820px">
+<div class="card" style="border-color:var(--gold)"><h3>Beta</h3><div class="price">Free<small> now</small></div>
+<ul class="tick"><li>All inspection and analysis tools</li><li>PDF and Excel reports</li><li>No sign-up required</li><li>Files analysed in memory, not stored</li></ul><p style="margin-top:22px"><a class="btn" href="{APP}">Open the inspector</a></p></div>
+<div class="card"><h3>Paid plans</h3><div class="price">Later</div>
+<ul class="tick dim"><li>Accounts and saved audit history</li><li>Larger uploads and batch audits</li><li>Priority support</li></ul><p style="margin-top:22px;color:var(--mute)">Details and prices are not set yet. We will only launch them when the service is reliable.</p></div></div></div></section>''')
+
+def legal(fn,title,body):
+    page(fn,f"{title} | Gold Strategy Lab",title,f'<section style="padding-top:56px"><div class="wrap doc"><h1 style="font-size:38px">{title}</h1><p class="draft" style="color:var(--mute)">Last updated: 20 December 2026. Plain-language draft; it should be reviewed by a qualified lawyer before the service goes beyond a free beta.</p>{body}</div></section>')
+legal("disclaimer.html","Risk disclaimer",'''<h2>Not financial advice</h2><p>Gold Strategy Lab provides software that analyses Pine Script code and historical trading statistics. It does not provide investment, tax or legal advice, signals, or recommendations to buy or sell anything. We are not a broker or an adviser.</p>
+<h2>Past results</h2><p>Backtest and historical statistics do not show that a strategy is or will be profitable. Real results differ because of slippage, costs, liquidity, changing markets and mistakes in data or code.</p>
+<h2>Risk of loss</h2><p>Trading leveraged products such as gold, forex, futures and crypto carries a high risk of loss, and you can lose more than you expect. Only trade money you can afford to lose and seek independent advice if unsure.</p>
+<h2>Tool limits</h2><p>The inspector uses static rules and may miss problems or report ones that are not real. It does not replace the TradingView compiler, your own testing or forward testing. You are responsible for any decision you make.</p>
+<h2>No affiliation</h2><p>Gold Strategy Lab is independent and is not affiliated with, endorsed by or sponsored by TradingView, Inc.</p>''')
+legal("terms.html","Terms of use",'''<h2>1. The service</h2><p>Gold Strategy Lab offers a web tool to inspect Pine Script files and trade exports. It is provided free during beta, as is, with no guarantee of availability or accuracy.</p>
+<h2>2. Your files</h2><p>You keep all rights to what you upload. Only upload files you have the right to use. We analyse them to produce your results and never change them. Please do not upload anything you are not allowed to share.</p>
+<h2>3. Acceptable use</h2><p>Do not attack, overload or reverse-engineer the service, try to access other users' data, or use it for anything unlawful.</p>
+<h2>4. No advice, no warranty</h2><p>Results are informational only; see the <a href="disclaimer.html">risk disclaimer</a>. To the extent allowed by law, we are not liable for losses arising from use of the service or from trading decisions.</p>
+<h2>5. Changes</h2><p>We may change or stop the service and these terms. Paid plans may be introduced later, with notice.</p>
+<h2>6. Contact</h2><p>Contact details will be published here before the service leaves beta.</p>''')
+legal("privacy.html","Privacy notice",'''<h2>What we handle</h2><p>When you upload a Pine Script or trade file, it is processed in memory on our server to produce your results. In the current setup the server does not store uploaded files and does not keep a copy after your session ends.</p>
+<h2>What we do not do</h2><p>There are no accounts yet, so we do not collect names, emails or payment details. This website does not use advertising or tracking cookies.</p>
+<h2>Technical data</h2><p>Our hosting providers (Render for the application and Cloudflare for the domain and DNS) may process technical data such as IP addresses and request logs to run and secure the service, under their own policies.</p>
+<h2>Downloads</h2><p>Reports you download are generated for you and are not kept by us.</p>
+<h2>Future changes</h2><p>If we add accounts, saved history or payments, this notice will be updated first and will explain what is collected and why.</p>''')
+print(sorted(os.listdir(".")))
