@@ -1,30 +1,39 @@
 import os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),"public"))
 APP="https://app.goldstrategyinspector.com"
+LOGO='''<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e6b73c"/><stop offset="1" stop-color="#8a5a12"/></linearGradient></defs><path d="M10 7h20l8 25H2z" fill="url(#gb)"/><path d="M10 7h20l1.6 5H8.4z" fill="#fff" opacity=".4"/><g fill="#1a1204"><rect x="12.5" y="17.5" width="4.2" height="9" rx=".8"/><rect x="14.1" y="14.5" width="1" height="15"/><rect x="21.5" y="20.5" width="4.2" height="6.5" rx=".8"/><rect x="23.1" y="16.5" width="1" height="14"/><rect x="29" y="15.5" width="4" height="8" rx=".8" opacity=".85"/><rect x="30.5" y="13" width="1" height="13" opacity=".85"/></g></svg>'''
 NAV=[("index.html","Home"),("features.html","Features"),("how-it-works.html","How it works"),("pricing.html","Pricing")]
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta name="theme-color" content="#06080d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300e68a'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='800' text-anchor='middle' fill='%2304130c' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta name="theme-color" content="#07060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 5h16l7 20H1z' fill='%23e6b73c'/%3E%3Crect x='11' y='12' width='3' height='8' fill='%231a1204'/%3E%3Crect x='18' y='14' width='3' height='6' fill='%231a1204'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css"></head><body>
-<header class="site"><div class="wrap"><a class="brand" href="index.html"><span class="logo">G</span>Gold Strategy Lab</a>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">{LOGO}<span>Gold Strategy Lab<small>Inspector</small></span></a>
 <nav class="main">{nav}<a class="btn" href="{APP}">Open the inspector</a></nav></div></header>
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
-<div><a class="brand" href="index.html"><span class="logo">G</span>Gold Strategy Lab</a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
+<div><a class="brand" href="index.html">{LOGO}<span>Gold Strategy Lab<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
 <div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="{APP}">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a></div></div>
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></footer></body></html>'''
     open(fn,"w",encoding="utf8").write(html)
 
 page("index.html","Gold Strategy Lab | Audit your TradingView Pine Script strategies","Upload a Pine Script or trade export and get an evidence-based audit: repainting and look-ahead checks, strategy logic review, and performance statistics for any market.",f'''
-<section class="hero"><div class="wrap"><div class="eyebrow">Pine Script auditing for any market</div>
-<h1>Know what your strategy is <em>really doing</em> before you trust it.</h1>
+<section class="hero"><div class="wrap"><div class="cols"><div>
+<div class="eyebrow">Pine Script audit lab</div>
+<h1>Assay your strategy before you <em>trust</em> it.</h1>
 <p class="lead">Upload a TradingView Pine Script and your trade export. Get a traceable audit of repainting and look-ahead risks, logic problems and performance statistics, with every finding tied to a line and a rule.</p>
 <div class="cta"><a class="btn" href="{APP}">Try the inspector free</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div>
-<p class="note">Free during beta. No sign-up needed. Your files are analysed in memory and never modified.</p></div></section>
+<p class="note">Free during beta. No sign-up needed. Your files are analysed in memory and never modified.</p></div>
+<div class="panel" aria-label="Illustrative audit output"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;demo_strategy.pine<b>Audit readout</b></div>
+<div class="body">
+<div class="row"><div class="id">INT002</div><div><div class="t"><span class="tag t-conf">Confirmed</span>Look-ahead on <code>close</code> with no offset</div><div class="m">request.security &middot; line 41 &middot; fix: add [1]</div></div></div>
+<div class="row"><div class="id">INT003</div><div><div class="t"><span class="tag t-pot">Potential</span>Higher-timeframe value used without offset</div><div class="m">review in context &middot; may be intended</div></div></div>
+<div class="row"><div class="id">UNS001</div><div><div class="t"><span class="tag t-uns">Not analysed</span>Construct outside supported rules</div><div class="m">listed, never silently skipped</div></div></div>
+<div class="row"><div class="id">INT001</div><div><div class="t"><span class="tag t-info">Info</span>Safe offset pattern detected</div><div class="m">no action needed</div></div></div></div>
+<div class="foot">Illustrative example &middot; real reports carry file SHA-256 + ruleset version</div></div></div></div></section>
 <section class="alt"><div class="wrap"><div class="grid g3">
 <div class="card"><h3>Honest by design</h3><p>Findings are labelled <span class="tag t-conf">Confirmed</span> or <span class="tag t-pot">Potential</span> so you can tell a proven defect from a warning. Unsupported features are listed, never silently skipped.</p></div>
 <div class="card"><h3>Reproducible</h3><p>The same file always gives the same result. Each report carries the file hash, the ruleset version and a manifest, so you can trace any number back to its source.</p></div>
