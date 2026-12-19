@@ -23,7 +23,7 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="{APP}">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer">Forex Factory calendar</a><a href="https://www.forexfactory.com/news" target="_blank" rel="noopener noreferrer">Forex Factory news</a><a href="https://www.binance.com" target="_blank" rel="noopener noreferrer">Binance</a><a href="https://www.tradingview.com/brokers/" target="_blank" rel="noopener noreferrer">Brokers on TradingView</a></div>
-<div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a></div></div>
+<div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></footer></body></html>'''
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
@@ -137,6 +137,14 @@ _body=('<section class="hero" style="padding-bottom:30px"><div class="wrap"><div
  '<section class="alt"><div class="wrap"><h2>Indicators</h2><div class="rule"></div><div class="grid g2">'+_ind+'</div></div></section>'
  '<section><div class="wrap"><div class="banner"><b>Read this first.</b> These scripts are analysis tools, not advice or signals. Backtest results are historical and do not show that a strategy is or will be profitable. Trading carries a high risk of loss. Scripts run on TradingView and are not affiliated with or endorsed by it. See the <a href="disclaimer.html">risk disclaimer</a>.</div></div></section>')
 page("scripts.html","Scripts | Gold Strategy Lab","TradingView strategies and indicators by Gold Strategy Lab: Aurum Matrix 20, k-NN 5 Day, Smart Entry Zones, Karat Liquidity Map and Gold Heat Clock.",_body)
+
+page("contact.html","Contact | Gold Strategy Lab","How to reach Gold Strategy Lab with questions, bug reports or feedback about the Pine Script inspector.",f'''
+<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Contact</div><h1>Get in touch</h1>
+<p class="lead">Questions about the inspector, a bug in a report, or an idea for a feature? Message us on any of the channels below.</p></div></section>
+<section><div class="wrap"><div class="grid g2">
+<div class="card"><h3>TradingView</h3><p>Our scripts and profile live here. Comment on a script page or message the profile.</p><p style="margin-top:14px"><a class="btn ghost" href="'''+SOCIALS[0][1]+'''" target="_blank" rel="noopener noreferrer">Open TradingView profile</a></p></div>
+<div class="card"><h3>Social channels</h3><p>Send a direct message or leave a comment. We read all of them, but we cannot promise a reply time.</p><div class="fl" style="margin-top:14px">'''+SOCIAL_HTML+'''</div></div></div></div></section>
+<section class="alt"><div class="wrap"><div class="banner"><b>Before you write.</b> Never post passwords, API keys or private account details in a public comment. If you need help with an audit, describe the problem and the rule id (for example INT003); you do not need to share your full source code. We do not give trading or investment advice.</div></div></section>''')
 
 # robots.txt and sitemap.xml (generated from the pages built above)
 open("robots.txt","w",encoding="utf8").write("User-agent: *\nAllow: /\n\nSitemap: "+SITE+"/sitemap.xml\n")
