@@ -20,14 +20,14 @@ _TAPE=[("OANDA:XAUUSD","XAUUSD"),("CAPITALCOM:US500","SPX"),("CAPITALCOM:US100",
 _cfg=_json.dumps({"symbols":[{"proName":p,"title":t} for p,t in _TAPE],"showSymbolLogo":False,"isTransparent":True,"displayMode":"adaptive","colorTheme":"dark","locale":"en"})
 RIBBON=('<div class="ribbon" aria-label="Live markets"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>'
  '<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>'+_cfg+'</script></div></div>')
-_SESS=[("Sydney","Australia/Sydney","asia","20-24","Asian killzone"),("Tokyo","Asia/Tokyo","asia","20-24","Asian killzone"),
-       ("London","Europe/London","west","2-5","London killzone"),("New York","America/New_York","west","7-10","New York killzone")]
+_SESS=[("Sydney","Australia/Sydney","asia","20-24","Asian killzone","au"),("Tokyo","Asia/Tokyo","asia","20-24","Asian killzone","jp"),
+       ("London","Europe/London","west","2-5","London killzone","uk"),("New York","America/New_York","west","7-10","New York killzone","us")]
 _AX="".join('<span style="left:%s%%">%02d</span>'%(h/24*100,h) for h in (0,3,6,9,12,15,18,21))
-_ROWS="".join('<div class="ss-row %s" data-tz="%s" data-kz="%s"><div class="ss-info"><div class="n"><i></i>%s</div><div class="ss-state"><b class="pill">--</b><span class="st"></span></div><div class="lt"></div></div>'
+_ROWS="".join('<div class="ss-row %s c-%s" data-tz="%s" data-kz="%s"><div class="ss-info"><div class="n"><span class="flag f-%s" role="img" aria-label="%s flag"></span>%s</div><div class="ss-state"><b class="pill">--</b><span class="st"></span></div><div class="lt"></div></div>'
  '<div class="ss-track"><em class="seg"></em><em class="seg2"></em><em class="kzs"></em><em class="kzs2"></em><u class="nowm"></u></div>'
- '<div class="ss-kz"><b>%s</b><span></span></div></div>'%(g,tz,kz,n,kl) for n,tz,g,kz,kl in _SESS)
+ '<div class="ss-kz"><b>%s</b><span></span></div></div>'%(g,c,tz,kz,c,n,n,kl) for n,tz,g,kz,kl,c in _SESS)
 SESSIONS_CARD=('<section class="sess"><div class="wrap"><div class="ss"><div class="ss-head"><div><div class="ss-ttl">Market sessions</div>'
- '<div class="ss-legend"><span class="lg asia"></span>Asia <span class="lg west"></span>West <span class="lg kz"></span>Killzone (PHT)</div></div>'
+ '<div class="ss-legend"><span class="lg kz"></span>Killzone (PHT) &nbsp;&middot;&nbsp; flag bars = session hours</div></div>'
  '<div class="ss-clock"><span id="utc">--:--:--</span><small id="utcd"></small></div></div>'
  '<div class="ss-body"><div class="ss-axisrow"><div></div><div class="ss-axis">'+_AX+'</div><div></div></div>'+_ROWS+'</div>'
  '<div class="ss-note">Bars show each session (weekdays 08:00-17:00 local, daylight saving followed) on a 24-hour UTC scale; the white line is now. Killzones are the common ICT windows (Asian 8pm-midnight, London 2-5am, New York 7-10am, New York time) shown in Philippine time (PHT, UTC+8) and shift an hour when US daylight saving changes. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.</div></div></div></section>'
@@ -290,3 +290,5 @@ def _candles():
     out.append('</svg>'); return "".join(out)
 def rnd_g(r,sd): return r.gauss(0,sd)
 open("assets/candles.svg","w",encoding="utf8").write(_candles())
+
+exec(open('../flags_block.py',encoding='utf8').read())
