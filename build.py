@@ -18,7 +18,7 @@ SOCIAL_HTML=IG_DEFS+"".join('<a class="chip" href="%s" target="_blank" rel="noop
 import json as _json
 _TAPE=[("OANDA:XAUUSD","XAUUSD"),("CAPITALCOM:US500","SPX"),("CAPITALCOM:US100","NDX"),("CAPITALCOM:DXY","DXY"),("CAPITALCOM:VIX","VIX")]
 _cfg=_json.dumps({"symbols":[{"proName":p,"title":t} for p,t in _TAPE],"showSymbolLogo":False,"isTransparent":True,"displayMode":"adaptive","colorTheme":"dark","locale":"en"})
-RIBBON=('<div class="ribbon" aria-label="Live markets"><div class="ribbon-lbl"><i></i>LIVE<span>MARKETS</span></div><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>'
+RIBBON=('<div class="ribbon" aria-label="Live markets"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>'
  '<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>'+_cfg+'</script></div></div>')
 _SESS=[("Sydney","Australia/Sydney","asia","20-24","Asian killzone"),("Tokyo","Asia/Tokyo","asia","20-24","Asian killzone"),
        ("London","Europe/London","west","2-5","London killzone"),("New York","America/New_York","west","7-10","New York killzone")]
@@ -42,6 +42,8 @@ MARKET_LINKS="".join('<a class="chip" href="%s" target="_blank" rel="noopener no
  ("https://www.forexfactory.com/calendar",FF_IMG,"Forex Factory calendar"),
  ("https://www.forexfactory.com/news",FF_IMG,"Forex Factory news"),
  ("https://www.binance.com",_svgi(BINANCE_PATH,"#f0b90b"),"Binance"),
+ ("https://www.exness.com",'<img class="ico" src="assets/exness.png" width="22" height="22" alt="" style="border-radius:50%">',"Exness"),
+ ("https://quotex.com",'<img class="ico" src="assets/quotex.png" width="22" height="22" alt="" style="border-radius:5px">',"Quotex"),
  ("https://www.tradingview.com/brokers/",_svgi(ICONS["tradingview"],"#ffffff"),"Brokers on TradingView")])
 
 
@@ -222,33 +224,69 @@ open("robots.txt","w",encoding="utf8").write("User-agent: *\nAllow: /\n\nSitemap
 _urls="".join("<url><loc>%s/%s</loc></url>" % (SITE, "" if p=="index.html" else p) for p in PAGES)
 open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
 
-# ---- Signature background: a faint, real-looking price chart (ice-blue up, amber down) with grid and volume ----
+# ---- Signature background: dotted world map + dense gold/cream chart with smart-money annotations, on black ----
 import random as _r
 def _candles():
-    rnd=_r.Random(11); W,H=2400,1100; n=22; step=W/n; w=step*.72
-    # price path: big swings (rise, pull back, rise, sharp drop, recovery) so it reads as a chart, not noise
-    waypoints=[0.80,0.66,0.72,0.50,0.58,0.36,0.46,0.30,0.52,0.62,0.44]
-    def trend(i):
-        t=i/(n-1)*(len(waypoints)-1); k=min(int(t),len(waypoints)-2); f=t-k
-        return (waypoints[k]*(1-f)+waypoints[k+1]*f)*H*.78
-    out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMax slice">'%(W,H)]
-    for gy in range(1,6):
-        y=gy*H*.78/6
-        out.append('<line x1="0" y1="%.0f" x2="%d" y2="%.0f" stroke="#8fb6d8" stroke-opacity=".22" stroke-dasharray="4 10"/>'%(y,W,y))
-    prev=trend(0); cands=[]
+    rnd=_r.Random(5); W,H=2400,1100; n=150; step=W/n; w=step*.58
+    land=open("../worldmap.path",encoding="utf8").read()
+    # price path shaped like a swing structure: base, break up, peak, sell-off, bounce, drift lower
+    wp=[(0,.62),(.10,.55),(.16,.66),(.30,.78),(.34,.64),(.47,.40),(.52,.50),(.60,.30),(.66,.18),(.72,.34),(.78,.30),(.84,.56),(.88,.66),(.93,.72),(1,.80)]
+    def base(i):
+        t=i/(n-1)
+        for k in range(len(wp)-1):
+            if wp[k][0]<=t<=wp[k+1][0]:
+                f=(t-wp[k][0])/(wp[k+1][0]-wp[k][0]); return (wp[k][1]*(1-f)+wp[k+1][1]*f)
+        return wp[-1][1]
+    top,bot=H*.30,H*.92
+    def Y(v): return top+(bot-top)*v
+    out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMax slice">'%(W,H),
+         '<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.6" fill="#9fb4cc"/></pattern>'
+         '<linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>'
+         '<mask id="mm"><rect width="%d" height="%d" fill="url(#mf)"/></mask></defs>'%(W,H)]
+    # world map (dots) behind everything, faint
+    out.append('<g mask="url(#mm)" opacity=".55"><path d="%s" fill="url(#dots)"/></g>'%land)
+    # grid like a trading terminal
+    for gx in range(0,W+1,200): out.append('<line x1="%d" y1="0" x2="%d" y2="%d" stroke="#c9a24a" stroke-opacity=".10"/>'%(gx,gx,H))
+    for gy in range(0,H+1,110): out.append('<line x1="0" y1="%d" x2="%d" y2="%d" stroke="#c9a24a" stroke-opacity=".10"/>'%(gy,W,gy))
+    # candles
+    cs=[]; prev=Y(base(0))
     for i in range(n):
-        o=prev; target=trend(i)
-        c=o+(target-o)*.55+rnd.gauss(0,H*.028)
-        body=abs(c-o)
-        hi=min(o,c)-rnd.random()*H*.05-body*.15; lo=max(o,c)+rnd.random()*H*.05+body*.15
-        cands.append((i*step+step/2,o,c,hi,lo)); prev=c+rnd.gauss(0,H*.006)
-    for x,o,c,hi,lo in cands:
-        up=c<o  # y grows downward
-        col="#5ec8ff" if up else "#ffb454"
-        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="3"/>'%(x,hi,x,lo,col))
-        y=min(o,c); h=max(abs(o-c),6)
-        out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" fill="%s"/>'%(x-w/2,y,w,h,col))
-        vol=H*(.05+rnd.random()*.10)
-        out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity=".45"/>'%(x-w/2,H-vol,w,vol,col))
+        tgt=Y(base(i)); o=prev; c=o+(tgt-o)*.5+rnd_g(rnd,H*.016)
+        body=abs(c-o); hi=min(o,c)-rnd.random()*H*.025-body*.1; lo=max(o,c)+rnd.random()*H*.025+body*.1
+        cs.append((i*step+step/2,o,c,hi,lo)); prev=c+rnd_g(rnd,H*.003)
+    for x,o,c,hi,lo in cs:
+        up=c<o; col="#f6edd3" if up else "#a98a4c"
+        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2"/>'%(x,hi,x,lo,col))
+        out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>'%(x-w/2,min(o,c),w,max(abs(o-c),3),col))
+    # swing pivots -> annotations
+    piv=[]
+    for i in range(6,n-6):
+        hi=cs[i][3]; lo=cs[i][4]
+        if all(hi<=cs[j][3] for j in range(i-6,i+7)): piv.append((i,"H",hi))
+        if all(lo>=cs[j][4] for j in range(i-6,i+7)): piv.append((i,"L",lo))
+    labels=["BOS","BUY SIDE LIQUIDITY","CHOCH","$$","BOS","CHOCH","BUY SIDE LIQUIDITY","BOS"]
+    g='#e3bb55'; k=0; last=-99
+    for i,kind,y in piv:
+        if i-last<10 or k>=len(labels): continue
+        last=i; x=cs[i][0]; L=min(22*step,W-x-20)
+        if kind=="H":
+            out.append('<path d="M%.0f %.0f l-8 -14 h16z" fill="%s" fill-opacity=".9"/>'%(x,y-22,g))
+            out.append('<line x1="%.0f" y1="%.0f" x2="%.0f" y2="%.0f" stroke="%s" stroke-opacity=".75" stroke-width="1.6"/>'%(x,y-4,x+L,y-4,g))
+            out.append('<text x="%.0f" y="%.0f" fill="%s" fill-opacity=".85" font-size="15" font-family="Segoe UI,Arial,sans-serif" letter-spacing="1">%s</text>'%(x+L*.25,y-12,g,labels[k]))
+        else:
+            out.append('<path d="M%.0f %.0f l-8 14 h16z" fill="%s" fill-opacity=".9"/>'%(x,y+22,g))
+            out.append('<line x1="%.0f" y1="%.0f" x2="%.0f" y2="%.0f" stroke="%s" stroke-opacity=".75" stroke-width="1.6"/>'%(x,y+6,x+L,y+6,g))
+            out.append('<text x="%.0f" y="%.0f" fill="%s" fill-opacity=".85" font-size="15" font-family="Segoe UI,Arial,sans-serif" letter-spacing="1">%s</text>'%(x+L*.25,y+24,g,labels[k]))
+        k+=1
+    # fair value gap box on the sell-off
+    i0=int(n*.80); x0=cs[i0][0]; y0=cs[i0][1]; 
+    out.append('<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f" fill="%s" fill-opacity=".14" stroke="%s" stroke-opacity=".35"/>'%(x0,y0-H*.05,step*13,H*.07,g,g))
+    out.append('<text x="%.0f" y="%.0f" fill="%s" fill-opacity=".85" font-size="15" font-family="Segoe UI,Arial,sans-serif" letter-spacing="1">FV-GAP</text>'%(x0+step*9,y0-H*.065,g))
+    # two thin curved arrows
+    xa=cs[int(n*.44)][0]; ya=Y(.18)
+    out.append('<path d="M%.0f %.0f q%.0f -%.0f %.0f %.0f" fill="none" stroke="%s" stroke-opacity=".7" stroke-width="1.6"/>'%(xa,ya,step*9,H*.10,step*18,H*.05,g))
+    xb=cs[int(n*.22)][0]; yb=Y(1.02)
+    out.append('<path d="M%.0f %.0f q%.0f -%.0f %.0f -%.0f" fill="none" stroke="%s" stroke-opacity=".7" stroke-width="1.6"/>'%(xb,yb,step*20,H*.03,step*22,H*.30,g))
     out.append('</svg>'); return "".join(out)
+def rnd_g(r,sd): return r.gauss(0,sd)
 open("assets/candles.svg","w",encoding="utf8").write(_candles())
