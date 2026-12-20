@@ -26,6 +26,7 @@ _css+=""".flag{display:inline-block;width:26px;height:17px;border-radius:3px;bac
 .ss-row .seg,.ss-row .seg2{border:1px solid rgba(255,255,255,.35)!important;opacity:.45;filter:saturate(.8)}
 .ss-row.open .seg,.ss-row.open .seg2{opacity:1;filter:none;box-shadow:0 0 16px -2px rgba(255,255,255,.35)}
 .ss-row.c-au .seg,.ss-row.c-au .seg2{background:var(--f-au) no-repeat center/100% 100%}.ss-row.c-jp .seg,.ss-row.c-jp .seg2{background:var(--f-jp) no-repeat center/100% 100%}.ss-row.c-uk .seg,.ss-row.c-uk .seg2{background:var(--f-uk) no-repeat center/100% 100%}.ss-row.c-us .seg,.ss-row.c-us .seg2{background:var(--f-us) no-repeat center/100% 100%}
+@media(min-width:900px){.ss{max-width:860px;margin-left:auto;margin-right:auto;padding:18px 22px 12px}.ss-axisrow,.ss-row{grid-template-columns:170px 1fr 150px;gap:0 16px}.ss-row{padding:8px 0}.ss-track{height:20px}.ss-clock span{font-size:22px}}
 """
 _base=open("assets/style.css",encoding="utf8").read()
 _i=_base.find("\n/* flags */")
