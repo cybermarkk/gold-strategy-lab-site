@@ -42,6 +42,7 @@ _css+=""".flag{display:inline-block;width:26px;height:17px;border-radius:3px;bac
 @media(max-width:700px){.sc-grid{grid-template-columns:1fr}}
 .paylogos{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .paylogos img{background:#fff;padding:7px 12px;border-radius:8px;width:auto;box-sizing:content-box}
+@media(min-width:901px) and (max-width:1040px){nav.main{gap:14px}nav.main a{white-space:nowrap;font-size:14px}}
 """
 _base=open("assets/style.css",encoding="utf8").read()
 _i=_base.find("\n/* flags */")
