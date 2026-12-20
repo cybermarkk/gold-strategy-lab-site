@@ -201,7 +201,7 @@ page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your Tradin
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">The inspector</div><h1>Audit your Pine Script in minutes</h1>
 <p class="lead">Upload an indicator or strategy, see confirmed errors and potential problems with line numbers, add your trade export, and download a report. It runs in your browser and never edits your code.</p>
 <div class="cta"><a class="btn" id="launch" href="{APP}" target="_blank" rel="noopener">Launch the inspector</a><a class="btn ghost" href="pricing.html">See plans and payment options</a></div>
-<p id="wake" style="margin-top:14px;color:var(--mute)">Getting the inspector ready. The first start can take up to a minute.</p></div></section>
+<p style="margin-top:14px;color:var(--mute)">The first start can take up to a minute while the inspector wakes up. After that it is quick.</p></div></section>
 <section><div class="wrap"><h2>How it works</h2><div class="steps" style="max-width:760px">
 <div class="step"><div><h3>1. Upload your Pine Script</h3><p style="color:var(--mute);margin:0">Add one or more <code>.pine</code> or <code>.txt</code> files. They are analysed as they are.</p></div></div>
 <div class="step"><div><h3>2. Review the findings</h3><p style="color:var(--mute);margin:0">Each finding has a rule id, line number, certainty level and a recommendation.</p></div></div>
@@ -211,9 +211,7 @@ page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your Tradin
 <div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li></ul><p style="margin-top:16px"><a class="btn ghost" href="{APP}" target="_blank" rel="noopener">Start free</a></p></div>
 <div class="card" style="border-color:var(--gold)"><h3>Plus</h3><div class="price">$19<small> / month</small></div><ul class="tick"><li>Everything in Free</li><li>Strategy Health Score</li><li>Reliability checks and PDF/Excel reports</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=plus" target="_blank" rel="noopener">Subscribe to Plus</a></p></div>
 <div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=premium" target="_blank" rel="noopener">Subscribe to Premium</a></p></div></div>
-<p style="margin-top:18px;color:var(--mute)">PayPal, Visa, Mastercard, Binance Pay and GCash are accepted. Results are historical statistics and static analysis, not financial advice. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>
-<script>(function(){{var s=document.getElementById("wake");
-fetch("{APP}/_stcore/health",{{mode:"no-cors",cache:"no-store"}}).then(function(){{s.textContent="Ready. The inspector is awake."}}).catch(function(){{s.textContent="The inspector may take up to a minute to start the first time."}});}})();</script>''')
+<p style="margin-top:18px;color:var(--mute)">PayPal, Visa, Mastercard, Binance Pay and GCash are accepted. Results are historical statistics and static analysis, not financial advice. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>''')
 
 def legal(fn,title,body):
     body=body.replace("__ANALYTICS_NOTE__",ANALYTICS_NOTE)
@@ -233,7 +231,6 @@ legal("privacy.html","Privacy notice",'''<h2>What we handle</h2><p>When you uplo
 <h2>Chat assistant</h2><p>The "Ask us" chat on this website is a simple quick-answers bot. It runs entirely in your browser and matches your question to answers written from our own pages. It is not an AI, and what you type is not sent to us or to anyone else, and is not stored. Please still avoid typing passwords, API keys or other private details.</p>
 <h2>Payments and orders</h2><p>Card, PayPal and Binance Pay payments are made on the provider's own page: we never see or store your card or wallet details. For each order we record your login email, what you bought, the amount, the payment provider and its status, so we can deliver it. If you pay by GCash, we keep the receipt you send us for the same purpose. We never ask for passwords.</p>
 <h2>What we do not do</h2><p>We do not sell your data and this website does not use advertising or tracking cookies.</p>__ANALYTICS_NOTE__
-<h2>Wake-up request</h2><p>The "Try the inspector" page sends a plain web request to our application server so it is awake when you click Launch. It sends no personal data beyond what any web request includes, such as your IP address.</p>
 <h2>Technical data</h2><p>Our hosting providers (Render for the application and Cloudflare for the domain and DNS) may process technical data such as IP addresses and request logs to run and secure the service, under their own policies.</p>
 <h2>Downloads</h2><p>Reports you download are generated for you and are not kept by us.</p>
 <h2>Future changes</h2><p>If we add accounts, saved history or payments, this notice will be updated first and will explain what is collected and why.</p>''')
