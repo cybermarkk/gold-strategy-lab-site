@@ -71,6 +71,17 @@ def add_card_icons(html):
         return '<div class="card">'+_ico(_CARD_ICON[t])+'<h3>'+m.group(1)+'</h3>' if t in _CARD_ICON else m.group(0)
     return re.sub(r'<div class="card"><h3>([^<]+)</h3>',rep,html)
 
+# Public (non-secret) site settings. Fill these in after creating the accounts; while empty NOTHING is added to the pages.
+CF_ANALYTICS_TOKEN=""   # Cloudflare Web Analytics site token: visitor counts, countries, pages, referrers. No cookies.
+GSC_VERIFY=""           # Google Search Console "HTML tag" verification code (the content="..." value only).
+import re as _re
+assert _re.fullmatch(r"[A-Za-z0-9_-]*",CF_ANALYTICS_TOKEN) and _re.fullmatch(r"[A-Za-z0-9_-]*",GSC_VERIFY)
+_GSC_META=f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GSC_VERIFY else ''
+_CF_BEACON=(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>'
+            if CF_ANALYTICS_TOKEN else '')
+ANALYTICS_NOTE=('<h2>Visitor statistics</h2><p>We use Cloudflare Web Analytics to count visits, pages, countries and referring sites. '
+                'It sets no cookies and does not track you across other websites or build advertising profiles.</p>') if CF_ANALYTICS_TOKEN else ''
+
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -78,7 +89,7 @@ def page(fn,title,desc,body,on=None):
 <link rel="canonical" href="{SITE}/{'' if fn=='index.html' else fn}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="Gold Strategy Lab"><meta property="og:url" content="{SITE}/{'' if fn=='index.html' else fn}"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#0f141c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 5h16l7 20H1z' fill='%23e6b73c'/%3E%3Crect x='11' y='12' width='3' height='8' fill='%231a1204'/%3E%3Crect x='18' y='14' width='3' height='6' fill='%231a1204'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css"></head><body>
+{_GSC_META}<link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="brand" href="index.html">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a>
 <nav class="main">{nav}<a class="btn" href="{APP}">Open the inspector</a></nav></div>
 <details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}</div></details>
@@ -93,7 +104,7 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="bot"><div class="rc-wrap"><div class="rc" id="redcal" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></div>
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></div></footer>
-<script src="assets/calendar.js" defer></script><script src="assets/chat.js" defer></script></body></html>'''
+<script src="assets/calendar.js" defer></script><script src="assets/chat.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
@@ -185,6 +196,7 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 <section><div class="wrap"><p style="color:var(--mute)">Results are historical statistics and static analysis. They are not financial advice and do not promise profits. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>''')
 
 def legal(fn,title,body):
+    body=body.replace("__ANALYTICS_NOTE__",ANALYTICS_NOTE)
     page(fn,f"{title} | Gold Strategy Lab",title,f'<section style="padding-top:56px"><div class="wrap doc"><h1 style="font-size:38px">{title}</h1><p class="draft" style="color:var(--mute)">Last updated: 20 December 2026. Plain-language draft; it should be reviewed by a qualified lawyer before the service goes beyond a free beta.</p>{body}</div></section>')
 legal("disclaimer.html","Risk disclaimer",'''<h2>Not financial advice</h2><p>Gold Strategy Lab provides software that analyses Pine Script code and historical trading statistics. It does not provide investment, tax or legal advice, signals, or recommendations to buy or sell anything. We are not a broker or an adviser.</p>
 <h2>Past results</h2><p>Backtest and historical statistics do not show that a strategy is or will be profitable. Real results differ because of slippage, costs, liquidity, changing markets and mistakes in data or code.</p>
@@ -196,10 +208,11 @@ legal("terms.html","Terms of use",'''<h2>1. The service</h2><p>Gold Strategy Lab
 <h2>3. Acceptable use</h2><p>Do not attack, overload or reverse-engineer the service, try to access other users' data, or use it for anything unlawful.</p>
 <h2>4. No advice, no warranty</h2><p>Results are informational only; see the <a href="disclaimer.html">risk disclaimer</a>. To the extent allowed by law, we are not liable for losses arising from use of the service or from trading decisions.</p>
 <h2>5. Changes</h2><p>We may change or stop the service and these terms. Paid plans may be introduced later, with notice.</p>
-<h2>6. Contact</h2><p>Contact details will be published here before the service leaves beta.</p>''')
+<h2>6. Contact</h2><p>See the <a href="contact.html">contact page</a> for how to reach us about questions, orders and payments.</p>''')
 legal("privacy.html","Privacy notice",'''<h2>What we handle</h2><p>When you upload a Pine Script or trade file, it is processed in memory on our server to produce your results. In the current setup the server does not store uploaded files and does not keep a copy after your session ends.</p><h2>Member accounts</h2><p>If you sign up, sign-in is handled by Google (OpenID Connect); we never receive or store your password. We store your email address, your watchlist, and the audit summaries you choose to save (file name, file hash and the findings list, never your source code). You can delete individual saved audits, or all your data, from the &ldquo;My account&rdquo; tab at any time.</p><h2>Optional AI assistant</h2><p>If the &ldquo;Ask the Inspector&rdquo; assistant is switched on, the findings (rule ids, line numbers, messages) and summary statistics of your audit, plus your question, are sent to an AI provider (Anthropic) to write the answer. Your Pine source lines are not sent. If the assistant is off, nothing is sent.</p>
 <h2>Chat assistant</h2><p>The "Ask us" chat on this website is a simple quick-answers bot. It runs entirely in your browser and matches your question to answers written from our own pages. It is not an AI, and what you type is not sent to us or to anyone else, and is not stored. Please still avoid typing passwords, API keys or other private details.</p>
-<h2>What we do not do</h2><p>There are no accounts yet, so we do not collect names, emails or payment details. This website does not use advertising or tracking cookies.</p>
+<h2>Payments and orders</h2><p>Card, PayPal and Binance Pay payments are made on the provider's own page: we never see or store your card or wallet details. For each order we record your login email, what you bought, the amount, the payment provider and its status, so we can deliver it. If you pay by GCash, we keep the receipt you send us for the same purpose. We never ask for passwords.</p>
+<h2>What we do not do</h2><p>We do not sell your data and this website does not use advertising or tracking cookies.</p>__ANALYTICS_NOTE__
 <h2>Technical data</h2><p>Our hosting providers (Render for the application and Cloudflare for the domain and DNS) may process technical data such as IP addresses and request logs to run and secure the service, under their own policies.</p>
 <h2>Downloads</h2><p>Reports you download are generated for you and are not kept by us.</p>
 <h2>Future changes</h2><p>If we add accounts, saved history or payments, this notice will be updated first and will explain what is collected and why.</p>''')
@@ -238,6 +251,7 @@ page("contact.html","Contact | Gold Strategy Lab","How to reach Gold Strategy La
 <div class="card"><h3>TradingView</h3><p>Our scripts and profile live here. Comment on a script page or message the profile.</p><p style="margin-top:14px"><a class="btn ghost" href="'''+SOCIALS[0][1]+'''" target="_blank" rel="noopener noreferrer">Open TradingView profile</a></p></div>
 <div class="card"><h3>Email</h3><p>For questions, bug reports or feedback.</p><p style="margin-top:14px"><a class="btn ghost" href="mailto:&#109;&#97;&#114;&#107;&#100;&#101;&#109;&#105;&#108;&#108;&#105;&#111;&#110;&#97;&#105;&#114;&#101;&#120;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#109;&#97;&#114;&#107;&#100;&#101;&#109;&#105;&#108;&#108;&#105;&#111;&#110;&#97;&#105;&#114;&#101;&#120;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></p></div>
 <div class="card"><h3>WhatsApp</h3><p>Message us on WhatsApp for questions or feedback. Please never send passwords or private account details.</p><p style="margin-top:14px"><a class="btn ghost" href="&#104;&#116;&#116;&#112;&#115;&#58;&#47;&#47;&#119;&#97;&#46;&#109;&#101;&#47;&#54;&#51;&#57;&#50;&#48;&#53;&#52;&#54;&#52;&#55;&#49;&#53;" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p></div>
+<div class="card"><h3>Orders and payments</h3><p>Paid for a report or service? Email us the Pine file or trade export and your notes from your login email. Paid with GCash? Send the receipt screenshot, saying what you bought and the email you log in with. Telegram is usually fastest.</p><p style="margin-top:14px"><a class="btn ghost" href="'''+SOCIALS[1][1]+'''" target="_blank" rel="noopener noreferrer">Message on Telegram</a></p></div>
 <div class="card"><h3>Social channels</h3><p>Send a direct message or leave a comment. We read all of them, but we cannot promise a reply time.</p><div class="fl" style="margin-top:14px">'''+SOCIAL_HTML+'''</div></div></div></div></section>
 <section class="alt"><div class="wrap"><div class="banner"><b>Before you write.</b> Never post passwords, API keys or private account details in a public comment. If you need help with an audit, describe the problem and the rule id (for example INT003); you do not need to share your full source code. We do not give trading or investment advice.</div></div></section>''')
 
