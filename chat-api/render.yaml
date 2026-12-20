@@ -1,0 +1,15 @@
+# Optional blueprint for the chat API. You can also create the service by hand in the Render dashboard
+# (Web Service, root directory chat-api, build "pip install -r requirements.txt", start "gunicorn app:app").
+services:
+  - type: web
+    name: gold-strategy-lab-chat
+    runtime: python
+    rootDir: chat-api
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 60
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ANTHROPIC_API_KEY
+        sync: false

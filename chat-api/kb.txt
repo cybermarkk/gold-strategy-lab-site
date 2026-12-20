@@ -1,0 +1,188 @@
+## PAGE index.html
+Pine Script audit lab
+ Assay your strategy before you trust it.
+ Upload a TradingView Pine Script and your trade export. Get a traceable audit of repainting and look-ahead risks, logic problems and performance statistics, with every finding tied to a line and a rule.
+ Try the inspector free See how it works 
+ Free during beta. No sign-up needed. Your files are analysed in memory and never modified.
+  demo_strategy.pine Audit readout 
+ INT002
+ Confirmed Look-ahead on close with no offset
+ request.security · line 41 · fix: add [1]
+ INT003
+ Potential Higher-timeframe value used without offset
+ review in context · may be intended
+ UNS001
+ Not analysed Construct outside supported rules
+ listed, never silently skipped
+ INT001
+ Info Safe offset pattern detected
+ no action needed
+ Illustrative example · real reports carry file SHA-256 + ruleset version
+ Honest by design
+ Findings are labelled Confirmed or Potential so you can tell a proven defect from a warning. Unsupported features are listed, never silently skipped.
+ Reproducible
+ The same file always gives the same result. Each report carries the file hash, the ruleset version and a manifest, so you can trace any number back to its source.
+ Any market
+ Forex, metals, indices, stocks, crypto, futures. The engine makes no market assumptions; you set instrument, sessions, costs and contract details.
+ What you get
+ Seven tools in one place, built for traders and for people who sell or share strategies.
+ Pine Inspector
+ Version, declaration and syntax checks, unused inputs, version-specific pitfalls and unsupported constructs.
+ Integrity analyzer
+ Look-ahead and repainting risks in request.security , realtime-only logic, negative offsets and more.
+ Strategy logic audit
+ Position sizing, order and exit handling, alert wording and risk controls reviewed against your code.
+ Performance analyzer
+ Load a TradingView trade export: win rate, profit factor, drawdown, monthly results, costs and slippage you control.
+ XAUUSD advanced analysis
+ Session, timeframe and engine breakdowns for gold. Only applied to gold, never assumed for other markets.
+ Compare and report
+ Compare two versions side by side and export a PDF or Excel audit report.
+ All features 
+ Backtests are not proof. The inspector reports what happened in historical data and what your code does. It never claims a strategy is or will be profitable, and it is not a replacement for the TradingView compiler or for forward testing.
+ Audit your first script in a few minutes
+ No account, no installation. Open it in your browser.
+ Open the inspector
+
+## PAGE features.html
+Features
+ Everything needed to audit a Pine strategy
+ Each tool shows its evidence and its limits. Nothing is guessed, and nothing is changed in your code.
+ 1. Pine Inspector
+ Reads Pine Script v5 and v6 indicators, strategies and libraries. Checks version and declaration, bracket balance, deprecated or invalid names, unused inputs and unsupported constructs. Comments and strings are ignored so line numbers stay exact.
+ 2. Integrity analyzer
+ Flags look-ahead and repainting risks: request.security with and without offsets, lookahead_on misuse, realtime-only logic in trading code, timenow , negative plot offsets and unconfirmed pivots. Safe patterns are reported as information, not as problems.
+ 3. Strategy logic auditor
+ Reviews how orders, exits, sizing and alerts are built. Dynamic alert text and once-per-bar-close alerts are understood, so you get fewer false alarms.
+ 4. Performance analyzer
+ Loads the TradingView "List of trades" export or a simple CSV/Excel file. Net profit, win rate, profit factor, average trade, drawdown on closed trades and monthly results. A minimum of 30 trades is required before a performance rating is given.
+ 5. XAUUSD advanced analysis
+ For gold only: results by session (Asia, London, New York), timeframe and entry engine, plus market exposure. Other markets get no gold assumptions.
+ 6. Version comparison
+ Compare two script versions or two result sets and see what changed in findings and in statistics.
+ 7. Audit reports
+ Download a PDF or Excel report with the file hash, ruleset version, every finding with its line, certainty and recommendation, and a manifest for reproducibility.
+ Market profile
+ Set asset class, symbol, exchange, timeframe, sessions, tick size, point value, commission and slippage. Costs default to zero so nothing is hidden.
+ How findings are labelled
+ Confirmed A defect the code itself proves, such as a look-ahead call with no offset.
+ Potential A pattern that is risky depending on context. Review it, it may be fine.
+ Info A safe pattern or a note. No action needed.
+ Unsupported A feature the inspector cannot analyse. It is listed so you know what was not checked.
+ Open the inspector
+
+## PAGE how-it-works.html
+How it works
+ From upload to audit report in four steps
+ Upload your Pine Script
+ Add one or more .pine or .txt files. They are analysed as they are and never edited.
+ Review the findings
+ Each finding has a rule id, line number, certainty level and a recommendation. Integrity and logic ratings are rule-based, so you can see exactly why a score is what it is.
+ Add your trade export
+ Export "List of trades" from TradingView's Strategy Tester and upload it. Choose your market profile and costs.
+ Download the report
+ Get a PDF or Excel audit with a file hash and manifest, so anyone can reproduce your result.
+ Our rules
+ Your source code is never modified.
+ Confirmed errors are kept apart from potential problems.
+ We never claim a strategy is profitable from a historical backtest.
+ Missing data is reported as missing, never made up.
+ Unsupported Pine features are listed, not ignored.
+ We do not publish scripts or place trades for you.
+ Limits you should know
+ Static analysis reads code; it does not run it. It cannot replace the TradingView compiler or forward testing. Drawdown is measured on closed trades, so it is usually lower than TradingView's intrabar figure.
+ Try it now
+
+## PAGE scripts.html
+TradingView scripts
+ Strategies and indicators for gold 
+ Built by Gold Strategy Lab and published on TradingView. The inspector is how we check our own work.
+ See our TradingView profile 
+ Strategies
+ Strategy Aurum Matrix 20 - XAUUSD 20-Engine Strategy Vol2.0
+ A gold (XAUUSD) strategy that runs up to 20 entry models side by side from one shared account. Signals are checked against the daily trend, trades are sized from a fixed percentage risk, and exits aim at validated price levels. Invite-only on TradingView.
+ View on TradingView 
+ Strategy Aurum Matrix 20 [XAUUSD 20-Engine Strategy]
+ The original Aurum Matrix 20: up to 20 entry models on one account, each signal checked against the daily trend, with a stop loss and a 2R target on every trade.
+ View on TradingView 
+ Strategy XAUUSD Adaptive Machine Learning 5 Day Strategy k-NN v2.6
+ A multi-session gold strategy with a separate plan for each weekday, Smart Money Concepts and market-structure analysis, and an adaptive k-nearest-neighbours score. Built mainly for the 1H chart, with 15M and 30M support.
+ View on TradingView 
+ Strategy XAUUSD Smart Entry Zones Strategy
+ A multi-layer testing framework for gold with six independent entry models, from displacement candles to liquidity sweeps, plus a Market Trap Detector that marks ten kinds of trap on the chart.
+ View on TradingView 
+ Indicators
+ Indicator Karat Liquidity Map
+ A liquidity map for gold. It draws the levels where stop orders tend to gather, ranks them by importance, and marks when price sweeps one and closes back. A context tool, not a signal.
+ View on TradingView 
+ Indicator 79Au Gold Heat Clock
+ A 24-hour volatility clock for XAUUSD. It turns gold's hourly history on your own chart into colour-coded tiles showing how far, and in which direction, gold usually moves each hour.
+ View on TradingView 
+ Indicator XAUUSD Smart Entry Zones
+ A charting tool for gold combining Smart Money and ICT concepts: fair value gaps, displacement, market structure, liquidity sweeps and volatility-based trade management.
+ View on TradingView 
+ Read this first. These scripts are analysis tools, not advice or signals. Backtest results are historical and do not show that a strategy is or will be profitable. Trading carries a high risk of loss. Scripts run on TradingView and are not affiliated with or endorsed by it. See the risk disclaimer .
+
+## PAGE pricing.html
+Pricing
+ Free while we are in beta
+ Use everything today at no cost. Paid plans will come later, and will be announced well before anything changes.
+ Beta
+ Free now 
+ All inspection and analysis tools
+ PDF and Excel reports
+ No sign-up required
+ Files analysed in memory, not stored
+ Open the inspector 
+ Paid plans
+ Later
+ Accounts and saved audit history
+ Larger uploads and batch audits
+ Priority support
+ Details and prices are not set yet. We will only launch them when the service is reliable.
+
+## PAGE privacy.html
+Privacy notice
+ Last updated: 20 December 2026. Plain-language draft; it should be reviewed by a qualified lawyer before the service goes beyond a free beta.
+ What we handle
+ When you upload a Pine Script or trade file, it is processed in memory on our server to produce your results. In the current setup the server does not store uploaded files and does not keep a copy after your session ends.
+ Member accounts
+ If you sign up, sign-in is handled by Google (OpenID Connect); we never receive or store your password. We store your email address, your watchlist, and the audit summaries you choose to save (file name, file hash and the findings list, never your source code). You can delete individual saved audits, or all your data, from the “My account” tab at any time.
+ Optional AI assistant
+ If the “Ask the Inspector” assistant is switched on, the findings (rule ids, line numbers, messages) and summary statistics of your audit, plus your question, are sent to an AI provider (Anthropic) to write the answer. Your Pine source lines are not sent. If the assistant is off, nothing is sent.
+ What we do not do
+ There are no accounts yet, so we do not collect names, emails or payment details. This website does not use advertising or tracking cookies.
+ Technical data
+ Our hosting providers (Render for the application and Cloudflare for the domain and DNS) may process technical data such as IP addresses and request logs to run and secure the service, under their own policies.
+ Downloads
+ Rep
+
+## PAGE terms.html
+Terms of use
+ Last updated: 20 December 2026. Plain-language draft; it should be reviewed by a qualified lawyer before the service goes beyond a free beta.
+ 1. The service
+ Gold Strategy Lab offers a web tool to inspect Pine Script files and trade exports. It is provided free during beta, as is, with no guarantee of availability or accuracy.
+ 2. Your files
+ You keep all rights to what you upload. Only upload files you have the right to use. We analyse them to produce your results and never change them. Please do not upload anything you are not allowed to share.
+ 3. Acceptable use
+ Do not attack, overload or reverse-engineer the service, try to access other users' data, or use it for anything unlawful.
+ 4. No advice, no warranty
+ Results are informational only; see the risk disclaimer . To the extent allowed by law, we are not liable for losses arising from use of the service or from trading decisions.
+ 5. Changes
+ We may change or stop the service and these terms. Paid plans may be introduced later, with notice.
+ 6. Contact
+ Contact details will be published here before the service leaves beta.
+
+## PAGE disclaimer.html
+Risk disclaimer
+ Last updated: 20 December 2026. Plain-language draft; it should be reviewed by a qualified lawyer before the service goes beyond a free beta.
+ Not financial advice
+ Gold Strategy Lab provides software that analyses Pine Script code and historical trading statistics. It does not provide investment, tax or legal advice, signals, or recommendations to buy or sell anything. We are not a broker or an adviser.
+ Past results
+ Backtest and historical statistics do not show that a strategy is or will be profitable. Real results differ because of slippage, costs, liquidity, changing markets and mistakes in data or code.
+ Risk of loss
+ Trading leveraged products such as gold, forex, futures and crypto carries a high risk of loss, and you can lose more than you expect. Only trade money you can afford to lose and seek independent advice if unsure.
+ Tool limits
+ The inspector uses static rules and may miss problems or report ones that are not real. It does not replace the TradingView compiler, your own testing or forward testing. You are responsible for any decision you make.
+ No affiliation
+ Gold Strategy Lab is independent and is not affiliated with, endorsed by or sponsored by TradingView, Inc.

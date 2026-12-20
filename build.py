@@ -1,6 +1,7 @@
 import os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),"public"))
 APP="https://app.goldstrategyinspector.com"
+CHAT_API="https://gold-strategy-lab-chat.onrender.com"
 SITE="https://www.goldstrategyinspector.com"
 PAGES=[]
 LOGO='''<svg viewBox="-185 -190 395 330" aria-hidden="true"><defs><linearGradient id="gm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A3"/><stop offset=".45" stop-color="#E9B949"/><stop offset="1" stop-color="#B7862A"/></linearGradient><linearGradient id="gm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset="1" stop-color="#E2B04A"/></linearGradient></defs><polygon points="-170,-95 -142,-120 -114,-95 -114,95 -142,120 -170,95" fill="url(#gm1)"/><polygon points="-92,-110 -70,-130 -48,-110 -48,-30 -70,-10 -92,-30" fill="url(#gm2)"/><polygon points="-26,-125 2,-150 30,-125 30,105 2,130 -26,105" fill="url(#gm1)"/><polygon points="52,-140 74,-160 96,-140 96,-60 74,-40 52,-60" fill="url(#gm2)"/><g stroke="#F3CF73" stroke-width="5" stroke-opacity=".85" fill="none"><line x1="140" y1="-150" x2="175" y2="-110"/><line x1="140" y1="-150" x2="190" y2="-170"/><line x1="175" y1="-110" x2="190" y2="-170"/></g><circle cx="140" cy="-150" r="12" fill="url(#gm2)"/><circle cx="175" cy="-110" r="9" fill="url(#gm1)"/><circle cx="190" cy="-170" r="9" fill="url(#gm1)"/></svg>'''
@@ -43,6 +44,32 @@ MARKET_LINKS="".join('<a class="chip" href="%s" target="_blank" rel="noopener no
  ("https://www.binance.com",_svgi(BINANCE_PATH,"#f0b90b"),"Binance"),
  ("https://www.tradingview.com/brokers/",_svgi(ICONS["tradingview"],"#ffffff"),"Brokers on TradingView")])
 
+
+# Own line icons (gold) for the tool and benefit cards.
+_IC={
+ "code":'<path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13.5 6l-3 12"/>',
+ "shield":'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ "flow":'<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9M12 13v2"/>',
+ "bars":'<path d="M3 20h18"/><rect x="5" y="11" width="3" height="9"/><rect x="10.5" y="5" width="3" height="15"/><rect x="16" y="13" width="3" height="7"/>',
+ "gold":'<path d="M2.5 19l2-6h7l2 6zM10.5 19l2-6h7l2 6z"/><path d="M6.5 13l1.5-5h6l1.5 5"/>',
+ "compare":'<path d="M8 3v14M16 7v14"/><path d="M5 14l3 3 3-3M13 10l3-3 3 3"/>',
+ "report":'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ "sliders":'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ "badge":'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+ "repeat":'<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
+ "globe":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/>',
+}
+_CARD_ICON={"Honest by design":"badge","Reproducible":"repeat","Any market":"globe","Pine Inspector":"code","Integrity analyzer":"shield",
+ "Strategy logic audit":"flow","Strategy logic auditor":"flow","Performance analyzer":"bars","XAUUSD advanced analysis":"gold",
+ "Compare and report":"compare","Version comparison":"compare","Audit reports":"report","Market profile":"sliders"}
+def _ico(k): return '<div class="cico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#e3bb55" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+_IC[k]+'</svg></div>'
+def add_card_icons(html):
+    import re
+    def rep(m):
+        t=re.sub(r"^\d+\.\s*","",m.group(1))
+        return '<div class="card">'+_ico(_CARD_ICON[t])+'<h3>'+m.group(1)+'</h3>' if t in _CARD_ICON else m.group(0)
+    return re.sub(r'<div class="card"><h3>([^<]+)</h3>',rep,html)
+
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -63,7 +90,9 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
-<div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></footer></body></html>'''
+<div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></footer>
+<script src="assets/chat.js" data-api="{CHAT_API}" defer></script></body></html>'''
+    html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
 
@@ -148,6 +177,7 @@ legal("terms.html","Terms of use",'''<h2>1. The service</h2><p>Gold Strategy Lab
 <h2>5. Changes</h2><p>We may change or stop the service and these terms. Paid plans may be introduced later, with notice.</p>
 <h2>6. Contact</h2><p>Contact details will be published here before the service leaves beta.</p>''')
 legal("privacy.html","Privacy notice",'''<h2>What we handle</h2><p>When you upload a Pine Script or trade file, it is processed in memory on our server to produce your results. In the current setup the server does not store uploaded files and does not keep a copy after your session ends.</p><h2>Member accounts</h2><p>If you sign up, sign-in is handled by Google (OpenID Connect); we never receive or store your password. We store your email address, your watchlist, and the audit summaries you choose to save (file name, file hash and the findings list, never your source code). You can delete individual saved audits, or all your data, from the &ldquo;My account&rdquo; tab at any time.</p><h2>Optional AI assistant</h2><p>If the &ldquo;Ask the Inspector&rdquo; assistant is switched on, the findings (rule ids, line numbers, messages) and summary statistics of your audit, plus your question, are sent to an AI provider (Anthropic) to write the answer. Your Pine source lines are not sent. If the assistant is off, nothing is sent.</p>
+<h2>Chat assistant</h2><p>If you use the chat assistant on this website, the text you type and the recent messages of that conversation are sent to our chat server and to Anthropic, which provides the AI model, only to produce an answer. We apply per-visitor and daily limits, and the conversation is not saved in your browser. Please do not type passwords, API keys, account numbers or other private details into the chat.</p>
 <h2>What we do not do</h2><p>There are no accounts yet, so we do not collect names, emails or payment details. This website does not use advertising or tracking cookies.</p>
 <h2>Technical data</h2><p>Our hosting providers (Render for the application and Cloudflare for the domain and DNS) may process technical data such as IP addresses and request logs to run and secure the service, under their own policies.</p>
 <h2>Downloads</h2><p>Reports you download are generated for you and are not kept by us.</p>
@@ -192,27 +222,33 @@ open("robots.txt","w",encoding="utf8").write("User-agent: *\nAllow: /\n\nSitemap
 _urls="".join("<url><loc>%s/%s</loc></url>" % (SITE, "" if p=="index.html" else p) for p in PAGES)
 open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
 
-# ---- Signature background: a faint candlestick field in our own palette (gold up, violet down, teal wicks/average) ----
+# ---- Signature background: a faint, real-looking price chart (ice-blue up, amber down) with grid and volume ----
 import random as _r
 def _candles():
-    rnd=_r.Random(2027); W,H=2400,1000; n=64; step=W/n; w=step*.46
-    price=H*.62; pts=[]
+    rnd=_r.Random(11); W,H=2400,1100; n=22; step=W/n; w=step*.72
+    # price path: big swings (rise, pull back, rise, sharp drop, recovery) so it reads as a chart, not noise
+    waypoints=[0.80,0.66,0.72,0.50,0.58,0.36,0.46,0.30,0.52,0.62,0.44]
+    def trend(i):
+        t=i/(n-1)*(len(waypoints)-1); k=min(int(t),len(waypoints)-2); f=t-k
+        return (waypoints[k]*(1-f)+waypoints[k+1]*f)*H*.78
+    out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMax slice">'%(W,H)]
+    for gy in range(1,6):
+        y=gy*H*.78/6
+        out.append('<line x1="0" y1="%.0f" x2="%d" y2="%.0f" stroke="#8fb6d8" stroke-opacity=".22" stroke-dasharray="4 10"/>'%(y,W,y))
+    prev=trend(0); cands=[]
     for i in range(n):
-        drift=-8+rnd.random()*2 if i%19 else 40
-        o=price; c=o+rnd.gauss(-6,34); hi=max(o,c)+rnd.random()*38; lo=min(o,c)-rnd.random()*38
-        price=min(H*.85,max(H*.25,c+rnd.gauss(-4,6)))
-        pts.append((i*step+step/2,o,c,hi,lo))
-    out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice">'%(W,H),
-         '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d98f"/><stop offset="1" stop-color="#b07a1c"/></linearGradient>'
-         '<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d4fd8"/></linearGradient></defs>']
-    for x,o,c,hi,lo in pts:
-        up=c<=o  # SVG y grows downward: price up when close y < open y
-        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#2dd4bf" stroke-width="2" stroke-opacity=".8"/>'%(x,hi,x,lo))
-        y=min(o,c); h=max(abs(o-c),4)
-        out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="3" fill="url(#%s)"/>'%(x-w/2,y,w,h,"g" if up else "v"))
-    # smoothed average line
-    ys=[(p[1]+p[2])/2 for p in pts]; sm=[sum(ys[max(0,i-5):i+1])/len(ys[max(0,i-5):i+1]) for i in range(n)]
-    d="M"+" L".join("%.1f %.1f"%(pts[i][0],sm[i]) for i in range(n))
-    out.append('<path d="%s" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-opacity=".9" stroke-linejoin="round"/>'%d)
+        o=prev; target=trend(i)
+        c=o+(target-o)*.55+rnd.gauss(0,H*.028)
+        body=abs(c-o)
+        hi=min(o,c)-rnd.random()*H*.05-body*.15; lo=max(o,c)+rnd.random()*H*.05+body*.15
+        cands.append((i*step+step/2,o,c,hi,lo)); prev=c+rnd.gauss(0,H*.006)
+    for x,o,c,hi,lo in cands:
+        up=c<o  # y grows downward
+        col="#5ec8ff" if up else "#ffb454"
+        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="3"/>'%(x,hi,x,lo,col))
+        y=min(o,c); h=max(abs(o-c),6)
+        out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" fill="%s"/>'%(x-w/2,y,w,h,col))
+        vol=H*(.05+rnd.random()*.10)
+        out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity=".45"/>'%(x-w/2,H-vol,w,vol,col))
     out.append('</svg>'); return "".join(out)
 open("assets/candles.svg","w",encoding="utf8").write(_candles())
