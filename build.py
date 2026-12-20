@@ -91,8 +91,8 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
-<div class="rc-wrap"><div class="rc" id="redcal" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></div>
-<div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></footer>
+<div class="bot"><div class="rc-wrap"><div class="rc" id="redcal" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></div>
+<div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></div></footer>
 <script src="assets/calendar.js" defer></script><script src="assets/chat.js" defer></script></body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
