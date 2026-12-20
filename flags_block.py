@@ -25,7 +25,7 @@ _css="\n/* flags */\n"+_vars+"".join(".f-%s{background-image:var(--f-%s)}\n"%(k,
 _css+=""".flag{display:inline-block;width:26px;height:17px;border-radius:3px;background-size:cover;background-position:center;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 2px 6px rgba(0,0,0,.5);flex:none}
 .ss-row .seg,.ss-row .seg2{border:1px solid rgba(255,255,255,.35)!important;opacity:.45;filter:saturate(.8)}
 .ss-row.open .seg,.ss-row.open .seg2{opacity:1;filter:none;box-shadow:0 0 16px -2px rgba(255,255,255,.35)}
-.ss-row.c-au .seg,.ss-row.c-au .seg2{background:var(--b-au) no-repeat center/100% 100%}.ss-row.c-jp .seg,.ss-row.c-jp .seg2{background:var(--b-jp) no-repeat center/100% 100%}.ss-row.c-uk .seg,.ss-row.c-uk .seg2{background:var(--b-uk) no-repeat center/100% 100%}.ss-row.c-us .seg,.ss-row.c-us .seg2{background:var(--b-us) no-repeat center/100% 100%}
+.ss-row.c-au .seg,.ss-row.c-au .seg2{background:var(--f-au) no-repeat center/100% 100%}.ss-row.c-jp .seg,.ss-row.c-jp .seg2{background:var(--f-jp) no-repeat center/100% 100%}.ss-row.c-uk .seg,.ss-row.c-uk .seg2{background:var(--f-uk) no-repeat center/100% 100%}.ss-row.c-us .seg,.ss-row.c-us .seg2{background:var(--f-us) no-repeat center/100% 100%}
 """
 _base=open("assets/style.css",encoding="utf8").read()
 _i=_base.find("\n/* flags */")
