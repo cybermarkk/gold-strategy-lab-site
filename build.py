@@ -91,14 +91,14 @@ def page(fn,title,desc,body,on=None):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 5h16l7 20H1z' fill='%23e6b73c'/%3E%3Crect x='11' y='12' width='3' height='8' fill='%231a1204'/%3E%3Crect x='18' y='14' width='3' height='6' fill='%231a1204'/%3E%3C/svg%3E">
 {_GSC_META}<link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="brand" href="index.html">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a>
-<nav class="main">{nav}<a class="btn" href="{APP}">Open the inspector</a></nav></div>
+<nav class="main">{nav}<a class="btn" href="inspector.html">Open the inspector</a></nav></div>
 <details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}</div></details>
 {RIBBON}</header>
 {SESSIONS_CARD if fn=='index.html' else ''}
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="brand" href="index.html">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
-<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="{APP}">Open the inspector</a></div>
+<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="inspector.html">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
@@ -114,7 +114,7 @@ page("index.html","Gold Strategy Lab | Audit your TradingView Pine Script strate
 <div class="eyebrow">Pine Script audit lab</div>
 <h1>Assay your strategy before you <em>trust</em> it.</h1>
 <p class="lead">Upload a TradingView Pine Script and your trade export. Get a traceable audit of repainting and look-ahead risks, logic problems and performance statistics, with every finding tied to a line and a rule.</p>
-<div class="cta"><a class="btn" href="{APP}">Try the inspector free</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div>
+<div class="cta"><a class="btn" href="inspector.html">Try the inspector free</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div>
 <p class="note">Free during beta. No sign-up needed. Your files are analysed in memory and never modified.</p></div>
 <div class="panel" aria-label="Illustrative audit output"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;demo_strategy.pine<b>Audit readout</b></div>
 <div class="body">
@@ -137,7 +137,7 @@ page("index.html","Gold Strategy Lab | Audit your TradingView Pine Script strate
 <div class="card"><h3>Compare and report</h3><p>Compare two versions side by side and export a PDF or Excel audit report.</p></div></div>
 <p style="margin-top:28px"><a class="btn ghost" href="features.html">All features</a></p></div></section>
 <section class="alt"><div class="wrap"><div class="banner"><b>Backtests are not proof.</b> The inspector reports what happened in historical data and what your code does. It never claims a strategy is or will be profitable, and it is not a replacement for the TradingView compiler or for forward testing.</div></div></section>
-<section><div class="wrap" style="text-align:center"><h2>Audit your first script in a few minutes</h2><p class="lead" style="margin:0 auto 26px">No account, no installation. Open it in your browser.</p><a class="btn" href="{APP}">Open the inspector</a></div></section>''')
+<section><div class="wrap" style="text-align:center"><h2>Audit your first script in a few minutes</h2><p class="lead" style="margin:0 auto 26px">No account, no installation. Open it in your browser.</p><a class="btn" href="inspector.html">Open the inspector</a></div></section>''')
 
 page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity analyzer, strategy audit, performance analyzer, XAUUSD module, comparison and PDF/Excel reports.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Features</div><h1>Everything needed to audit a Pine strategy</h1>
@@ -156,7 +156,7 @@ page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity a
 <div class="card"><p><span class="tag t-pot">Potential</span> A pattern that is risky depending on context. Review it, it may be fine.</p></div>
 <div class="card"><p><span class="tag t-info">Info</span> A safe pattern or a note. No action needed.</p></div>
 <div class="card"><p><span class="tag t-uns">Unsupported</span> A feature the inspector cannot analyse. It is listed so you know what was not checked.</p></div></div></div></section>
-<section><div class="wrap" style="text-align:center"><a class="btn" href="{APP}">Open the inspector</a></div></section>''')
+<section><div class="wrap" style="text-align:center"><a class="btn" href="inspector.html">Open the inspector</a></div></section>''')
 
 page("how-it-works.html","How it works | Gold Strategy Lab","Upload, inspect, review and export. How the Gold Strategy Lab inspector audits Pine Script and trade results.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">How it works</div><h1>From upload to audit report in four steps</h1></div></section>
@@ -166,13 +166,13 @@ page("how-it-works.html","How it works | Gold Strategy Lab","Upload, inspect, re
 <div class="step"><div><h3>Add your trade export</h3><p style="color:var(--mute);margin:0">Export "List of trades" from TradingView's Strategy Tester and upload it. Choose your market profile and costs.</p></div></div>
 <div class="step"><div><h3>Download the report</h3><p style="color:var(--mute);margin:0">Get a PDF or Excel audit with a file hash and manifest, so anyone can reproduce your result.</p></div></div></div></div></section>
 <section class="alt"><div class="wrap"><h2>Our rules</h2><ul class="tick"><li>Your source code is never modified.</li><li>Confirmed errors are kept apart from potential problems.</li><li>We never claim a strategy is profitable from a historical backtest.</li><li>Missing data is reported as missing, never made up.</li><li>Unsupported Pine features are listed, not ignored.</li><li>We do not publish scripts or place trades for you.</li></ul></div></section>
-<section><div class="wrap"><h2>Limits you should know</h2><p class="lead">Static analysis reads code; it does not run it. It cannot replace the TradingView compiler or forward testing. Drawdown is measured on closed trades, so it is usually lower than TradingView's intrabar figure.</p><p style="margin-top:26px"><a class="btn" href="{APP}">Try it now</a></p></div></section>''')
+<section><div class="wrap"><h2>Limits you should know</h2><p class="lead">Static analysis reads code; it does not run it. It cannot replace the TradingView compiler or forward testing. Drawdown is measured on closed trades, so it is usually lower than TradingView's intrabar figure.</p><p style="margin-top:26px"><a class="btn" href="inspector.html">Try it now</a></p></div></section>''')
 
 page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off inspection reports and expert Pine Script services from Gold Strategy Lab.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Pricing</div><h1>Simple, separate pricing</h1><p class="lead">Three things, kept apart so nothing is mixed up: monthly Inspector plans for the web app, one-off inspection reports, and expert Pine Script work done by a person.</p></div></section>
 <section><div class="wrap"><h2>1. Inspector plans (monthly)</h2><p class="lead">For the Gold Strategy Lab web app. Log in with Google, subscribe, and cancel any time. While the service is in beta every feature stays open; plan limits are switched on step by step.</p>
 <div class="grid g3" style="margin-top:22px">
-<div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li><li>Calculators and watchlist</li></ul><p style="margin-top:16px"><a class="btn ghost" href="{APP}">Open the inspector</a></p></div>
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li><li>Calculators and watchlist</li></ul><p style="margin-top:16px"><a class="btn ghost" href="inspector.html">Open the inspector</a></p></div>
 <div class="card" style="border-color:var(--gold)"><h3>Plus</h3><div class="price">$19<small> / month</small></div><ul class="tick"><li>Everything in Free</li><li>Strategy Health Score</li><li>Backtest reliability checks</li><li>Plain-language explanations</li><li>PDF and Excel reports</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=plus">Subscribe to Plus</a></p></div>
 <div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=premium">Subscribe to Premium</a></p></div></div>
 <p style="margin-top:18px;color:var(--mute)">Each button opens your payment options for that plan in the app. Log in with Google first so the payment is linked to your account.</p></div></section>
@@ -195,6 +195,24 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 <p style="margin-top:18px;color:var(--mute)">$185/hour for long-term or flexible projects. <a href="contact.html">Contact us</a> to agree an hourly offer.</p></div></section>
 <section><div class="wrap"><p style="color:var(--mute)">Results are historical statistics and static analysis. They are not financial advice and do not promise profits. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>''')
 
+page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your TradingView Pine Script in the browser: upload, review the findings and download a report. Free to start.",f'''
+<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">The inspector</div><h1>Audit your Pine Script in minutes</h1>
+<p class="lead">Upload an indicator or strategy, see confirmed errors and potential problems with line numbers, add your trade export, and download a report. It runs in your browser and never edits your code.</p>
+<div class="cta"><a class="btn" id="launch" href="{APP}" target="_blank" rel="noopener">Launch the inspector</a><a class="btn ghost" href="pricing.html">See plans and payment options</a></div>
+<p id="wake" style="margin-top:14px;color:var(--mute)">Getting the inspector ready. The first start can take up to a minute.</p></div></section>
+<section><div class="wrap"><h2>How it works</h2><div class="steps" style="max-width:760px">
+<div class="step"><div><h3>1. Upload your Pine Script</h3><p style="color:var(--mute);margin:0">Add one or more <code>.pine</code> or <code>.txt</code> files. They are analysed as they are.</p></div></div>
+<div class="step"><div><h3>2. Review the findings</h3><p style="color:var(--mute);margin:0">Each finding has a rule id, line number, certainty level and a recommendation.</p></div></div>
+<div class="step"><div><h3>3. Add your trade export and download the report</h3><p style="color:var(--mute);margin:0">Upload the TradingView "List of trades", then get a PDF or Excel report.</p></div></div></div></div></section>
+<section class="alt"><div class="wrap"><h2>Pick your plan</h2><p class="lead">Start free. Upgrade when you want the Health Score, reliability checks and reports.</p>
+<div class="grid g3" style="margin-top:22px">
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li></ul><p style="margin-top:16px"><a class="btn ghost" href="{APP}" target="_blank" rel="noopener">Start free</a></p></div>
+<div class="card" style="border-color:var(--gold)"><h3>Plus</h3><div class="price">$19<small> / month</small></div><ul class="tick"><li>Everything in Free</li><li>Strategy Health Score</li><li>Reliability checks and PDF/Excel reports</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=plus" target="_blank" rel="noopener">Subscribe to Plus</a></p></div>
+<div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=premium" target="_blank" rel="noopener">Subscribe to Premium</a></p></div></div>
+<p style="margin-top:18px;color:var(--mute)">PayPal, Visa, Mastercard, Binance Pay and GCash are accepted. Results are historical statistics and static analysis, not financial advice. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>
+<script>(function(){{var s=document.getElementById("wake");
+fetch("{APP}/_stcore/health",{{mode:"no-cors",cache:"no-store"}}).then(function(){{s.textContent="Ready. The inspector is awake."}}).catch(function(){{s.textContent="The inspector may take up to a minute to start the first time."}});}})();</script>''')
+
 def legal(fn,title,body):
     body=body.replace("__ANALYTICS_NOTE__",ANALYTICS_NOTE)
     page(fn,f"{title} | Gold Strategy Lab",title,f'<section style="padding-top:56px"><div class="wrap doc"><h1 style="font-size:38px">{title}</h1><p class="draft" style="color:var(--mute)">Last updated: 20 December 2026. Plain-language draft; it should be reviewed by a qualified lawyer before the service goes beyond a free beta.</p>{body}</div></section>')
@@ -213,6 +231,7 @@ legal("privacy.html","Privacy notice",'''<h2>What we handle</h2><p>When you uplo
 <h2>Chat assistant</h2><p>The "Ask us" chat on this website is a simple quick-answers bot. It runs entirely in your browser and matches your question to answers written from our own pages. It is not an AI, and what you type is not sent to us or to anyone else, and is not stored. Please still avoid typing passwords, API keys or other private details.</p>
 <h2>Payments and orders</h2><p>Card, PayPal and Binance Pay payments are made on the provider's own page: we never see or store your card or wallet details. For each order we record your login email, what you bought, the amount, the payment provider and its status, so we can deliver it. If you pay by GCash, we keep the receipt you send us for the same purpose. We never ask for passwords.</p>
 <h2>What we do not do</h2><p>We do not sell your data and this website does not use advertising or tracking cookies.</p>__ANALYTICS_NOTE__
+<h2>Wake-up request</h2><p>The "Try the inspector" page sends a plain web request to our application server so it is awake when you click Launch. It sends no personal data beyond what any web request includes, such as your IP address.</p>
 <h2>Technical data</h2><p>Our hosting providers (Render for the application and Cloudflare for the domain and DNS) may process technical data such as IP addresses and request logs to run and secure the service, under their own policies.</p>
 <h2>Downloads</h2><p>Reports you download are generated for you and are not kept by us.</p>
 <h2>Future changes</h2><p>If we add accounts, saved history or payments, this notice will be updated first and will explain what is collected and why.</p>''')
