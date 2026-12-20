@@ -74,7 +74,7 @@ def add_card_icons(html):
     return re.sub(r'<div class="card"><h3>([^<]+)</h3>',rep,html)
 
 # Public (non-secret) site settings. Fill these in after creating the accounts; while empty NOTHING is added to the pages.
-CF_ANALYTICS_TOKEN=""   # Cloudflare Web Analytics site token: visitor counts, countries, pages, referrers. No cookies.
+CF_ANALYTICS_TOKEN="05d2106a775f4c1fb5f5c6c7dc54931b"   # Cloudflare Web Analytics site token: visitor counts, countries, pages, referrers. No cookies.
 GSC_VERIFY=""           # Google Search Console "HTML tag" verification code (the content="..." value only).
 import re as _re
 assert _re.fullmatch(r"[A-Za-z0-9_-]*",CF_ANALYTICS_TOKEN) and _re.fullmatch(r"[A-Za-z0-9_-]*",GSC_VERIFY)
