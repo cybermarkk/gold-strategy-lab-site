@@ -157,13 +157,34 @@ page("how-it-works.html","How it works | Gold Strategy Lab","Upload, inspect, re
 <section class="alt"><div class="wrap"><h2>Our rules</h2><ul class="tick"><li>Your source code is never modified.</li><li>Confirmed errors are kept apart from potential problems.</li><li>We never claim a strategy is profitable from a historical backtest.</li><li>Missing data is reported as missing, never made up.</li><li>Unsupported Pine features are listed, not ignored.</li><li>We do not publish scripts or place trades for you.</li></ul></div></section>
 <section><div class="wrap"><h2>Limits you should know</h2><p class="lead">Static analysis reads code; it does not run it. It cannot replace the TradingView compiler or forward testing. Drawdown is measured on closed trades, so it is usually lower than TradingView's intrabar figure.</p><p style="margin-top:26px"><a class="btn" href="{APP}">Try it now</a></p></div></section>''')
 
-page("pricing.html","Pricing | Gold Strategy Lab","Free during beta. Paid plans will be announced once the service is proven reliable.",f'''
-<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Pricing</div><h1>Free while we are in beta</h1><p class="lead">Use everything today at no cost. Paid plans will come later, and will be announced well before anything changes.</p></div></section>
-<section><div class="wrap"><div class="grid g2" style="max-width:820px">
-<div class="card" style="border-color:var(--gold)"><h3>Beta</h3><div class="price">Free<small> now</small></div>
-<ul class="tick"><li>All inspection and analysis tools</li><li>PDF and Excel reports</li><li>No sign-up required</li><li>Files analysed in memory, not stored</li></ul><p style="margin-top:22px"><a class="btn" href="{APP}">Open the inspector</a></p></div>
-<div class="card"><h3>Paid plans</h3><div class="price">Later</div>
-<ul class="tick dim"><li>Accounts and saved audit history</li><li>Larger uploads and batch audits</li><li>Priority support</li></ul><p style="margin-top:22px;color:var(--mute)">Details and prices are not set yet. We will only launch them when the service is reliable.</p></div></div></div></section>''')
+FIVERR="https://www.fiverr.com/jayced247online/develop-audit-analyze-tradingview-pine-script-strategies"
+page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off inspection reports and expert Pine Script services from Gold Strategy Lab.",f'''
+<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Pricing</div><h1>Simple, separate pricing</h1><p class="lead">Three things, kept apart so nothing is mixed up: monthly Inspector plans for the web app, one-off inspection reports, and expert Pine Script work done by a person.</p></div></section>
+<section><div class="wrap"><h2>1. Inspector plans (monthly)</h2><p class="lead">For the Gold Strategy Lab web app. Log in with Google, subscribe, and cancel any time. While the service is in beta every feature stays open; plan limits are switched on step by step.</p>
+<div class="grid g3" style="margin-top:22px">
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li><li>Calculators and watchlist</li></ul></div>
+<div class="card" style="border-color:var(--gold)"><h3>Plus</h3><div class="price">$19<small> / month</small></div><ul class="tick"><li>Everything in Free</li><li>Strategy Health Score</li><li>Backtest reliability checks</li><li>Plain-language explanations</li><li>PDF and Excel reports</li></ul></div>
+<div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul></div></div>
+<p style="margin-top:24px"><a class="btn" href="{APP}">Log in and subscribe</a></p></div></section>
+<section class="alt"><div class="wrap"><h2>Payment options</h2><p class="lead">You pay on the provider's own secure page. We never see or store your card or wallet details.</p>
+<div class="grid g2" style="margin-top:22px;max-width:820px">
+<div class="card"><h3>PayPal</h3><p>Pay with your PayPal balance or a Visa or Mastercard card through PayPal. Renews monthly until you cancel it in PayPal.</p></div>
+<div class="card"><h3>Binance Pay (USDT)</h3><p>Pay one month in USDT with Binance Pay. It does not renew by itself, and crypto payments cannot be reversed.</p></div></div>
+<p style="margin-top:18px;color:var(--mute)">Other payment methods are not offered at the moment.</p></div></section>
+<section><div class="wrap"><h2>2. Inspection reports (one-off)</h2><p class="lead">A report on one strategy, delivered as a branded PDF. Message us to order.</p>
+<div class="grid g3" style="margin-top:22px">
+<div class="card"><h3>Basic Strategy Inspection</h3><div class="price">$29</div><p>Pine code inspection: integrity, repainting and strategy-logic findings with plain-language explanations.</p></div>
+<div class="card" style="border-color:var(--gold)"><h3>Professional Strategy Audit</h3><div class="price">$79</div><p>Everything in Basic, plus the Strategy Health Score, backtest reliability checks, performance analysis of your trade export and the branded PDF report.</p></div>
+<div class="card"><h3>Advanced Strategy Audit</h3><div class="price">$149</div><p>Everything in Professional, plus advanced overfitting analysis, two-version comparison, deeper performance assessment and detailed improvement recommendations.</p></div></div>
+<p style="margin-top:24px"><a class="btn ghost" href="contact.html">Contact us to order</a></p></div></section>
+<section class="alt"><div class="wrap"><h2>3. Expert services on Fiverr</h2><p class="lead">Work done by a person, with 12+ years of experience: Pine Script development, strategy audits and custom indicators. Ordered and paid through Fiverr, not through the Inspector plans.</p>
+<div class="grid g3" style="margin-top:22px">
+<div class="card"><h3>Starter Review</h3><div class="price">$125<small> / 1 day</small></div><p>Basic Pine Script review, simple indicator development or minor code modifications.</p></div>
+<div class="card"><h3>Advance Solution</h3><div class="price">$225<small> / 3 days</small></div><p>Advanced indicator development, strategy modifications or detailed technical auditing.</p></div>
+<div class="card"><h3>Complete Solution</h3><div class="price">$375<small> / 5 days</small></div><p>Custom strategy development, comprehensive technical auditing and a detailed PDF report.</p></div></div>
+<p style="margin-top:18px;color:var(--mute)">$185/hour for long-term or flexible projects. Ask for an hourly offer on Fiverr.</p>
+<p style="margin-top:18px"><a class="btn" href="{FIVERR}" target="_blank" rel="noopener">View the gig on Fiverr</a></p></div></section>
+<section><div class="wrap"><p style="color:var(--mute)">Results are historical statistics and static analysis. They are not financial advice and do not promise profits. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>''')
 
 def legal(fn,title,body):
     page(fn,f"{title} | Gold Strategy Lab",title,f'<section style="padding-top:56px"><div class="wrap doc"><h1 style="font-size:38px">{title}</h1><p class="draft" style="color:var(--mute)">Last updated: 20 December 2026. Plain-language draft; it should be reviewed by a qualified lawyer before the service goes beyond a free beta.</p>{body}</div></section>')
