@@ -111,11 +111,11 @@ def page(fn,title,desc,body,on=None):
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
 
-page("index.html","Gold Strategy Lab | Audit your TradingView Pine Script strategies","Upload a Pine Script or trade export and get an evidence-based audit: repainting and look-ahead checks, strategy logic review, and performance statistics for any market.",f'''
+page("index.html","Gold Strategy Lab | Independent Pine Script auditing and strategy reports","Upload a Pine Script or trade export and get an evidence-based audit: repainting and look-ahead checks, strategy logic review, and performance statistics for any market.",f'''
 <section class="hero"><div class="wrap"><div class="cols"><div>
 <div class="eyebrow">Pine Script audit lab</div>
-<h1>Assay your strategy before you <em>trust</em> it.</h1>
-<p class="lead">Upload a TradingView Pine Script and your trade export. Get a traceable audit of repainting and look-ahead risks, logic problems and performance statistics, with every finding tied to a line and a rule.</p>
+<h1>Know what's inside your trading strategy before you <em>trust</em> its results.</h1>
+<p class="lead">Independent Pine Script auditing, repainting analysis, backtest reliability checks and professional strategy reports.</p>
 <div class="cta"><a class="btn" href="inspector.html">Try the inspector free</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div>
 <p class="note">Free during beta. No sign-up needed. Your files are analysed in memory and never modified.</p></div>
 <div class="panel" aria-label="Illustrative audit output"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;demo_strategy.pine<b>Audit readout</b></div>
