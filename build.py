@@ -195,17 +195,20 @@ SCRIPTS=[
 ("Indicator","Karat Liquidity Map","A liquidity map for gold. It draws the levels where stop orders tend to gather, ranks them by importance, and marks when price sweeps one and closes back. A context tool, not a signal.","https://www.tradingview.com/script/tkSPCnye-Karat-Liquidity-Map/"),
 ("Indicator","79Au Gold Heat Clock","A 24-hour volatility clock for XAUUSD. It turns gold's hourly history on your own chart into colour-coded tiles showing how far, and in which direction, gold usually moves each hour.","https://www.tradingview.com/script/VygeHS5g-79Au-Gold-Heat-Clock/"),
 ("Indicator","XAUUSD Smart Entry Zones","A charting tool for gold combining Smart Money and ICT concepts: fair value gaps, displacement, market structure, liquidity sweeps and volatility-based trade management.","https://www.tradingview.com/script/hAjSoH8j-XAUUSD-SMART-ENTRY-ZONES/")]
+_THUMB={"tkSPCnye":1797504929,"QaJ7finy":1797605300,"jhbWUHWS":1797248425,"0Ckswz6w":1797247024,"4PEh6RT0":1797605125,"VygeHS5g":1796660954,"hAjSoH8j":1797343011}
 def _card(t,n,d,u):
     cls="t-pot" if t=="Strategy" else "t-info"
-    return ('<div class="card"><span class="tag %s">%s</span><h3 style="margin-top:12px">%s</h3><p>%s</p>'
-            '<p style="margin-top:18px"><a class="btn ghost" style="padding:9px 18px;font-size:14px" href="%s" target="_blank" rel="noopener noreferrer">View on TradingView</a></p></div>') % (cls,t,n,d,u)
+    sid=u.split("/script/")[1].split("-")[0]
+    img='<img src="https://s3.tradingview.com/%s/%s_mid.webp?v=%d" alt="%s chart preview on TradingView" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="360">'%(sid[0].lower(),sid,_THUMB[sid],n.replace('"',"&quot;"))
+    return ('<a class="sc" href="%s" target="_blank" rel="noopener noreferrer"><div class="sc-img">%s<span class="sc-tag %s">%s</span></div>'
+            '<div class="sc-body"><h3>%s</h3><p>%s</p><div class="sc-foot"><span>by markdemillionairex</span><b>View on TradingView &rarr;</b></div></div></a>') % (u,img,"st" if t=="Strategy" else "in",t,n,d)
 _strat="".join(_card(*s) for s in SCRIPTS if s[0]=="Strategy")
 _ind="".join(_card(*s) for s in SCRIPTS if s[0]=="Indicator")
 _body=('<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">TradingView scripts</div><h1>Strategies and indicators for <em>gold</em></h1>'
  '<p class="lead">Built by Gold Strategy Lab and published on TradingView. The inspector is how we check our own work.</p>'
  '<div class="cta"><a class="btn" href="'+SOCIALS[0][1]+'" target="_blank" rel="noopener noreferrer">See our TradingView profile</a></div></div></section>'
- '<section><div class="wrap"><h2>Strategies</h2><div class="rule"></div><div class="grid g2">'+_strat+'</div></div></section>'
- '<section class="alt"><div class="wrap"><h2>Indicators</h2><div class="rule"></div><div class="grid g2">'+_ind+'</div></div></section>'
+ '<section><div class="wrap"><h2>Strategies</h2><div class="rule"></div><div class="sc-grid">'+_strat+'</div></div></section>'
+ '<section class="alt"><div class="wrap"><h2>Indicators</h2><div class="rule"></div><div class="sc-grid">'+_ind+'</div></div></section>'
  '<section><div class="wrap"><div class="banner"><b>Read this first.</b> These scripts are analysis tools, not advice or signals. Backtest results are historical and do not show that a strategy is or will be profitable. Trading carries a high risk of loss. Scripts run on TradingView and are not affiliated with or endorsed by it. See the <a href="disclaimer.html">risk disclaimer</a>.</div></div></section>')
 page("scripts.html","Scripts | Gold Strategy Lab","TradingView strategies and indicators by Gold Strategy Lab: Aurum Matrix 20, k-NN 5 Day, Smart Entry Zones, Karat Liquidity Map and Gold Heat Clock.",_body)
 
