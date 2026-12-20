@@ -347,3 +347,10 @@ open("assets/candles.svg","w",encoding="utf8").write(_candles())
 
 exec(open('../flags_block.py',encoding='utf8').read())
 exec(open("../rednews_gen.py",encoding="utf8").read())
+
+# ---- RIBBON GUARD: fail the build if someone forces the watchlist back into a clipped box -------------------
+import re as _re_guard
+_css=open("assets/style.css",encoding="utf8").read()
+for _m in _re_guard.finditer(r"[^{}]*\.ribbon[^{}]*\{([^}]*)\}",_css):
+    assert not _re_guard.search(r"(^|;)\s*(max-)?height\s*:|overflow(-y)?\s*:\s*hidden",_m.group(1)),"RIBBON GUARD: do not force height/overflow on .ribbon (it clips TradingView's widget): "+_m.group(0)[:120]
+assert '"displayMode": "compact"' in RIBBON and len(_TAPE)>=8,"RIBBON GUARD: ribbon must stay compact with 8+ symbols"
