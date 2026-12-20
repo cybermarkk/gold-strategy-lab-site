@@ -167,9 +167,10 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 <div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul></div></div>
 <p style="margin-top:24px"><a class="btn" href="{APP}">Log in and subscribe</a></p></div></section>
 <section class="alt"><div class="wrap"><h2>Payment options</h2><p class="lead">You pay on the provider's own secure page. We never see or store your card or wallet details.</p>
-<div class="grid g2" style="margin-top:22px;max-width:820px">
+<div class="grid g3" style="margin-top:22px">
 <div class="card"><div class="paylogos"><img src="assets/pay/paypal.svg" alt="PayPal" height="30"><img src="assets/pay/visa.svg" alt="Visa" height="22"><img src="assets/pay/mastercard.svg" alt="Mastercard" height="30"></div><h3>PayPal, Visa and Mastercard</h3><p>Pay with your PayPal balance or a Visa or Mastercard card through PayPal. Renews monthly until you cancel it in PayPal.</p></div>
-<div class="card"><div class="paylogos"><img src="assets/pay/binance.svg" alt="Binance Pay" height="30"><b style="color:#e8ecf4">Binance Pay</b></div><h3>USDT with Binance Pay</h3><p>Pay one month in USDT with Binance Pay. It does not renew by itself, and crypto payments cannot be reversed.</p></div></div>
+<div class="card"><div class="paylogos"><img src="assets/pay/binance.svg" alt="Binance Pay" height="30"><b style="color:#e8ecf4">Binance Pay</b></div><h3>USDT with Binance Pay</h3><p>Pay one month in USDT with Binance Pay. It does not renew by itself, and crypto payments cannot be reversed.</p></div>
+<div class="card"><div class="paylogos"><img src="assets/pay/gcash.svg" alt="GCash" height="28"></div><h3>GCash (Philippines)</h3><p>Scan the QR in GCash and send the peso equivalent of the plan price. Then send the receipt to <a href="contact.html">us</a> with the email you log in with, and we activate your plan by hand. Each payment adds one month.</p><img src="assets/pay/gcash-qr.png" alt="GCash QR code" width="220" height="227" style="margin-top:14px;border-radius:10px;background:#fff;max-width:100%;height:auto"></div></div>
 <p style="margin-top:18px;color:var(--mute)">Other payment methods are not offered at the moment.</p></div></section>
 <section><div class="wrap"><h2>2. Inspection reports (one-off)</h2><p class="lead">A report on one strategy, delivered as a branded PDF. Message us to order.</p>
 <div class="grid g3" style="margin-top:22px">
