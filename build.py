@@ -17,15 +17,31 @@ SOCIAL_HTML=IG_DEFS+"".join('<a class="chip" href="%s" target="_blank" rel="noop
 import json as _json
 _TAPE=[("OANDA:XAUUSD","XAUUSD"),("CAPITALCOM:US500","SPX"),("CAPITALCOM:US100","NDX"),("CAPITALCOM:DXY","DXY"),("CAPITALCOM:VIX","VIX")]
 _cfg=_json.dumps({"symbols":[{"proName":p,"title":t} for p,t in _TAPE],"showSymbolLogo":False,"isTransparent":True,"displayMode":"adaptive","colorTheme":"dark","locale":"en"})
-RIBBON=('<div class="ribbon" aria-label="Live markets"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>'
+RIBBON=('<div class="ribbon" aria-label="Live markets"><div class="ribbon-lbl"><i></i>LIVE<span>MARKETS</span></div><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>'
  '<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>'+_cfg+'</script></div></div>')
-# name, time zone, colour group, killzone in New York wall-clock hours (ICT style), killzone label
 _SESS=[("Sydney","Australia/Sydney","asia","20-24","Asian killzone"),("Tokyo","Asia/Tokyo","asia","20-24","Asian killzone"),
        ("London","Europe/London","west","2-5","London killzone"),("New York","America/New_York","west","7-10","New York killzone")]
-SESSIONS_CARD=('<section class="sess"><div class="wrap"><div class="ss"><div class="ss-top"><div class="ss-ttl">Market sessions</div><div><span class="ss-utc" id="utc">--:--:--</span><small class="ss-utcd" id="utcd"></small></div></div>'
- '<div class="ss-grid">'+"".join('<div class="ss-c %s closed c" data-tz="%s" data-kz="%s"><div class="n">%s</div><div class="st">Loading</div><div class="lt"></div><div class="kz"><b>%s</b> <span></span></div></div>'%(g,tz,kz,n,kl) for n,tz,g,kz,kl in _SESS)+'</div>'
- '<div class="ss-note">Open = weekdays 08:00 to 17:00 local time in each city (daylight saving is followed). Killzones are the common ICT windows (Asian 8pm-midnight, London 2-5am, New York 7-10am, New York time) converted to Philippine time (PHT, UTC+8); they shift by one hour when US daylight saving changes. Asia = Sydney and Tokyo, West = London and New York. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.</div></div></div></section>'
+_AX="".join('<span style="left:%s%%">%02d</span>'%(h/24*100,h) for h in (0,3,6,9,12,15,18,21))
+_ROWS="".join('<div class="ss-row %s" data-tz="%s" data-kz="%s"><div class="ss-info"><div class="n"><i></i>%s</div><div class="ss-state"><b class="pill">--</b><span class="st"></span></div><div class="lt"></div></div>'
+ '<div class="ss-track"><em class="seg"></em><em class="seg2"></em><em class="kzs"></em><em class="kzs2"></em><u class="nowm"></u></div>'
+ '<div class="ss-kz"><b>%s</b><span></span></div></div>'%(g,tz,kz,n,kl) for n,tz,g,kz,kl in _SESS)
+SESSIONS_CARD=('<section class="sess"><div class="wrap"><div class="ss"><div class="ss-head"><div><div class="ss-ttl">Market sessions</div>'
+ '<div class="ss-legend"><span class="lg asia"></span>Asia <span class="lg west"></span>West <span class="lg kz"></span>Killzone (PHT)</div></div>'
+ '<div class="ss-clock"><span id="utc">--:--:--</span><small id="utcd"></small></div></div>'
+ '<div class="ss-body"><div class="ss-axisrow"><div></div><div class="ss-axis">'+_AX+'</div><div></div></div>'+_ROWS+'</div>'
+ '<div class="ss-note">Bars show each session (weekdays 08:00-17:00 local, daylight saving followed) on a 24-hour UTC scale; the white line is now. Killzones are the common ICT windows (Asian 8pm-midnight, London 2-5am, New York 7-10am, New York time) shown in Philippine time (PHT, UTC+8) and shift an hour when US daylight saving changes. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.</div></div></div></section>'
  '<script src="assets/sessions.js" defer></script>')
+
+
+# Footer "Markets & tools": original marks (Forex Factory's own 80px mark, Binance via Simple Icons, TradingView).
+BINANCE_PATH="M16.624 13.9202l2.7175 2.7154-7.353 7.353-7.353-7.352 2.7175-2.7164 4.6355 4.6595 4.6356-4.6595zm4.6366-4.6366L24 12l-2.7154 2.7164L18.5682 12l2.6924-2.7164zm-9.272.001l2.7163 2.6914-2.7164 2.7174v-.001L9.2721 12l2.7164-2.7154zm-9.2722-.001L5.4088 12l-2.6914 2.6924L0 12l2.7164-2.7164zM11.9885.0115l7.353 7.329-2.7174 2.7154-4.6356-4.6356-4.6355 4.6595-2.7174-2.7154 7.353-7.353z"
+def _svgi(path,fill): return '<svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="%s"><path d="%s"/></svg>' % (fill,path)
+FF_IMG='<img class="ico" src="assets/forexfactory.png" width="22" height="22" alt="" style="border-radius:4px">'
+MARKET_LINKS="".join('<a class="chip" href="%s" target="_blank" rel="noopener noreferrer">%s%s</a>' % (u,ic,t) for u,ic,t in [
+ ("https://www.forexfactory.com/calendar",FF_IMG,"Forex Factory calendar"),
+ ("https://www.forexfactory.com/news",FF_IMG,"Forex Factory news"),
+ ("https://www.binance.com",_svgi(BINANCE_PATH,"#f0b90b"),"Binance"),
+ ("https://www.tradingview.com/brokers/",_svgi(ICONS["tradingview"],"#ffffff"),"Brokers on TradingView")])
 
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
@@ -45,7 +61,7 @@ def page(fn,title,desc,body,on=None):
 <div><a class="brand" href="index.html">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
 <div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="{APP}">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
-<div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer">Forex Factory calendar</a><a href="https://www.forexfactory.com/news" target="_blank" rel="noopener noreferrer">Forex Factory news</a><a href="https://www.binance.com" target="_blank" rel="noopener noreferrer">Binance</a><a href="https://www.tradingview.com/brokers/" target="_blank" rel="noopener noreferrer">Brokers on TradingView</a></div>
+<div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></footer></body></html>'''
     open(fn,"w",encoding="utf8").write(html)
@@ -175,3 +191,28 @@ page("contact.html","Contact | Gold Strategy Lab","How to reach Gold Strategy La
 open("robots.txt","w",encoding="utf8").write("User-agent: *\nAllow: /\n\nSitemap: "+SITE+"/sitemap.xml\n")
 _urls="".join("<url><loc>%s/%s</loc></url>" % (SITE, "" if p=="index.html" else p) for p in PAGES)
 open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
+
+# ---- Signature background: a faint candlestick field in our own palette (gold up, violet down, teal wicks/average) ----
+import random as _r
+def _candles():
+    rnd=_r.Random(2027); W,H=2400,1000; n=64; step=W/n; w=step*.46
+    price=H*.62; pts=[]
+    for i in range(n):
+        drift=-8+rnd.random()*2 if i%19 else 40
+        o=price; c=o+rnd.gauss(-6,34); hi=max(o,c)+rnd.random()*38; lo=min(o,c)-rnd.random()*38
+        price=min(H*.85,max(H*.25,c+rnd.gauss(-4,6)))
+        pts.append((i*step+step/2,o,c,hi,lo))
+    out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice">'%(W,H),
+         '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d98f"/><stop offset="1" stop-color="#b07a1c"/></linearGradient>'
+         '<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d4fd8"/></linearGradient></defs>']
+    for x,o,c,hi,lo in pts:
+        up=c<=o  # SVG y grows downward: price up when close y < open y
+        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#2dd4bf" stroke-width="2" stroke-opacity=".8"/>'%(x,hi,x,lo))
+        y=min(o,c); h=max(abs(o-c),4)
+        out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="3" fill="url(#%s)"/>'%(x-w/2,y,w,h,"g" if up else "v"))
+    # smoothed average line
+    ys=[(p[1]+p[2])/2 for p in pts]; sm=[sum(ys[max(0,i-5):i+1])/len(ys[max(0,i-5):i+1]) for i in range(n)]
+    d="M"+" L".join("%.1f %.1f"%(pts[i][0],sm[i]) for i in range(n))
+    out.append('<path d="%s" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-opacity=".9" stroke-linejoin="round"/>'%d)
+    out.append('</svg>'); return "".join(out)
+open("assets/candles.svg","w",encoding="utf8").write(_candles())
