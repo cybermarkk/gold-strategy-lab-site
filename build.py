@@ -44,7 +44,7 @@ MARKET_LINKS="".join('<a class="chip" href="%s" target="_blank" rel="noopener no
  ("https://www.binance.com",_svgi(BINANCE_PATH,"#f0b90b"),"Binance"),
  ("https://www.exness.com",'<img class="ico" src="assets/exness.png" width="22" height="22" alt="" style="border-radius:50%">',"Exness"),
  ("https://quotex.com",'<img class="ico" src="assets/quotex.png" width="22" height="22" alt="" style="border-radius:5px">',"Quotex"),
- ("https://www.tradingview.com/brokers/",_svgi(ICONS["tradingview"],"#ffffff"),"Brokers on TradingView")])
+])
 
 
 # Own line icons (gold) for the tool and benefit cards.
