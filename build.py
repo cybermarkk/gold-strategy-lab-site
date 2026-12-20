@@ -15,8 +15,10 @@ SOCIAL_HTML=IG_DEFS+"".join('<a class="chip" href="%s" target="_blank" rel="noop
 
 # Live markets strip (TradingView free ticker tape: green up / red down) and the market-sessions card.
 import json as _json
-_TAPE=[("OANDA:XAUUSD","XAUUSD"),("CAPITALCOM:US500","SPX"),("CAPITALCOM:US100","NDX"),("CAPITALCOM:DXY","DXY"),("CAPITALCOM:VIX","VIX")]
-_cfg=_json.dumps({"symbols":[{"proName":p,"title":t} for p,t in _TAPE],"showSymbolLogo":False,"isTransparent":True,"displayMode":"adaptive","colorTheme":"dark","locale":"en"})
+_TAPE=[("OANDA:XAUUSD","XAUUSD"),("CAPITALCOM:US500","SPX"),("CAPITALCOM:US100","NDX"),("CAPITALCOM:DXY","DXY"),("CAPITALCOM:VIX","VIX"),
+       ("OANDA:XAGUSD","XAGUSD"),("OANDA:EURUSD","EURUSD"),("BITSTAMP:BTCUSD","BTCUSD"),("TVC:US10Y","US10Y")]
+# "compact" = price and change on ONE line, so it fits the fixed 50px strip (the old "adaptive" two-line layout was clipped).
+_cfg=_json.dumps({"symbols":[{"proName":p,"title":t} for p,t in _TAPE],"showSymbolLogo":False,"isTransparent":True,"displayMode":"compact","colorTheme":"dark","locale":"en"})
 RIBBON=('<div class="ribbon" aria-label="Live markets"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>'
  '<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>'+_cfg+'</script></div></div>')
 _SESS=[("Sydney","Australia/Sydney","asia","20-24","Asian killzone","au"),("Tokyo","Asia/Tokyo","asia","20-24","Asian killzone","jp"),
