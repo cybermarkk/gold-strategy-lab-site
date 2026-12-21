@@ -109,7 +109,7 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
 
 import html
 # "Watch" tab (left edge, top). Hidden until the reel is on YouTube: paste its link here (or set GSL_WATCH_URL).
-WATCH_URL=os.environ.get("GSL_WATCH_URL","").strip()
+WATCH_URL=os.environ.get("GSL_WATCH_URL","https://www.youtube.com/shorts/Gm-pme41ypc").strip()
 WATCH_PANEL=("" if not WATCH_URL else
  '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">Watch</button>'
  '<div id="wt-shade" class="tt-shade" hidden></div>'
