@@ -538,5 +538,6 @@
 "⛶ Full screen": "⛶ ফুল স্ক্রিন",
 "Open full chart on TradingView ↗": "TradingView-এ পুরো চার্ট খুলুন ↗",
 "How to add our strategies: open the full chart on TradingView, sign in, click Indicators, then Invite-only scripts (or search the name), and add it. TradingView does not allow invite-only scripts inside charts shown on other websites.": "আমাদের স্ট্র্যাটেজি যোগ করার উপায়: TradingView-এ পুরো চার্ট খুলুন, সাইন ইন করুন, Indicators-এ ক্লিক করুন, তারপর Invite-only scripts (বা নাম খুঁজুন), এবং যোগ করুন। TradingView অন্য ওয়েবসাইটে দেখানো চার্টে শুধু আমন্ত্রণভিত্তিক স্ক্রিপ্ট চালাতে দেয় না।",
-"Log in": "লগ ইন"
+"Log in": "লগ ইন",
+"LIVE CHART": "লাইভ চার্ট"
 }
