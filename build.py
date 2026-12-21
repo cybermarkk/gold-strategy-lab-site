@@ -111,15 +111,23 @@ import html
 # "GSL Spotlight" tab (left edge, mirroring Trader tools on the right). Plays the YouTube Short inside the panel
 # (plays count as YouTube views). To change the video, put the new Short's ID here; empty string hides the tab.
 # The site's CSP header in Render allows frame-src https://www.youtube-nocookie.com for this.
-TOUR_YT="Gm-pme41ypc"
+# Videos from the owner's channel (@MarkdeMillionaireX), newest first: (YouTube ID, label shown in the picker).
+# The first one loads when the panel opens. Labels for the dated videos are the channel's own titles.
+TOUR_VIDEOS=[("Gm-pme41ypc","Gold Strategy Lab in 60 seconds"),("U8eRIM1Lt0U","16 Dec 2026 (2)"),("vmTZ0wQEJvg","16 Dec 2026 (1)"),
+ ("_CsGQFTEOUI","14 Dec 2026 (2)"),("gX6R_kF7x18","14 Dec 2026 (1)"),("LVDTEZhTshg","8 Dec 2026")]
+TOUR_YT=TOUR_VIDEOS[0][0] if TOUR_VIDEOS else ""
+_YT_EMBED="https://www.youtube-nocookie.com/embed/{}?rel=0&amp;playsinline=1&amp;modestbranding=1"
 WATCH_PANEL=("" if not TOUR_YT else
  '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">GSL Spotlight</button>'
  '<div id="wt-shade" class="tt-shade" hidden></div>'
  '<aside id="wt" class="tt wt" hidden aria-label="GSL Spotlight"><div class="tt-h"><b>GSL Spotlight</b><button class="tt-x" type="button" aria-label="Close GSL Spotlight">&times;</button></div>'
- '<p class="tt-sub">A one-minute look at what the inspector checks and what you get.</p>'
- f'<div class="wt-video"><iframe data-src="https://www.youtube-nocookie.com/embed/{TOUR_YT}?rel=0&amp;playsinline=1&amp;modestbranding=1" title="GSL Spotlight: Gold Strategy Lab video" '
- 'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>'
- '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
+ '<p class="tt-sub">Videos from Gold Strategy Lab. Pick one below; it plays right here.</p>'
+ f'<div class="wt-video"><iframe data-src="{_YT_EMBED.format(TOUR_YT)}" title="GSL Spotlight: Gold Strategy Lab video" '
+ 'allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>'
+ + ('' if len(TOUR_VIDEOS) < 2 else '<p class="wt-pick-h">More videos ('+str(len(TOUR_VIDEOS))+')</p><div class="wt-pick" role="list">' + ''.join(
+   f'<button type="button" role="listitem" class="wt-v{" on" if i == 0 else ""}" data-src="{_YT_EMBED.format(v)}" aria-pressed="{"true" if i == 0 else "false"}">'
+   f'<span class="wt-n">{i+1}</span>{html.escape(t)}</button>' for i, (v, t) in enumerate(TOUR_VIDEOS)) + '</div>')
+ + '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
  '<a class="wt-btn" href="inspector.html">Audit your strategy free &rarr;</a></aside>')
 
 # "Owner" tab (left edge, under GSL Spotlight). Visible to everyone, but it only links to the app's private page,

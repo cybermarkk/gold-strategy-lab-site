@@ -88,6 +88,13 @@
     function wc() { var f = wp.querySelector("iframe[data-src]"); if (f) f.removeAttribute("src"); wp.classList.remove("on"); ws.classList.remove("on"); wb.setAttribute("aria-expanded", "false");
       setTimeout(function () { wp.hidden = true; ws.hidden = true; }, 220); if (wl && wl.focus) wl.focus(); }
     wb.addEventListener("click", function () { wp.hidden ? wo() : wc(); });
+    wp.querySelectorAll(".wt-v").forEach(function (b) { b.addEventListener("click", function () {
+      var f = wp.querySelector("iframe[data-src]"); if (!f) return;
+      f.setAttribute("data-src", b.getAttribute("data-src"));
+      f.setAttribute("src", b.getAttribute("data-src") + "&autoplay=1");
+      wp.querySelectorAll(".wt-v").forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      f.scrollIntoView({block: "nearest", behavior: "smooth"});
+    }); });
     wp.querySelector(".tt-x").addEventListener("click", wc);
     ws.addEventListener("click", wc);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wp.hidden) wc(); });
