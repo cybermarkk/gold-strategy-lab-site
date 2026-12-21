@@ -182,8 +182,8 @@ def page(fn,title,desc,body,on=None):
 
 {_GSC_META}{_JSONLD if fn=="index.html" else ""}<link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="live-tab{" on" if fn=="live.html" else ""}" href="live.html" aria-label="LIVE gold chart"><i aria-hidden="true"></i>LIVE</a><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
-<nav class="main">{nav}<a class="btn" href="inspector.html">Open the inspector</a></nav></div>
-<details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}</div></details>
+<nav class="main">{nav}<a class="btn ghost login-b" href="{APP}/?login=1">Log in</a><a class="btn" href="inspector.html">Open the inspector</a></nav></div>
+<details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}<a class="mnav-login" href="{APP}/?login=1">Log in</a></div></details>
 {RIBBON}</header>
 {SESSIONS_CARD if fn=='index.html' else ''}
 {body}
