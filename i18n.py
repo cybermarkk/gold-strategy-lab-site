@@ -137,6 +137,9 @@ def build(site: str, pages: list[str]) -> list[str]:
             out = translate(_undecorate(en), d)
             out = out.replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/').replace('data-src="../assets/', 'data-src="/assets/')
             out = re.sub(r'href="/"', f'href="/{code}/"', out)
+            # links into the inspector app carry the page language (the app uses it for the PDF report language)
+            out = re.sub(r'href="(https://app\.goldstrategyinspector\.com[^"#]*)"',
+                         lambda m: f'href="{m.group(1)}{"&amp;" if "?" in m.group(1) else "?"}lang={code}"', out)
             with open(os.path.join(code, fn), "w", encoding="utf-8") as f:
                 f.write(_decorate(out, site, code, direction, fn))
             extra.append(url(site, code, fn))
