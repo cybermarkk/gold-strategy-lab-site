@@ -63,6 +63,21 @@
 
   document.querySelectorAll(".calc[data-k]").forEach(function (b) { (b.getAttribute("data-k") === "lot" ? lot : compound)(b); });
 
+  // Phones: the side tabs (GSL Spotlight, GSL NEXUS, Trader tools) show near the top of the page and when the visitor
+  // scrolls up, hide while scrolling down, and tuck away again after a few seconds so they don't cover the page.
+  (function () {
+    var mq = window.matchMedia("(max-width:700px)"), lastY = window.scrollY, timer = null, b = document.body;
+    function show() { b.classList.remove("tabs-off"); clearTimeout(timer); timer = setTimeout(function () { if (mq.matches && window.scrollY > 120) b.classList.add("tabs-off"); }, 3000); }
+    function hide() { clearTimeout(timer); b.classList.add("tabs-off"); }
+    window.addEventListener("scroll", function () {
+      if (!mq.matches) { b.classList.remove("tabs-off"); return; }
+      var y = window.scrollY;
+      if (y < 120) show(); else if (y > lastY + 6) hide(); else if (y < lastY - 6) show();
+      lastY = y;
+    }, {passive: true});
+    mq.addEventListener("change", function () { b.classList.remove("tabs-off"); });
+  })();
+
   // Left "Owner" panel: only a link to the app's private, sign-in-checked page.
   (function () {
     var op = document.getElementById("ow"), ob = document.getElementById("ow-open"), os = document.getElementById("ow-shade");
