@@ -86,8 +86,14 @@ def switcher(code: str, fn: str) -> str:
     items = "".join(
         f'<a href="/{"" if c == "en" else c + "/"}{"" if fn == "index.html" else fn}" hreflang="{c}" lang="{c}"'
         f'{" aria-current=page class=on" if c == code else ""}>{n}</a>' for c, n, _ in LANGS)
-    return (f'<details class="lang"><summary aria-label="Language: {cur}"><span class="lang-g" aria-hidden="true"></span>'
-            f'{code.upper()}</summary><div class="lang-list">{items}</div></details>')
+    tl = THEME_LABEL.get(code, THEME_LABEL["en"])
+    return (f'<div class="hdr-x"><button type="button" class="theme-t" aria-label="{tl}" title="{tl}" aria-pressed="false"></button>'
+            f'<details class="lang"><summary aria-label="Language: {cur}"><span class="lang-g" aria-hidden="true"></span>'
+            f'{code.upper()}</summary><div class="lang-list">{items}</div></details></div>')
+
+
+THEME_LABEL = {"en": "Light / dark mode", "fr": "Mode clair / sombre", "tl": "Light / dark mode", "ar": "الوضع الفاتح / الداكن",
+               "ur": "لائٹ / ڈارک موڈ", "hi": "लाइट / डार्क मोड", "bn": "লাইট / ডার্ক মোড"}
 
 
 def alternates(site: str, fn: str) -> str:
@@ -149,6 +155,6 @@ def _decorate(s: str, site: str, code: str, direction: str, fn: str) -> str:
     s = re.sub(r'<html lang="[^"]*"( dir="[^"]*")?>', f'<html lang="{code}" dir="{direction}">', s, count=1)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url(site, code, fn)}">', s, count=1)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url(site, code, fn)}">', s, count=1)
-    s = s.replace("</head>", f"<!--i18n-->{alternates(site, fn)}<!--/i18n--></head>", 1)
+    s = s.replace("</head>", f'<!--i18n-->{alternates(site, fn)}<script src="/assets/theme.js"></script><!--/i18n--></head>', 1)
     s = s.replace('</nav></div>', f'</nav><!--i18n-->{switcher(code, fn)}<!--/i18n--></div>', 1)
     return s
