@@ -10,12 +10,6 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
-      - path: /*
-        name: X-Frame-Options
-        value: SAMEORIGIN
-      - path: /*
-        name: Content-Security-Policy
-        value: "frame-ancestors 'self'"
     routes:
       - type: redirect
         source: /index.html
