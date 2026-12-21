@@ -108,16 +108,16 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
 
 import html
-# "Product tour" tab (left edge, mirroring Trader tools on the right). Plays the YouTube Short inside the panel
+# "GSL Spotlight" tab (left edge, mirroring Trader tools on the right). Plays the YouTube Short inside the panel
 # (plays count as YouTube views). To change the video, put the new Short's ID here; empty string hides the tab.
 # The site's CSP header in Render allows frame-src https://www.youtube-nocookie.com for this.
 TOUR_YT="Gm-pme41ypc"
 WATCH_PANEL=("" if not TOUR_YT else
- '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">Product tour</button>'
+ '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">GSL Spotlight</button>'
  '<div id="wt-shade" class="tt-shade" hidden></div>'
- '<aside id="wt" class="tt wt" hidden aria-label="Product tour"><div class="tt-h"><b>Product tour</b><button class="tt-x" type="button" aria-label="Close the product tour">&times;</button></div>'
+ '<aside id="wt" class="tt wt" hidden aria-label="GSL Spotlight"><div class="tt-h"><b>GSL Spotlight</b><button class="tt-x" type="button" aria-label="Close GSL Spotlight">&times;</button></div>'
  '<p class="tt-sub">A one-minute look at what the inspector checks and what you get.</p>'
- f'<div class="wt-video"><iframe data-src="https://www.youtube-nocookie.com/embed/{TOUR_YT}?rel=0&amp;playsinline=1&amp;modestbranding=1" title="Gold Strategy Lab product tour video" '
+ f'<div class="wt-video"><iframe data-src="https://www.youtube-nocookie.com/embed/{TOUR_YT}?rel=0&amp;playsinline=1&amp;modestbranding=1" title="GSL Spotlight: Gold Strategy Lab video" '
  'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>'
  '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
  '<a class="wt-btn" href="inspector.html">Audit your strategy free &rarr;</a></aside>')
