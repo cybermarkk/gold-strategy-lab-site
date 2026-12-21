@@ -126,7 +126,7 @@ page("index.html","Gold Strategy Lab | Independent Pine Script auditing and stra
 <h1>Know what's inside your trading strategy before you <em>trust</em> its results.</h1>
 <p class="lead">Independent Pine Script auditing, repainting analysis, backtest reliability checks and professional strategy reports.</p>
 <div class="cta"><a class="btn" href="inspector.html">Audit your strategy</a><a class="btn ghost" href="scripts.html">Explore our strategies</a><a class="btn ghost" href="pricing.html#reports">Request a professional audit</a></div>
-<p class="note">Free during beta. No sign-up needed. Your files are analysed in memory and never modified. <a href="trust.html">How we handle your files</a>.</p></div>
+<p class="note">Start with the free plan. No sign-up needed for a free audit. Your files are analysed in memory and never modified. <a href="trust.html">How we handle your files</a>.</p></div>
 <div class="panel" aria-label="Illustrative audit output"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;demo_strategy.pine<b>Audit readout</b></div>
 <div class="body">
 <div class="row"><div class="id">INT002</div><div><div class="t"><span class="tag t-conf">Confirmed</span>Look-ahead on <code>close</code> with no offset</div><div class="m">request.security &middot; line 41 &middot; fix: add [1]</div></div></div>
@@ -181,7 +181,7 @@ page("how-it-works.html","How it works | Gold Strategy Lab","Upload, inspect, re
 
 page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off inspection reports and expert Pine Script services from Gold Strategy Lab.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Pricing</div><h1>Simple, separate pricing</h1><p class="lead">Three things, kept apart so nothing is mixed up: monthly Inspector plans for the web app, one-off inspection reports, and expert Pine Script work done by a person.</p></div></section>
-<section><div class="wrap"><h2>1. Inspector plans (monthly)</h2><p class="lead">For the Gold Strategy Lab web app. Log in with Google, subscribe, and cancel any time. While the service is in beta every feature stays open; plan limits are switched on step by step.</p>
+<section><div class="wrap"><h2>1. Inspector plans (monthly)</h2><p class="lead">For the Gold Strategy Lab web app. Log in with Google, subscribe, and cancel any time. The Free plan costs nothing; Plus and Premium are billed monthly and you can cancel any time.</p>
 <div class="grid g3" style="margin-top:22px">
 <div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li><li>Calculators and watchlist</li></ul><p style="margin-top:16px"><a class="btn ghost" href="inspector.html">Open the inspector</a></p></div>
 <div class="card" style="border-color:var(--gold)"><h3>Plus</h3><div class="price">$19<small> / month</small></div><ul class="tick"><li>Everything in Free</li><li>Strategy Health Score</li><li>Backtest reliability checks</li><li>Plain-language explanations</li><li>PDF and Excel reports</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=plus">Subscribe to Plus</a></p></div>
@@ -224,13 +224,13 @@ page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your Tradin
 
 def legal(fn,title,body):
     body=body.replace("__ANALYTICS_NOTE__",ANALYTICS_NOTE)
-    page(fn,f"{title} | Gold Strategy Lab",title,f'<section style="padding-top:56px"><div class="wrap doc"><h1 style="font-size:38px">{title}</h1><p class="draft" style="color:var(--mute)">Last updated: 20 December 2026. Plain-language draft; it should be reviewed by a qualified lawyer before the service goes beyond a free beta.</p>{body}</div></section>')
+    page(fn,f"{title} | Gold Strategy Lab",title,f'<section style="padding-top:56px"><div class="wrap doc"><h1 style="font-size:38px">{title}</h1><p class="draft" style="color:var(--mute)">Last updated: 20 December 2026. Plain-language draft; it should be reviewed by a qualified lawyer.</p>{body}</div></section>')
 legal("disclaimer.html","Risk disclaimer",'''<h2>Not financial advice</h2><p>Gold Strategy Lab provides software that analyses Pine Script code and historical trading statistics. It does not provide investment, tax or legal advice, signals, or recommendations to buy or sell anything. We are not a broker or an adviser.</p>
 <h2>Past results</h2><p>Backtest and historical statistics do not show that a strategy is or will be profitable. Real results differ because of slippage, costs, liquidity, changing markets and mistakes in data or code.</p>
 <h2>Risk of loss</h2><p>Trading leveraged products such as gold, forex, futures and crypto carries a high risk of loss, and you can lose more than you expect. Only trade money you can afford to lose and seek independent advice if unsure.</p>
 <h2>Tool limits</h2><p>The inspector uses static rules and may miss problems or report ones that are not real. It does not replace the TradingView compiler, your own testing or forward testing. You are responsible for any decision you make.</p>
 <h2>No affiliation</h2><p>Gold Strategy Lab is independent and is not affiliated with, endorsed by or sponsored by TradingView, Inc.</p>''')
-legal("terms.html","Terms of use",'''<h2>1. The service</h2><p>Gold Strategy Lab offers a web tool to inspect Pine Script files and trade exports. It is provided free during beta, as is, with no guarantee of availability or accuracy.</p>
+legal("terms.html","Terms of use",'''<h2>1. The service</h2><p>Gold Strategy Lab offers a web tool to inspect Pine Script files and trade exports. It is offered as a free plan and as paid monthly plans. All plans are provided as is, with no guarantee of availability or accuracy.</p>
 <h2>2. Your files</h2><p>You keep all rights to what you upload. Only upload files you have the right to use. We analyse them to produce your results and never change them. Please do not upload anything you are not allowed to share.</p>
 <h2>3. Acceptable use</h2><p>Do not attack, overload or reverse-engineer the service, try to access other users' data, or use it for anything unlawful.</p>
 <h2>4. No advice, no warranty</h2><p>Results are informational only; see the <a href="disclaimer.html">risk disclaimer</a>. To the extent allowed by law, we are not liable for losses arising from use of the service or from trading decisions.</p>
