@@ -93,6 +93,14 @@ _JSONLD='<script type="application/ld+json">'+_json.dumps({"@context":"https://s
   "description":"Independent Pine Script auditing: repainting and look-ahead checks, strategy logic review and backtest performance statistics.",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]})+'</script>'
 
+TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="tt" aria-expanded="false">Trader tools</button>'
+ '<div id="tt-shade" class="tt-shade" hidden></div>'
+ '<aside id="tt" class="tt" hidden aria-label="Trader tools"><div class="tt-h"><b>Trader tools</b><button class="tt-x" type="button" aria-label="Close trader tools">&times;</button></div>'
+ '<p class="tt-sub">Quick tools for gold traders. They run in your browser and send nothing anywhere. Not advice.</p>'
+ '<details open><summary>Red-news calendar</summary><div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></details>'
+ '<details><summary>Gold lot calculator (USD)</summary><div class="calc" data-k="lot"></div></details>'
+ '<details><summary>Compound interest calculator</summary><div class="calc" data-k="compound"></div></details>'
+ '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{"/" if h=="index.html" else h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -109,13 +117,13 @@ def page(fn,title,desc,body,on=None):
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
-<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="pine-script-repainting.html">Repainting guide</a><a href="inspector.html">Open the inspector</a></div>
+<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="inspector.html">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
-<div class="bot"><div class="rc-wrap"><div class="rc" id="redcal" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></div>
+<div class="bot"><div class="rc-line"><span class="rc-dot" aria-hidden="true"></span><a id="rc-next" data-src="assets/rednews.json" href="gold-calculators.html#calendar" data-open-tools>Red-news calendar</a> <a class="rc-more" href="gold-calculators.html#calendar" data-open-tools>Open calendar &rarr;</a></div>
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></div></footer>
-{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
+{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
@@ -301,6 +309,19 @@ page("pine-script-repainting.html",_G_TITLE+" | Gold Strategy Lab",_G_DESC,
 page("trust.html","Trust and transparency | Gold Strategy Lab","What the Gold Strategy Lab inspector does with your Pine Script files, what it checks and cannot check, how findings are labelled and how reports can be verified.",
   '<section style="padding-top:56px"><div class="wrap doc guide"><div class="eyebrow">Trust</div><h1 style="font-size:38px">Trust and transparency</h1>'
   +open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"content","trust.html"),encoding="utf8").read()+'</div></section>')
+
+# ---------------- Gold calculators page ----------------
+page("gold-calculators.html","Gold Lot Size Calculator (XAUUSD), Compound Interest and Red-News Calendar | Gold Strategy Lab",
+  "Free XAUUSD lot size calculator in USD: lots from account risk and stop distance, profit per price move, a compound interest calculator and the high-impact US news calendar for gold.",
+  '<section style="padding-top:56px"><div class="wrap"><div class="eyebrow">Trader tools</div><h1 style="font-size:38px">Gold calculators and red-news calendar</h1>'
+  '<p class="lead">Size an XAUUSD position from your risk, see what a price move is worth, check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.</p>'
+  '<div class="tools-grid">'
+  '<div class="card" id="lot"><h2 style="font-size:24px">Gold lot size calculator (USD)</h2><div class="calc" data-k="lot"></div></div>'
+  '<div class="card" id="calendar"><h2 style="font-size:24px">Red-news calendar</h2><div class="rc rc-big" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></div>'
+  '<div class="card" id="compound"><h2 style="font-size:24px">Compound interest calculator</h2><div class="calc" data-k="compound"></div></div>'
+  '</div>'
+  '<div class="banner" style="margin-top:26px"><b>How the lot size is worked out.</b> Amount at risk = balance &times; risk %. Lots = amount at risk &divide; (stop distance in USD per ounce &times; ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.</div>'
+  '<p style="margin-top:22px"><a class="btn" href="inspector.html">Audit your strategy</a></p></div></section>')
 
 # robots.txt and sitemap.xml (generated from the pages built above)
 open("robots.txt","w",encoding="utf8").write("User-agent: *\nAllow: /\n\nSitemap: "+SITE+"/sitemap.xml\n")
