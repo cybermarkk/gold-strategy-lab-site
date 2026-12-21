@@ -2,28 +2,29 @@
    (official release schedules). Times are shown in Philippine time (PHT, UTC+8). No third-party requests.
    Renders every .rc[data-src] box (Trader tools panel, calculators page) and the footer's "next red-news day" line. */
 (function () {
-  var hosts = document.querySelectorAll(".rc[data-src]"), nextEl = document.getElementById("rc-next");
-  if (!hosts.length && !nextEl) return;
+  var hosts = document.querySelectorAll(".rc[data-src]"), nexts = document.querySelectorAll("#rc-next,[data-rc-next]");
+  if (!hosts.length && !nexts.length) return;
   var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   var fmtT = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit", hour12: false});
   var fmtD = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit"});
-  var src = hosts.length ? hosts[0].getAttribute("data-src") : nextEl.getAttribute("data-src");
+  var src = hosts.length ? hosts[0].getAttribute("data-src") : "assets/rednews.json";
   fetch(src).then(function (r) { return r.json(); }).then(function (data) {
-    if (nextEl) {
-      var nowMs = Date.now(), up = data.events.filter(function (e) { return new Date(e.u).getTime() > nowMs; })
+    if (nexts.length) {
+      var txt = "Red-news calendar", nowMs = Date.now(), up = data.events.filter(function (e) { return new Date(e.u).getTime() > nowMs; })
         .sort(function (a, b) { return a.u < b.u ? -1 : 1; })[0];
       if (up) {
         var ud = new Date(up.u), dd = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Manila", weekday: "short", day: "numeric", month: "short"}).format(ud);
-        nextEl.textContent = "Next red-news day: " + dd + " \u00b7 " + fmtT.format(ud) + " PHT \u00b7 " + up.t;
-      } else nextEl.textContent = "Red-news calendar";
+        txt = dd + " \u00b7 " + fmtT.format(ud) + " PHT \u00b7 " + up.t;
+      }
+      Array.prototype.forEach.call(nexts, function (n) { n.textContent = (n.id === "rc-next" && txt !== "Red-news calendar" ? "Next red-news day: " : "") + txt; });
     }
     Array.prototype.forEach.call(hosts, function (host) { render(host, data); });
   }).catch(function () {
     Array.prototype.forEach.call(hosts, function (h) { h.textContent = "Calendar unavailable right now."; });
-    if (nextEl) nextEl.textContent = "Red-news calendar";
+    Array.prototype.forEach.call(nexts, function (n) { n.textContent = "Red-news calendar"; });
   });
   function render(host, data) {
     var by = {}; data.events.forEach(function (e) { (by[e.d] = by[e.d] || []).push(e); });

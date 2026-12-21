@@ -75,5 +75,9 @@
   panel.querySelector(".tt-x").addEventListener("click", close);
   shade.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(); });
-  document.querySelectorAll("[data-open-tools]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); open(); }); });
+  document.querySelectorAll("[data-open-tools]").forEach(function (a) { a.addEventListener("click", function (e) {
+    e.preventDefault(); open();
+    var sec = a.getAttribute("data-open-tools"), d = sec && panel.querySelector('details[data-sec="' + sec + '"]');
+    if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({block: "start", behavior: "smooth"}); }, 240); }
+  }); });
 })();

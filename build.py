@@ -27,11 +27,16 @@ _AX="".join('<span style="left:%s%%">%02d</span>'%(h/24*100,h) for h in (0,3,6,9
 _ROWS="".join('<div class="ss-row %s c-%s" data-tz="%s" data-kz="%s"><div class="ss-info"><div class="n"><span class="flag f-%s" role="img" aria-label="%s flag"></span>%s</div><div class="ss-state"><b class="pill">--</b><span class="st"></span></div><div class="lt"></div></div>'
  '<div class="ss-track"><em class="seg"></em><em class="seg2"></em><em class="kzs"></em><em class="kzs2"></em><u class="nowm"></u></div>'
  '<div class="ss-kz"><b>%s</b><span></span></div></div>'%(g,c,tz,kz,c,n,n,kl) for n,tz,g,kz,kl,c in _SESS)
-SESSIONS_CARD=('<section class="sess"><div class="wrap"><div class="ss"><div class="ss-head"><div><div class="ss-ttl">Market sessions</div>'
+TOOLS_CARD=('<aside class="tc" aria-label="Trader tools"><div class="tc-h"><b>Trader tools</b><span>Free &middot; in your browser</span></div>'
+ '<a class="tc-i" href="gold-calculators.html#calendar" data-open-tools="calendar"><span class="tc-k"><span class="rc-dot"></span>Next red-news day</span><span class="tc-v" data-rc-next>Red-news calendar</span><span class="tc-go">Open calendar &rarr;</span></a>'
+ '<a class="tc-i" href="gold-calculators.html#lot" data-open-tools="lot"><span class="tc-k">Gold lot calculator (USD)</span><span class="tc-v">Example: $1,000 &middot; 1% risk &middot; $5 stop = <b>0.02 lots</b></span><span class="tc-go">Size your trade &rarr;</span></a>'
+ '<a class="tc-i" href="gold-calculators.html#compound" data-open-tools="compound"><span class="tc-k">Compound interest</span><span class="tc-v">Example: $1,000 at 10% a year for 5 years = <b>$1,645</b></span><span class="tc-go">Run your numbers &rarr;</span></a>'
+ '</aside>')
+SESSIONS_CARD=('<section class="sess"><div class="wrap sess-row"><div class="ss"><div class="ss-head"><div><div class="ss-ttl">Market sessions</div>'
  '<div class="ss-legend"><span class="lg kz"></span>Killzone (PHT) &nbsp;&middot;&nbsp; flag bars = session hours</div></div>'
  '<div class="ss-clock"><span id="utc">--:--:--</span><small id="utcd"></small></div></div>'
  '<div class="ss-body"><div class="ss-axisrow"><div></div><div class="ss-axis">'+_AX+'</div><div></div></div>'+_ROWS+'</div>'
- '<div class="ss-note">Bars show each session (weekdays 08:00-17:00 local, daylight saving followed) on a 24-hour UTC scale; the white line is now. Killzones are the common ICT windows (Asian 8pm-midnight, London 2-5am, New York 7-10am, New York time) shown in Philippine time (PHT, UTC+8) and shift an hour when US daylight saving changes. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.</div></div></div></section>'
+ '<div class="ss-note">Bars show each session (weekdays 08:00-17:00 local, daylight saving followed) on a 24-hour UTC scale; the white line is now. Killzones are the common ICT windows (Asian 8pm-midnight, London 2-5am, New York 7-10am, New York time) shown in Philippine time (PHT, UTC+8) and shift an hour when US daylight saving changes. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.</div></div>'+TOOLS_CARD+'</div></section>'
  '<script src="assets/sessions.js" defer></script>')
 
 
@@ -97,9 +102,9 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<div id="tt-shade" class="tt-shade" hidden></div>'
  '<aside id="tt" class="tt" hidden aria-label="Trader tools"><div class="tt-h"><b>Trader tools</b><button class="tt-x" type="button" aria-label="Close trader tools">&times;</button></div>'
  '<p class="tt-sub">Quick tools for gold traders. They run in your browser and send nothing anywhere. Not advice.</p>'
- '<details open><summary>Red-news calendar</summary><div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></details>'
- '<details><summary>Gold lot calculator (USD)</summary><div class="calc" data-k="lot"></div></details>'
- '<details><summary>Compound interest calculator</summary><div class="calc" data-k="compound"></div></details>'
+ '<details open data-sec="calendar"><summary>Red-news calendar</summary><div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></details>'
+ '<details data-sec="lot"><summary>Gold lot calculator (USD)</summary><div class="calc" data-k="lot"></div></details>'
+ '<details data-sec="compound"><summary>Compound interest calculator</summary><div class="calc" data-k="compound"></div></details>'
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{"/" if h=="index.html" else h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
@@ -121,7 +126,7 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
-<div class="bot"><div class="rc-line"><span class="rc-dot" aria-hidden="true"></span><a id="rc-next" data-src="assets/rednews.json" href="gold-calculators.html#calendar" data-open-tools>Red-news calendar</a> <a class="rc-more" href="gold-calculators.html#calendar" data-open-tools>Open calendar &rarr;</a></div>
+<div class="bot">
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></div></footer>
 {"" if fn=="gold-calculators.html" else TOOLS_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)

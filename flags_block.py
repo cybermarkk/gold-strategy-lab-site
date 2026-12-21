@@ -92,6 +92,22 @@ _css+=""".flag{display:inline-block;width:26px;height:17px;border-radius:3px;bac
 .rc.rc-big .rc-c,.rc.rc-big .rc-e{width:32px;height:32px}
 @media(max-width:1000px){.tools-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.tt-tab{top:auto;bottom:86px;transform:none;writing-mode:horizontal-tb;padding:10px 12px;font-size:12px}.rc-line{max-width:none}}
+.sess-row{display:flex;gap:22px;align-items:stretch;max-width:1240px}
+.sess-row .ss{flex:1 1 auto;min-width:0;margin:0}
+.tc{flex:0 0 300px;display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--gold);border-radius:16px;padding:16px;background:linear-gradient(180deg,#1a1f27,#11161e);box-shadow:0 0 0 4px rgba(227,187,85,.08),0 20px 50px rgba(0,0,0,.35)}
+.tc-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tc-h b{font-size:19px;color:var(--gold2);letter-spacing:.01em}
+.tc-h span{font-size:11.5px;color:var(--mute)}
+.tc-i{display:flex;flex-direction:column;gap:4px;padding:12px 13px;border:1px solid var(--line2);border-radius:12px;background:#121a25;text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
+.tc-i:hover,.tc-i:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.tc-k{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;color:var(--text)}
+.tc-v{font-size:13px;line-height:1.45;color:var(--mute)}.tc-v b{color:var(--gold2)}
+.tc-go{font-size:13px;font-weight:700;color:var(--gold)}
+@media(max-width:1100px){.sess-row{flex-direction:column}.tc{flex:none;display:grid;grid-template-columns:repeat(3,1fr)}.tc-h{grid-column:1/-1}}
+@media(max-width:700px){.tc{grid-template-columns:1fr}}
+@media(min-width:701px){.tt-tab{padding:20px 11px;font-size:14.5px;letter-spacing:.08em;box-shadow:0 0 0 3px rgba(227,187,85,.25),0 8px 28px rgba(0,0,0,.5);animation:ttglow 2.6s ease-in-out 3}}
+@keyframes ttglow{50%{box-shadow:0 0 0 7px rgba(227,187,85,.18),0 8px 28px rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:reduce){.tt-tab{animation:none}}
 """
 _base=open("assets/style.css",encoding="utf8").read()
 _i=_base.find("\n/* flags */")
