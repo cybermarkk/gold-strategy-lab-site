@@ -63,6 +63,21 @@
 
   document.querySelectorAll(".calc[data-k]").forEach(function (b) { (b.getAttribute("data-k") === "lot" ? lot : compound)(b); });
 
+  // Left "Watch" panel (present only once a video link is set in build.py).
+  (function () {
+    var wp = document.getElementById("wt"), wb = document.getElementById("wt-open"), ws = document.getElementById("wt-shade");
+    if (!wp || !wb) return;
+    var wl = null;
+    function wo() { wl = document.activeElement; wp.hidden = false; ws.hidden = false; requestAnimationFrame(function () { wp.classList.add("on"); ws.classList.add("on"); });
+      wb.setAttribute("aria-expanded", "true"); wp.querySelector(".tt-x").focus(); }
+    function wc() { wp.classList.remove("on"); ws.classList.remove("on"); wb.setAttribute("aria-expanded", "false");
+      setTimeout(function () { wp.hidden = true; ws.hidden = true; }, 220); if (wl && wl.focus) wl.focus(); }
+    wb.addEventListener("click", function () { wp.hidden ? wo() : wc(); });
+    wp.querySelector(".tt-x").addEventListener("click", wc);
+    ws.addEventListener("click", wc);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wp.hidden) wc(); });
+  })();
+
   // Slide-out panel: closed by default; Esc, the close button or a click on the dimmed page closes it.
   var panel = document.getElementById("tt"), tab = document.getElementById("tt-open"), shade = document.getElementById("tt-shade");
   if (!panel || !tab) return;

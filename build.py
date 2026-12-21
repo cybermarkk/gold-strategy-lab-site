@@ -106,6 +106,21 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<details data-sec="lot"><summary>Gold lot calculator (USD)</summary><div class="calc" data-k="lot"></div></details>'
  '<details data-sec="compound"><summary>Compound interest calculator</summary><div class="calc" data-k="compound"></div></details>'
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
+
+import html
+# "Watch" tab (left edge, top). Hidden until the reel is on YouTube: paste its link here (or set GSL_WATCH_URL).
+WATCH_URL=os.environ.get("GSL_WATCH_URL","").strip()
+WATCH_PANEL=("" if not WATCH_URL else
+ '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">Watch</button>'
+ '<div id="wt-shade" class="tt-shade" hidden></div>'
+ '<aside id="wt" class="tt wt" hidden aria-label="Watch the 1-minute tour"><div class="tt-h"><b>Watch: 1-minute tour</b><button class="tt-x" type="button" aria-label="Close the video panel">&times;</button></div>'
+ '<p class="tt-sub">See what the inspector checks in under a minute.</p>'
+ f'<a class="wt-cover" href="{html.escape(WATCH_URL,quote=True)}" target="_blank" rel="noopener"><span class="wt-brand">Gold Strategy Lab</span>'
+ '<span class="wt-title">Is your backtest <em>FAKE?</em></span><span class="wt-play" aria-hidden="true">&#9654;</span>'
+ '<span class="wt-url">goldstrategyinspector.com</span></a>'
+ '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
+ f'<a class="wt-btn" href="{html.escape(WATCH_URL,quote=True)}" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>'
+ '<a class="tt-full" href="inspector.html">Audit your strategy &rarr;</a></aside>')
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{"/" if h=="index.html" else h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -128,7 +143,7 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="bot">
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></div></footer>
-{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
+{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
