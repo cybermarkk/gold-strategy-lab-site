@@ -519,5 +519,20 @@
 "Size an XAUUSD position from your risk, see what a price move is worth, check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.": "আপনার রিস্ক থেকে XAUUSD পজিশনের সাইজ বের করুন, দামের নড়াচড়ার মূল্য দেখুন, চক্রবৃদ্ধি বৃদ্ধি যাচাই করুন এবং জানুন কোন দিনে উচ্চ-প্রভাবের মার্কিন সংবাদ আছে। সবকিছু আপনার ব্রাউজারে চলে এবং কোথাও কিছু পাঠানো হয় না।",
 "Gold lot size calculator (USD)": "গোল্ড লট সাইজ ক্যালকুলেটর (USD)",
 "How the lot size is worked out.": "লট সাইজ কীভাবে হিসাব হয়।",
-"Amount at risk = balance × risk %. Lots = amount at risk ÷ (stop distance in USD per ounce × ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.": "ঝুঁকিতে থাকা অর্থ = ব্যালেন্স × রিস্ক %। লট = ঝুঁকিতে থাকা অর্থ ÷ (প্রতি আউন্সে USD-তে স্টপ দূরত্ব × প্রতি লটে আউন্স)। কন্ট্রাক্ট সাইজ, ন্যূনতম লট ও মার্জিন ব্রোকারভেদে আলাদা, তাই ট্রেডের আগে আপনারটি যাচাই করুন। এগুলো ক্যালকুলেটর, পরামর্শ বা সিগন্যাল নয়।"
+"Amount at risk = balance × risk %. Lots = amount at risk ÷ (stop distance in USD per ounce × ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.": "ঝুঁকিতে থাকা অর্থ = ব্যালেন্স × রিস্ক %। লট = ঝুঁকিতে থাকা অর্থ ÷ (প্রতি আউন্সে USD-তে স্টপ দূরত্ব × প্রতি লটে আউন্স)। কন্ট্রাক্ট সাইজ, ন্যূনতম লট ও মার্জিন ব্রোকারভেদে আলাদা, তাই ট্রেডের আগে আপনারটি যাচাই করুন। এগুলো ক্যালকুলেটর, পরামর্শ বা সিগন্যাল নয়।",
+"LIVE gold chart": "লাইভ গোল্ড চার্ট",
+"LIVE gold chart (XAUUSD) | Gold Strategy Lab": "লাইভ গোল্ড চার্ট (XAUUSD) | Gold Strategy Lab",
+"Live XAUUSD gold chart with the market open or closed status and a countdown, plus quick links to the Exness terminal and Gold Strategy Lab strategies on TradingView.": "লাইভ XAUUSD গোল্ড চার্ট, মার্কেট খোলা না বন্ধ তার অবস্থা ও কাউন্টডাউনসহ, সাথে Exness টার্মিনাল ও TradingView-এ Gold Strategy Lab স্ট্র্যাটেজির দ্রুত লিংক।",
+"Live gold market": "লাইভ গোল্ড মার্কেট",
+"XAUUSD live chart": "XAUUSD লাইভ চার্ট",
+"Trade on Exness": "Exness-এ ট্রেড করুন",
+"Exness does not allow its trading terminal to be shown inside other websites, for your account’s security. It opens in a new tab, where you log in on Exness itself.": "আপনার অ্যাকাউন্টের নিরাপত্তার জন্য Exness তার ট্রেডিং টার্মিনাল অন্য ওয়েবসাইটে দেখাতে দেয় না। এটি নতুন ট্যাবে খোলে, যেখানে আপনি সরাসরি Exness-এ লগ ইন করেন।",
+"Open the Exness terminal ↗": "Exness টার্মিনাল খুলুন ↗",
+"Our strategies on the chart": "চার্টে আমাদের স্ট্র্যাটেজি",
+"Our strategies are invite-only scripts, so they can’t be drawn on an embedded chart. Open one on TradingView and add it to your XAUUSD chart there.": "আমাদের স্ট্র্যাটেজিগুলো শুধু আমন্ত্রণভিত্তিক স্ক্রিপ্ট, তাই এমবেড করা চার্টে আঁকা যায় না। একটি TradingView-এ খুলুন এবং সেখানে আপনার XAUUSD চার্টে যোগ করুন।",
+"Spot gold trades Sunday 18:00 to Friday 17:00 New York time, with a daily one-hour break at 17:00. The chart is a TradingView OANDA feed and can differ slightly from your broker’s price. For information only: not advice and not a signal service.": "স্পট গোল্ড নিউ ইয়র্ক সময় রবিবার 18:00 থেকে শুক্রবার 17:00 পর্যন্ত ট্রেড হয়, প্রতিদিন 17:00-এ এক ঘণ্টার বিরতিসহ। চার্টটি TradingView-এর OANDA ফিড এবং আপনার ব্রোকারের দাম থেকে সামান্য ভিন্ন হতে পারে। শুধু তথ্যের জন্য: পরামর্শ নয়, সিগন্যাল সেবাও নয়।",
+"Market open": "মার্কেট খোলা",
+"Market closed": "মার্কেট বন্ধ",
+"Closes in": "বন্ধ হবে",
+"Opens in": "খুলবে"
 }

@@ -519,5 +519,20 @@
 "Size an XAUUSD position from your risk, see what a price move is worth, check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.": "احسب حجم مركز XAUUSD من مخاطرتك، واعرف قيمة حركة السعر، وتحقق من النمو المركب، واعرف الأيام التي تحمل أخبارًا أمريكية عالية التأثير. كل شيء يعمل في متصفحك ولا يُرسَل أي شيء.",
 "Gold lot size calculator (USD)": "حاسبة حجم لوت الذهب (USD)",
 "How the lot size is worked out.": "كيف يُحسب حجم اللوت.",
-"Amount at risk = balance × risk %. Lots = amount at risk ÷ (stop distance in USD per ounce × ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.": "المبلغ المعرّض للمخاطرة = الرصيد × نسبة المخاطرة %. اللوتات = المبلغ المعرّض للمخاطرة ÷ (مسافة الوقف بالدولار لكل أونصة × عدد الأونصات في اللوت). تختلف أحجام العقود والحد الأدنى للوت والهامش بين الوسطاء، فتحقق من وسيطك قبل التداول. هذه حاسبات، وليست نصائح أو إشارات."
+"Amount at risk = balance × risk %. Lots = amount at risk ÷ (stop distance in USD per ounce × ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.": "المبلغ المعرّض للمخاطرة = الرصيد × نسبة المخاطرة %. اللوتات = المبلغ المعرّض للمخاطرة ÷ (مسافة الوقف بالدولار لكل أونصة × عدد الأونصات في اللوت). تختلف أحجام العقود والحد الأدنى للوت والهامش بين الوسطاء، فتحقق من وسيطك قبل التداول. هذه حاسبات، وليست نصائح أو إشارات.",
+"LIVE gold chart": "رسم الذهب المباشر",
+"LIVE gold chart (XAUUSD) | Gold Strategy Lab": "رسم الذهب المباشر (XAUUSD) | Gold Strategy Lab",
+"Live XAUUSD gold chart with the market open or closed status and a countdown, plus quick links to the Exness terminal and Gold Strategy Lab strategies on TradingView.": "رسم بياني مباشر لـ XAUUSD مع حالة السوق مفتوح أو مغلق وعدّ تنازلي، وروابط سريعة إلى منصة Exness واستراتيجيات Gold Strategy Lab على TradingView.",
+"Live gold market": "سوق الذهب المباشر",
+"XAUUSD live chart": "رسم XAUUSD المباشر",
+"Trade on Exness": "تداول على Exness",
+"Exness does not allow its trading terminal to be shown inside other websites, for your account’s security. It opens in a new tab, where you log in on Exness itself.": "لا تسمح Exness بعرض منصة التداول الخاصة بها داخل مواقع أخرى، حفاظًا على أمان حسابك. تفتح في تبويب جديد، حيث تسجّل الدخول على Exness نفسها.",
+"Open the Exness terminal ↗": "افتح منصة Exness ↗",
+"Our strategies on the chart": "استراتيجياتنا على الرسم",
+"Our strategies are invite-only scripts, so they can’t be drawn on an embedded chart. Open one on TradingView and add it to your XAUUSD chart there.": "استراتيجياتنا سكربتات بالدعوة فقط، لذا لا يمكن رسمها على رسم مضمَّن. افتح إحداها على TradingView وأضفها إلى رسم XAUUSD هناك.",
+"Spot gold trades Sunday 18:00 to Friday 17:00 New York time, with a daily one-hour break at 17:00. The chart is a TradingView OANDA feed and can differ slightly from your broker’s price. For information only: not advice and not a signal service.": "يُتداول الذهب الفوري من الأحد 18:00 حتى الجمعة 17:00 بتوقيت نيويورك، مع استراحة يومية لمدة ساعة عند 17:00. الرسم من بث OANDA على TradingView وقد يختلف قليلًا عن سعر وسيطك. للمعلومات فقط: ليس نصيحة وليس خدمة إشارات.",
+"Market open": "السوق مفتوح",
+"Market closed": "السوق مغلق",
+"Closes in": "يغلق خلال",
+"Opens in": "يفتح خلال"
 }

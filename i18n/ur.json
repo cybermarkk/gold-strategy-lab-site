@@ -519,5 +519,20 @@
 "Size an XAUUSD position from your risk, see what a price move is worth, check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.": "اپنے رسک سے XAUUSD پوزیشن کا سائز نکالیں، دیکھیں کہ قیمت کی حرکت کتنی مالیت رکھتی ہے، کمپاؤنڈ گروتھ جانچیں، اور جانیں کن دنوں زیادہ اثر والی امریکی خبریں ہیں۔ سب کچھ آپ کے براؤزر میں چلتا ہے اور کہیں کچھ نہیں بھیجا جاتا۔",
 "Gold lot size calculator (USD)": "گولڈ لاٹ سائز کیلکولیٹر (USD)",
 "How the lot size is worked out.": "لاٹ سائز کیسے نکالا جاتا ہے۔",
-"Amount at risk = balance × risk %. Lots = amount at risk ÷ (stop distance in USD per ounce × ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.": "رسک پر رقم = بیلنس × رسک %۔ لاٹس = رسک پر رقم ÷ (فی اونس USD میں اسٹاپ کا فاصلہ × فی لاٹ اونس)۔ کنٹریکٹ سائز، کم از کم لاٹ اور مارجن بروکرز کے درمیان مختلف ہوتے ہیں، اس لیے ٹریڈ سے پہلے اپنا چیک کریں۔ یہ کیلکولیٹرز ہیں، مشورہ یا سگنلز نہیں۔"
+"Amount at risk = balance × risk %. Lots = amount at risk ÷ (stop distance in USD per ounce × ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.": "رسک پر رقم = بیلنس × رسک %۔ لاٹس = رسک پر رقم ÷ (فی اونس USD میں اسٹاپ کا فاصلہ × فی لاٹ اونس)۔ کنٹریکٹ سائز، کم از کم لاٹ اور مارجن بروکرز کے درمیان مختلف ہوتے ہیں، اس لیے ٹریڈ سے پہلے اپنا چیک کریں۔ یہ کیلکولیٹرز ہیں، مشورہ یا سگنلز نہیں۔",
+"LIVE gold chart": "لائیو گولڈ چارٹ",
+"LIVE gold chart (XAUUSD) | Gold Strategy Lab": "لائیو گولڈ چارٹ (XAUUSD) | Gold Strategy Lab",
+"Live XAUUSD gold chart with the market open or closed status and a countdown, plus quick links to the Exness terminal and Gold Strategy Lab strategies on TradingView.": "لائیو XAUUSD گولڈ چارٹ، مارکیٹ کھلی یا بند ہونے کی حالت اور الٹی گنتی کے ساتھ، نیز Exness ٹرمینل اور TradingView پر Gold Strategy Lab اسٹریٹیجیز کے فوری لنکس۔",
+"Live gold market": "لائیو گولڈ مارکیٹ",
+"XAUUSD live chart": "XAUUSD لائیو چارٹ",
+"Trade on Exness": "Exness پر ٹریڈ کریں",
+"Exness does not allow its trading terminal to be shown inside other websites, for your account’s security. It opens in a new tab, where you log in on Exness itself.": "Exness آپ کے اکاؤنٹ کی حفاظت کے لیے اپنا ٹریڈنگ ٹرمینل دوسری ویب سائٹس میں دکھانے کی اجازت نہیں دیتا۔ یہ نئے ٹیب میں کھلتا ہے، جہاں آپ خود Exness پر لاگ ان کرتے ہیں۔",
+"Open the Exness terminal ↗": "Exness ٹرمینل کھولیں ↗",
+"Our strategies on the chart": "چارٹ پر ہماری اسٹریٹیجیز",
+"Our strategies are invite-only scripts, so they can’t be drawn on an embedded chart. Open one on TradingView and add it to your XAUUSD chart there.": "ہماری اسٹریٹیجیز صرف دعوت والے اسکرپٹس ہیں، اس لیے انہیں ایمبیڈڈ چارٹ پر نہیں دکھایا جا سکتا۔ کسی ایک کو TradingView پر کھولیں اور وہاں اپنے XAUUSD چارٹ میں شامل کریں۔",
+"Spot gold trades Sunday 18:00 to Friday 17:00 New York time, with a daily one-hour break at 17:00. The chart is a TradingView OANDA feed and can differ slightly from your broker’s price. For information only: not advice and not a signal service.": "اسپاٹ گولڈ نیویارک وقت کے مطابق اتوار 18:00 سے جمعہ 17:00 تک ٹریڈ ہوتا ہے، روزانہ 17:00 پر ایک گھنٹے کے وقفے کے ساتھ۔ چارٹ TradingView کی OANDA فیڈ ہے اور آپ کے بروکر کی قیمت سے تھوڑا مختلف ہو سکتا ہے۔ صرف معلومات کے لیے: نہ مشورہ، نہ سگنل سروس۔",
+"Market open": "مارکیٹ کھلی ہے",
+"Market closed": "مارکیٹ بند ہے",
+"Closes in": "بند ہونے میں",
+"Opens in": "کھلنے میں"
 }

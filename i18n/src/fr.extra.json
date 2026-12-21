@@ -1,0 +1,17 @@
+{
+"LIVE gold chart": "Graphique de l'or en direct",
+"LIVE gold chart (XAUUSD) | Gold Strategy Lab": "Graphique de l'or en direct (XAUUSD) | Gold Strategy Lab",
+"Live XAUUSD gold chart with the market open or closed status and a countdown, plus quick links to the Exness terminal and Gold Strategy Lab strategies on TradingView.": "Graphique XAUUSD en direct avec l'état ouvert ou fermé du marché et un compte à rebours, plus des liens rapides vers le terminal Exness et les stratégies Gold Strategy Lab sur TradingView.",
+"Live gold market": "Marché de l'or en direct",
+"XAUUSD live chart": "Graphique XAUUSD en direct",
+"Trade on Exness": "Trader sur Exness",
+"Exness does not allow its trading terminal to be shown inside other websites, for your account’s security. It opens in a new tab, where you log in on Exness itself.": "Exness n'autorise pas l'affichage de son terminal de trading dans d'autres sites, pour la sécurité de votre compte. Il s'ouvre dans un nouvel onglet, où vous vous connectez sur Exness même.",
+"Open the Exness terminal ↗": "Ouvrir le terminal Exness ↗",
+"Our strategies on the chart": "Nos stratégies sur le graphique",
+"Our strategies are invite-only scripts, so they can’t be drawn on an embedded chart. Open one on TradingView and add it to your XAUUSD chart there.": "Nos stratégies sont des scripts sur invitation, elles ne peuvent donc pas être tracées sur un graphique intégré. Ouvrez-en une sur TradingView et ajoutez-la à votre graphique XAUUSD.",
+"Spot gold trades Sunday 18:00 to Friday 17:00 New York time, with a daily one-hour break at 17:00. The chart is a TradingView OANDA feed and can differ slightly from your broker’s price. For information only: not advice and not a signal service.": "L'or au comptant se négocie du dimanche 18:00 au vendredi 17:00 heure de New York, avec une pause quotidienne d'une heure à 17:00. Le graphique est un flux OANDA de TradingView et peut différer légèrement du prix de votre courtier. À titre d'information uniquement : ni conseil ni service de signaux.",
+"Market open": "Marché ouvert",
+"Market closed": "Marché fermé",
+"Closes in": "Ferme dans",
+"Opens in": "Ouvre dans"
+}

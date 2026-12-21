@@ -181,7 +181,7 @@ def page(fn,title,desc,body,on=None):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="Gold Strategy Lab"><meta property="og:url" content="{SITE}/{'' if fn=='index.html' else fn}"><meta property="og:image" content="{SITE}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Gold Strategy Lab: independent Pine Script audits"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/og.png"><meta name="theme-color" content="#0f141c"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Gold Lab">
 
 {_GSC_META}{_JSONLD if fn=="index.html" else ""}<link rel="stylesheet" href="assets/style.css"></head><body>
-<header class="site"><div class="wrap"><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
+<header class="site"><div class="wrap"><a class="live-tab{" on" if fn=="live.html" else ""}" href="live.html" aria-label="LIVE gold chart"><i aria-hidden="true"></i>LIVE</a><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
 <nav class="main">{nav}<a class="btn" href="inspector.html">Open the inspector</a></nav></div>
 <details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}</div></details>
 {RIBBON}</header>
@@ -195,7 +195,7 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="bot">
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab&trade;. All rights reserved. The Gold Strategy Lab name, logo, design, text and graphics may not be copied or imitated.</div></div></div></footer>
-{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{OWNER_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
+{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{OWNER_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}{'<script src="assets/live.js" defer></script>' if fn=="live.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
@@ -396,6 +396,28 @@ page("gold-calculators.html","Gold Lot Size Calculator (XAUUSD), Compound Intere
   '</div>'
   '<div class="banner" style="margin-top:26px"><b>How the lot size is worked out.</b> Amount at risk = balance &times; risk %. Lots = amount at risk &divide; (stop distance in USD per ounce &times; ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.</div>'
   '<p style="margin-top:22px"><a class="btn" href="inspector.html">Audit your strategy</a></p></div></section>')
+
+
+# ---------------- LIVE page: live gold chart + market open/closed countdown ----------------
+_LV_CFG=_json.dumps({"autosize":True,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":True,"calendar":False,"hide_volume":True,"support_host":"https://www.tradingview.com"})
+_LV_STRATS=[("Aurum Matrix 20 Vol2.0","https://www.tradingview.com/script/QaJ7finy-Aurum-Matrix-20-XAUUSD-20-Engine-Strategy-Vol2-0/"),
+            ("k-NN 5 Day Strategy v2.6","https://www.tradingview.com/script/0Ckswz6w-XAUUSD-Adaptive-Machine-Learning-5-Day-Strategy-k-NN-v2-6/"),
+            ("Smart Entry Zones Strategy","https://www.tradingview.com/script/jhbWUHWS-XAUUSD-Smart-Entry-Zones-Strategy/")]
+page("live.html","LIVE gold chart (XAUUSD) | Gold Strategy Lab",
+  "Live XAUUSD gold chart with the market open or closed status and a countdown, plus quick links to the Exness terminal and Gold Strategy Lab strategies on TradingView.",
+  '<section class="lv"><div class="wrap">'
+  '<div class="lv-top"><div><div class="eyebrow">Live gold market</div><h1>XAUUSD live chart</h1></div>'
+  '<div class="lv-status" data-live-status><b class="lv-pill">--</b><span class="lv-txt"></span><span hidden data-lbl="open">Market open</span><span hidden data-lbl="closed">Market closed</span><span hidden data-lbl="closes">Closes in</span><span hidden data-lbl="opens">Opens in</span></div></div>'
+  '<div class="lv-chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>'
+  '<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>'+_LV_CFG+'</script></div></div>'
+  '<div class="lv-grid">'
+  '<div class="card lv-c"><h2>Trade on Exness</h2><p>Exness does not allow its trading terminal to be shown inside other websites, for your account&rsquo;s security. It opens in a new tab, where you log in on Exness itself.</p>'
+  '<a class="btn" href="https://my.exness.com/webtrading/" target="_blank" rel="noopener">Open the Exness terminal &#8599;</a></div>'
+  '<div class="card lv-c"><h2>Our strategies on the chart</h2><p>Our strategies are invite-only scripts, so they can&rsquo;t be drawn on an embedded chart. Open one on TradingView and add it to your XAUUSD chart there.</p>'
+  '<div class="lv-links">'+"".join(f'<a class="btn ghost" href="{u}" target="_blank" rel="noopener">{n} &#8599;</a>' for n,u in _LV_STRATS)+'</div></div>'
+  '</div>'
+  '<p class="lv-note">Spot gold trades Sunday 18:00 to Friday 17:00 New York time, with a daily one-hour break at 17:00. The chart is a TradingView OANDA feed and can differ slightly from your broker&rsquo;s price. For information only: not advice and not a signal service.</p>'
+  '</div></section>')
 
 # robots.txt and sitemap.xml (generated from the pages built above)
 _AI_TRAIN=["GPTBot","CCBot","Google-Extended","ClaudeBot","anthropic-ai","Bytespider","Applebot-Extended","meta-externalagent","Diffbot","omgili","cohere-ai","img2dataset"]

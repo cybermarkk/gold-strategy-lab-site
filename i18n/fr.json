@@ -519,5 +519,20 @@
 "Size an XAUUSD position from your risk, see what a price move is worth, check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.": "Dimensionnez une position XAUUSD selon votre risque, voyez ce que vaut un mouvement de prix, vérifiez la croissance composée et sachez quels jours comportent des news américaines à fort impact. Tout fonctionne dans votre navigateur et rien n'est envoyé.",
 "Gold lot size calculator (USD)": "Calculateur de taille de lot or (USD)",
 "How the lot size is worked out.": "Comment la taille de lot est calculée.",
-"Amount at risk = balance × risk %. Lots = amount at risk ÷ (stop distance in USD per ounce × ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.": "Montant risqué = solde × risque %. Lots = montant risqué ÷ (distance du stop en USD par once × onces par lot). La taille des contrats, les lots minimum et la marge varient selon les courtiers, vérifiez donc les vôtres avant de trader. Ce sont des calculateurs, pas des conseils ni des signaux."
+"Amount at risk = balance × risk %. Lots = amount at risk ÷ (stop distance in USD per ounce × ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.": "Montant risqué = solde × risque %. Lots = montant risqué ÷ (distance du stop en USD par once × onces par lot). La taille des contrats, les lots minimum et la marge varient selon les courtiers, vérifiez donc les vôtres avant de trader. Ce sont des calculateurs, pas des conseils ni des signaux.",
+"LIVE gold chart": "Graphique de l'or en direct",
+"LIVE gold chart (XAUUSD) | Gold Strategy Lab": "Graphique de l'or en direct (XAUUSD) | Gold Strategy Lab",
+"Live XAUUSD gold chart with the market open or closed status and a countdown, plus quick links to the Exness terminal and Gold Strategy Lab strategies on TradingView.": "Graphique XAUUSD en direct avec l'état ouvert ou fermé du marché et un compte à rebours, plus des liens rapides vers le terminal Exness et les stratégies Gold Strategy Lab sur TradingView.",
+"Live gold market": "Marché de l'or en direct",
+"XAUUSD live chart": "Graphique XAUUSD en direct",
+"Trade on Exness": "Trader sur Exness",
+"Exness does not allow its trading terminal to be shown inside other websites, for your account’s security. It opens in a new tab, where you log in on Exness itself.": "Exness n'autorise pas l'affichage de son terminal de trading dans d'autres sites, pour la sécurité de votre compte. Il s'ouvre dans un nouvel onglet, où vous vous connectez sur Exness même.",
+"Open the Exness terminal ↗": "Ouvrir le terminal Exness ↗",
+"Our strategies on the chart": "Nos stratégies sur le graphique",
+"Our strategies are invite-only scripts, so they can’t be drawn on an embedded chart. Open one on TradingView and add it to your XAUUSD chart there.": "Nos stratégies sont des scripts sur invitation, elles ne peuvent donc pas être tracées sur un graphique intégré. Ouvrez-en une sur TradingView et ajoutez-la à votre graphique XAUUSD.",
+"Spot gold trades Sunday 18:00 to Friday 17:00 New York time, with a daily one-hour break at 17:00. The chart is a TradingView OANDA feed and can differ slightly from your broker’s price. For information only: not advice and not a signal service.": "L'or au comptant se négocie du dimanche 18:00 au vendredi 17:00 heure de New York, avec une pause quotidienne d'une heure à 17:00. Le graphique est un flux OANDA de TradingView et peut différer légèrement du prix de votre courtier. À titre d'information uniquement : ni conseil ni service de signaux.",
+"Market open": "Marché ouvert",
+"Market closed": "Marché fermé",
+"Closes in": "Ferme dans",
+"Opens in": "Ouvre dans"
 }
