@@ -115,6 +115,20 @@ import html
 # The first one loads when the panel opens. Labels for the dated videos are the channel's own titles.
 TOUR_VIDEOS=[("Gm-pme41ypc","Gold Strategy Lab in 60 seconds"),("U8eRIM1Lt0U","16 Dec 2026 (2)"),("vmTZ0wQEJvg","16 Dec 2026 (1)"),
  ("_CsGQFTEOUI","14 Dec 2026 (2)"),("gX6R_kF7x18","14 Dec 2026 (1)"),("LVDTEZhTshg","8 Dec 2026")]
+def _yt_title(vid, fallback):
+    """The video's current YouTube title (so a rename in YouTube Studio shows up on the next build), without #hashtags.
+    Bare date titles like "December 16, 2026" and any network problem keep the label above."""
+    import json as _j, re as _r, urllib.request as _u
+    try:
+        with _u.urlopen("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + vid, timeout=10) as r:
+            t = _j.load(r).get("title", "")
+    except Exception:
+        return fallback
+    t = _r.sub(r"\s*#\w+", "", t).strip(" :-|")
+    if not t or _r.fullmatch(r"[A-Z][a-z]+ \d{1,2}, \d{4}", t) or "goldstrategyinspector.com" in t.lower():
+        return fallback
+    return t[:80]
+TOUR_VIDEOS=[(v, _yt_title(v, t)) for v, t in TOUR_VIDEOS]
 TOUR_YT=TOUR_VIDEOS[0][0] if TOUR_VIDEOS else ""
 _YT_EMBED="https://www.youtube-nocookie.com/embed/{}?rel=0&amp;playsinline=1&amp;modestbranding=1"
 WATCH_PANEL=("" if not TOUR_YT else
