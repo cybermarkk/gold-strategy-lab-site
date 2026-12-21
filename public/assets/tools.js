@@ -83,15 +83,30 @@
     var wp = document.getElementById("wt"), wb = document.getElementById("wt-open"), ws = document.getElementById("wt-shade");
     if (!wp || !wb) return;
     var wl = null;
-    function wo() { var f = wp.querySelector("iframe[data-src]"); if (f && !f.getAttribute("src")) f.setAttribute("src", f.getAttribute("data-src")); wl = document.activeElement; wp.hidden = false; ws.hidden = false; requestAnimationFrame(function () { wp.classList.add("on"); ws.classList.add("on"); });
+    // Small preview while the video is paused or not started; full size while it plays. YouTube's player reports its
+    // state by postMessage when the URL has enablejsapi=1 (no YouTube script is loaded on our page).
+    var box = wp.querySelector(".wt-video");
+    function setBig(on) { if (box) box.classList.toggle("big", !!on); }
+    function ytUrl(u) { return u + "&enablejsapi=1&origin=" + encodeURIComponent(location.origin); }
+    function hello() { var f = wp.querySelector("iframe[data-src]"); if (!f || !f.contentWindow) return;
+      f.contentWindow.postMessage(JSON.stringify({event: "listening", id: "wt", channel: "widget"}), "*");
+      f.contentWindow.postMessage(JSON.stringify({event: "command", func: "addEventListener", args: ["onStateChange"], id: "wt", channel: "widget"}), "*"); }
+    var fr = wp.querySelector("iframe[data-src]"); if (fr) fr.addEventListener("load", function () { hello(); setTimeout(hello, 800); });
+    window.addEventListener("message", function (e) {
+      if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+      var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      var st = d && (d.event === "onStateChange" ? d.info : (d.event === "infoDelivery" && d.info && "playerState" in d.info ? d.info.playerState : null));
+      if (st === 1 || st === 3) setBig(true); else if (st === 0 || st === 2 || st === -1 || st === 5) setBig(false);
+    });
+    function wo() { var f = wp.querySelector("iframe[data-src]"); if (f && !f.getAttribute("src")) f.setAttribute("src", ytUrl(f.getAttribute("data-src"))); wl = document.activeElement; wp.hidden = false; ws.hidden = false; requestAnimationFrame(function () { wp.classList.add("on"); ws.classList.add("on"); });
       wb.setAttribute("aria-expanded", "true"); wp.querySelector(".tt-x").focus(); }
-    function wc() { var f = wp.querySelector("iframe[data-src]"); if (f) f.removeAttribute("src"); wp.classList.remove("on"); ws.classList.remove("on"); wb.setAttribute("aria-expanded", "false");
+    function wc() { var f = wp.querySelector("iframe[data-src]"); if (f) f.removeAttribute("src"); setBig(false); wp.classList.remove("on"); ws.classList.remove("on"); wb.setAttribute("aria-expanded", "false");
       setTimeout(function () { wp.hidden = true; ws.hidden = true; }, 220); if (wl && wl.focus) wl.focus(); }
     wb.addEventListener("click", function () { wp.hidden ? wo() : wc(); });
     wp.querySelectorAll(".wt-v").forEach(function (b) { b.addEventListener("click", function () {
       var f = wp.querySelector("iframe[data-src]"); if (!f) return;
       f.setAttribute("data-src", b.getAttribute("data-src"));
-      f.setAttribute("src", b.getAttribute("data-src") + "&autoplay=1");
+      f.setAttribute("src", ytUrl(b.getAttribute("data-src")) + "&autoplay=1"); setBig(true);
       wp.querySelectorAll(".wt-v").forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
       f.scrollIntoView({block: "nearest", behavior: "smooth"});
     }); });
