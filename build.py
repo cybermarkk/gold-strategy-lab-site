@@ -109,7 +109,7 @@ def page(fn,title,desc,body,on=None):
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
-<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="inspector.html">Open the inspector</a></div>
+<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="pine-script-repainting.html">Repainting guide</a><a href="inspector.html">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
@@ -155,7 +155,7 @@ page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity a
 <p class="lead">Each tool shows its evidence and its limits. Nothing is guessed, and nothing is changed in your code.</p></div></section>
 <section><div class="wrap"><div class="grid g2">
 <div class="card"><h3>1. Pine Inspector</h3><p>Reads Pine Script v5 and v6 indicators, strategies and libraries. Checks version and declaration, bracket balance, deprecated or invalid names, unused inputs and unsupported constructs. Comments and strings are ignored so line numbers stay exact.</p></div>
-<div class="card"><h3>2. Integrity analyzer</h3><p>Flags look-ahead and repainting risks: <code>request.security</code> with and without offsets, <code>lookahead_on</code> misuse, realtime-only logic in trading code, <code>timenow</code>, negative plot offsets and unconfirmed pivots. Safe patterns are reported as information, not as problems.</p></div>
+<div class="card"><h3>2. Integrity analyzer</h3><p>Flags look-ahead and repainting risks: <code>request.security</code> with and without offsets, <code>lookahead_on</code> misuse, realtime-only logic in trading code, <code>timenow</code>, negative plot offsets and unconfirmed pivots. <a href="pine-script-repainting.html">Read the repainting guide</a>. Safe patterns are reported as information, not as problems.</p></div>
 <div class="card"><h3>3. Strategy logic auditor</h3><p>Reviews how orders, exits, sizing and alerts are built. Dynamic alert text and once-per-bar-close alerts are understood, so you get fewer false alarms.</p></div>
 <div class="card"><h3>4. Performance analyzer</h3><p>Loads the TradingView "List of trades" export or a simple CSV/Excel file. Net profit, win rate, profit factor, average trade, drawdown on closed trades and monthly results. A minimum of 30 trades is required before a performance rating is given.</p></div>
 <div class="card"><h3>5. XAUUSD advanced analysis</h3><p>For gold only: results by session (Asia, London, New York), timeframe and entry engine, plus market exposure. Other markets get no gold assumptions.</p></div>
@@ -281,6 +281,18 @@ page("contact.html","Contact | Gold Strategy Lab","How to reach Gold Strategy La
 <div class="card"><h3>Orders and payments</h3><p>Paid for a report or service? Email us the Pine file or trade export and your notes from your login email. Paid with GCash? Send the receipt screenshot, saying what you bought and the email you log in with. Telegram is usually fastest.</p><p style="margin-top:14px"><a class="btn ghost" href="'''+SOCIALS[1][1]+'''" target="_blank" rel="noopener noreferrer">Message on Telegram</a></p></div>
 <div class="card"><h3>Social channels</h3><p>Send a direct message or leave a comment. We read all of them, but we cannot promise a reply time.</p><div class="fl" style="margin-top:14px">'''+SOCIAL_HTML+'''</div></div></div></div></section>
 <section class="alt"><div class="wrap"><div class="banner"><b>Before you write.</b> Never post passwords, API keys or private account details in a public comment. If you need help with an audit, describe the problem and the rule id (for example INT003); you do not need to share your full source code. We do not give trading or investment advice.</div></div></section>''')
+
+# ---------------- Guides ----------------
+_G_TITLE="How to check if a Pine Script repaints (and fix it)"
+_G_DESC="Find out if a TradingView indicator or strategy repaints: 4 quick tests, the 7 most common causes in Pine Script v5/v6 and the code fixes for each."
+_G_LD='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@type":"Article","headline":_G_TITLE,"description":_G_DESC,
+  "datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"Gold Strategy Lab","url":SITE+"/"},
+  "publisher":{"@id":SITE+"/#org"},"image":SITE+"/assets/og.png","mainEntityOfPage":SITE+"/pine-script-repainting.html"})+'</script>'
+page("pine-script-repainting.html",_G_TITLE+" | Gold Strategy Lab",_G_DESC,
+  '<section style="padding-top:56px"><div class="wrap doc guide"><div class="eyebrow">Guide</div><h1 style="font-size:38px">'+_G_TITLE+'</h1>'
+  +'<p class="draft" style="color:var(--mute)">Gold Strategy Lab &middot; 21 December 2026 &middot; 8 min read</p>'
+  +open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"content","pine-script-repainting.html"),encoding="utf8").read()
+  +'</div></section>'+_G_LD)
 
 # robots.txt and sitemap.xml (generated from the pages built above)
 open("robots.txt","w",encoding="utf8").write("User-agent: *\nAllow: /\n\nSitemap: "+SITE+"/sitemap.xml\n")

@@ -43,6 +43,12 @@ _css+=""".flag{display:inline-block;width:26px;height:17px;border-radius:3px;bac
 .paylogos{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .paylogos img{background:#fff;padding:7px 12px;border-radius:8px;width:auto;box-sizing:content-box}
 @media(min-width:901px) and (max-width:1040px){nav.main{gap:14px}nav.main a{white-space:nowrap;font-size:14px}}
+.guide h3{margin-top:28px;font-size:19px}
+.guide pre{background:#0b1017;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+.guide pre code{color:#e6eaf1;white-space:pre}
+.guide .toc{display:flex;flex-direction:column;gap:6px;background:rgba(24,32,44,.6);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:16px 20px;margin:22px 0}
+.guide .toc b{color:#e8ecf4}
+.guide ol li,.guide ul li{margin:6px 0}
 """
 _base=open("assets/style.css",encoding="utf8").read()
 _i=_base.find("\n/* flags */")
