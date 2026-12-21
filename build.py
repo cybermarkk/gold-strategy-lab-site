@@ -108,19 +108,18 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
 
 import html
-# "Watch" tab (left edge, top). Hidden until the reel is on YouTube: paste its link here (or set GSL_WATCH_URL).
-WATCH_URL=os.environ.get("GSL_WATCH_URL","https://www.youtube.com/shorts/Gm-pme41ypc").strip()
-WATCH_PANEL=("" if not WATCH_URL else
- '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">Watch</button>'
+# "Product tour" tab (left edge, top). Shows only while public/assets/video/tour.mp4 exists:
+# replace that file to change the video, delete it to hide the tab. tour-poster.jpg is its first frame.
+TOUR_VIDEO="assets/video/tour.mp4"; TOUR_POSTER="assets/video/tour-poster.jpg"
+WATCH_PANEL=("" if not os.path.exists(TOUR_VIDEO) else
+ '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">Product tour</button>'
  '<div id="wt-shade" class="tt-shade" hidden></div>'
- '<aside id="wt" class="tt wt" hidden aria-label="Watch the 1-minute tour"><div class="tt-h"><b>Watch: 1-minute tour</b><button class="tt-x" type="button" aria-label="Close the video panel">&times;</button></div>'
- '<p class="tt-sub">See what the inspector checks in under a minute.</p>'
- f'<a class="wt-cover" href="{html.escape(WATCH_URL,quote=True)}" target="_blank" rel="noopener"><span class="wt-brand">Gold Strategy Lab</span>'
- '<span class="wt-title">Is your backtest <em>FAKE?</em></span><span class="wt-play" aria-hidden="true">&#9654;</span>'
- '<span class="wt-url">goldstrategyinspector.com</span></a>'
+ '<aside id="wt" class="tt wt" hidden aria-label="Product tour"><div class="tt-h"><b>Product tour</b><button class="tt-x" type="button" aria-label="Close the product tour">&times;</button></div>'
+ '<p class="tt-sub">See what the inspector checks, in under a minute.</p>'
+ f'<video class="wt-video" controls playsinline preload="none" poster="{TOUR_POSTER if os.path.exists(TOUR_POSTER) else ""}">'
+ f'<source src="{TOUR_VIDEO}" type="video/mp4">Your browser cannot play this video.</video>'
  '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
- f'<a class="wt-btn" href="{html.escape(WATCH_URL,quote=True)}" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>'
- '<a class="tt-full" href="inspector.html">Audit your strategy &rarr;</a></aside>')
+ '<a class="wt-btn" href="inspector.html">Audit your strategy free &rarr;</a></aside>')
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{"/" if h=="index.html" else h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><!-- (c) 2026 Gold Strategy Lab. All rights reserved. Original design, text, graphics and code by Gold Strategy Lab, goldstrategyinspector.com. Copying or imitating this site is not permitted. --><html lang="en"><head><meta charset="utf-8"><meta name="copyright" content="(c) 2026 Gold Strategy Lab. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1">
