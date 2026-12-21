@@ -82,7 +82,8 @@ _GSC_META=f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GS
 _CF_BEACON=(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>'
             if CF_ANALYTICS_TOKEN else '')
 ANALYTICS_NOTE=('<h2>Visitor statistics</h2><p>We use Cloudflare Web Analytics to count visits, pages, countries and referring sites. '
-                'It sets no cookies and does not track you across other websites or build advertising profiles.</p>') if CF_ANALYTICS_TOKEN else ''
+                'It sets no cookies and does not track you across other websites or build advertising profiles.</p>'
+                '<p>We also use Google Analytics (through Google Tag Manager) to understand which pages and tools are used. It may set cookies and sends anonymised usage data to Google. We do not use it for advertising and we do not send it your uploaded files. To opt out, block the script in your browser or install the Google Analytics opt-out add-on.</p>') if CF_ANALYTICS_TOKEN else ''
 
 import json as _json
 _JSONLD='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@graph":[
@@ -114,7 +115,7 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="bot"><div class="rc-wrap"><div class="rc" id="redcal" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></div>
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></div></footer>
-<script src="assets/calendar.js" defer></script><script src="assets/chat.js" defer></script>{_CF_BEACON}</body></html>'''
+<script src="assets/calendar.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
@@ -238,7 +239,7 @@ legal("terms.html","Terms of use",'''<h2>1. The service</h2><p>Gold Strategy Lab
 legal("privacy.html","Privacy notice",'''<h2>What we handle</h2><p>When you upload a Pine Script or trade file, it is processed in memory on our server to produce your results. In the current setup the server does not store uploaded files and does not keep a copy after your session ends.</p><h2>Member accounts</h2><p>If you sign up, sign-in is handled by Google (OpenID Connect); we never receive or store your password. We store your email address, your watchlist, and the audit summaries you choose to save (file name, file hash and the findings list, never your source code). You can delete individual saved audits, or all your data, from the &ldquo;My account&rdquo; tab at any time.</p><h2>Optional AI assistant</h2><p>If the &ldquo;Ask the Inspector&rdquo; assistant is switched on, the findings (rule ids, line numbers, messages) and summary statistics of your audit, plus your question, are sent to an AI provider (Anthropic) to write the answer. Your Pine source lines are not sent. If the assistant is off, nothing is sent.</p>
 <h2>Chat assistant</h2><p>The "Ask us" chat on this website is a simple quick-answers bot. It runs entirely in your browser and matches your question to answers written from our own pages. It is not an AI, and what you type is not sent to us or to anyone else, and is not stored. Please still avoid typing passwords, API keys or other private details.</p>
 <h2>Payments and orders</h2><p>Card, PayPal and Binance Pay payments are made on the provider's own page: we never see or store your card or wallet details. For each order we record your login email, what you bought, the amount, the payment provider and its status, so we can deliver it. If you pay by GCash, we keep the receipt you send us for the same purpose. We never ask for passwords.</p>
-<h2>What we do not do</h2><p>We do not sell your data and this website does not use advertising or tracking cookies.</p>__ANALYTICS_NOTE__
+<h2>What we do not do</h2><p>We do not sell your data and this website does not use advertising cookies.</p>__ANALYTICS_NOTE__
 <h2>Technical data</h2><p>Our hosting providers (Render for the application and Cloudflare for the domain and DNS) may process technical data such as IP addresses and request logs to run and secure the service, under their own policies.</p>
 <h2>Downloads</h2><p>Reports you download are generated for you and are not kept by us.</p>
 <h2>Future changes</h2><p>If we add accounts, saved history or payments, this notice will be updated first and will explain what is collected and why.</p>''')
