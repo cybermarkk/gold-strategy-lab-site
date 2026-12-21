@@ -116,18 +116,18 @@ import html
 TOUR_VIDEOS=[("Gm-pme41ypc","Gold Strategy Lab in 60 seconds"),("U8eRIM1Lt0U","16 Dec 2026 (2)"),("vmTZ0wQEJvg","16 Dec 2026 (1)"),
  ("_CsGQFTEOUI","14 Dec 2026 (2)"),("gX6R_kF7x18","14 Dec 2026 (1)"),("LVDTEZhTshg","8 Dec 2026")]
 def _yt_title(vid, fallback):
-    """The video's current YouTube title (so a rename in YouTube Studio shows up on the next build), without #hashtags.
-    Bare date titles like "December 16, 2026" and any network problem keep the label above."""
+    """The video's current YouTube title, exactly as YouTube shows it (a rename in YouTube Studio shows up on the next build).
+    The label above is used only if YouTube cannot be reached."""
     import json as _j, re as _r, urllib.request as _u
     try:
         with _u.urlopen("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + vid, timeout=10) as r:
             t = _j.load(r).get("title", "")
     except Exception:
         return fallback
-    t = _r.sub(r"\s*#\w+", "", t).strip(" :-|")
-    if not t or _r.fullmatch(r"[A-Z][a-z]+ \d{1,2}, \d{4}", t) or "goldstrategyinspector.com" in t.lower():
+    t = t.strip()
+    if not t:
         return fallback
-    return t[:80]
+    return t[:100]
 TOUR_VIDEOS=[(v, _yt_title(v, t)) for v, t in TOUR_VIDEOS]
 def _yt_thumb(vid):
     """Save the Short's vertical (9:16) cover from YouTube as assets/yt/<id>.jpg, 270x480, so the panel shows
