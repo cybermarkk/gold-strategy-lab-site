@@ -108,14 +108,14 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
 
 import html
-# "Product tour" tab (left edge, top). Shows only while public/assets/video/tour.mp4 exists:
+# "Product tour" tab (left edge, mirroring Trader tools on the right). Shows only while public/assets/video/tour.mp4 exists:
 # replace that file to change the video, delete it to hide the tab. tour-poster.jpg is its first frame.
 TOUR_VIDEO="assets/video/tour.mp4"; TOUR_POSTER="assets/video/tour-poster.jpg"
 WATCH_PANEL=("" if not os.path.exists(TOUR_VIDEO) else
  '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">Product tour</button>'
  '<div id="wt-shade" class="tt-shade" hidden></div>'
  '<aside id="wt" class="tt wt" hidden aria-label="Product tour"><div class="tt-h"><b>Product tour</b><button class="tt-x" type="button" aria-label="Close the product tour">&times;</button></div>'
- '<p class="tt-sub">See what the inspector checks, in under a minute.</p>'
+ '<p class="tt-sub">A one-minute look at what the inspector checks and what you get.</p>'
  f'<video class="wt-video" controls playsinline preload="none" poster="{TOUR_POSTER if os.path.exists(TOUR_POSTER) else ""}">'
  f'<source src="{TOUR_VIDEO}" type="video/mp4">Your browser cannot play this video.</video>'
  '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
