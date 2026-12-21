@@ -10,7 +10,7 @@
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   var fmtT = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit", hour12: false});
   var fmtD = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit"});
-  var src = hosts.length ? hosts[0].getAttribute("data-src") : "assets/rednews.json";
+  var src = hosts.length ? hosts[0].getAttribute("data-src") : "/assets/rednews.json";
   fetch(src).then(function (r) { return r.json(); }).then(function (data) {
     if (nexts.length) {
       var txt = "Red-news calendar", nowMs = Date.now(), up = data.events.filter(function (e) { return new Date(e.u).getTime() > nowMs; })

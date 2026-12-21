@@ -400,7 +400,11 @@ page("gold-calculators.html","Gold Lot Size Calculator (XAUUSD), Compound Intere
 # robots.txt and sitemap.xml (generated from the pages built above)
 _AI_TRAIN=["GPTBot","CCBot","Google-Extended","ClaudeBot","anthropic-ai","Bytespider","Applebot-Extended","meta-externalagent","Diffbot","omgili","cohere-ai","img2dataset"]
 open("robots.txt","w",encoding="utf8").write("".join(f"User-agent: {b}\nDisallow: /\n\n" for b in _AI_TRAIN)+"User-agent: *\nAllow: /\n\nSitemap: "+SITE+"/sitemap.xml\n")
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.getcwd()))
+import i18n as _i18n
+_LANG_URLS=_i18n.build(SITE, PAGES)  # every page in fr, tl, ar, ur, hi, bn under /<code>/; strings in i18n/*.json
 _urls="".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, "" if p=="index.html" else p, __import__("datetime").date.today().isoformat()) for p in PAGES)
+_urls+="".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, __import__("datetime").date.today().isoformat()) for u in _LANG_URLS)
 open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
 
 # ---- Signature background: dotted world map + dense gold/cream chart with smart-money annotations, on black ----
