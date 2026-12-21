@@ -1,6 +1,8 @@
 /* LIVE page: gold market open/closed status with countdown (New York time).
    Spot gold trades Sunday 18:00 to Friday 17:00 New York time, with a daily break 17:00-18:00. */
 (function(){
+  var fs=document.querySelector("[data-lv-fs]"), ch=document.getElementById("lv-chart");
+  if(fs&&ch) fs.addEventListener("click",function(){ if(document.fullscreenElement) document.exitFullscreen(); else if(ch.requestFullscreen) ch.requestFullscreen(); else if(ch.webkitRequestFullscreen) ch.webkitRequestFullscreen(); else ch.classList.toggle("lv-max"); });
   var box=document.querySelector("[data-live-status]"); if(!box) return;
   var pill=box.querySelector(".lv-pill"), txt=box.querySelector(".lv-txt");
   var L={}; box.querySelectorAll("[data-lbl]").forEach(function(e){L[e.getAttribute("data-lbl")]=e.textContent;});

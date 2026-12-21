@@ -13,5 +13,8 @@
 "Market open": "السوق مفتوح",
 "Market closed": "السوق مغلق",
 "Closes in": "يغلق خلال",
-"Opens in": "يفتح خلال"
+"Opens in": "يفتح خلال",
+"⛶ Full screen": "⛶ ملء الشاشة",
+"Open full chart on TradingView ↗": "افتح الرسم الكامل على TradingView ↗",
+"How to add our strategies: open the full chart on TradingView, sign in, click Indicators, then Invite-only scripts (or search the name), and add it. TradingView does not allow invite-only scripts inside charts shown on other websites.": "لإضافة استراتيجياتنا: افتح الرسم الكامل على TradingView، وسجّل الدخول، واضغط على المؤشرات ثم السكربتات بالدعوة فقط (أو ابحث بالاسم)، وأضفها. لا يسمح TradingView بتشغيل السكربتات بالدعوة فقط داخل الرسوم المعروضة على مواقع أخرى."
 }

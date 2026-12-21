@@ -13,5 +13,8 @@
 "Market open": "Marché ouvert",
 "Market closed": "Marché fermé",
 "Closes in": "Ferme dans",
-"Opens in": "Ouvre dans"
+"Opens in": "Ouvre dans",
+"⛶ Full screen": "⛶ Plein écran",
+"Open full chart on TradingView ↗": "Ouvrir le graphique complet sur TradingView ↗",
+"How to add our strategies: open the full chart on TradingView, sign in, click Indicators, then Invite-only scripts (or search the name), and add it. TradingView does not allow invite-only scripts inside charts shown on other websites.": "Pour ajouter nos stratégies : ouvrez le graphique complet sur TradingView, connectez-vous, cliquez sur Indicateurs, puis Scripts sur invitation (ou cherchez le nom), et ajoutez-la. TradingView n'autorise pas les scripts sur invitation dans les graphiques affichés sur d'autres sites."
 }
