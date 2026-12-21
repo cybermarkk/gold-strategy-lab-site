@@ -121,6 +121,17 @@ WATCH_PANEL=("" if not TOUR_YT else
  'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>'
  '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
  '<a class="wt-btn" href="inspector.html">Audit your strategy free &rarr;</a></aside>')
+
+# "Owner" tab (left edge, under GSL Spotlight). Visible to everyone, but it only links to the app's private page,
+# which checks the owner's Google sign-in. No private data is ever placed in this public website.
+_LOCK='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
+OWNER_PANEL=('<button id="ow-open" class="tt-tab ow-tab" type="button" aria-controls="ow" aria-expanded="false">'+_LOCK+' Owner</button>'
+ '<div id="ow-shade" class="tt-shade" hidden></div>'
+ '<aside id="ow" class="tt wt ow" hidden aria-label="Owner dashboard"><div class="tt-h"><b>'+_LOCK+' Owner dashboard</b><button class="tt-x" type="button" aria-label="Close the owner panel">&times;</button></div>'
+ '<p class="tt-sub">Private. Traffic, engagement, members, payments and critical site issues for the site owner only.</p>'
+ '<div class="ow-lock">'+_LOCK.replace('width="13" height="13"','width="44" height="44"')+'<b>Owner access only</b>'
+ '<span>The dashboard opens only after signing in with the owner\'s Google account. Everyone else sees &ldquo;No access&rdquo; and no data.</span></div>'
+ f'<a class="wt-btn" href="{APP}/?owner=1">Sign in to the owner dashboard &rarr;</a></aside>')
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{"/" if h=="index.html" else h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><!-- (c) 2026 Gold Strategy Lab. All rights reserved. Original design, text, graphics and code by Gold Strategy Lab, goldstrategyinspector.com. Copying or imitating this site is not permitted. --><html lang="en"><head><meta charset="utf-8"><meta name="copyright" content="(c) 2026 Gold Strategy Lab. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -143,7 +154,7 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="bot">
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab&trade;. All rights reserved. The Gold Strategy Lab name, logo, design, text and graphics may not be copied or imitated.</div></div></div></footer>
-{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
+{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{OWNER_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)

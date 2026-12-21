@@ -63,6 +63,21 @@
 
   document.querySelectorAll(".calc[data-k]").forEach(function (b) { (b.getAttribute("data-k") === "lot" ? lot : compound)(b); });
 
+  // Left "Owner" panel: only a link to the app's private, sign-in-checked page.
+  (function () {
+    var op = document.getElementById("ow"), ob = document.getElementById("ow-open"), os = document.getElementById("ow-shade");
+    if (!op || !ob) return;
+    var ol = null;
+    function oo() { ol = document.activeElement; op.hidden = false; os.hidden = false; requestAnimationFrame(function () { op.classList.add("on"); os.classList.add("on"); });
+      ob.setAttribute("aria-expanded", "true"); op.querySelector(".tt-x").focus(); }
+    function oc() { op.classList.remove("on"); os.classList.remove("on"); ob.setAttribute("aria-expanded", "false");
+      setTimeout(function () { op.hidden = true; os.hidden = true; }, 220); if (ol && ol.focus) ol.focus(); }
+    ob.addEventListener("click", function () { op.hidden ? oo() : oc(); });
+    op.querySelector(".tt-x").addEventListener("click", oc);
+    os.addEventListener("click", oc);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !op.hidden) oc(); });
+  })();
+
   // Left "Watch" panel (present only once a video link is set in build.py).
   (function () {
     var wp = document.getElementById("wt"), wb = document.getElementById("wt-open"), ws = document.getElementById("wt-shade");
