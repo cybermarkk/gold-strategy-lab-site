@@ -98,17 +98,17 @@
       var st = d && (d.event === "onStateChange" ? d.info : (d.event === "infoDelivery" && d.info && "playerState" in d.info ? d.info.playerState : null));
       if (st === 1 || st === 3) setBig(true); else if (st === 0 || st === 2 || st === -1 || st === 5) setBig(false);
     });
-    function wo() { var f = wp.querySelector("iframe[data-src]"); if (f && !f.getAttribute("src")) f.setAttribute("src", ytUrl(f.getAttribute("data-src"))); wl = document.activeElement; wp.hidden = false; ws.hidden = false; requestAnimationFrame(function () { wp.classList.add("on"); ws.classList.add("on"); });
+    function wo() { var f = wp.querySelector("iframe[data-src]"); wl = document.activeElement; wp.hidden = false; ws.hidden = false; requestAnimationFrame(function () { wp.classList.add("on"); ws.classList.add("on"); });
       wb.setAttribute("aria-expanded", "true"); wp.querySelector(".tt-x").focus(); }
-    function wc() { var f = wp.querySelector("iframe[data-src]"); if (f) f.removeAttribute("src"); setBig(false); wp.classList.remove("on"); ws.classList.remove("on"); wb.setAttribute("aria-expanded", "false");
+    function wc() { var f = wp.querySelector("iframe[data-src]"); if (f) f.removeAttribute("src"); setBig(false); if (box) box.hidden = true; wp.querySelectorAll(".wt-card").forEach(function (o) { o.classList.remove("on"); o.setAttribute("aria-pressed", "false"); }); wp.classList.remove("on"); ws.classList.remove("on"); wb.setAttribute("aria-expanded", "false");
       setTimeout(function () { wp.hidden = true; ws.hidden = true; }, 220); if (wl && wl.focus) wl.focus(); }
     wb.addEventListener("click", function () { wp.hidden ? wo() : wc(); });
-    wp.querySelectorAll(".wt-v").forEach(function (b) { b.addEventListener("click", function () {
+    wp.querySelectorAll(".wt-card").forEach(function (b) { b.addEventListener("click", function () {
       var f = wp.querySelector("iframe[data-src]"); if (!f) return;
       f.setAttribute("data-src", b.getAttribute("data-src"));
-      f.setAttribute("src", ytUrl(b.getAttribute("data-src")) + "&autoplay=1"); setBig(true);
-      wp.querySelectorAll(".wt-v").forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-      f.scrollIntoView({block: "nearest", behavior: "smooth"});
+      if (box) box.hidden = false; f.setAttribute("src", ytUrl(b.getAttribute("data-src")) + "&autoplay=1"); setBig(true);
+      wp.querySelectorAll(".wt-card").forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      wp.scrollTo({top: 0, behavior: "smooth"});
     }); });
     wp.querySelector(".tt-x").addEventListener("click", wc);
     ws.addEventListener("click", wc);

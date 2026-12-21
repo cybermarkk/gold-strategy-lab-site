@@ -129,18 +129,37 @@ def _yt_title(vid, fallback):
         return fallback
     return t[:80]
 TOUR_VIDEOS=[(v, _yt_title(v, t)) for v, t in TOUR_VIDEOS]
+def _yt_thumb(vid):
+    """Save the Short's vertical (9:16) cover from YouTube as assets/yt/<id>.jpg, 270x480, so the panel shows
+    thumbnails from our own site (no request to YouTube until a visitor presses play). Keeps the old file if YouTube is unreachable."""
+    import io as _io, urllib.request as _u
+    from PIL import Image as _I
+    os.makedirs("assets/yt", exist_ok=True); out = f"assets/yt/{vid}.jpg"
+    for name, crop in (("oar2.jpg", False), ("hqdefault.jpg", True)):
+        try:
+            with _u.urlopen(f"https://i.ytimg.com/vi/{vid}/{name}", timeout=10) as r:
+                im = _I.open(_io.BytesIO(r.read())).convert("RGB")
+        except Exception:
+            continue
+        if crop or abs(im.width / im.height - 9 / 16) > .02:
+            w = int(im.height * 9 / 16); x = (im.width - w) // 2; im = im.crop((max(0, x), 0, max(0, x) + w, im.height))
+        im.resize((270, 480), _I.LANCZOS).save(out, quality=82, optimize=True)
+        break
+    return os.path.isfile(out)
+TOUR_VIDEOS=[(v, t) for v, t in TOUR_VIDEOS if _yt_thumb(v)]
 TOUR_YT=TOUR_VIDEOS[0][0] if TOUR_VIDEOS else ""
 _YT_EMBED="https://www.youtube-nocookie.com/embed/{}?rel=0&amp;playsinline=1&amp;modestbranding=1"
 WATCH_PANEL=("" if not TOUR_YT else
  '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">GSL Spotlight</button>'
  '<div id="wt-shade" class="tt-shade" hidden></div>'
  '<aside id="wt" class="tt wt" hidden aria-label="GSL Spotlight"><div class="tt-h"><b>GSL Spotlight</b><button class="tt-x" type="button" aria-label="Close GSL Spotlight">&times;</button></div>'
- '<p class="tt-sub">Videos from Gold Strategy Lab. Pick one below; it plays right here.</p>'
- f'<div class="wt-video"><iframe data-src="{_YT_EMBED.format(TOUR_YT)}" title="GSL Spotlight: Gold Strategy Lab video" '
- 'allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>'
- + ('' if len(TOUR_VIDEOS) < 2 else '<p class="wt-pick-h">More videos ('+str(len(TOUR_VIDEOS))+')</p><div class="wt-pick" role="list">' + ''.join(
-   f'<button type="button" role="listitem" class="wt-v{" on" if i == 0 else ""}" data-src="{_YT_EMBED.format(v)}" aria-pressed="{"true" if i == 0 else "false"}">'
-   f'<span class="wt-n">{i+1}</span>{html.escape(t)}</button>' for i, (v, t) in enumerate(TOUR_VIDEOS)) + '</div>')
+ '<p class="tt-sub">Videos from Gold Strategy Lab. Tap one to play it right here.</p>'
+ '<div class="wt-video" hidden><iframe data-src="" title="GSL Spotlight: Gold Strategy Lab video" '
+ 'allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+ '<div class="wt-grid" role="list">' + ''.join(
+   f'<button type="button" role="listitem" class="wt-card" data-src="{_YT_EMBED.format(v)}" aria-pressed="false" aria-label="Play: {html.escape(t)}">'
+   f'<span class="wt-th"><img src="assets/yt/{v}.jpg" width="270" height="480" alt="" loading="lazy"><span class="wt-pl" aria-hidden="true"></span></span>'
+   f'<span class="wt-t">{html.escape(t)}</span></button>' for v, t in TOUR_VIDEOS) + '</div>'
  + '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
  '<a class="wt-btn" href="inspector.html">Audit your strategy free &rarr;</a></aside>')
 
