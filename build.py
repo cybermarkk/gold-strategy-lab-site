@@ -112,10 +112,10 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="pine-script-repainting.html">Repainting guide</a><a href="inspector.html">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b>{MARKET_LINKS}</div>
-<div class="fl"><b style="color:#e8ecf4">Legal</b><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
+<div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="bot"><div class="rc-wrap"><div class="rc" id="redcal" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></div>
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab.</div></div></div></footer>
-<script src="assets/calendar.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
+{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/gtm.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
@@ -125,8 +125,8 @@ page("index.html","Gold Strategy Lab | Independent Pine Script auditing and stra
 <div class="eyebrow">Pine Script audit lab</div>
 <h1>Know what's inside your trading strategy before you <em>trust</em> its results.</h1>
 <p class="lead">Independent Pine Script auditing, repainting analysis, backtest reliability checks and professional strategy reports.</p>
-<div class="cta"><a class="btn" href="inspector.html">Try the inspector free</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div>
-<p class="note">Free during beta. No sign-up needed. Your files are analysed in memory and never modified.</p></div>
+<div class="cta"><a class="btn" href="inspector.html">Audit your strategy</a><a class="btn ghost" href="scripts.html">Explore our strategies</a><a class="btn ghost" href="pricing.html#reports">Request a professional audit</a></div>
+<p class="note">Free during beta. No sign-up needed. Your files are analysed in memory and never modified. <a href="trust.html">How we handle your files</a>.</p></div>
 <div class="panel" aria-label="Illustrative audit output"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;demo_strategy.pine<b>Audit readout</b></div>
 <div class="body">
 <div class="row"><div class="id">INT002</div><div><div class="t"><span class="tag t-conf">Confirmed</span>Look-ahead on <code>close</code> with no offset</div><div class="m">request.security &middot; line 41 &middot; fix: add [1]</div></div></div>
@@ -193,7 +193,7 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 <div class="card"><div class="paylogos"><img src="assets/pay/binance.svg" alt="Binance Pay" height="30"><b style="color:#e8ecf4">Binance Pay</b></div><h3>USDT with Binance Pay</h3><p>Pay one month in USDT with Binance Pay. It does not renew by itself, and crypto payments cannot be reversed.</p></div>
 <div class="card"><div class="paylogos"><img src="assets/pay/gcash.svg" alt="GCash" height="28"></div><h3>GCash (Philippines)</h3><p>Scan the QR in GCash and send the peso equivalent of the plan price. Then send the receipt to <a href="contact.html">us</a> with the email you log in with, and we activate your plan by hand. Each payment adds one month.</p><img src="assets/pay/gcash-qr.png" alt="GCash QR code" width="220" height="227" style="margin-top:14px;border-radius:10px;background:#fff;max-width:100%;height:auto"></div></div>
 <p style="margin-top:18px;color:var(--mute)">Other payment methods are not offered at the moment.</p></div></section>
-<section><div class="wrap"><h2>2. Inspection reports (one-off)</h2><p class="lead">A report on one strategy, delivered as a branded PDF. Pick a report and choose how to pay.</p>
+<section id="reports"><div class="wrap"><h2>2. Inspection reports (one-off)</h2><p class="lead">A report on one strategy, delivered as a branded PDF. Pick a report and choose how to pay.</p>
 <div class="grid g3" style="margin-top:22px">
 <div class="card"><h3>Basic Strategy Inspection</h3><div class="price">$29</div><p>Pine code inspection: integrity, repainting and strategy-logic findings with plain-language explanations.</p><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=insp-basic">Order and pay</a></p></div>
 <div class="card" style="border-color:var(--gold)"><h3>Professional Strategy Audit</h3><div class="price">$79</div><p>Everything in Basic, plus the Strategy Health Score, backtest reliability checks, performance analysis of your trade export and the branded PDF report.</p><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=insp-pro">Order and pay</a></p></div>
@@ -210,7 +210,7 @@ page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your Tradin
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">The inspector</div><h1>Audit your Pine Script in minutes</h1>
 <p class="lead">Upload an indicator or strategy, see confirmed errors and potential problems with line numbers, add your trade export, and download a report. It runs in your browser and never edits your code.</p>
 <div class="cta"><a class="btn" id="launch" href="{APP}" target="_blank" rel="noopener">Launch the inspector</a><a class="btn ghost" href="pricing.html">See plans and payment options</a></div>
-<p style="margin-top:14px;color:var(--mute)">The first start can take up to a minute while the inspector wakes up. After that it is quick.</p></div></section>
+<p style="margin-top:14px;color:var(--mute)">Before you upload, see <a href="trust.html">how your files are handled</a>. The first start can take up to a minute while the inspector wakes up. After that it is quick.</p></div></section>
 <section><div class="wrap"><h2>How it works</h2><div class="steps" style="max-width:760px">
 <div class="step"><div><h3>1. Upload your Pine Script</h3><p style="color:var(--mute);margin:0">Add one or more <code>.pine</code> or <code>.txt</code> files. They are analysed as they are.</p></div></div>
 <div class="step"><div><h3>2. Review the findings</h3><p style="color:var(--mute);margin:0">Each finding has a rule id, line number, certainty level and a recommendation.</p></div></div>
@@ -255,19 +255,22 @@ SCRIPTS=[
 ("Indicator","79Au Gold Heat Clock","A 24-hour volatility clock for XAUUSD. It turns gold's hourly history on your own chart into colour-coded tiles showing how far, and in which direction, gold usually moves each hour.","https://www.tradingview.com/script/VygeHS5g-79Au-Gold-Heat-Clock/"),
 ("Indicator","XAUUSD Smart Entry Zones","A charting tool for gold combining Smart Money and ICT concepts: fair value gaps, displacement, market structure, liquidity sweeps and volatility-based trade management.","https://www.tradingview.com/script/hAjSoH8j-XAUUSD-SMART-ENTRY-ZONES/")]
 _THUMB={"tkSPCnye":1797504929,"QaJ7finy":1797605300,"jhbWUHWS":1797248425,"0Ckswz6w":1797247024,"4PEh6RT0":1797605125,"VygeHS5g":1796660954,"hAjSoH8j":1797343011}
+_TAGS={"QaJ7finy":"multi","4PEh6RT0":"multi","0Ckswz6w":"ml structure","jhbWUHWS":"liquidity structure","tkSPCnye":"liquidity","VygeHS5g":"volatility","hAjSoH8j":"liquidity structure"}
+_FILTERS=[("all","All"),("strategy","Strategies"),("indicator","Indicators"),("ml","Machine learning"),("liquidity","Liquidity"),("structure","Market structure"),("multi","Multi-engine"),("volatility","Volatility")]
 def _card(t,n,d,u):
     cls="t-pot" if t=="Strategy" else "t-info"
     sid=u.split("/script/")[1].split("-")[0]
     img='<img src="https://s3.tradingview.com/%s/%s_mid.webp?v=%d" alt="%s chart preview on TradingView" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="360">'%(sid[0].lower(),sid,_THUMB[sid],n.replace('"',"&quot;"))
-    return ('<a class="sc" href="%s" target="_blank" rel="noopener noreferrer"><div class="sc-img">%s<span class="sc-tag %s">%s</span></div>'
+    tags=t.lower()+" "+_TAGS.get(sid,"")
+    return ('<a class="sc" data-tags="'+tags+'" href="%s" target="_blank" rel="noopener noreferrer"><div class="sc-img">%s<span class="sc-tag %s">%s</span></div>'
             '<div class="sc-body"><h3>%s</h3><p>%s</p><div class="sc-foot"><span>by markdemillionairex</span><b>View on TradingView &rarr;</b></div></div></a>') % (u,img,"st" if t=="Strategy" else "in",t,n,d)
 _strat="".join(_card(*s) for s in SCRIPTS if s[0]=="Strategy")
 _ind="".join(_card(*s) for s in SCRIPTS if s[0]=="Indicator")
+_fbar='<div class="sc-filter" role="toolbar" aria-label="Filter scripts">'+"".join('<button type="button" data-f="%s"%s>%s</button>'%(k,' aria-pressed="true"' if k=="all" else ' aria-pressed="false"',v) for k,v in _FILTERS)+'</div>' 
 _body=('<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">TradingView scripts</div><h1>Strategies and indicators for <em>gold</em></h1>'
  '<p class="lead">Built by Gold Strategy Lab and published on TradingView. The inspector is how we check our own work.</p>'
  '<div class="cta"><a class="btn" href="'+SOCIALS[0][1]+'" target="_blank" rel="noopener noreferrer">See our TradingView profile</a></div></div></section>'
- '<section><div class="wrap"><h2>Strategies</h2><div class="rule"></div><div class="sc-grid">'+_strat+'</div></div></section>'
- '<section class="alt"><div class="wrap"><h2>Indicators</h2><div class="rule"></div><div class="sc-grid">'+_ind+'</div></div></section>'
+ '<section><div class="wrap"><h2>All scripts</h2><div class="rule"></div>'+_fbar+'<div class="sc-grid" id="scgrid">'+_strat+_ind+'</div><p class="sc-empty" hidden>No scripts in this group yet.</p></div></section>'
  '<section><div class="wrap"><div class="banner"><b>Read this first.</b> These scripts are analysis tools, not advice or signals. Backtest results are historical and do not show that a strategy is or will be profitable. Trading carries a high risk of loss. Scripts run on TradingView and are not affiliated with or endorsed by it. See the <a href="disclaimer.html">risk disclaimer</a>.</div></div></section>')
 page("scripts.html","Scripts | Gold Strategy Lab","TradingView strategies and indicators by Gold Strategy Lab: Aurum Matrix 20, k-NN 5 Day, Smart Entry Zones, Karat Liquidity Map and Gold Heat Clock.",_body)
 
@@ -293,6 +296,11 @@ page("pine-script-repainting.html",_G_TITLE+" | Gold Strategy Lab",_G_DESC,
   +'<p class="draft" style="color:var(--mute)">Gold Strategy Lab &middot; 21 December 2026 &middot; 8 min read</p>'
   +open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"content","pine-script-repainting.html"),encoding="utf8").read()
   +'</div></section>'+_G_LD)
+
+# ---------------- Trust & transparency ----------------
+page("trust.html","Trust and transparency | Gold Strategy Lab","What the Gold Strategy Lab inspector does with your Pine Script files, what it checks and cannot check, how findings are labelled and how reports can be verified.",
+  '<section style="padding-top:56px"><div class="wrap doc guide"><div class="eyebrow">Trust</div><h1 style="font-size:38px">Trust and transparency</h1>'
+  +open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"content","trust.html"),encoding="utf8").read()+'</div></section>')
 
 # robots.txt and sitemap.xml (generated from the pages built above)
 open("robots.txt","w",encoding="utf8").write("User-agent: *\nAllow: /\n\nSitemap: "+SITE+"/sitemap.xml\n")

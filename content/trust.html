@@ -1,0 +1,58 @@
+<p class="lead" style="margin-top:6px">You are trusting us with code you may have spent months on, and with decisions about real money. This page sets out, in one place, what the inspector does with your files, what it can and cannot find, and how to read its results.</p>
+
+<nav class="toc" aria-label="On this page"><b>On this page</b>
+<a href="#files">What happens to your files</a>
+<a href="#detects">What the inspector checks</a>
+<a href="#limits">What it cannot do</a>
+<a href="#labels">How findings are labelled</a>
+<a href="#reports">How reports can be checked</a>
+<a href="#ai">The optional AI assistant</a>
+<a href="#backtests">Why a backtest is not a promise</a></nav>
+
+<h2 id="files">What happens to your files</h2>
+<ul>
+<li><b>Processed in memory.</b> An uploaded Pine Script or trade export is processed in memory on our server to produce your results. In the current setup the server does not store uploaded files and does not keep a copy after your session ends.</li>
+<li><b>Never edited.</b> Your source code is read as it is. The inspector never changes it.</li>
+<li><b>Saved audits hold no code.</b> If you have an account and choose to save an audit, we store the file name, its SHA-256 hash and the findings list, never your source code. You can delete saved audits, or all your data, from the "My account" tab.</li>
+<li><b>No password with us.</b> Sign-in is handled by Google; we never receive or store your password.</li>
+<li><b>Not sold, not advertised.</b> We do not sell your data and the site uses no advertising cookies.</li>
+</ul>
+<p>The full details are in the <a href="privacy.html">privacy notice</a>.</p>
+
+<h2 id="detects">What the inspector checks</h2>
+<ul>
+<li><b>Code structure:</b> Pine version and declaration, syntax pitfalls, unused inputs and version-specific traps (Pine Script v5 and v6).</li>
+<li><b>Integrity:</b> look-ahead and repainting risks such as <code>request.security</code> without an offset, <code>lookahead_on</code> misuse, unconfirmed pivots, realtime-only logic, <code>timenow</code>, negative plot offsets and alerts without a confirmed-bar check. See the <a href="pine-script-repainting.html">repainting guide</a> for what each one means.</li>
+<li><b>Strategy logic:</b> position sizing, order and exit handling, alert wording and risk controls, as written in your code.</li>
+<li><b>Performance:</b> from a TradingView "List of trades" export: win rate, profit factor, drawdown, monthly results, with costs and slippage you set.</li>
+</ul>
+
+<h2 id="limits">What it cannot do</h2>
+<ul>
+<li>It reads code; it does not run it. It cannot replace the TradingView compiler, Bar Replay or forward testing.</li>
+<li>It only knows the patterns in its rules. Code outside those rules is listed as not analysed, so a clean report means "no known problem found", not "proven safe".</li>
+<li>Drawdown is measured on closed trades, so it is usually lower than TradingView's intrabar figure.</li>
+<li>It cannot tell you whether a strategy will make money, and it never claims that it will.</li>
+</ul>
+
+<h2 id="labels">How findings are labelled</h2>
+<ul>
+<li><b>CONFIRMED</b>: a defect the rule can prove from the code, for example <code>lookahead_on</code> with no offset.</li>
+<li><b>POTENTIAL</b>: a pattern that is often a problem but depends on how you use it. Review it in context.</li>
+<li><b>NOT ANALYSED</b>: a construct outside the supported rules. It is listed so nothing is silently skipped.</li>
+<li><b>INFO</b>: a safe or neutral pattern worth knowing about, such as the recognised non-repainting higher-timeframe pattern.</li>
+</ul>
+<p>Every finding has a rule id, a line number and a recommendation, so you can see exactly why it was raised. Missing data is reported as missing, never filled in or treated as a pass.</p>
+
+<h2 id="reports">How reports can be checked</h2>
+<p>Each PDF or Excel report carries the SHA-256 hash of the file it analysed, the ruleset version and a manifest. The same file and ruleset always give the same result, so anyone holding the file can reproduce the report and confirm it describes that exact code.</p>
+
+<h2 id="ai">The optional AI assistant</h2>
+<p>If you switch on "Ask the Inspector", the findings (rule ids, line numbers, messages), summary statistics and your question are sent to an AI provider (Anthropic) to write an explanation. Your Pine source lines are not sent. If the assistant is off, nothing is sent. The assistant explains the inspector's findings; it does not add new findings or certify code as safe.</p>
+<p>The "Ask us" chat on this website is different: it runs in your browser, matches your question to answers from our own pages, and sends nothing anywhere.</p>
+
+<h2 id="backtests">Why a backtest is not a promise</h2>
+<p>A backtest shows what a set of rules would have done on past data. Markets change, live fills differ from historical ones, and a strategy tuned to history can fail on new data. The inspector helps you trust that the backtest is honest. It cannot make the future look like the past.</p>
+
+<div class="banner" style="margin-top:30px"><b>Questions about your data?</b> <a href="contact.html">Contact us</a> before you upload anything you are unsure about. You can describe a problem by rule id (for example INT003) without sharing your full source code.</div>
+<p style="margin-top:22px"><a class="btn" href="inspector.html">Open the inspector</a></p>

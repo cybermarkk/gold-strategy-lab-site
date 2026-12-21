@@ -49,6 +49,13 @@ _css+=""".flag{display:inline-block;width:26px;height:17px;border-radius:3px;bac
 .guide .toc{display:flex;flex-direction:column;gap:6px;background:rgba(24,32,44,.6);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:16px 20px;margin:22px 0}
 .guide .toc b{color:#e8ecf4}
 .guide ol li,.guide ul li{margin:6px 0}
+.sc-filter{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
+.sc-filter button{font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line2);background:#141b27;color:var(--mute);cursor:pointer}
+.sc-filter button:hover{border-color:var(--gold3);color:var(--text)}
+.sc-filter button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1204}
+.sc[hidden]{display:none}
+.sc-empty{color:var(--mute)}
+.hero .cta{flex-wrap:wrap}
 """
 _base=open("assets/style.css",encoding="utf8").read()
 _i=_base.find("\n/* flags */")
