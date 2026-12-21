@@ -10,3 +10,7 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+    routes:
+      - type: redirect
+        source: /index.html
+        destination: /

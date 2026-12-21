@@ -84,14 +84,22 @@ _CF_BEACON=(f'<script defer src="https://static.cloudflareinsights.com/beacon.mi
 ANALYTICS_NOTE=('<h2>Visitor statistics</h2><p>We use Cloudflare Web Analytics to count visits, pages, countries and referring sites. '
                 'It sets no cookies and does not track you across other websites or build advertising profiles.</p>') if CF_ANALYTICS_TOKEN else ''
 
+import json as _json
+_JSONLD='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":SITE+"/#org","name":"Gold Strategy Lab","url":SITE+"/","logo":SITE+"/assets/og.png"},
+ {"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"Gold Strategy Lab","publisher":{"@id":SITE+"/#org"}},
+ {"@type":"SoftwareApplication","name":"Gold Strategy Lab Inspector","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":SITE+"/inspector.html",
+  "description":"Independent Pine Script auditing: repainting and look-ahead checks, strategy logic review and backtest performance statistics.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]})+'</script>'
+
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}/{'' if fn=='index.html' else fn}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="Gold Strategy Lab"><meta property="og:url" content="{SITE}/{'' if fn=='index.html' else fn}"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#0f141c">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="Gold Strategy Lab"><meta property="og:url" content="{SITE}/{'' if fn=='index.html' else fn}"><meta property="og:image" content="{SITE}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Gold Strategy Lab: independent Pine Script audits"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/og.png"><meta name="theme-color" content="#0f141c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 5h16l7 20H1z' fill='%23e6b73c'/%3E%3Crect x='11' y='12' width='3' height='8' fill='%231a1204'/%3E%3Crect x='18' y='14' width='3' height='6' fill='%231a1204'/%3E%3C/svg%3E">
-{_GSC_META}<link rel="stylesheet" href="assets/style.css"></head><body>
+{_GSC_META}{_JSONLD if fn=="index.html" else ""}<link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="brand" href="index.html">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a>
 <nav class="main">{nav}<a class="btn" href="inspector.html">Open the inspector</a></nav></div>
 <details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}</div></details>
@@ -275,7 +283,7 @@ page("contact.html","Contact | Gold Strategy Lab","How to reach Gold Strategy La
 
 # robots.txt and sitemap.xml (generated from the pages built above)
 open("robots.txt","w",encoding="utf8").write("User-agent: *\nAllow: /\n\nSitemap: "+SITE+"/sitemap.xml\n")
-_urls="".join("<url><loc>%s/%s</loc></url>" % (SITE, "" if p=="index.html" else p) for p in PAGES)
+_urls="".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, "" if p=="index.html" else p, __import__("datetime").date.today().isoformat()) for p in PAGES)
 open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
 
 # ---- Signature background: dotted world map + dense gold/cream chart with smart-money annotations, on black ----
