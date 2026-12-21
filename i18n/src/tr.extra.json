@@ -1,0 +1,19 @@
+{
+"LIVE gold chart": "Canlı altın grafiği",
+"LIVE gold chart (XAUUSD) | Gold Strategy Lab": "Canlı altın grafiği (XAUUSD) | Gold Strategy Lab",
+"Live XAUUSD gold chart with the market open or closed status and a countdown, plus quick links to the Exness terminal and Gold Strategy Lab strategies on TradingView.": "Piyasanın açık veya kapalı durumunu ve geri sayımı gösteren canlı XAUUSD altın grafiği; ayrıca Exness terminaline ve TradingView'deki Gold Strategy Lab stratejilerine hızlı bağlantılar.",
+"Live gold market": "Canlı altın piyasası",
+"XAUUSD live chart": "XAUUSD canlı grafik",
+"Trade on Exness": "Exness'te işlem yap",
+"Exness does not allow its trading terminal to be shown inside other websites, for your account’s security. It opens in a new tab, where you log in on Exness itself.": "Exness, hesabınızın güvenliği için işlem terminalinin başka web sitelerinde gösterilmesine izin vermez. Yeni bir sekmede açılır ve doğrudan Exness'e giriş yaparsınız.",
+"Open the Exness terminal ↗": "Exness terminalini aç ↗",
+"Our strategies on the chart": "Grafikte stratejilerimiz",
+"Spot gold trades Sunday 18:00 to Friday 17:00 New York time, with a daily one-hour break at 17:00. The chart is a TradingView OANDA feed and can differ slightly from your broker’s price. For information only: not advice and not a signal service.": "Spot altın New York saatiyle pazar 18:00'den cuma 17:00'ye kadar işlem görür; her gün 17:00'de bir saatlik ara verilir. Grafik, TradingView'in OANDA verisidir ve aracı kurumunuzun fiyatından biraz farklı olabilir. Yalnızca bilgi amaçlıdır: tavsiye veya sinyal hizmeti değildir.",
+"Market open": "Piyasa açık",
+"Market closed": "Piyasa kapalı",
+"Closes in": "Kapanışa",
+"Opens in": "Açılışa",
+"⛶ Full screen": "⛶ Tam ekran",
+"Open full chart on TradingView ↗": "Tam grafiği TradingView'de aç ↗",
+"How to add our strategies: open the full chart on TradingView, sign in, click Indicators, then Invite-only scripts (or search the name), and add it. TradingView does not allow invite-only scripts inside charts shown on other websites.": "Stratejilerimizi eklemek için: tam grafiği TradingView'de açın, giriş yapın, Göstergeler'e tıklayın, ardından Yalnızca davetli scriptler (veya adını arayın) ve ekleyin. TradingView, başka web sitelerinde gösterilen grafiklerde yalnızca davetli scriptlere izin vermez."
+}

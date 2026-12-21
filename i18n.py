@@ -14,8 +14,9 @@ import os
 import re
 
 LANGS = [  # code, name shown in the menu, direction
-    ("en", "English", "ltr"), ("fr", "Français", "ltr"), ("tl", "Tagalog", "ltr"), ("ar", "العربية", "rtl"),
-    ("ur", "اردو", "rtl"), ("hi", "हिन्दी", "ltr"), ("bn", "বাংলা", "ltr"),
+    ("en", "English", "ltr"), ("fr", "Français", "ltr"), ("es", "Español", "ltr"), ("ar", "العربية", "rtl"),
+    ("pt", "Português", "ltr"), ("bn", "বাংলা", "ltr"), ("tl", "Tagalog", "ltr"), ("hi", "हिन्दी", "ltr"),
+    ("ur", "اردو", "rtl"), ("id", "Bahasa Indonesia", "ltr"), ("tr", "Türkçe", "ltr"), ("ru", "Русский", "ltr"),
 ]
 I18N_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "i18n")
 # Brand and product names stay in English in every language.
@@ -93,7 +94,8 @@ def switcher(code: str, fn: str) -> str:
 
 
 THEME_LABEL = {"en": "Light / dark mode", "fr": "Mode clair / sombre", "tl": "Light / dark mode", "ar": "الوضع الفاتح / الداكن",
-               "ur": "لائٹ / ڈارک موڈ", "hi": "लाइट / डार्क मोड", "bn": "লাইট / ডার্ক মোড"}
+               "ur": "لائٹ / ڈارک موڈ", "hi": "लाइट / डार्क मोड", "bn": "লাইট / ডার্ক মোড",
+               "es": "Modo claro / oscuro", "pt": "Modo claro / escuro", "id": "Mode terang / gelap", "tr": "Açık / koyu mod", "ru": "Светлая / тёмная тема"}
 
 
 def alternates(site: str, fn: str) -> str:
