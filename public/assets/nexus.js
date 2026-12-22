@@ -233,6 +233,10 @@
     var b = ev.currentTarget; b.disabled = true;
     post("/nexus/telegram-test").then(function (j) { b.disabled = false; out("nx-tg-out", j.text || j.detail || "No answer.", !!j.ok); });
   });
+  document.getElementById("nx-em").addEventListener("click", function (ev) {
+    var b = ev.currentTarget; b.disabled = true;
+    post("/nexus/email-test").then(function (j) { b.disabled = false; out("nx-em-out", j.text || j.detail || "No answer.", !!j.ok); });
+  });
 })();
 
 /* GSL NEXUS custom offers: owner sets the price, extras and tip option; the API stores the offer and works out every total. */
