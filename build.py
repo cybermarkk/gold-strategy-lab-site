@@ -259,32 +259,74 @@ page("how-it-works.html","How it works | Gold Strategy Lab","Upload, inspect, re
 <section class="alt"><div class="wrap"><h2>Our rules</h2><ul class="tick"><li>Your source code is never modified.</li><li>Confirmed errors are kept apart from potential problems.</li><li>We never claim a strategy is profitable from a historical backtest.</li><li>Missing data is reported as missing, never made up.</li><li>Unsupported Pine features are listed, not ignored.</li><li>We do not publish scripts or place trades for you.</li></ul></div></section>
 <section><div class="wrap"><h2>Limits you should know</h2><p class="lead">Static analysis reads code; it does not run it. It cannot replace the TradingView compiler or forward testing. Drawdown is measured on closed trades, so it is usually lower than TradingView's intrabar figure.</p><p style="margin-top:26px"><a class="btn" href="inspector.html">Try it now</a></p></div></section>''')
 
+def _tier(name,tag,price,per,cta,href,items,hot=None,ghost=False,lead_in=None):
+    badge=f'<span class="pr-badge">{hot}</span>' if hot else ""
+    li="".join(f"<li>{x}</li>" for x in items)
+    inc=f'<p class="pr-inc">{lead_in}</p>' if lead_in else '<p class="pr-inc">Includes</p>'
+    return (f'<article class="pr-tier{" pr-hot" if hot else ""}">{badge}<header><h3>{name}</h3><p class="pr-tag">{tag}</p></header>'
+            f'<div class="pr-price"><span class="pr-amt">{price}</span>{f"<span class=pr-per>{per}</span>" if per else ""}</div>'
+            f'<a class="btn{" ghost" if ghost else ""} pr-cta" href="{href}">{cta}</a>{inc}<ul class="pr-list">{li}</ul></article>')
+
+def _offer(name,price,per,text,href,hot=None,cta="Order and pay"):
+    badge=f'<span class="pr-badge">{hot}</span>' if hot else ""
+    return (f'<article class="pr-tier pr-offer{" pr-hot" if hot else ""}">{badge}<header><h3>{name}</h3></header>'
+            f'<div class="pr-price"><span class="pr-amt">{price}</span>{f"<span class=pr-per>{per}</span>" if per else ""}</div>'
+            f'<p class="pr-desc">{text}</p><a class="btn pr-cta" href="{href}">{cta}</a></article>')
+
+_Y='<span class="pr-y" role="img" aria-label="Included"></span>'
+_N='<span class="pr-n" role="img" aria-label="Not included"></span>'
+_CMP=[("Pine code audit",1,1,1),("Integrity and strategy checks",1,1,1),("Performance metrics",1,1,1),("Calculators and watchlist",1,1,1),
+      ("Strategy Health Score",0,1,1),("Backtest reliability checks",0,1,1),("Plain-language explanations",0,1,1),("PDF and Excel reports",0,1,1),
+      ("Version comparison",0,0,1),("Score-history dashboard",0,0,1)]
+_CMP_ROWS="".join(f'<tr><th scope="row">{f}</th><td>{_Y if a else _N}</td><td>{_Y if b else _N}</td><td>{_Y if c else _N}</td></tr>' for f,a,b,c in _CMP)
+
 page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off inspection reports and expert Pine Script services from Gold Strategy Lab.",f'''
-<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Pricing</div><h1>Simple, separate pricing</h1><p class="lead">Three things, kept apart so nothing is mixed up: monthly Inspector plans for the web app, one-off inspection reports, and expert Pine Script work done by a person.</p></div></section>
-<section><div class="wrap"><h2>1. Inspector plans (monthly)</h2><p class="lead">For the Gold Strategy Lab web app. Log in with Google, subscribe, and cancel any time. The Free plan costs nothing; Plus and Premium are billed monthly and you can cancel any time.</p>
-<div class="grid g3" style="margin-top:22px">
-<div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li><li>Calculators and watchlist</li></ul><p style="margin-top:16px"><a class="btn ghost" href="inspector.html">Open the inspector</a></p></div>
-<div class="card" style="border-color:var(--gold)"><h3>Plus</h3><div class="price">$19<small> / month</small></div><ul class="tick"><li>Everything in Free</li><li>Strategy Health Score</li><li>Backtest reliability checks</li><li>Plain-language explanations</li><li>PDF and Excel reports</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=plus">Subscribe to Plus</a></p></div>
-<div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=premium">Subscribe to Premium</a></p></div></div>
-<p style="margin-top:18px;color:var(--mute)">Each button opens your payment options for that plan in the app. Log in with Google first so the payment is linked to your account.</p></div></section>
-<section class="alt"><div class="wrap"><h2>Payment options</h2><p class="lead">You pay on the provider's own secure page. We never see or store your card or wallet details.</p>
-<div class="grid g3" style="margin-top:22px">
-<div class="card"><div class="paylogos"><img src="assets/pay/paypal.svg" alt="PayPal" height="30"><img src="assets/pay/visa.svg" alt="Visa" height="22"><img src="assets/pay/mastercard.svg" alt="Mastercard" height="30"></div><h3>PayPal, Visa and Mastercard</h3><p>Pay with your PayPal balance or a Visa or Mastercard card through PayPal. Renews monthly until you cancel it in PayPal.</p></div>
-<div class="card"><div class="paylogos"><img src="assets/pay/binance.svg" alt="Binance Pay" height="30"><b style="color:#e8ecf4">Binance Pay</b></div><h3>USDT with Binance Pay</h3><p>Pay one month in USDT with Binance Pay. It does not renew by itself, and crypto payments cannot be reversed.</p></div>
-<div class="card"><div class="paylogos"><img src="assets/pay/gcash.svg" alt="GCash" height="28"></div><h3>GCash (Philippines)</h3><p>Scan the QR in GCash and send the peso equivalent of the plan price. Then send the receipt to <a href="contact.html">us</a> with the email you log in with, and we activate your plan by hand. Each payment adds one month.</p><img src="assets/pay/gcash-qr.png" alt="GCash QR code" width="220" height="227" style="margin-top:14px;border-radius:10px;background:#fff;max-width:100%;height:auto"></div></div>
-<p style="margin-top:18px;color:var(--mute)">Other payment methods are not offered at the moment.</p></div></section>
-<section id="reports"><div class="wrap"><h2>2. Inspection reports (one-off)</h2><p class="lead">A report on one strategy, delivered as a branded PDF. Pick a report and choose how to pay.</p>
-<div class="grid g3" style="margin-top:22px">
-<div class="card"><h3>Basic Strategy Inspection</h3><div class="price">$29</div><p>Pine code inspection: integrity, repainting and strategy-logic findings with plain-language explanations.</p><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=insp-basic">Order and pay</a></p></div>
-<div class="card" style="border-color:var(--gold)"><h3>Professional Strategy Audit</h3><div class="price">$79</div><p>Everything in Basic, plus the Strategy Health Score, backtest reliability checks, performance analysis of your trade export and the branded PDF report.</p><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=insp-pro">Order and pay</a></p></div>
-<div class="card"><h3>Advanced Strategy Audit</h3><div class="price">$149</div><p>Everything in Professional, plus advanced overfitting analysis, two-version comparison, deeper performance assessment and detailed improvement recommendations.</p><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=insp-adv">Order and pay</a></p></div></div></div></section>
-<section class="alt"><div class="wrap"><h2>3. Expert services</h2><p class="lead">Work done by a person, with 12+ years of experience: Pine Script development, strategy audits and custom indicators. Ordered and paid directly with Gold Strategy Lab, separate from the Inspector plans.</p>
-<div class="grid g3" style="margin-top:22px">
-<div class="card"><h3>Starter Review</h3><div class="price">$125<small> / 1 day</small></div><p>Basic Pine Script review, simple indicator development or minor code modifications.</p><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=svc-starter">Order and pay</a></p></div>
-<div class="card"><h3>Advance Solution</h3><div class="price">$225<small> / 3 days</small></div><p>Advanced indicator development, strategy modifications or detailed technical auditing.</p><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=svc-advance">Order and pay</a></p></div>
-<div class="card"><h3>Complete Solution</h3><div class="price">$375<small> / 5 days</small></div><p>Custom strategy development, comprehensive technical auditing and a detailed PDF report.</p><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=svc-complete">Order and pay</a></p></div></div>
-<p style="margin-top:18px;color:var(--mute)">$185/hour for long-term or flexible projects. <a href="contact.html">Contact us</a> to agree an hourly offer.</p></div></section>
-<section><div class="wrap"><p style="color:var(--mute)">Results are historical statistics and static analysis. They are not financial advice and do not promise profits. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>''')
+<section class="hero pr-hero"><div class="wrap"><div class="eyebrow">Pricing</div><h1>Plans and pricing</h1><p class="lead">Monthly plans for the Inspector app, one-off strategy reports, and expert Pine Script work done by a person. All prices are in US dollars.</p>
+<nav class="pr-jump" aria-label="Pricing sections"><a href="#plans">Inspector plans</a><a href="#reports">Inspection reports</a><a href="#services">Expert services</a><a href="#payment">Payment methods</a></nav></div></section>
+
+<section id="plans" class="pr-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">01</span><h2>Inspector plans</h2></div><p>Billed monthly. Cancel any time.</p></div>
+<div class="pr-grid">
+{_tier("Free","Audit your code at no cost","$0","","Open the inspector","inspector.html",["Pine code audit","Integrity and strategy checks","Performance metrics","Calculators and watchlist"],ghost=True)}
+{_tier("Plus","Reports and deeper checks","$19","/ month","Subscribe to Plus",APP+"/?buy=plus",["Strategy Health Score","Backtest reliability checks","Plain-language explanations","PDF and Excel reports"],hot="Recommended",lead_in="Everything in Free, plus")}
+{_tier("Premium","Track every version","$49","/ month","Subscribe to Premium",APP+"/?buy=premium",["Version comparison","Score-history dashboard"],lead_in="Everything in Plus, plus")}
+</div>
+<p class="pr-note">Each button opens your payment options for that plan in the app. Log in with Google first so the payment is linked to your account.</p>
+<details class="pr-cmp"><summary>Compare all plan features</summary><div class="pr-tbl"><table><thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Plus</th><th scope="col">Premium</th></tr></thead><tbody>{_CMP_ROWS}</tbody></table></div></details>
+</div></section>
+
+<section id="reports" class="pr-sec alt"><div class="wrap"><div class="pr-head"><div><span class="pr-step">02</span><h2>Inspection reports</h2></div><p>One-off. A report on one strategy, delivered as a branded PDF.</p></div>
+<div class="pr-grid">
+{_offer("Basic Strategy Inspection","$29","one-off","Pine code inspection: integrity, repainting and strategy-logic findings with plain-language explanations.",APP+"/?buy=insp-basic")}
+{_offer("Professional Strategy Audit","$79","one-off","Everything in Basic, plus the Strategy Health Score, backtest reliability checks, performance analysis of your trade export and the branded PDF report.",APP+"/?buy=insp-pro",hot="Recommended")}
+{_offer("Advanced Strategy Audit","$149","one-off","Everything in Professional, plus advanced overfitting analysis, two-version comparison, deeper performance assessment and detailed improvement recommendations.",APP+"/?buy=insp-adv")}
+</div></div></section>
+
+<section id="services" class="pr-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">03</span><h2>Expert services</h2></div><p>Work done by a person, with 12+ years of experience: Pine Script development, strategy audits and custom indicators. Ordered and paid directly with Gold Strategy Lab, separate from the Inspector plans.</p></div>
+<div class="pr-grid">
+{_offer("Starter Review","$125","/ 1 day","Basic Pine Script review, simple indicator development or minor code modifications.",APP+"/?buy=svc-starter")}
+{_offer("Advance Solution","$225","/ 3 days","Advanced indicator development, strategy modifications or detailed technical auditing.",APP+"/?buy=svc-advance")}
+{_offer("Complete Solution","$375","/ 5 days","Custom strategy development, comprehensive technical auditing and a detailed PDF report.",APP+"/?buy=svc-complete")}
+</div>
+<div class="pr-bar"><div><b>Hourly projects</b><span>$185 / hour for long-term or flexible projects.</span></div><a class="btn ghost" href="contact.html">Contact us</a></div>
+</div></section>
+
+<section id="payment" class="pr-sec alt"><div class="wrap"><div class="pr-head"><div><span class="pr-step">04</span><h2>Payment methods</h2></div><p>You pay on the provider's own secure page. We never see or store your card or wallet details.</p></div>
+<div class="pr-pay">
+<div class="pr-pm"><div class="pr-logos"><img src="assets/pay/paypal.svg" alt="PayPal" height="22"><img src="assets/pay/visa.svg" alt="Visa" height="16"><img src="assets/pay/mastercard.svg" alt="Mastercard" height="24"></div>
+<div class="pr-pm-t"><h3>PayPal, Visa and Mastercard</h3><p>Pay with your PayPal balance or a Visa or Mastercard card through PayPal. Renews monthly until you cancel it in PayPal.</p></div>
+<div class="pr-chips"><span>Renews monthly</span><span>Cancel any time</span></div></div>
+<div class="pr-pm"><div class="pr-logos"><img src="assets/pay/binance.svg" alt="Binance Pay" height="24"><b>Binance Pay</b></div>
+<div class="pr-pm-t"><h3>USDT with Binance Pay</h3><p>Pay one month in USDT with Binance Pay. It does not renew by itself, and crypto payments cannot be reversed.</p></div>
+<div class="pr-chips"><span>One month</span><span>Cannot be reversed</span></div></div>
+<div class="pr-pm"><div class="pr-logos"><img src="assets/pay/gcash.svg" alt="GCash" height="22"></div>
+<div class="pr-pm-t"><h3>GCash (Philippines)</h3><p>Scan the QR in GCash and send the peso equivalent of the plan price. Then send the receipt to <a href="contact.html">us</a> with the email you log in with, and we activate your plan by hand. Each payment adds one month.</p>
+<details class="pr-qr"><summary>Show the GCash QR code</summary><img src="assets/pay/gcash-qr.png" alt="GCash QR code" width="220" height="227" loading="lazy"></details></div>
+<div class="pr-chips"><span>One month</span><span>Activated by hand</span></div></div>
+</div>
+<p class="pr-note">Other payment methods are not offered at the moment.</p></div></section>
+
+<section class="pr-sec pr-end"><div class="wrap"><p>Results are historical statistics and static analysis. They are not financial advice and do not promise profits. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>''')
+
 
 page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your TradingView Pine Script in the browser: upload, review the findings and download a report. Free to start.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">The inspector</div><h1>Audit your Pine Script in minutes</h1>
