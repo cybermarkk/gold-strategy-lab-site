@@ -133,7 +133,7 @@
     ra.pause(); analyser();
     var p = au.play(); if (p && p.catch) p.catch(function () { paint(); });
   }
-  function pause() { au.pause(); ra.pause(); conn = false; paint(); }
+  function pause() { au.pause(); ra.pause(); conn = false; clearTimeout(wd); paint(); }
   function nextIdx(d) {
     var n = len();
     if (S.src !== "r" && S.shuf && n > 1) { var j; do { j = Math.floor(Math.random() * n); } while (j === idx()); return j; }
@@ -175,7 +175,7 @@
       var seen = {};
       return (j || []).filter(function (s) {
         var u = s.url_resolved || "", key = (s.name || "").trim().toLowerCase();
-        if (!/^https:/.test(u) || s.hls === 1 || /\.m3u8|\.pls|\.m3u(\?|$)/i.test(u) || !key || seen[key]) return false;
+        if (!/^https:/.test(u) || s.ssl_error || s.hls === 1 || /\.m3u8|\.pls|\.m3u(\?|$)/i.test(u) || !key || seen[key]) return false;
         if (s.codec && !/mp3|aac|ogg|opus/i.test(s.codec)) return false;
         seen[key] = 1; return true;
       }).slice(0, 40).map(function (s) { return { n: s.name.trim().slice(0, 60), u: s.url_resolved, c: s.countrycode || "", b: s.bitrate || 0 }; });
@@ -195,21 +195,26 @@
       if (!l.length && S.lang && j) { wide = true; get(qs(""), 0, function (j2) { l = ok(j2); done(!j2); }); } else done(!j);
     });
   }
-  var rTry = 0;
-  function radio(s) {
+  var rTry = 0, wd;
+  function radio(s, auto) {
     S.st = s; S.src = "r"; au.pause();
-    if (ra.getAttribute("src") !== s.u) { ra.src = s.u; rTry = 0; }
+    if (!auto) rTry = 0;
+    if (ra.getAttribute("src") !== s.u) ra.src = s.u;
     conn = true;
+    clearTimeout(wd); wd = setTimeout(function () { if (conn && S.src === "r" && S.st === s) fail(); }, 8000); // dead stream: move on
     var p = ra.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === "NotAllowedError") { conn = false; paint(); } });
     paint(); save();
   }
-  ra.addEventListener("error", function () {
+  function fail() {
     if (S.src !== "r" || !S.st) return;
-    conn = false;
-    Q(".mp-ar").textContent = "This station is off air. Trying the next one…";
-    if (S.rl.length > 1 && rTry++ < 4) setTimeout(function () { step(1); }, 900);
-  });
-  ra.addEventListener("playing", function () { rTry = 0; conn = false; paint(); });
+    clearTimeout(wd); conn = false; ra.pause();
+    if (S.rl.length > 1 && rTry++ < 5) {
+      paint(); Q(".mp-ar").textContent = "Station off air, trying the next one…";
+      setTimeout(function () { S.ri = (S.ri + 1 + S.rl.length) % S.rl.length; radio(S.rl[S.ri], true); }, 700);
+    } else { paint(); Q(".mp-ar").textContent = "This station is off air. Pick another one."; }
+  }
+  ra.addEventListener("error", fail);
+  ra.addEventListener("playing", function () { clearTimeout(wd); rTry = 0; conn = false; paint(); });
 
   /* ---------- drawing ---------- */
   function cur() {
