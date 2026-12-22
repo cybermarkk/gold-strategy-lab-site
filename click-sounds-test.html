@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold Strategy Lab - pick a click sound</title>
+<style>
+body{margin:0;min-height:100vh;background:#0b1018;color:#e8ecf3;font:15px/1.5 "Segoe UI",system-ui,sans-serif;display:flex;justify-content:center}
+.w{max-width:620px;width:100%;padding:34px 20px}
+h1{margin:0 0 4px;color:#f2d98f;font-size:22px;letter-spacing:.06em}
+p.s{margin:0 0 22px;color:#a9b3c4}
+.c{display:flex;align-items:center;gap:16px;padding:16px 18px;margin-bottom:12px;border:1px solid #e3bb5533;border-radius:14px;background:#121923}
+.n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1b2433;color:#f2d98f;font-weight:800}
+.t{flex:1}.t b{display:block;font-size:16px}.t span{color:#8f9aad;font-size:13px}
+button{flex:none;padding:11px 20px;border:0;border-radius:11px;background:linear-gradient(180deg,#f4dc95,#c9962c);color:#1c1302;font-weight:800;font-size:14px;cursor:pointer}
+button:active{transform:scale(.97)}
+.r{margin-top:6px}.r button{background:#1b2433;color:#f2d98f;border:1px solid #e3bb5544;font-weight:700;padding:9px 14px}
+.f{margin-top:22px;color:#7c889c;font-size:12.5px}
+</style></head><body><div class="w">
+<h1>GOLD STRATEGY LAB&trade; &middot; click sounds</h1>
+<p class="s">New set of 8 sounds (numbers 7 to 14). Press each button to hear it. Turn your speakers up a little: the sounds are meant to be soft. Tell me the number you like.</p>
+<div id="list"></div>
+<div class="c r"><div class="t"><b>Hear it like a visitor clicking</b><span>Plays the chosen sound 5 times in a row, the way it would sound while browsing.</span></div></div>
+<div id="rep" class="r"></div>
+<p class="f">All sounds are made live in your browser (no music files), so they add nothing to the page size.</p>
+</div>
+<script>
+var ac;
+function A(){ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); return ac; }
+function env(g,t,peak,att,dec){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+att); g.gain.exponentialRampToValueAtTime(0.0001,t+att+dec); }
+function tone(f,type,peak,att,dec,t,dest){ var c=A(),o=c.createOscillator(),g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); o.connect(g); g.connect(dest||c.destination); env(g,t,peak,att,dec); o.start(t); o.stop(t+att+dec+0.05); return o; }
+function noise(c,dur,ftype,freq,q,peak,t,dest){ var b=c.createBuffer(1,Math.max(1,c.sampleRate*dur|0),c.sampleRate),d=b.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  var n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(); n.buffer=b; f.type=ftype; f.frequency.setValueAtTime(freq,t); f.Q.value=q||1; n.connect(f); f.connect(g); g.connect(dest||c.destination); env(g,t,peak,0.003,dur); n.start(t); n.stop(t+dur+0.05); return f; }
+function string(c,f,peak,t){ /* Karplus-Strong plucked string: sounds like a real harp/guitar string */
+  var sr=c.sampleRate,len=Math.round(sr/f),dur=1.2,b=c.createBuffer(1,sr*dur|0,sr),d=b.getChannelData(0),buf=new Float32Array(len);
+  for(var i=0;i<len;i++) buf[i]=Math.random()*2-1; var p=0,prev=0;
+  for(var j=0;j<d.length;j++){ var v=buf[p]; var nv=0.5*(v+prev)*0.996; prev=v; buf[p]=nv; d[j]=v; p=(p+1)%len; }
+  var s=c.createBufferSource(),lp=c.createBiquadFilter(),g=c.createGain(); s.buffer=b; lp.type="lowpass"; lp.frequency.value=2600; g.gain.value=peak; s.connect(lp); lp.connect(g); g.connect(c.destination); s.start(t); }
+var S = {
+  7:  { name:"Gold coin clink", note:"A light metallic \u201cclink\u201d, like a small gold coin. Fits the brand.", play:function(){ var c=A(),t=c.currentTime;
+        tone(2093,"sine",0.035,0.001,0.22,t); tone(3136*1.07,"sine",0.02,0.001,0.15,t); tone(4699*1.13,"sine",0.01,0.001,0.08,t); noise(c,0.012,"highpass",5000,0.7,0.02,t); } },
+  8:  { name:"Water droplet", note:"A soft \u201cplip\u201d, like a single drop. Calm and natural.", play:function(){ var c=A(),t=c.currentTime,
+        o=tone(1200,"sine",0.07,0.002,0.09,t); o.frequency.exponentialRampToValueAtTime(520,t+0.07); } },
+  9:  { name:"Harp string", note:"A real-sounding plucked string, warm and musical.", play:function(){ var c=A(); string(c,392,0.22,c.currentTime); } },
+  10: { name:"Magic twinkle", note:"Three tiny soft notes in a quick run, matches the sparkle animation.", play:function(){ var c=A(),t=c.currentTime;
+        [1318.5,1760,2217.5].forEach(function(f,i){ tone(f,"sine",0.025,0.003,0.18,t+i*0.045); }); } },
+  11: { name:"Premium UI tap", note:"The very short, clean tap used in phone keyboards and apps. Barely there.", play:function(){ var c=A(),t=c.currentTime;
+        noise(c,0.018,"bandpass",3200,1.4,0.06,t); tone(1800,"sine",0.015,0.001,0.02,t); } },
+  12: { name:"Soft piano", note:"A gentle piano-like note.", play:function(){ var c=A(),t=c.currentTime;
+        [[440,0.07,0.9],[880,0.03,0.5],[1320,0.012,0.3],[1760,0.006,0.2]].forEach(function(h){ tone(h[0],"sine",h[1],0.004,h[2],t); }); } },
+  13: { name:"Airy shimmer", note:"A soft breath of air with a little glitter on top.", play:function(){ var c=A(),t=c.currentTime,
+        f=noise(c,0.25,"bandpass",2500,2,0.035,t); f.frequency.exponentialRampToValueAtTime(7000,t+0.22); tone(2637,"sine",0.012,0.03,0.2,t+0.05); } },
+  14: { name:"Soft bloop", note:"A low, round, friendly \u201cbloop\u201d.", play:function(){ var c=A(),t=c.currentTime,
+        o=tone(300,"sine",0.12,0.004,0.14,t); o.frequency.exponentialRampToValueAtTime(170,t+0.13); } }
+};
+var list=document.getElementById("list"), rep=document.getElementById("rep");
+Object.keys(S).forEach(function(k){ var s=S[k], d=document.createElement("div"); d.className="c";
+  d.innerHTML='<div class="n">'+k+'</div><div class="t"><b>'+s.name+'</b><span>'+s.note+'</span></div><button type="button">Play</button>';
+  d.querySelector("button").onclick=s.play; list.appendChild(d);
+  var r=document.createElement("button"); r.type="button"; r.textContent=k+" \u00d75"; r.style.marginRight="8px"; r.style.marginBottom="8px";
+  r.onclick=function(){ for(var i=0;i<5;i++) setTimeout(s.play,i*280); }; rep.appendChild(r); });
+</script></body></html>

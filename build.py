@@ -189,14 +189,14 @@ def page(fn,title,desc,body,on=None):
 
 {_GSC_META}{_JSONLD if fn=="index.html" else ""}<link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="live-tab{" on" if fn=="live.html" else ""}" href="live.html" aria-label="LIVE gold chart"><i aria-hidden="true"></i><span class="lt-t">LIVE CHART</span><span class="lt-s" aria-hidden="true">LIVE</span><span class="mp-eq lt-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
-<nav class="main">{nav}<a class="btn ghost login-b" href="/account.html">Log in</a><a class="btn" href="/audit.html">Open the inspector</a></nav></div>
+<nav class="main">{nav}<a class="btn ghost login-b" href="/account.html">Log in</a><a class="btn" href="launch.html">Launch</a></nav></div>
 <details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}<a class="mnav-login" href="/account.html">Log in</a></div></details>
 {RIBBON}</header>
 {SESSIONS_CARD if fn=='index.html' else ''}
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
-<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="insights.html">Insights (articles)</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a><a href="/repair.html">Repair Studio</a></div>
+<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="insights.html">Insights (articles)</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a><a href="/repair.html">AI Repair Studio</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a><a href="news-impact.html">News Impact Radar</a>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
@@ -248,7 +248,7 @@ page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity a
 <div class="card"><h3>5. XAUUSD advanced analysis</h3><p>For gold only: results by session (Asia, London, New York), timeframe and entry engine, plus market exposure. Other markets get no gold assumptions.</p></div>
 <div class="card"><h3>6. Version comparison</h3><p>Compare two script versions or two result sets and see what changed in findings and in statistics.</p></div>
 <div class="card"><h3>7. Audit reports</h3><p>Download a PDF or Excel report with the file hash, ruleset version, every finding with its line, certainty and recommendation, and a manifest for reproducibility.</p></div>
-<div class="card"><h3>8. Repair Studio</h3><p>Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix. <a href="/repair.html">Open Repair Studio</a></p></div>
+<div class="card"><h3>8. AI Repair Studio</h3><p>Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix. Fixes are rule-based for now. <a href="/repair.html">Open AI Repair Studio</a></p></div>
 <div class="card"><h3>Market profile</h3><p>Set asset class, symbol, exchange, timeframe, sessions, tick size, point value, commission and slippage. Costs default to zero so nothing is hidden.</p></div></div></div></section>
 <section class="alt"><div class="wrap"><h2>How findings are labelled</h2><div class="grid g2" style="margin-top:20px">
 <div class="card"><p><span class="tag t-conf">Confirmed</span> A defect the code itself proves, such as a look-ahead call with no offset.</p></div>
@@ -285,7 +285,7 @@ _Y='<span class="pr-y" role="img" aria-label="Included"></span>'
 _N='<span class="pr-n" role="img" aria-label="Not included"></span>'
 _CMP=[("Pine code audit",1,1,1),("Integrity and strategy checks",1,1,1),("Performance metrics",1,1,1),("Calculators and watchlist",1,1,1),
       ("Strategy Health Score",0,1,1),("Backtest reliability checks",0,1,1),("Plain-language explanations",0,1,1),("PDF and Excel reports",0,1,1),
-      ("Repair Studio scan and fix preview",1,1,1),("Apply Repair Studio fixes and download",0,1,1),("Version comparison",0,0,1),("Score-history dashboard",0,0,1)]
+      ("AI Repair Studio scan and fix preview",1,1,1),("Apply AI Repair Studio fixes and download",0,1,1),("Version comparison",0,0,1),("Score-history dashboard",0,0,1)]
 _CMP_ROWS="".join(f'<tr><th scope="row">{f}</th><td>{_Y if a else _N}</td><td>{_Y if b else _N}</td><td>{_Y if c else _N}</td></tr>' for f,a,b,c in _CMP)
 
 page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off inspection reports and expert Pine Script services from Gold Strategy Lab.",f'''
@@ -294,8 +294,8 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 
 <section id="plans" class="pr-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">01</span><h2>Inspector plans</h2></div><p>Billed monthly. Cancel any time.</p></div>
 <div class="pr-grid">
-{_tier("Free","Audit your code at no cost","$0","","Open the inspector","/audit.html",["Pine code audit","Integrity and strategy checks","Performance metrics","Repair Studio scan and fix preview","Calculators and watchlist"],ghost=True)}
-{_tier("Plus","Reports and deeper checks","$19","/ month","Subscribe to Plus","/account.html?buy=plus",["Strategy Health Score","Backtest reliability checks","Plain-language explanations","PDF and Excel reports","Apply Repair Studio fixes and download"],hot="Recommended",lead_in="Everything in Free, plus")}
+{_tier("Free","Audit your code at no cost","$0","","Open the inspector","/audit.html",["Pine code audit","Integrity and strategy checks","Performance metrics","AI Repair Studio scan and fix preview","Calculators and watchlist"],ghost=True)}
+{_tier("Plus","Reports and deeper checks","$19","/ month","Subscribe to Plus","/account.html?buy=plus",["Strategy Health Score","Backtest reliability checks","Plain-language explanations","PDF and Excel reports","Apply AI Repair Studio fixes and download"],hot="Recommended",lead_in="Everything in Free, plus")}
 {_tier("Premium","Track every version","$49","/ month","Subscribe to Premium","/account.html?buy=premium",["Version comparison","Score-history dashboard"],lead_in="Everything in Plus, plus")}
 </div>
 <p class="pr-note">Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.</p>
@@ -681,8 +681,8 @@ open("nexus.html","w",encoding="utf8").write(_a)
 _IA_OPT=lambda xs,d:"".join(f'<option{" selected" if x==d else ""}>{x}</option>' for x in xs)
 _IA_AC=["Forex","Precious metals","Stock indices","Stocks / ETFs","Cryptocurrency","Futures","Commodities"]
 _IA_TF=["1M","5M","15M","30M","1H","2H","4H","1D","1W"]
-page("audit.html","Strategy Inspector | Gold Strategy Lab","Inspect your TradingView Pine Script: confirmed errors, repainting and look-ahead checks, strategy logic, performance statistics and reports.",f'''<section class="ia" id="ia" data-api="{API}" data-site="{SITE}"><div class="wrap">
-<div class="ia-top"><div><span class="eyebrow">Strategy Inspector</span><h1>Inspect your <em>Pine Script</em></h1>
+page("audit.html","Inspector Studio | Gold Strategy Lab","Inspect your TradingView Pine Script: confirmed errors, repainting and look-ahead checks, strategy logic, performance statistics and reports.",f'''<section class="ia" id="ia" data-api="{API}" data-site="{SITE}"><div class="wrap">
+<div class="ia-top"><div><div class="app-name g-ins"><span class="st-ic" aria-hidden="true"></span><div><b>Inspector Studio</b><small>Inspect. Diagnose.</small></div></div><h1>Inspect your <em>Pine Script</em></h1>
 <p class="lead">Add your script and, if you have it, the TradingView trade export. You get every confirmed error and potential problem with its line number, repainting checks, strategy logic and performance statistics. Your code is never changed.</p></div><div id="ia-who" class="ia-who"></div></div>
 <div class="ia-card">
 <div class="ia-steps">
@@ -700,10 +700,28 @@ page("audit.html","Strategy Inspector | Gold Strategy Lab","Inspect your Trading
 </div></section><script src="assets/audit.js" defer></script>''')
 PAGES.remove("audit.html")  # English only for now: kept out of the translations (it is still indexed)
 
+# ---------------- Launch page: every studio with its name, tagline and its own Launch button ----------------
+_STUDIOS=[("Inspector Studio","Inspect. Diagnose.","Find every error, risk and repainting trap in your Pine Script before you trade it.",
+           ["Confirmed errors with line numbers","Repainting and look-ahead checks","Strategy logic and risk review","Backtest statistics and PDF reports"],
+           "Pine Script (TradingView)","/audit.html","Launch Inspector Studio","g-ins"),
+          ("AI Repair Studio","Repair. Improve.","Preview, apply and verify fixes for your trading code, one fix at a time.",
+           ["Every fix previewed before it is made","You choose which fixes to apply","Repaired code checked again","Trading logic never changed without your choice"],
+           "Pine Script, Python, Java, MQL5/MQL4, JavaScript","/repair.html","Launch AI Repair Studio","g-rep")]
+def _studio(n,tag,lead,pts,langs,href,btn,cls):
+    return (f'<article class="st-card {cls}"><div class="st-head"><span class="st-ic" aria-hidden="true"></span><div><h2>{n}</h2><p class="st-tag">{tag}</p></div></div>'
+            f'<p class="st-lead">{lead}</p><ul class="tick">'+"".join(f"<li>{x}</li>" for x in pts)+'</ul>'
+            f'<p class="st-langs"><b>Languages</b> {langs}</p><a class="btn" href="{href}">{btn} &rarr;</a></article>')
+page("launch.html","Launch: Inspector Studio and AI Repair Studio | Gold Strategy Lab","Choose your studio: Inspector Studio finds errors and risks in Pine Script; AI Repair Studio previews, applies and verifies fixes.",
+  '<section class="st"><div class="wrap"><div class="eyebrow">Gold Strategy Lab studios</div><h1>Inspect. Diagnose. Repair. Improve.</h1>'
+  '<p class="lead">Two studios that work together. Start with Inspector Studio to find the problems, then fix them in AI Repair Studio.</p>'
+  '<div class="st-grid">'+"".join(_studio(*x) for x in _STUDIOS)+'</div>'
+  '<p class="st-note">Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now. <a href="pricing.html">See plans</a></p>'
+  '</div></section>')
+
 # ---------------- Repair Studio: rule-based scan + repair for Pine, Python, Java, MQL5/MQL4, JavaScript ----------------
-page("repair.html","Repair Studio: fix Pine Script, Python, Java, MQL5 and JavaScript code | Gold Strategy Lab","Scan trading code, preview each fix, apply the ones you choose and re-check the result. Pine Script, Python, Java, MQL5/MQL4 and JavaScript.",f'''<section class="ia rs" id="rs" data-api="{API}" data-site="{SITE}"><div class="wrap">
-<div class="ia-top"><div><span class="eyebrow">Repair Studio</span><h1>Repair your <em>trading code</em></h1>
-<p class="lead">Pine Script, Python, Java, MQL5/MQL4 and JavaScript. Find the problems, preview every fix, apply only the ones you choose, then see the repaired code checked again. Your entries, exits, stops and position sizing are never changed unless you tick that fix.</p></div><div id="rs-who" class="ia-who"></div></div>
+page("repair.html","AI Repair Studio: fix Pine Script, Python, Java, MQL5 and JavaScript code | Gold Strategy Lab","Scan trading code, preview each fix, apply the ones you choose and re-check the result. Pine Script, Python, Java, MQL5/MQL4 and JavaScript.",f'''<section class="ia rs" id="rs" data-api="{API}" data-site="{SITE}"><div class="wrap">
+<div class="ia-top"><div><div class="app-name g-rep"><span class="st-ic" aria-hidden="true"></span><div><b>AI Repair Studio</b><small>Repair. Improve.</small></div></div><h1>Repair your <em>trading code</em></h1>
+<p class="lead">Pine Script, Python, Java, MQL5/MQL4 and JavaScript. Find the problems, preview every fix, apply only the ones you choose, then see the repaired code checked again. Your entries, exits, stops and position sizing are never changed unless you tick that fix. Fixes are rule-based for now: the same code always gets the same fixes.</p></div><div id="rs-who" class="ia-who"></div></div>
 <div class="ia-card">
 <div class="rs-in"><div><h3 class="rs-h"><span>1</span> Your code</h3><label class="ia-drop" id="rs-drop"><input type="file" accept=".pine,.txt,.py,.java,.mq5,.mq4,.mqh,.js,.mjs,.cjs"><b>Drop one file here</b><small>or click to choose · .pine .py .java .mq5 .mq4 .js · up to 1 MB</small></label>
 <details class="ia-paste"><summary>…or paste your code</summary><textarea id="rs-paste-txt" rows="9" spellcheck="false" placeholder="Paste Pine Script, Python, Java, MQL or JavaScript code"></textarea></details>

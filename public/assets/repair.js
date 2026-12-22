@@ -1,4 +1,4 @@
-/* Gold Strategy Lab Repair Studio. Code is sent to api.goldstrategyinspector.com for each scan or repair, checked
+/* Gold Strategy Lab AI Repair Studio. Code is sent to api.goldstrategyinspector.com for each scan or repair, checked
    in memory and not stored. Rule-based fixes (no AI). Applying fixes is checked against the plan on the server. */
 (function () {
   var root = document.getElementById("rs");
@@ -62,8 +62,8 @@
       clearTimeout(t);
       if (r.ok) return r.json();
       return r.json().then(function (j) { throw new Error(j.detail || j.error || ("Error " + r.status)); },
-        function () { throw new Error(r.status === 413 ? "File too large." : "Repair Studio could not answer (error " + r.status + "). Please try again."); });
-    }, function (e) { clearTimeout(t); throw new Error(e.name === "AbortError" ? "It took too long. Please try again." : "Could not reach Repair Studio. Check your connection and try again."); });
+        function () { throw new Error(r.status === 413 ? "File too large." : "AI Repair Studio could not answer (error " + r.status + "). Please try again."); });
+    }, function (e) { clearTimeout(t); throw new Error(e.name === "AbortError" ? "It took too long. Please try again." : "Could not reach AI Repair Studio. Check your connection and try again."); });
   }
 
   /* ---------- scan ---------- */

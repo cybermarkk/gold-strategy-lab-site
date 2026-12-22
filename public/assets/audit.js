@@ -159,7 +159,7 @@
     });
     if (j.trade_errors.length) h += '<div class="ia-warn">' + j.trade_errors.map(esc).join("<br>") + "</div>";
     if (!j.scripts.length) h += '<p class="ia-empty">No Pine Script added: only the trade statistics were checked.</p>';
-    h += '<p class="ia-next"><b>Next step →</b> ' + (j.scripts.length ? 'Open <a href="#" data-go="fi">Findings</a> to see each problem with its line number. Want them fixed? <a href="/repair.html">Open Repair Studio</a>.' : 'Open <a href="#" data-go="pf">Performance</a>.') + "</p>";
+    h += '<p class="ia-next"><b>Next step →</b> ' + (j.scripts.length ? 'Open <a href="#" data-go="fi">Findings</a> to see each problem with its line number. Want them fixed? <a href="/repair.html">Open AI Repair Studio</a>.' : 'Open <a href="#" data-go="pf">Performance</a>.') + "</p>";
     return h + '<p class="ia-disc">' + esc(rp.disclaimer) + "</p>";
   }
   function fi() {
