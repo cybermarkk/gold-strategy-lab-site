@@ -189,8 +189,8 @@ def page(fn,title,desc,body,on=None):
 
 {_GSC_META}{_JSONLD if fn=="index.html" else ""}<link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="live-tab{" on" if fn=="live.html" else ""}" href="live.html" aria-label="LIVE gold chart"><i aria-hidden="true"></i>LIVE CHART</a><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
-<nav class="main">{nav}<a class="btn ghost login-b" href="{APP}/?login=1">Log in</a><a class="btn" href="/audit.html">Open the inspector</a></nav></div>
-<details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}<a class="mnav-login" href="{APP}/?login=1">Log in</a></div></details>
+<nav class="main">{nav}<a class="btn ghost login-b" href="/account.html">Log in</a><a class="btn" href="/audit.html">Open the inspector</a></nav></div>
+<details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}<a class="mnav-login" href="/account.html">Log in</a></div></details>
 {RIBBON}</header>
 {SESSIONS_CARD if fn=='index.html' else ''}
 {body}
@@ -294,25 +294,25 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 <section id="plans" class="pr-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">01</span><h2>Inspector plans</h2></div><p>Billed monthly. Cancel any time.</p></div>
 <div class="pr-grid">
 {_tier("Free","Audit your code at no cost","$0","","Open the inspector","/audit.html",["Pine code audit","Integrity and strategy checks","Performance metrics","Calculators and watchlist"],ghost=True)}
-{_tier("Plus","Reports and deeper checks","$19","/ month","Subscribe to Plus",APP+"/?buy=plus",["Strategy Health Score","Backtest reliability checks","Plain-language explanations","PDF and Excel reports"],hot="Recommended",lead_in="Everything in Free, plus")}
-{_tier("Premium","Track every version","$49","/ month","Subscribe to Premium",APP+"/?buy=premium",["Version comparison","Score-history dashboard"],lead_in="Everything in Plus, plus")}
+{_tier("Plus","Reports and deeper checks","$19","/ month","Subscribe to Plus","/account.html?buy=plus",["Strategy Health Score","Backtest reliability checks","Plain-language explanations","PDF and Excel reports"],hot="Recommended",lead_in="Everything in Free, plus")}
+{_tier("Premium","Track every version","$49","/ month","Subscribe to Premium","/account.html?buy=premium",["Version comparison","Score-history dashboard"],lead_in="Everything in Plus, plus")}
 </div>
-<p class="pr-note">Each button opens your payment options for that plan in the app. Log in with Google first so the payment is linked to your account.</p>
+<p class="pr-note">Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.</p>
 <details class="pr-cmp"><summary>Compare all plan features</summary><div class="pr-tbl"><table><thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Plus</th><th scope="col">Premium</th></tr></thead><tbody>{_CMP_ROWS}</tbody></table></div></details>
 </div></section>
 
 <section id="reports" class="pr-sec alt"><div class="wrap"><div class="pr-head"><div><span class="pr-step">02</span><h2>Inspection reports</h2></div><p>One-off. A report on one strategy, delivered as a branded PDF.</p></div>
 <div class="pr-grid">
-{_offer("Basic Strategy Inspection","$29","one-off","Pine code inspection: integrity, repainting and strategy-logic findings with plain-language explanations.",APP+"/?buy=insp-basic")}
-{_offer("Professional Strategy Audit","$79","one-off","Everything in Basic, plus the Strategy Health Score, backtest reliability checks, performance analysis of your trade export and the branded PDF report.",APP+"/?buy=insp-pro",hot="Recommended")}
-{_offer("Advanced Strategy Audit","$149","one-off","Everything in Professional, plus advanced overfitting analysis, two-version comparison, deeper performance assessment and detailed improvement recommendations.",APP+"/?buy=insp-adv")}
+{_offer("Basic Strategy Inspection","$29","one-off","Pine code inspection: integrity, repainting and strategy-logic findings with plain-language explanations.","/account.html?buy=insp-basic")}
+{_offer("Professional Strategy Audit","$79","one-off","Everything in Basic, plus the Strategy Health Score, backtest reliability checks, performance analysis of your trade export and the branded PDF report.","/account.html?buy=insp-pro",hot="Recommended")}
+{_offer("Advanced Strategy Audit","$149","one-off","Everything in Professional, plus advanced overfitting analysis, two-version comparison, deeper performance assessment and detailed improvement recommendations.","/account.html?buy=insp-adv")}
 </div></div></section>
 
 <section id="services" class="pr-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">03</span><h2>Expert services</h2></div><p>Work done by a person, with 12+ years of experience: Pine Script development, strategy audits and custom indicators. Ordered and paid directly with Gold Strategy Lab, separate from the Inspector plans.</p></div>
 <div class="pr-grid">
-{_offer("Starter Review","$125","/ 1 day","Basic Pine Script review, simple indicator development or minor code modifications.",APP+"/?buy=svc-starter")}
-{_offer("Advance Solution","$225","/ 3 days","Advanced indicator development, strategy modifications or detailed technical auditing.",APP+"/?buy=svc-advance")}
-{_offer("Complete Solution","$375","/ 5 days","Custom strategy development, comprehensive technical auditing and a detailed PDF report.",APP+"/?buy=svc-complete")}
+{_offer("Starter Review","$125","/ 1 day","Basic Pine Script review, simple indicator development or minor code modifications.","/account.html?buy=svc-starter")}
+{_offer("Advance Solution","$225","/ 3 days","Advanced indicator development, strategy modifications or detailed technical auditing.","/account.html?buy=svc-advance")}
+{_offer("Complete Solution","$375","/ 5 days","Custom strategy development, comprehensive technical auditing and a detailed PDF report.","/account.html?buy=svc-complete")}
 </div>
 <div class="pr-bar"><div><b>Hourly projects</b><span>$185 / hour for long-term or flexible projects.</span></div><a class="btn ghost" href="contact.html">Contact us</a></div>
 </div></section>
@@ -347,8 +347,8 @@ page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your Tradin
 <section class="alt"><div class="wrap"><h2>Pick your plan</h2><p class="lead">Start free. Upgrade when you want the Health Score, reliability checks and reports.</p>
 <div class="grid g3" style="margin-top:22px">
 <div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li></ul><p style="margin-top:16px"><a class="btn ghost" href="/audit.html">Start free</a></p></div>
-<div class="card" style="border-color:var(--gold)"><h3>Plus</h3><div class="price">$19<small> / month</small></div><ul class="tick"><li>Everything in Free</li><li>Strategy Health Score</li><li>Reliability checks and PDF/Excel reports</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=plus" target="_blank" rel="noopener">Subscribe to Plus</a></p></div>
-<div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=premium" target="_blank" rel="noopener">Subscribe to Premium</a></p></div></div>
+<div class="card" style="border-color:var(--gold)"><h3>Plus</h3><div class="price">$19<small> / month</small></div><ul class="tick"><li>Everything in Free</li><li>Strategy Health Score</li><li>Reliability checks and PDF/Excel reports</li></ul><p style="margin-top:16px"><a class="btn" href="/account.html?buy=plus">Subscribe to Plus</a></p></div>
+<div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul><p style="margin-top:16px"><a class="btn" href="/account.html?buy=premium">Subscribe to Premium</a></p></div></div>
 <p style="margin-top:18px;color:var(--mute)">PayPal, Visa, Mastercard, Binance Pay and GCash are accepted. Results are historical statistics and static analysis, not financial advice. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>''')
 
 def legal(fn,title,body,upd="20 December 2026"):
@@ -622,20 +622,23 @@ page("news-impact.html","News Impact Radar: how high-impact news moves gold, for
 
 # ---------------- ACCOUNT page (stage 1 of the move off Streamlit): sign-in through api.goldstrategyinspector.com ----------------
 API="https://api.goldstrategyinspector.com"
-page("account.html","Your account | Gold Strategy Lab","Sign in to your Gold Strategy Lab account.",f'''<section class="acc"><div class="wrap">
+page("account.html","Your account | Gold Strategy Lab","Sign in to your Gold Strategy Lab account: your plan, payments and saved audits.",f'''<section class="acc"><div class="wrap" id="acc" data-api="{API}" data-site="{SITE}">
 <span class="eyebrow">Members</span><h1>Your <em>account</em></h1>
-<div class="acc-card" id="acc" data-api="{API}" data-site="{SITE}">
 <p class="acc-msg" id="acc-msg" hidden></p>
+<div class="acc-card">
 <div class="acc-wait" id="acc-wait"><i></i><span>Checking your sign-in…</span></div>
-<div id="acc-out" hidden><p>Sign in with your Google account to save audits, your watchlist and your plan.</p>
+<div id="acc-out" hidden><p>Sign in with your Google account to subscribe, order reports and keep your saved audits. Signing in for the first time creates your free account.</p>
 <a class="btn acc-g" id="acc-login" href="{API}/auth/login?next={SITE}/account.html"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Sign in with Google</a>
 <small>We only receive your name and email from Google. No password is stored.</small></div>
-<div id="acc-in" hidden><dl class="acc-dl"><dt>Signed in as</dt><dd id="acc-email"></dd><dt>Plan</dt><dd><b id="acc-plan"></b></dd></dl>
-<p id="acc-admin" class="acc-admin" hidden>🔒 Owner account: GSL NEXUS access</p>
-<div class="acc-act"><a class="btn" href="/audit.html">Open the inspector</a><a class="btn ghost" href="pricing.html">Plans</a><button class="btn ghost" id="acc-logout" type="button">Sign out</button></div></div>
-</div><p class="acc-note">New, faster account page (preview). Your audits and plan still open in the inspector app while we move it here.</p>
+<div id="acc-in" hidden><dl class="acc-dl"><dt>Signed in as</dt><dd id="acc-email"></dd><dt>Plan</dt><dd><b id="acc-plan"></b></dd><dt>Billing</dt><dd id="acc-sub">…</dd></dl>
+<p id="acc-admin" class="acc-admin" hidden>🔒 Owner account · <a href="/nexus.html">Open GSL NEXUS</a></p>
+<div class="acc-act"><a class="btn" href="/audit.html">Open the inspector</a><button class="btn ghost" id="acc-logout" type="button">Sign out</button></div></div>
+</div>
+<div class="acc-buy" id="acc-buy" hidden></div>
+<div class="acc-sec" id="acc-shop"></div>
+<div class="acc-sec" id="acc-mine"></div>
 </div></section><script src="assets/account.js" defer></script>''')
-PAGES.remove("account.html")  # preview: not in the sitemap or translations yet
+PAGES.remove("account.html")  # English only for now: kept out of the sitemap and translations
 _a=open("account.html",encoding="utf8").read().replace('<meta name="viewport"','<meta name="robots" content="noindex"><meta name="viewport"',1)
 open("account.html","w",encoding="utf8").write(_a)
 
@@ -648,6 +651,10 @@ page("nexus.html","GSL NEXUS - Admin Portal | Gold Strategy Lab","Private owner 
 <div id="nx-body" hidden>
 <div class="nx-sec"><h2>Critical issues</h2><div id="nx-checks" class="nx-checks"><p class="nx-load">Loading…</p></div></div>
 <div class="nx-sec"><h2>Business</h2><div id="nx-biz"><p class="nx-load">Loading…</p></div></div>
+<div class="nx-sec"><h2>Owner tools</h2><div class="nx-tools"><form id="nx-grant" class="nx-grant" autocomplete="off"><b>Activate a plan by hand</b><small>After you have checked a GCash receipt. Each month adds 30 days.</small>
+<label>Member's sign-in email<input name="email" type="email" required placeholder="member@gmail.com"></label><div class="nx-row"><label>Plan<select name="plan"><option value="plus">Plus</option><option value="premium">Premium</option></select></label><label>Months<input name="months" type="number" min="1" max="12" value="1"></label></div>
+<button class="btn" type="submit">Activate plan</button><p class="nx-out" id="nx-grant-out" hidden></p></form>
+<div class="nx-grant"><b>Telegram order alerts</b><small>Sends a test message to your order-alert bot.</small><button class="btn ghost" type="button" id="nx-tg">Send test alert</button><p class="nx-out" id="nx-tg-out" hidden></p></div></div></div>
 <div class="nx-sec"><h2>Google connection</h2><div id="nx-google"><p class="nx-load">Loading…</p></div></div>
 <div class="nx-sec"><div class="nx-h"><h2>Traffic <small>Google Analytics</small></h2>{_NX_PER("ga",7)}</div><div id="nx-ga"><p class="nx-load">Loading…</p></div></div>
 <div class="nx-sec"><div class="nx-h"><h2>Google search <small>Search Console</small></h2>{_NX_PER("sc",28)}</div><div id="nx-sc"><p class="nx-load">Loading…</p></div></div>

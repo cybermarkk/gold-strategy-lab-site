@@ -207,3 +207,30 @@
     $("nx-gate").innerHTML = '<div class="acc-card"><p class="acc-msg">The NEXUS service is not reachable right now. Please try again in a minute.</p></div>';
   });
 })();
+
+/* GSL NEXUS owner tools: manual plan activation (GCash) and Telegram test. The API checks the owner's sign-in. */
+(function () {
+  var root = document.getElementById("nx"), f = document.getElementById("nx-grant");
+  if (!root || !f) return;
+  var API = root.getAttribute("data-api");
+  function out(id, text, ok) { var o = document.getElementById(id); o.textContent = text; o.className = "nx-out " + (ok ? "nx-up" : "nx-down"); o.hidden = false; }
+  function post(path, body) {
+    return fetch(API + path, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; return j; }); }, function () { return { _s: 0 }; });
+  }
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var b = f.querySelector("button"), email = f.email.value.trim();
+    if (!confirm("Activate " + f.plan.options[f.plan.selectedIndex].text + " for " + email + " for " + f.months.value + " month(s)?")) return;
+    b.disabled = true;
+    post("/nexus/grant", { email: email, plan: f.plan.value, months: +f.months.value || 1 }).then(function (j) {
+      b.disabled = false;
+      out("nx-grant-out", j.ok ? j.text : (j.detail || "Could not activate just now."), j.ok);
+      if (j.ok) f.email.value = "";
+    });
+  });
+  document.getElementById("nx-tg").addEventListener("click", function (ev) {
+    var b = ev.currentTarget; b.disabled = true;
+    post("/nexus/telegram-test").then(function (j) { b.disabled = false; out("nx-tg-out", j.text || j.detail || "No answer.", !!j.ok); });
+  });
+})();
