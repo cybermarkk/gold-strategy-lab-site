@@ -1,11 +1,11 @@
 /* Gold Strategy Lab click sparkle: a small burst of gold particles where the visitor clicks or taps.
-   Optional soft "ting" made with Web Audio (no sound file), OFF by default; the speaker button next to the
-   light/dark toggle switches it on and the choice is remembered. Respects "reduce motion". */
+   The soft "tap" sound (Web Audio, no sound file) is kept but switched OFF: the owner chose to keep only the
+   light/dark button in the header, so there is no sound toggle. Set soundOn = true to turn it on for everyone.
+   Respects "reduce motion". */
 (function () {
   if (window.__gslSpark) return; window.__gslSpark = 1;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var KEY = "gslSparkSound", soundOn = false;
-  try { soundOn = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  var soundOn = false;
 
   var cv = document.createElement("canvas"), cx = cv.getContext("2d"), dpr = 1, parts = [], rings = [], raf = 0;
   cv.setAttribute("aria-hidden", "true");
@@ -79,17 +79,6 @@
 
   function mount() {
     document.body.appendChild(cv);
-    var th = document.querySelector(".theme-t"); if (!th) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "spark-snd";
-    function paint() {
-      b.setAttribute("aria-pressed", soundOn ? "true" : "false");
-      b.title = b.ariaLabel = soundOn ? "Click sound: on" : "Click sound: off";
-      b.setAttribute("aria-label", b.title);
-      b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M4 9h4l5-4v14l-5-4H4z"/>' + (soundOn ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>') + '</svg>';
-    }
-    b.onclick = function () { soundOn = !soundOn; try { localStorage.setItem(KEY, soundOn ? "1" : "0"); } catch (e) {} paint(); if (soundOn) ting(); };
-    paint(); th.parentNode.insertBefore(b, th.nextSibling);
   }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 })();
