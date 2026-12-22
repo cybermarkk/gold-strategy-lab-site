@@ -188,7 +188,7 @@ def page(fn,title,desc,body,on=None):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="Gold Strategy Lab"><meta property="og:url" content="{SITE}/{'' if fn=='index.html' else fn}"><meta property="og:image" content="{SITE}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Gold Strategy Lab: independent Pine Script audits"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/og.png"><meta name="theme-color" content="#0f141c"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Gold Lab">
 
 {_GSC_META}{_JSONLD if fn=="index.html" else ""}<link rel="stylesheet" href="assets/style.css"></head><body>
-<header class="site"><div class="wrap"><a class="live-tab{" on" if fn=="live.html" else ""}" href="live.html" aria-label="LIVE gold chart"><i aria-hidden="true"></i>LIVE CHART<span class="mp-eq lt-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
+<header class="site"><div class="wrap"><a class="live-tab{" on" if fn=="live.html" else ""}" href="live.html" aria-label="LIVE gold chart"><i aria-hidden="true"></i><span class="lt-t">LIVE CHART</span><span class="lt-s" aria-hidden="true">LIVE</span><span class="mp-eq lt-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
 <nav class="main">{nav}<a class="btn ghost login-b" href="/account.html">Log in</a><a class="btn" href="/audit.html">Open the inspector</a></nav></div>
 <details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}<a class="mnav-login" href="/account.html">Log in</a></div></details>
 {RIBBON}</header>
@@ -207,7 +207,7 @@ def page(fn,title,desc,body,on=None):
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
 
-page("index.html","Gold Strategy Lab | Independent Pine Script auditing and strategy reports","Upload a Pine Script or trade export and get an evidence-based audit: repainting and look-ahead checks, strategy logic review, and performance statistics for any market.",f'''
+page("index.html","Gold Strategy Lab | Independent Pine Script auditing and strategy reports","Upload a Pine Script or trade export and get an evidence-based audit: repainting and look-ahead checks, strategy logic review and performance statistics.",f'''
 <section class="hero"><div class="wrap"><div class="cols"><div>
 <div class="eyebrow">Pine Script audit lab</div>
 <h1>Know what's inside your trading strategy before you <em>trust</em> its results.</h1>
@@ -351,9 +351,10 @@ page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your Tradin
 <div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul><p style="margin-top:16px"><a class="btn" href="/account.html?buy=premium">Subscribe to Premium</a></p></div></div>
 <p style="margin-top:18px;color:var(--mute)">PayPal, Visa, Mastercard, Binance Pay and GCash are accepted. Results are historical statistics and static analysis, not financial advice. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>''')
 
+LEGAL_DESC={"Risk disclaimer": "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.", "Terms of use": "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.", "Privacy notice": "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected."}
 def legal(fn,title,body,upd="20 December 2026"):
     body=body.replace("__ANALYTICS_NOTE__",ANALYTICS_NOTE)
-    page(fn,f"{title} | Gold Strategy Lab",title,f'<section style="padding-top:56px"><div class="wrap doc"><h1 style="font-size:38px">{title}</h1><p class="draft" style="color:var(--mute)">Last updated: {upd}. Plain-language draft; it should be reviewed by a qualified lawyer.</p>{body}</div></section>')
+    page(fn,f"{title} | Gold Strategy Lab",LEGAL_DESC.get(title,title),f'<section style="padding-top:56px"><div class="wrap doc"><h1 style="font-size:38px">{title}</h1><p class="draft" style="color:var(--mute)">Last updated: {upd}. Plain-language draft; it should be reviewed by a qualified lawyer.</p>{body}</div></section>')
 legal("disclaimer.html","Risk disclaimer",'''<h2>Not financial advice</h2><p>Gold Strategy Lab provides software that analyses Pine Script code and historical trading statistics. It does not provide investment, tax or legal advice, signals, or recommendations to buy or sell anything. We are not a broker or an adviser.</p>
 <h2>Past results</h2><p>Backtest and historical statistics do not show that a strategy is or will be profitable. Real results differ because of slippage, costs, liquidity, changing markets and mistakes in data or code.</p>
 <h2>Risk of loss</h2><p>Trading leveraged products such as gold, forex, futures and crypto carries a high risk of loss, and you can lose more than you expect. Only trade money you can afford to lose and seek independent advice if unsure.</p>
@@ -479,11 +480,11 @@ page("pine-script-repainting.html",_G_TITLE+" | Gold Strategy Lab",_G_DESC,
 # ---------------- Insights (articles) ----------------
 _INSIGHTS=[
   ("pine-script-lookahead-bias.html","Lookahead bias in Pine Script: how to spot it and fix it",
-   "How lookahead bias gets into TradingView Pine Script strategies (request.security, pivots, same-bar fills, plot offsets), how to spot it in five minutes and the code fixes.","2026-12-22","9 min read","Pine Script"),
+   "How lookahead bias gets into TradingView Pine Script strategies (request.security, pivots, same-bar fills, plot offsets), how to spot it fast and the fixes.","2026-12-22","9 min read","Pine Script"),
   ("tradingview-backtest-misleading.html","Why your TradingView backtest may be misleading: 8 assumptions to check",
-   "Commission, slippage, spread, intrabar fills, limit orders, Heikin Ashi prices, compounding and over-fitting: the eight backtest assumptions that make TradingView results look better than live trading.","2026-12-22","9 min read","Backtesting"),
+   "Commission, slippage, spread, intrabar fills, limit orders, Heikin Ashi, compounding and over-fitting: 8 assumptions that make TradingView backtests look too good.","2026-12-22","9 min read","Backtesting"),
   ("profit-factor-strategy-quality.html","Why profit factor alone cannot judge a trading strategy",
-   "Profit factor is gross profit divided by gross loss. Here are five ways it misleads (sample size, outliers, drawdown, costs, over-fitting) and the numbers to read next to it.","2026-12-22","7 min read","Strategy metrics"),
+   "Profit factor is gross profit divided by gross loss. Five ways it misleads (sample size, outliers, drawdown, costs, over-fitting) and what to read next to it.","2026-12-22","7 min read","Strategy metrics"),
 ]
 _ALL_ART=[("pine-script-repainting.html",_G_TITLE,_G_DESC,"2026-12-21","8 min read","Pine Script")]+_INSIGHTS
 def _more(cur):
@@ -513,8 +514,8 @@ page("trust.html","Trust and transparency | Gold Strategy Lab","What the Gold St
   +open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"content","trust.html"),encoding="utf8").read()+'</div></section>')
 
 # ---------------- Gold calculators page ----------------
-page("gold-calculators.html","Gold Lot Size Calculator (XAUUSD), Compound Interest and Red-News Calendar | Gold Strategy Lab",
-  "Free XAUUSD lot size calculator in USD: lots from account risk and stop distance, profit per price move, a compound interest calculator and the high-impact US news calendar for gold.",
+page("gold-calculators.html","XAUUSD Lot Size Calculator and News Calendar | Gold Strategy Lab",
+  "Free XAUUSD lot size calculator: lots from account risk and stop distance, profit per price move, compound interest and the high-impact US news calendar.",
   '<section style="padding-top:56px"><div class="wrap"><div class="eyebrow">Trader tools</div><h1 style="font-size:38px">Gold calculators and red-news calendar</h1>'
   '<p class="lead">Size an XAUUSD position from your risk, see what a price move is worth, add up spread, commission, slippage and swap on any market (forex, metals, indices, crypto, energy, stocks), check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.</p>'
   '<div class="tools-grid">'
@@ -593,8 +594,8 @@ _NI_SC=[("Gold","down","up"),("EUR/USD","down","up"),("GBP/USD","down","up"),("U
         ("Bitcoin","down","up"),("S&P 500 and Nasdaq 100","down","up"),("Crude oil","mixed","mixed")]
 _NI_ARW={"up":'<span class="ir-up">Tends to rise</span>',"down":'<span class="ir-dn">Tends to fall</span>',"mixed":'<span class="ir-mx">Mixed</span>'}
 _NI_SCROWS="".join(f'<tr><th scope="row">{n}</th><td>{_NI_ARW[a]}</td><td>{_NI_ARW[b]}</td></tr>' for n,a,b in _NI_SC)
-page("news-impact.html","News Impact Radar: how high-impact news moves gold, forex, Bitcoin and indices | Gold Strategy Lab",
-  "How gold, forex, Bitcoin, the S&P 500, Nasdaq 100 and oil moved in the hour before and the hour after past NFP, CPI, FOMC and PCE releases, measured on real market data.",
+page("news-impact.html","News Impact Radar for gold and forex | Gold Strategy Lab",
+  "How gold, forex, Bitcoin, the S&P 500, Nasdaq 100 and oil moved in the hour before and after past NFP, CPI, FOMC and PCE releases, on real market data.",
   '<section class="hero pr-hero"><div class="wrap"><div class="eyebrow">Trader tools</div><h1>News Impact Radar</h1>'
   '<p class="lead">How much gold, forex, Bitcoin and the US indices move around high-impact US news. Measured on real prices from every NFP, CPI, FOMC and PCE release of the last two years: the hour before and the hour the news lands.</p>'
   '<div class="ir-next" data-ir-next hidden><span class="ct-use">Next high-impact US news</span><b data-ir-t></b><span data-ir-w></span><span class="ir-cd" data-ir-cd></span>'
@@ -704,7 +705,7 @@ _LV_STRATS=[("Aurum Matrix 20 Vol2.0","https://www.tradingview.com/script/QaJ7fi
             ("k-NN 5 Day Strategy v2.6","https://www.tradingview.com/script/0Ckswz6w-XAUUSD-Adaptive-Machine-Learning-5-Day-Strategy-k-NN-v2-6/"),
             ("Smart Entry Zones Strategy","https://www.tradingview.com/script/jhbWUHWS-XAUUSD-Smart-Entry-Zones-Strategy/")]
 page("live.html","LIVE gold chart (XAUUSD) | Gold Strategy Lab",
-  "Live XAUUSD gold chart with the market open or closed status and a countdown, plus quick links to the Exness terminal and Gold Strategy Lab strategies on TradingView.",
+  "Live XAUUSD gold chart with market open or closed status and a countdown, plus quick links to the Exness terminal and our TradingView strategies.",
   '<section class="lv"><div class="wrap">'
   '<div class="lv-top"><div><div class="eyebrow">Live gold market</div><h1>XAUUSD live chart</h1></div>'
   '<div class="lv-status" data-live-status><b class="lv-pill">--</b><span class="lv-txt"></span><span hidden data-lbl="open">Market open</span><span hidden data-lbl="closed">Market closed</span><span hidden data-lbl="closes">Closes in</span><span hidden data-lbl="opens">Opens in</span></div></div>'

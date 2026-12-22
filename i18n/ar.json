@@ -879,5 +879,19 @@
 ", make the script behave differently live than in history, so treat them with care.": "، تجعل السكربت يتصرف مباشرةً بشكل مختلف عن التاريخ، لذا تعامل معها بحذر.",
 "Next-bar fills unless there is a clear reason for": "التنفيذ على الشمعة التالية ما لم يوجد سبب واضح لـ",
 "The Gold Strategy Lab inspector reads the": "يقرأ مفتش Gold Strategy Lab تعريف",
-"declaration and the order logic, and flags: no trading costs (": "ومنطق الأوامر، ويحدد: عدم وجود تكاليف تداول ("
+"declaration and the order logic, and flags: no trading costs (": "ومنطق الأوامر، ويحدد: عدم وجود تكاليف تداول (",
+"LIVE": "مباشر",
+"XAUUSD Lot Size Calculator and News Calendar | Gold Strategy Lab": "حاسبة حجم اللوت XAUUSD وتقويم الأخبار | Gold Strategy Lab",
+"News Impact Radar for gold and forex | Gold Strategy Lab": "رادار تأثير الأخبار على الذهب والفوركس | Gold Strategy Lab",
+"Upload a Pine Script or trade export and get an evidence-based audit: repainting and look-ahead checks, strategy logic review and performance statistics.": "ارفع سكربت Pine أو ملف صفقات واحصل على تدقيق قائم على الأدلة: فحص إعادة الرسم والنظر للأمام ومنطق الاستراتيجية وإحصاءات الأداء.",
+"Free XAUUSD lot size calculator: lots from account risk and stop distance, profit per price move, compound interest and the high-impact US news calendar.": "حاسبة لوت XAUUSD مجانية: اللوت حسب المخاطرة ومسافة الوقف، الربح لكل حركة سعر، الفائدة المركبة وتقويم الأخبار الأمريكية عالية التأثير.",
+"Live XAUUSD gold chart with market open or closed status and a countdown, plus quick links to the Exness terminal and our TradingView strategies.": "رسم بياني مباشر للذهب XAUUSD مع حالة السوق وعدّاد تنازلي، وروابط سريعة لمنصة Exness واستراتيجياتنا على TradingView.",
+"How gold, forex, Bitcoin, the S&P 500, Nasdaq 100 and oil moved in the hour before and after past NFP, CPI, FOMC and PCE releases, on real market data.": "كيف تحرك الذهب والفوركس والبيتكوين وS&P 500 وNasdaq 100 والنفط قبل وبعد ساعة من بيانات NFP وCPI وFOMC وPCE، ببيانات سوق حقيقية.",
+"How lookahead bias gets into TradingView Pine Script strategies (request.security, pivots, same-bar fills, plot offsets), how to spot it fast and the fixes.": "كيف يدخل انحياز النظر للأمام في استراتيجيات Pine Script (request.security، المحاور، التنفيذ في نفس الشمعة، الإزاحات)، وكيف تكتشفه وتصلحه.",
+"Profit factor is gross profit divided by gross loss. Five ways it misleads (sample size, outliers, drawdown, costs, over-fitting) and what to read next to it.": "عامل الربح هو إجمالي الربح مقسومًا على إجمالي الخسارة. خمس طرق يضلّل بها (حجم العينة، القيم الشاذة، التراجع، التكاليف، الإفراط في الملاءمة) وماذا تقرأ معه.",
+"Commission, slippage, spread, intrabar fills, limit orders, Heikin Ashi, compounding and over-fitting: 8 assumptions that make TradingView backtests look too good.": "العمولة والانزلاق والسبريد والتنفيذ داخل الشمعة والأوامر المحددة وHeikin Ashi والمضاعفة والإفراط في الملاءمة: 8 افتراضات تجعل اختبارات TradingView تبدو أفضل.",
+"Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Gold Strategy Lab برنامج وليس نصيحة مالية. الاختبارات التاريخية لا تثبت أن الاستراتيجية ستكون مربحة، والتداول ينطوي على مخاطر خسارة عالية.",
+"The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "شروط استخدام مفتش Gold Strategy Lab: الخدمة، ملفاتك، الاستخدام المقبول، لا نصيحة ولا ضمان، الخطط والمدفوعات، والملكية الفكرية.",
+"What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "ماذا يفعل Gold Strategy Lab بملفاتك المرفوعة وحساب العضوية والمدفوعات ورسائل الدردشة، وما لا نفعله أبدًا، وكيف تُجمع إحصاءات الزوار.",
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "كل زر يفتح صفحة حسابك مع خيارات الدفع لتلك الخطة. سجّل الدخول بحساب Google أولًا حتى يُربط الدفع بحسابك."
 }
