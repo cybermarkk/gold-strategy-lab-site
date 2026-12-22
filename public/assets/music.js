@@ -19,7 +19,9 @@
   var S = { src: st.src || "b", tab: st.tab || st.src || "b", i: st.i || 0, bi: st.bi || 0, rep: st.rep == null ? 1 : st.rep, shuf: !!st.shuf,
     vol: st.vol == null ? 0.8 : st.vol, list: [], st: st.st || null, rl: [], ri: -1, lang: null, tag: st.tag || "" };
   var au = new Audio(); au.preload = "metadata"; au.volume = S.vol;
-  var ra = new Audio(); ra.preload = "none"; ra.volume = S.vol; // radio: separate element, never routed through the analyser (cross-origin)
+  /* radio: first tried with CORS so the real equalizer can read it (rc); stations that refuse fall back to a plain element (rp) that plays without analysis */
+  var rc = new Audio(), rp = new Audio(), ra = rc, rcSrc;
+  rc.crossOrigin = "anonymous"; [rc, rp].forEach(function (x) { x.preload = "none"; x.volume = S.vol; });
   var ctx, an, data, url;
   var I = {
     rep: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/>',
@@ -116,12 +118,13 @@
     if (go) play();
     paint(); save();
   }
-  function setTrack(src, i, t, go) { ra.pause(); S.src = src; load_src(i, t, go); }
+  function setTrack(src, i, t, go) { rc.pause(); rp.pause(); S.src = src; load_src(i, t, go); }
   function analyser() {
     try {
       if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
-        ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 64;
+        ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0.72; an.minDecibels = -95; an.maxDecibels = -22;
         ctx.createMediaElementSource(au).connect(an); an.connect(ctx.destination); data = new Uint8Array(an.frequencyBinCount);
+        rcSrc = ctx.createMediaElementSource(rc); rcSrc.connect(an);
       }
       if (ctx && ctx.state === "suspended") ctx.resume();
     } catch (e) {}
@@ -130,10 +133,10 @@
     if (S.src === "r") { if (S.st) radio(S.st); else { S.tab = "r"; open(true); paint(); } return; }
     if (S.src === "m" && !S.list.length) S.src = "b";
     if (!au.getAttribute("src")) load_src(idx());
-    ra.pause(); analyser();
+    rc.pause(); rp.pause(); analyser();
     var p = au.play(); if (p && p.catch) p.catch(function () { paint(); });
   }
-  function pause() { au.pause(); ra.pause(); conn = false; clearTimeout(wd); paint(); }
+  function pause() { au.pause(); rc.pause(); rp.pause(); conn = false; clearTimeout(wd); paint(); }
   function nextIdx(d) {
     var n = len();
     if (S.src !== "r" && S.shuf && n > 1) { var j; do { j = Math.floor(Math.random() * n); } while (j === idx()); return j; }
@@ -196,9 +199,14 @@
     });
   }
   var rTry = 0, wd;
-  function radio(s, auto) {
+  function radio(s, auto, plain) {
     S.st = s; S.src = "r"; au.pause();
     if (!auto) rTry = 0;
+    analyser();
+    var nx = plain || !rcSrc ? rp : rc;
+    if (nx !== ra) ra.pause();
+    (nx === rc ? rp : rc).pause();
+    ra = nx;
     if (ra.getAttribute("src") !== s.u) ra.src = s.u;
     conn = true;
     clearTimeout(wd); wd = setTimeout(function () { if (conn && S.src === "r" && S.st === s) fail(); }, 8000); // dead stream: move on
@@ -213,8 +221,9 @@
       setTimeout(function () { S.ri = (S.ri + 1 + S.rl.length) % S.rl.length; radio(S.rl[S.ri], true); }, 700);
     } else { paint(); Q(".mp-ar").textContent = "This station is off air. Pick another one."; }
   }
-  ra.addEventListener("error", fail);
-  ra.addEventListener("playing", function () { clearTimeout(wd); rTry = 0; conn = false; paint(); });
+  rc.addEventListener("error", function () { if (ra === rc && S.src === "r" && S.st) radio(S.st, true, true); }); // no CORS: play it without the equalizer
+  rp.addEventListener("error", function () { if (ra === rp) fail(); });
+  [rc, rp].forEach(function (x) { x.addEventListener("playing", function () { if (x === ra) { clearTimeout(wd); rTry = 0; conn = false; paint(); } }); });
 
   /* ---------- drawing ---------- */
   function cur() {
@@ -256,20 +265,39 @@
     seek.style.setProperty("--p", (seek.value / 10) + "%");
     vol.style.setProperty("--p", vol.value + "%");
   }
-  var tick = 0, sm = [];
+  var tick = 0, sm = [], bands = null, sbars = strip.querySelectorAll(".mp-eq i");
+  /* 32 log-spaced bands from 40 Hz to 14 kHz, so every bar follows its own part of the music (bass left, treble right) */
+  function level(n) {
+    if (!bands) { bands = []; var ny = ctx.sampleRate / 2, N = data.length; for (var k = 0; k <= n; k++) bands.push(Math.max(1, Math.round(40 * Math.pow(14000 / 40, k / n) / ny * N))); }
+    an.getByteFrequencyData(data);
+    var out = [];
+    for (var k = 0; k < n; k++) {
+      var a = bands[k], b = Math.max(a + 1, bands[k + 1]), m = 0;
+      for (var j = a; j < b && j < data.length; j++) m = Math.max(m, data[j]);
+      out.push(Math.min(1, Math.pow(m / 255, 1.5) * (1 + 1.1 * k / n)));
+    }
+    return out;
+  }
   function draw() {
     requestAnimationFrame(draw);
+    var real = an && data && (S.src !== "r" ? !au.paused : ra === rc && !rc.paused), rest = S.src === "r" && !ra.paused && !real, lv = real ? level(32) : null;
+    /* header bars: driven by the same sound (4 groups: bass, low-mid, high-mid, treble) */
+    if (!real && strip.classList.contains("live")) for (var q0 = 0; q0 < sbars.length; q0++) sbars[q0].style.height = "";
+    strip.classList.toggle("live", !!real);
+    if (real) for (var q = 0; q < sbars.length; q++) {
+      var z = 0; for (var u = q * 8; u < q * 8 + 8; u++) z = Math.max(z, lv[u]);
+      sbars[q].style.height = Math.round(3 + 10 * z) + "px";
+    }
     if (box.hidden) return;
-    var W = cv.width, H = cv.height, n = 32, bw = W / n, real = an && S.src !== "r" && !au.paused, fake = S.src === "r" && !ra.paused;
+    var W = cv.width, H = cv.height, n = 32, bw = W / n;
     g.clearRect(0, 0, W, H);
-    if (real) an.getByteFrequencyData(data);
     tick += 0.03;
     var UP = ["#0e5c44", "#26a69a", "#7fe0c4"], DN = ["#6b1518", "#ef5350", "#ffb1ae"], base = H * 0.78;
     for (var k = 0; k < n; k++) {
-      var v = real ? data[Math.min(data.length - 1, Math.floor(k * data.length / n))] / 255
-        : fake ? 0.25 + 0.3 * Math.abs(Math.sin(tick * 3.1 + k * 0.7) * Math.cos(tick * 1.7 + k * 0.33)) * (1 - k / n * 0.6)
+      var v = real ? lv[k]
+        : rest ? 0.06
         : 0.07 + 0.05 * Math.sin(tick + k * 0.6);
-      sm[k] = sm[k] == null ? v : sm[k] + (v - sm[k]) * 0.35; v = sm[k];
+      sm[k] = sm[k] == null ? v : sm[k] + (v - sm[k]) * (v > sm[k] ? 0.6 : 0.25); v = sm[k];
       var c = k % 2 ? DN : UP; /* red and green mixed across the bars */
       var h = Math.max(5, v * base * 0.95), x = k * bw + 2, w = bw - 4, r = Math.min(w / 2, 4), top = base - h;
       var gr = g.createLinearGradient(0, base, 0, top); gr.addColorStop(0, c[0]); gr.addColorStop(0.55, c[1]); gr.addColorStop(1, c[2]);
@@ -310,16 +338,16 @@
     else if (a === "prev") step(-1);
     else if (a === "rep") { S.rep = (S.rep + 1) % 3; paint(); save(); }
     else if (a === "shuf") { S.shuf = !S.shuf; paint(); save(); }
-    else if (a === "mute") { au.muted = ra.muted = !au.muted; paint(); }
+    else if (a === "mute") { au.muted = rc.muted = rp.muted = !au.muted; paint(); }
     else if (a === "clear") { if (confirm("Remove all your songs from this player? (Your own files are not touched.)")) { S.list = []; tx("readwrite", function (o) { o.clear(); }); if (S.src === "m") { au.pause(); S.src = "b"; load_src(S.bi); } paint(); save(); } }
   }
   box.addEventListener("click", act); strip.addEventListener("click", act);
   Q(".mp-add input").addEventListener("change", function () { add(this.files); this.value = ""; });
   lang.addEventListener("change", function () { S.lang = lang.value; save(); fetchStations(); });
   seek.addEventListener("input", function () { if (au.duration) au.currentTime = seek.value / 1000 * au.duration; time(); });
-  vol.addEventListener("input", function () { S.vol = vol.value / 100; au.volume = ra.volume = S.vol; au.muted = ra.muted = false; paint(); save(); });
+  vol.addEventListener("input", function () { S.vol = vol.value / 100; au.volume = rc.volume = rp.volume = S.vol; au.muted = rc.muted = rp.muted = false; paint(); save(); });
   au.addEventListener("timeupdate", time);
-  [au, ra].forEach(function (x) { x.addEventListener("play", paint); x.addEventListener("pause", function () { paint(); save(); }); });
+  [au, rc, rp].forEach(function (x) { x.addEventListener("play", paint); x.addEventListener("pause", function () { paint(); save(); }); });
   au.addEventListener("ended", function () {
     if (S.rep === 2) { au.currentTime = 0; play(); return; }
     if (!S.shuf && idx() === len() - 1 && !S.rep) { paint(); return; }
