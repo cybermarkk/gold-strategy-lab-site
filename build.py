@@ -177,7 +177,7 @@ OWNER_PANEL=('<button id="ow-open" class="tt-tab ow-tab" type="button" aria-cont
  '<p class="tt-sub">Private. Traffic, engagement, members, payments and critical site issues for the site owner only.</p>'
  '<div class="ow-lock">'+_LOCK.replace('width="13" height="13"','width="44" height="44"')+'<b>Admin access only</b>'
  '<span>The portal opens only after signing in with the owner\'s Google account. Everyone else sees &ldquo;No access&rdquo; and no data.</span></div>'
- f'<a class="wt-btn" href="{APP}/?owner=1">Sign in to GSL NEXUS &rarr;</a></aside>')
+ '<a class="wt-btn" href="/nexus.html">Open GSL NEXUS &rarr;</a></aside>')
 def page(fn,title,desc,body,on=None):
     nav="".join(f'<a href="{"/" if h=="index.html" else h}"{" class=on" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html=f'''<!DOCTYPE html><!-- (c) 2026 Gold Strategy Lab. All rights reserved. Original design, text, graphics and code by Gold Strategy Lab, goldstrategyinspector.com. Copying or imitating this site is not permitted. --><html lang="en"><head><meta charset="utf-8"><meta name="copyright" content="(c) 2026 Gold Strategy Lab. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1">
