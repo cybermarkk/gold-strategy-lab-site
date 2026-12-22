@@ -321,7 +321,10 @@
   function open(on) {
     box.hidden = !on; if (on) arm(); else clearTimeout(idle); mb.setAttribute("aria-expanded", on ? "true" : "false");
     if (on) {
-      var r = strip.getBoundingClientRect(); box.style.top = Math.round(r.bottom + 8) + "px"; box.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px";
+      var r = strip.getBoundingClientRect(); box.style.top = Math.round(r.bottom + 8) + "px"; var rt = Math.max(8, Math.round(innerWidth - r.right)), tc = document.querySelector("aside.tc"), cr = tc && tc.offsetParent ? tc.getBoundingClientRect() : null;
+      // keep the Trader tools card clear: open just to its left when it is beside the header and there is room
+      if (cr && cr.width && cr.top < innerHeight && cr.left - 12 - box.offsetWidth >= 8 && innerWidth - rt > cr.left) rt = Math.round(innerWidth - cr.left + 12);
+      box.style.right = rt + "px";
       if (S.tab === "r" && !S.rl.length) fetchStations();
     }
   }
