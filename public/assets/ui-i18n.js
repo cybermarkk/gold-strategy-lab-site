@@ -36,6 +36,7 @@
     var v = look(t);
     if (v == null) return null;
     var lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0];
+    if (/^[,.:;!?،۔।]/.test(v)) lead = "";   /* "Avanzada: …", not "Avanzada : …" */
     return lead + v + tail;
   }
   function skipped(el) {
