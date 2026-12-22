@@ -33,6 +33,7 @@
   box.innerHTML =
     '<div class="mp-hd"><canvas class="mp-cv" width="240" height="96" aria-hidden="true"></canvas><div class="mp-now"><b class="mp-ti2">No music yet</b><span class="mp-ar">Add songs from your phone or computer</span></div></div>' +
     '<div class="mp-pr"><span class="mp-c">0:00</span><input class="mp-seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="mp-d">0:00</span></div>' +
+    '<div class="mp-ctl"><button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev", 16) + '</button><button type="button" class="mp-b mp-play2" data-a="play" aria-label="Play">' + sv("play", 18) + '</button><button type="button" class="mp-b" data-a="next" aria-label="Next">' + sv("next", 16) + '</button></div>' +
     '<div class="mp-row"><button type="button" class="mp-b" data-a="rep" aria-label="Repeat">' + sv("rep", 15) + '<i class="mp-one">1</i></button><button type="button" class="mp-b" data-a="shuf" aria-label="Shuffle">' + sv("shuf", 15) + '</button>' +
     '<button type="button" class="mp-b" data-a="mute" aria-label="Mute">' + sv("vol", 15) + '</button><input class="mp-v" type="range" min="0" max="100" aria-label="Volume"></div>' +
     '<div class="mp-foot"><label class="mp-add"><input type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.aac,.ogg,.wav,.flac" multiple hidden>+ Add music</label>' +
@@ -114,6 +115,8 @@
     strip.querySelector(".mp-ti").textContent = m ? m.t + (m.a !== "Your music" ? " · " + m.a : "") : "Play your music";
     q(".mp-ti2").textContent = m ? m.t : "No music yet"; q(".mp-ar").textContent = m ? m.a : "Add songs from your phone or computer";
     var pb = strip.querySelector(".mp-play"); pb.innerHTML = sv(pz ? "play" : "pause"); pb.setAttribute("aria-label", pz ? "Play" : "Pause");
+    var p2 = box.querySelector(".mp-play2"); p2.innerHTML = sv(pz ? "play" : "pause", 18); p2.setAttribute("aria-label", pz ? "Play" : "Pause");
+    strip.classList.toggle("mini", pz);
     q('[data-a="rep"]').classList.toggle("on", !!S.rep); q(".mp-one").hidden = S.rep !== 2;
     q('[data-a="shuf"]').classList.toggle("on", S.shuf);
     q('[data-a="mute"]').innerHTML = sv(au.muted || !S.vol ? "mute" : "vol", 15);
@@ -159,8 +162,11 @@
 
   /* ---------- events ---------- */
   var mb = strip.querySelector(".mp-info");
+  var idle;
+  function arm() { clearTimeout(idle); if (!box.hidden) idle = setTimeout(function () { if (box.matches(":hover")) arm(); else open(false); }, 5000); }
+  ["pointerdown", "pointermove", "input", "keydown", "wheel"].forEach(function (k) { box.addEventListener(k, arm, { passive: true }); });
   function open(on) {
-    box.hidden = !on; mb.setAttribute("aria-expanded", on ? "true" : "false");
+    box.hidden = !on; if (on) arm(); else clearTimeout(idle); mb.setAttribute("aria-expanded", on ? "true" : "false");
     if (on) { var r = strip.getBoundingClientRect(); box.style.top = Math.round(r.bottom + 8) + "px"; box.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px"; }
   }
   document.addEventListener("click", function (e) { if (!box.hidden && !box.contains(e.target) && !strip.contains(e.target)) open(false); });
