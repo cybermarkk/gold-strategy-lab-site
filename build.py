@@ -104,6 +104,7 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<p class="tt-sub">Quick tools for gold traders. They run in your browser and send nothing anywhere. Not advice.</p>'
  '<details open data-sec="calendar"><summary>Red-news calendar</summary><div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></details>'
  '<details data-sec="news"><summary>Market news live</summary><div class="tt-news"><p>Live economic calendar with actual results, and the latest gold and forex headlines.</p><a class="btn" href="market-news.html">Open market news live</a></div></details>'
+ '<details data-sec="radar"><summary>News Impact Radar</summary><div class="tt-news"><p>How gold, forex, Bitcoin and the indices moved in the hour before and after past high-impact US news.</p><a class="btn" href="news-impact.html">Open News Impact Radar</a></div></details>'
  '<details data-sec="lot"><summary>Gold lot calculator (USD)</summary><div class="calc" data-k="lot"></div></details>'
  '<details data-sec="compound"><summary>Compound interest calculator</summary><div class="calc" data-k="compound"></div></details>'
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
@@ -192,7 +193,7 @@ def page(fn,title,desc,body,on=None):
 <div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
 <div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="inspector.html">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
-<div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a>{MARKET_LINKS}</div>
+<div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a><a href="news-impact.html">News Impact Radar</a>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="bot">
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab&trade;. All rights reserved. The Gold Strategy Lab name, logo, design, text and graphics may not be copied or imitated.</div></div></div></footer>
@@ -502,6 +503,63 @@ page("market-news.html","Market news live: economic calendar and gold headlines 
   '<article class="pr-tier"><h3>Do not chase the spike</h3><p class="pr-desc">The first move after news often reverses as liquidity is taken. Let the candle close and look for a clear structure before you act.</p></article>'
   '</div></div></section>'
   '<section class="pr-sec pr-end"><div class="wrap"><div class="ct-warn"><b>About this data.</b> The calendar and headlines come from TradingView, and red-news dates from official US schedules. They can be late or wrong. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.</div></div></section>')
+
+# ---------------- News Impact Radar (Trader tools) ----------------
+# Numbers come from assets/newsimpact.json, written by gold_research/news_impact/measure.py (hourly market data,
+# official BLS / Federal Reserve / BEA release dates). Rendered at build time so every language gets the same figures.
+_NI=_json.load(open("assets/newsimpact.json",encoding="utf8"))
+_NI_EV=[("nfp","NFP","Non-Farm Payrolls (NFP)","Jobs report"),("cpi","CPI","US CPI","Inflation"),
+        ("fomc","FOMC","FOMC rate decision","Interest rates"),("pce","PCE","Core PCE","Inflation")]
+def _ni_heat(x): return "hot" if x>=3 else ("warm" if x>=1.5 else "calm")
+def _ni_mon(iso): return iso[5:7]+"/"+iso[:4]
+def _ni_card(rank,m,s):
+    w=lambda x: f'{min(x/6,1)*100:.0f}%'
+    return (f'<article class="ir-c ir-{_ni_heat(s["post_x"])}"><header><span class="ir-rank">{rank:02d}</span><div><b>{m["name"]}</b><span class="ir-grp">{m["group"]}</span></div>'
+            f'<span class="ir-x">&times;{s["post_x"]:.1f}</span></header>'
+            f'<div class="ir-row"><span class="ir-l">Before</span><span class="ir-bar"><i style="width:{w(s["pre_x"])}"></i></span><span class="ir-v">&times;{s["pre_x"]:.1f}</span></div>'
+            f'<div class="ir-row ir-after"><span class="ir-l">After</span><span class="ir-bar"><i style="width:{w(s["post_x"])}"></i></span><span class="ir-v">&times;{s["post_x"]:.1f}</span></div>'
+            f'<dl><div><dt>Typical move</dt><dd>&plusmn;{s["post_abs_move"]:.2f}%</dd></div><div><dt>Typical range</dt><dd>{s["post_range"]:.2f}%</dd></div>'
+            f'<div><dt>Closed higher</dt><dd>{s["up_pct"]}%</dd></div><div><dt>Largest move</dt><dd>{s["max_move"]:+.2f}%</dd></div></dl>'
+            f'<p class="ir-n"><span>Releases measured</span> <b>{s["n"]}</b> &middot; {_ni_mon(m["from"])} &ndash; {_ni_mon(m["to"])}</p></article>')
+def _ni_panel(code,key):
+    rows=[(m,m["stats"][key]) for m in _NI["markets"] if key in m["stats"]]
+    top=max(rows,key=lambda r:r[1]["post_x"])
+    return (f'<div class="ir-p ir-p-{code}"><div class="ir-sum"><span class="ct-use">Most affected</span><b>{top[0]["name"]}</b>'
+            f'<span class="ir-sum-x">&times;{top[1]["post_x"]:.1f}</span><span class="ir-sum-t">its normal hourly range in the release hour</span></div>'
+            f'<div class="ir-grid">'+"".join(_ni_card(i+1,m,s) for i,(m,s) in enumerate(rows))+'</div></div>')
+_NI_TABS=("".join(f'<input type="radio" name="ir-ev" id="ir-{c}" class="ir-in"{" checked" if i==0 else ""}>' for i,(c,_,_,_) in enumerate(_NI_EV))
+  +'<div class="ir-tabs" role="tablist">'+"".join(f'<label for="ir-{c}"><b>{k}</b><span>{t}</span></label>' for c,k,_,t in _NI_EV)+'</div>'
+  +'<div class="ir-panels">'+"".join(_ni_panel(c,k) for c,k,_,_ in _NI_EV)+'</div>')
+_NI_SC=[("Gold","down","up"),("EUR/USD","down","up"),("GBP/USD","down","up"),("USD/JPY","up","down"),("US Dollar Index","up","down"),
+        ("Bitcoin","down","up"),("S&P 500 and Nasdaq 100","down","up"),("Crude oil","mixed","mixed")]
+_NI_ARW={"up":'<span class="ir-up">Tends to rise</span>',"down":'<span class="ir-dn">Tends to fall</span>',"mixed":'<span class="ir-mx">Mixed</span>'}
+_NI_SCROWS="".join(f'<tr><th scope="row">{n}</th><td>{_NI_ARW[a]}</td><td>{_NI_ARW[b]}</td></tr>' for n,a,b in _NI_SC)
+page("news-impact.html","News Impact Radar: how high-impact news moves gold, forex, Bitcoin and indices | Gold Strategy Lab",
+  "How gold, forex, Bitcoin, the S&P 500, Nasdaq 100 and oil moved in the hour before and the hour after past NFP, CPI, FOMC and PCE releases, measured on real market data.",
+  '<section class="hero pr-hero"><div class="wrap"><div class="eyebrow">Trader tools</div><h1>News Impact Radar</h1>'
+  '<p class="lead">How much gold, forex, Bitcoin and the US indices move around high-impact US news. Measured on real prices from every NFP, CPI, FOMC and PCE release of the last two years: the hour before and the hour the news lands.</p>'
+  '<div class="ir-next" data-ir-next hidden><span class="ct-use">Next high-impact US news</span><b data-ir-t></b><span data-ir-w></span><span class="ir-cd" data-ir-cd></span>'
+  '<span hidden data-lbl="in">in</span><span hidden data-lbl="d">d</span><span hidden data-lbl="h">h</span><span hidden data-lbl="m">m</span><span hidden data-lbl="now">Releasing now</span></div>'
+  '<nav class="pr-jump" aria-label="News Impact Radar sections"><a href="#radar">Before and after</a><a href="#scenarios">Beat or miss</a><a href="#live">Live results</a><a href="#method">How it is measured</a></nav></div></section>'
+  '<section id="radar" class="pr-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">01</span><h2>Before and after</h2></div>'
+  '<p>Pick a release. Each market shows how big its moves were in the hour before and in the hour the news came out, compared with the same hour on a normal day (&times;1.0 = normal). Gold first, then forex, Bitcoin, the indices and oil.</p></div>'
+  +_NI_TABS+
+  '<div class="ir-key"><span class="ir-k calm">Calm: under &times;1.5</span><span class="ir-k warm">Elevated: &times;1.5 to &times;3</span><span class="ir-k hot">High: &times;3 and above</span></div></div></section>'
+  '<section id="scenarios" class="pr-sec alt"><div class="wrap"><div class="pr-head"><div><span class="pr-step">02</span><h2>Beat or miss</h2></div>'
+  '<p>The usual first reaction when the result comes in above or below the forecast. These are common tendencies, not predictions: markets often do the opposite when a surprise was already priced in.</p></div>'
+  '<div class="ir-sc"><div class="pr-tbl"><table><thead><tr><th scope="col">Market</th><th scope="col">Stronger jobs, hotter inflation or a hawkish Fed</th><th scope="col">Weaker jobs, cooler inflation or a dovish Fed</th></tr></thead><tbody>'+_NI_SCROWS+'</tbody></table></div></div>'
+  '<p class="pr-note">Hotter US data usually lifts the dollar and yields, which weighs on gold, the euro, the pound, Bitcoin and stocks. Oil reacts more to growth and supply news than to these releases.</p></div></section>'
+  '<section id="live" class="pr-sec nw-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">03</span><h2>Live results</h2></div>'
+  '<p>The actual figure appears here within minutes of the release, next to the forecast and the previous value. Compare it with the forecast and check the Beat or miss table above.</p></div>'
+  '<div class="nw-card nw-cal ir-live">'+_tvw("embed-widget-events.js",_json.dumps({"colorTheme":"dark","isTransparent":True,"width":"100%","height":"100%","locale":"en","importanceFilter":"1","countryFilter":"us"}),"Live US economic calendar")+'</div></div></section>'
+  '<section id="method" class="pr-sec alt"><div class="wrap"><div class="pr-head"><div><span class="pr-step">04</span><h2>How it is measured</h2></div><p>Plain rules, so you can check every number.</p></div>'
+  '<div class="pr-grid">'
+  '<article class="pr-tier"><h3>Real release dates</h3><p class="pr-desc">NFP and CPI dates from the BLS archive, FOMC decisions from the Federal Reserve calendar, PCE from the BEA schedule. Nothing is estimated.</p></article>'
+  '<article class="pr-tier"><h3>Hourly prices</h3><p class="pr-desc">Hourly candles for each market over the last two years. The After figure is the candle the release lands in; Before is the candle just before it. Indices use their futures, which trade when the news comes out.</p></article>'
+  '<article class="pr-tier"><h3>Compared with normal</h3><p class="pr-desc">Each range is compared with the same hour on weekdays without a release. &times;3 means the market moved three times more than usual in that hour.</p></article>'
+  '</div><p class="pr-note"><span>Updated</span> '+_NI["generated"]+'</p></div></section>'
+  '<section class="pr-sec pr-end"><div class="wrap"><div class="ct-warn"><b>Not a forecast.</b> These are historical statistics of past releases. They do not say which way the next release will move any market, and past behaviour can change. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.</div></div></section>'
+  '<script src="assets/radar.js" defer></script>')
 
 # ---------------- LIVE page: live gold chart + market open/closed countdown ----------------
 _LV_CFG=_json.dumps({"autosize":True,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":True,"calendar":False,"hide_volume":True,"support_host":"https://www.tradingview.com"})
