@@ -80,7 +80,7 @@
   function mount() {
     document.body.appendChild(cv);
     var th = document.querySelector(".theme-t"); if (!th) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = th.className + " spark-snd";
+    var b = document.createElement("button"); b.type = "button"; b.className = "spark-snd";
     function paint() {
       b.setAttribute("aria-pressed", soundOn ? "true" : "false");
       b.title = b.ariaLabel = soundOn ? "Click sound: on" : "Click sound: off";
