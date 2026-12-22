@@ -920,5 +920,20 @@
 "Launch AI Inspector Studio →": "تشغيل AI Inspector Studio ←",
 "Launch AI Repair Studio →": "تشغيل AI Repair Studio ←",
 "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "يقرأ الاستوديوهان كودك في الذاكرة ولا يخزنانه أبداً. كلاهما قائم على القواعد حالياً: الكود نفسه يحصل دائماً على الفحوص والإصلاحات نفسها.",
-"See plans": "عرض الخطط"
+"See plans": "عرض الخطط",
+"Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.": "تحليل شامل لسكربت Pine لاكتشاف أخطاء الكود ومخاطر إعادة الرسم ونقاط ضعف المنطق ومشكلات الأداء المحتملة قبل التداول.",
+"Confirmed errors with precise line references": "أخطاء مؤكدة مع مراجع دقيقة للأسطر",
+"Repainting and look-ahead bias detection": "كشف إعادة الرسم وانحياز النظر إلى المستقبل",
+"Strategy logic and risk assessment": "تقييم منطق الاستراتيجية والمخاطر",
+"Backtest analytics and detailed PDF reports": "تحليلات الاختبار الخلفي وتقارير PDF مفصلة",
+"Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.": "راجع إصلاحات الكود وعاينها وطبّقها بتحكم كامل. تحقق من كل إصلاح مع الحفاظ على منطق التداول الأصلي.",
+"Preview corrections before applying": "معاينة الإصلاحات قبل تطبيقها",
+"Selective fixes with your approval": "إصلاحات انتقائية بموافقتك",
+"Post-repair code verification": "التحقق من الكود بعد الإصلاح",
+"Original trading logic preserved": "الحفاظ على منطق التداول الأصلي",
+"Detailed PDF inspection report": "تقرير فحص PDF مفصل",
+"One workflow. Two powerful studios.": "سير عمل واحد. استوديوهان قويان.",
+"Privacy first": "الخصوصية أولاً",
+"Your source code is processed in memory and never stored.": "تتم معالجة الكود المصدري في الذاكرة ولا يُخزَّن أبداً.",
+"Both studios currently use rule-based checks and corrections: the same code always gets the same result.": "يعتمد الاستوديوهان حالياً على فحوص وإصلاحات قائمة على القواعد: الكود نفسه يحصل دائماً على النتيجة نفسها."
 }

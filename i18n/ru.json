@@ -919,5 +919,20 @@
 "Launch AI Inspector Studio →": "Запустить AI Inspector Studio →",
 "Launch AI Repair Studio →": "Запустить AI Repair Studio →",
 "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Обе студии читают код в памяти и никогда его не хранят. Пока обе основаны на правилах: один и тот же код всегда получает одинаковые проверки и исправления.",
-"See plans": "Смотреть тарифы"
+"See plans": "Смотреть тарифы",
+"Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.": "Полный анализ Pine Script для выявления ошибок кода, рисков перерисовки, слабых мест логики и возможных проблем производительности до начала торговли.",
+"Confirmed errors with precise line references": "Подтверждённые ошибки с точными номерами строк",
+"Repainting and look-ahead bias detection": "Выявление перерисовки и заглядывания вперёд",
+"Strategy logic and risk assessment": "Оценка логики стратегии и риска",
+"Backtest analytics and detailed PDF reports": "Аналитика бэктеста и подробные PDF-отчёты",
+"Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.": "Просматривайте, проверяйте и применяйте исправления кода под полным контролем. Проверяйте каждое исправление, сохраняя исходную торговую логику.",
+"Preview corrections before applying": "Предпросмотр исправлений до применения",
+"Selective fixes with your approval": "Выборочные исправления с вашего согласия",
+"Post-repair code verification": "Проверка кода после исправления",
+"Original trading logic preserved": "Исходная торговая логика сохраняется",
+"Detailed PDF inspection report": "Подробный PDF-отчёт проверки",
+"One workflow. Two powerful studios.": "Один процесс. Две мощные студии.",
+"Privacy first": "Конфиденциальность прежде всего",
+"Your source code is processed in memory and never stored.": "Ваш исходный код обрабатывается в памяти и никогда не хранится.",
+"Both studios currently use rule-based checks and corrections: the same code always gets the same result.": "Пока обе студии используют проверки и исправления на основе правил: один и тот же код всегда получает одинаковый результат."
 }

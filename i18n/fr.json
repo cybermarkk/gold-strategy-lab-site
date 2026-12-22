@@ -920,5 +920,20 @@
 "Launch AI Inspector Studio →": "Lancer AI Inspector Studio →",
 "Launch AI Repair Studio →": "Lancer AI Repair Studio →",
 "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Les deux studios lisent votre code en mémoire et ne le stockent jamais. Les deux sont basés sur des règles pour l'instant : le même code reçoit toujours les mêmes contrôles et corrections.",
-"See plans": "Voir les offres"
+"See plans": "Voir les offres",
+"Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.": "Analyse complète de Pine Script pour repérer les erreurs de code, les risques de repainting, les failles de logique et les problèmes de performance avant de trader.",
+"Confirmed errors with precise line references": "Erreurs confirmées avec références de ligne précises",
+"Repainting and look-ahead bias detection": "Détection du repainting et du biais look-ahead",
+"Strategy logic and risk assessment": "Évaluation de la logique de stratégie et du risque",
+"Backtest analytics and detailed PDF reports": "Analyses de backtest et rapports PDF détaillés",
+"Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.": "Examinez, prévisualisez et appliquez des corrections de code en gardant le contrôle total. Vérifiez chaque réparation en préservant votre logique de trading d'origine.",
+"Preview corrections before applying": "Prévisualisation des corrections avant application",
+"Selective fixes with your approval": "Corrections sélectives avec votre accord",
+"Post-repair code verification": "Vérification du code après réparation",
+"Original trading logic preserved": "Logique de trading d'origine préservée",
+"Detailed PDF inspection report": "Rapport d'inspection PDF détaillé",
+"One workflow. Two powerful studios.": "Un seul flux de travail. Deux studios puissants.",
+"Privacy first": "Confidentialité d'abord",
+"Your source code is processed in memory and never stored.": "Votre code source est traité en mémoire et jamais stocké.",
+"Both studios currently use rule-based checks and corrections: the same code always gets the same result.": "Les deux studios utilisent pour l'instant des contrôles et corrections basés sur des règles : le même code obtient toujours le même résultat."
 }

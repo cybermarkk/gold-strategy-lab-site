@@ -919,5 +919,20 @@
 "Launch AI Inspector Studio →": "Iniciar AI Inspector Studio →",
 "Launch AI Repair Studio →": "Iniciar AI Repair Studio →",
 "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Ambos estudios leen su código en memoria y nunca lo guardan. Por ahora ambos se basan en reglas: el mismo código siempre recibe las mismas comprobaciones y correcciones.",
-"See plans": "Ver planes"
+"See plans": "Ver planes",
+"Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.": "Análisis completo de Pine Script para identificar errores de código, riesgos de repintado, debilidades lógicas y posibles problemas de rendimiento antes de operar.",
+"Confirmed errors with precise line references": "Errores confirmados con referencias de línea precisas",
+"Repainting and look-ahead bias detection": "Detección de repintado y sesgo look-ahead",
+"Strategy logic and risk assessment": "Evaluación de lógica de estrategia y riesgo",
+"Backtest analytics and detailed PDF reports": "Analítica de backtest e informes PDF detallados",
+"Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.": "Revise, previsualice y aplique correcciones de código con control total. Verifique cada reparación conservando su lógica de trading original.",
+"Preview corrections before applying": "Vista previa de correcciones antes de aplicarlas",
+"Selective fixes with your approval": "Correcciones selectivas con su aprobación",
+"Post-repair code verification": "Verificación del código tras la reparación",
+"Original trading logic preserved": "Lógica de trading original conservada",
+"Detailed PDF inspection report": "Informe de inspección PDF detallado",
+"One workflow. Two powerful studios.": "Un flujo de trabajo. Dos estudios potentes.",
+"Privacy first": "Privacidad primero",
+"Your source code is processed in memory and never stored.": "Su código fuente se procesa en memoria y nunca se guarda.",
+"Both studios currently use rule-based checks and corrections: the same code always gets the same result.": "Por ahora ambos estudios usan comprobaciones y correcciones basadas en reglas: el mismo código siempre obtiene el mismo resultado."
 }

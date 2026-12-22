@@ -920,5 +920,20 @@
 "Launch AI Inspector Studio →": "Ilunsad ang AI Inspector Studio →",
 "Launch AI Repair Studio →": "Ilunsad ang AI Repair Studio →",
 "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Binabasa ng dalawang studio ang code mo sa memory at hindi ito iniimbak. Sa ngayon, parehong nakabatay sa mga patakaran: pareho lagi ang tsek at ayos para sa parehong code.",
-"See plans": "Tingnan ang mga plano"
+"See plans": "Tingnan ang mga plano",
+"Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.": "Kumpletong pagsusuri ng Pine Script para makita ang mga mali sa code, panganib ng repainting, kahinaan ng lohika at posibleng problema sa performance bago mag-trade.",
+"Confirmed errors with precise line references": "Kumpirmadong mali na may eksaktong numero ng linya",
+"Repainting and look-ahead bias detection": "Pagtukoy sa repainting at look-ahead bias",
+"Strategy logic and risk assessment": "Pagtatasa ng strategy logic at panganib",
+"Backtest analytics and detailed PDF reports": "Backtest analytics at detalyadong PDF report",
+"Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.": "Suriin, i-preview at i-apply ang mga ayos sa code nang may buong kontrol. Beripikahin ang bawat ayos habang pinapanatili ang orihinal mong trading logic.",
+"Preview corrections before applying": "Preview ng mga ayos bago i-apply",
+"Selective fixes with your approval": "Piling mga ayos na may pahintulot mo",
+"Post-repair code verification": "Pagsusuri ng code pagkatapos ayusin",
+"Original trading logic preserved": "Napapanatili ang orihinal na trading logic",
+"Detailed PDF inspection report": "Detalyadong PDF inspection report",
+"One workflow. Two powerful studios.": "Isang workflow. Dalawang malakas na studio.",
+"Privacy first": "Privacy muna",
+"Your source code is processed in memory and never stored.": "Pinoproseso ang source code mo sa memory at hindi kailanman iniimbak.",
+"Both studios currently use rule-based checks and corrections: the same code always gets the same result.": "Sa ngayon, gumagamit ang dalawang studio ng mga tsek at ayos na nakabatay sa patakaran: pareho lagi ang resulta para sa parehong code."
 }

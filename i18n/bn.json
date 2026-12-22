@@ -920,5 +920,20 @@
 "Launch AI Inspector Studio →": "AI Inspector Studio চালু করুন →",
 "Launch AI Repair Studio →": "AI Repair Studio চালু করুন →",
 "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "দুটি স্টুডিওই আপনার কোড মেমোরিতে পড়ে এবং কখনো সংরক্ষণ করে না। এখন দুটিই নিয়মভিত্তিক: একই কোড সবসময় একই পরীক্ষা ও সংশোধন পায়।",
-"See plans": "প্ল্যান দেখুন"
+"See plans": "প্ল্যান দেখুন",
+"Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.": "ট্রেড করার আগে কোডের ত্রুটি, রিপেইন্টিং ঝুঁকি, লজিকের দুর্বলতা ও সম্ভাব্য পারফরম্যান্স সমস্যা খুঁজতে Pine Script-এর সম্পূর্ণ বিশ্লেষণ।",
+"Confirmed errors with precise line references": "নির্দিষ্ট লাইন নম্বরসহ নিশ্চিত ত্রুটি",
+"Repainting and look-ahead bias detection": "রিপেইন্টিং ও লুক-অ্যাহেড বায়াস শনাক্তকরণ",
+"Strategy logic and risk assessment": "স্ট্র্যাটেজি লজিক ও ঝুঁকি মূল্যায়ন",
+"Backtest analytics and detailed PDF reports": "ব্যাকটেস্ট বিশ্লেষণ ও বিস্তারিত PDF রিপোর্ট",
+"Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.": "সম্পূর্ণ নিয়ন্ত্রণে কোড সংশোধন পর্যালোচনা, প্রিভিউ ও প্রয়োগ করুন। মূল ট্রেডিং লজিক অক্ষুণ্ণ রেখে প্রতিটি মেরামত যাচাই করুন।",
+"Preview corrections before applying": "প্রয়োগের আগে সংশোধনের প্রিভিউ",
+"Selective fixes with your approval": "আপনার অনুমতিতে বাছাই করা সংশোধন",
+"Post-repair code verification": "মেরামতের পরে কোড যাচাই",
+"Original trading logic preserved": "মূল ট্রেডিং লজিক অক্ষুণ্ণ",
+"Detailed PDF inspection report": "বিস্তারিত PDF পরিদর্শন রিপোর্ট",
+"One workflow. Two powerful studios.": "একটি ওয়ার্কফ্লো। দুটি শক্তিশালী স্টুডিও।",
+"Privacy first": "গোপনীয়তা আগে",
+"Your source code is processed in memory and never stored.": "আপনার সোর্স কোড মেমোরিতে প্রক্রিয়া করা হয় এবং কখনো সংরক্ষণ করা হয় না।",
+"Both studios currently use rule-based checks and corrections: the same code always gets the same result.": "দুটি স্টুডিও এখন নিয়মভিত্তিক পরীক্ষা ও সংশোধন ব্যবহার করে: একই কোড সবসময় একই ফল পায়।"
 }

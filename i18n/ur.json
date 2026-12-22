@@ -920,5 +920,20 @@
 "Launch AI Inspector Studio →": "AI Inspector Studio لانچ کریں ←",
 "Launch AI Repair Studio →": "AI Repair Studio لانچ کریں ←",
 "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "دونوں اسٹوڈیو آپ کا کوڈ میموری میں پڑھتے ہیں اور کبھی محفوظ نہیں کرتے۔ فی الحال دونوں اصولوں پر مبنی ہیں: ایک ہی کوڈ کو ہمیشہ ایک جیسی جانچ اور اصلاحات ملتی ہیں۔",
-"See plans": "پلان دیکھیں"
+"See plans": "پلان دیکھیں",
+"Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.": "ٹریڈ کرنے سے پہلے کوڈ کی غلطیاں، ری پینٹنگ کے خطرات، منطق کی کمزوریاں اور ممکنہ کارکردگی کے مسائل پہچاننے کے لیے پائن اسکرپٹ کا مکمل تجزیہ۔",
+"Confirmed errors with precise line references": "درست لائن حوالوں کے ساتھ تصدیق شدہ غلطیاں",
+"Repainting and look-ahead bias detection": "ری پینٹنگ اور لُک اہیڈ تعصب کی نشاندہی",
+"Strategy logic and risk assessment": "حکمت عملی کی منطق اور خطرے کا جائزہ",
+"Backtest analytics and detailed PDF reports": "بیک ٹیسٹ تجزیات اور تفصیلی PDF رپورٹس",
+"Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.": "مکمل اختیار کے ساتھ کوڈ کی اصلاحات کا جائزہ لیں، دیکھیں اور لگائیں۔ اپنی اصل ٹریڈنگ منطق محفوظ رکھتے ہوئے ہر اصلاح کی تصدیق کریں۔",
+"Preview corrections before applying": "لگانے سے پہلے اصلاحات کا پیش منظر",
+"Selective fixes with your approval": "آپ کی منظوری سے منتخب اصلاحات",
+"Post-repair code verification": "اصلاح کے بعد کوڈ کی تصدیق",
+"Original trading logic preserved": "اصل ٹریڈنگ منطق محفوظ",
+"Detailed PDF inspection report": "تفصیلی PDF معائنہ رپورٹ",
+"One workflow. Two powerful studios.": "ایک ورک فلو۔ دو طاقتور اسٹوڈیو۔",
+"Privacy first": "رازداری پہلے",
+"Your source code is processed in memory and never stored.": "آپ کا سورس کوڈ میموری میں پروسیس ہوتا ہے اور کبھی محفوظ نہیں کیا جاتا۔",
+"Both studios currently use rule-based checks and corrections: the same code always gets the same result.": "دونوں اسٹوڈیو فی الحال اصولوں پر مبنی جانچ اور اصلاحات استعمال کرتے ہیں: ایک ہی کوڈ کو ہمیشہ ایک ہی نتیجہ ملتا ہے۔"
 }

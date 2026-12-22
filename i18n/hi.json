@@ -920,5 +920,20 @@
 "Launch AI Inspector Studio →": "AI Inspector Studio लॉन्च करें →",
 "Launch AI Repair Studio →": "AI Repair Studio लॉन्च करें →",
 "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "दोनों स्टूडियो आपका कोड मेमोरी में पढ़ते हैं और कभी सहेजते नहीं। फ़िलहाल दोनों नियम-आधारित हैं: एक ही कोड को हमेशा एक जैसी जाँच और सुधार मिलते हैं।",
-"See plans": "प्लान देखें"
+"See plans": "प्लान देखें",
+"Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.": "ट्रेड करने से पहले कोड त्रुटियाँ, रीपेंटिंग जोखिम, लॉजिक की कमज़ोरियाँ और संभावित प्रदर्शन समस्याएँ पहचानने के लिए Pine Script का संपूर्ण विश्लेषण।",
+"Confirmed errors with precise line references": "सटीक लाइन संदर्भ के साथ पुष्ट त्रुटियाँ",
+"Repainting and look-ahead bias detection": "रीपेंटिंग और लुक-अहेड बायस की पहचान",
+"Strategy logic and risk assessment": "रणनीति लॉजिक और जोखिम आकलन",
+"Backtest analytics and detailed PDF reports": "बैकटेस्ट एनालिटिक्स और विस्तृत PDF रिपोर्ट",
+"Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.": "पूरे नियंत्रण के साथ कोड सुधारों की समीक्षा करें, देखें और लागू करें। अपने मूल ट्रेडिंग लॉजिक को सुरक्षित रखते हुए हर सुधार जाँचें।",
+"Preview corrections before applying": "लागू करने से पहले सुधारों का पूर्वावलोकन",
+"Selective fixes with your approval": "आपकी मंज़ूरी से चुने हुए सुधार",
+"Post-repair code verification": "सुधार के बाद कोड की जाँच",
+"Original trading logic preserved": "मूल ट्रेडिंग लॉजिक सुरक्षित",
+"Detailed PDF inspection report": "विस्तृत PDF निरीक्षण रिपोर्ट",
+"One workflow. Two powerful studios.": "एक वर्कफ़्लो। दो शक्तिशाली स्टूडियो।",
+"Privacy first": "गोपनीयता पहले",
+"Your source code is processed in memory and never stored.": "आपका सोर्स कोड मेमोरी में प्रोसेस होता है और कभी सहेजा नहीं जाता।",
+"Both studios currently use rule-based checks and corrections: the same code always gets the same result.": "दोनों स्टूडियो फ़िलहाल नियम-आधारित जाँच और सुधार इस्तेमाल करते हैं: एक ही कोड को हमेशा एक ही परिणाम मिलता है।"
 }

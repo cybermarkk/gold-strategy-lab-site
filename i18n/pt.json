@@ -919,5 +919,20 @@
 "Launch AI Inspector Studio →": "Abrir o AI Inspector Studio →",
 "Launch AI Repair Studio →": "Abrir o AI Repair Studio →",
 "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Os dois estúdios leem seu código na memória e nunca o guardam. Por enquanto ambos são baseados em regras: o mesmo código sempre recebe as mesmas verificações e correções.",
-"See plans": "Ver planos"
+"See plans": "Ver planos",
+"Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.": "Análise completa de Pine Script para identificar erros de código, riscos de repaint, fraquezas de lógica e possíveis problemas de desempenho antes de operar.",
+"Confirmed errors with precise line references": "Erros confirmados com referências de linha precisas",
+"Repainting and look-ahead bias detection": "Detecção de repaint e viés look-ahead",
+"Strategy logic and risk assessment": "Avaliação da lógica da estratégia e do risco",
+"Backtest analytics and detailed PDF reports": "Análises de backtest e relatórios PDF detalhados",
+"Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.": "Revise, visualize e aplique correções de código com controle total. Verifique cada reparo preservando sua lógica de trading original.",
+"Preview corrections before applying": "Correções visualizadas antes de aplicar",
+"Selective fixes with your approval": "Correções seletivas com sua aprovação",
+"Post-repair code verification": "Verificação do código após o reparo",
+"Original trading logic preserved": "Lógica de trading original preservada",
+"Detailed PDF inspection report": "Relatório de inspeção PDF detalhado",
+"One workflow. Two powerful studios.": "Um fluxo de trabalho. Dois estúdios poderosos.",
+"Privacy first": "Privacidade em primeiro lugar",
+"Your source code is processed in memory and never stored.": "Seu código-fonte é processado na memória e nunca é armazenado.",
+"Both studios currently use rule-based checks and corrections: the same code always gets the same result.": "Por enquanto os dois estúdios usam verificações e correções baseadas em regras: o mesmo código sempre recebe o mesmo resultado."
 }
