@@ -83,6 +83,8 @@
     S.pine.forEach(function (f) { fd.append("pine", f, f.name); });
     S.trades.forEach(function (f) { fd.append("trades", f, f.name); });
     fd.append("profile", profile());
+    var cn = $("ia-cn-txt").value.trim();
+    if (cn) fd.append("notes", JSON.stringify({ "TradingView compiler output": cn }));
     Object.keys(extra || {}).forEach(function (k) { fd.append(k, extra[k]); });
     return fd;
   }
@@ -108,7 +110,7 @@
     var b = $("ia-run"); b.disabled = true; b.textContent = "Inspecting…";
     msg('<span class="ia-spin"></span> Checking your files. This usually takes a few seconds.');
     post("/inspect/run", form()).then(function (j) {
-      S.res = j; msg(""); render(); $("ia-res").hidden = false;
+      S.res = j; S.cmp = S.gold = null; S.chat = []; msg(""); render(); $("ia-res").hidden = false;
       $("ia-res").scrollIntoView({ behavior: "smooth", block: "start" });
     }).catch(function (e) { msg(esc(e.message), "bad"); }).then(function () { b.disabled = false; b.textContent = "Inspect now"; chips(); });
   }
@@ -209,7 +211,8 @@
     }).join("") + "</svg>";
   }
   function grp(rows, key) {
-    return table([key === "engine" ? "Engine (entry signal)" : key === "session" ? "Session" : "Direction", "Trades", "Win rate", "Net P&L", "Profit factor", "Expectancy", "Max drawdown"],
+    var L = { engine: "Engine (entry signal)", session: "Session", direction: "Direction", timeframe: "Timeframe", k: "Group" };
+    return table([L[key] || key, "Trades", "Win rate", "Net P&L", "Profit factor", "Expectancy", "Max drawdown"],
       (rows || []).map(function (r) { return [esc(r[key]), r.trades, pct(r.win_rate_pct), n2(r.net_pnl), n2(r.profit_factor), n2(r.expectancy), n2(r.max_drawdown_abs)]; }), [1, 2, 3, 4, 5, 6]);
   }
   function pf() {
@@ -219,7 +222,7 @@
     var m = p.metrics, h = "";
     h += '<p class="ia-lead">' + esc(p.files.map(function (f) { return f.name + " (" + f.trades + " trades)"; }).join(", ")) + ". Sample: <b>" + esc(m.reliability) + "</b>. Basis: " + esc(m.basis) + ".</p>";
     p.files.forEach(function (f) { f.warnings.forEach(function (w) { h += '<div class="ia-warn">' + esc(f.name + ": " + w) + "</div>"; }); });
-    if (p.no_costs) h += '<div class="ia-warn">No commission or slippage was entered, so results are before any costs not already in the export.</div>';
+    h += '<p class="ia-meta">Results use the P&amp;L in your export. To see what spread, commission and slippage add per trade, use the <a href="gold-calculators.html#cost">trading cost calculator</a> in Trader tools.</p>';
     p.cost_notes.forEach(function (c) { h += '<p class="ia-meta">' + esc(c) + "</p>"; });
     h += '<div class="ia-tiles">' + tile("Trades", m.trades) + tile("Win rate", pct(m.win_rate_pct)) + tile("Profit factor", n2(m.profit_factor), "", m.profit_factor >= 1 ? "ok" : "bad") +
       tile("Expectancy / trade", n2(m.expectancy), "95%: " + n2(m.expectancy_ci95_low, 1) + " … " + n2(m.expectancy_ci95_high, 1)) + tile("Net P&L", n2(m.net_pnl), "", m.net_pnl >= 0 ? "ok" : "bad") +
@@ -270,7 +273,109 @@
     if (m && codes.indexOf(m[1]) >= 0) return m[1];
     return "en";
   }
-  var TABS = { ov: ov, fi: fi, rp: rp, sl: sl, pf: pf, re: rpt };
+
+  /* ---------- Compare, Gold (XAUUSD), Ask the Inspector ---------- */
+  function fileOpts(id, sel) {
+    return '<select id="' + id + '">' + S.pine.map(function (f, i) { return '<option value="' + i + '"' + (i === sel ? " selected" : "") + ">" + esc(f.name) + "</option>"; }).join("") + "</select>";
+  }
+  function mrows(rows) {
+    return table(["Set", "Trades", "Win rate", "Net P&L", "Profit factor", "Expectancy", "Max drawdown", "Δ Net P&L", "Δ Profit factor"],
+      rows.map(function (r) { return [esc(r.label), r.trades, pct(r.win_rate_pct), n2(r.net_pnl), n2(r.profit_factor), n2(r.expectancy), n2(r.max_drawdown_abs), n2(r["Δ net_pnl"]), n2(r["Δ profit_factor"])]; }), [1, 2, 3, 4, 5, 6, 7, 8]);
+  }
+  function rowsTable(rows) {
+    if (!rows || !rows.length) return "";
+    var k = Object.keys(rows[0]);
+    return table(k, rows.map(function (r) { return k.map(function (x) { return esc(r[x]); }); }));
+  }
+  function cmpFindings(fs) {
+    return fs.length ? table(["Rule", "Certainty", "Line", "Message"], fs.map(function (f) { return [esc(f.rule_id), badge(f.certainty), f.line || "", esc(f.message)]; })) : '<p class="ia-meta">None.</p>';
+  }
+  function cm() {
+    var h = '<p class="ia-lead">Compare two versions of the same script (add both in step 1), or two trade exports, or the engines inside one export.</p>';
+    if (S.pine.length >= 2) h += '<div class="ia-row"><label>A (original) ' + fileOpts("ia-ca", 0) + '</label><label>B (changed) ' + fileOpts("ia-cb", 1) + "</label></div>";
+    else h += '<p class="ia-meta">Add a second Pine file in step 1 to compare two script versions.</p>';
+    h += '<p><button class="btn" type="button" id="ia-cmp-go">Compare</button></p>';
+    var c = S.cmp;
+    if (!c) return h;
+    if (c.error) return h + '<div class="ia-warn">' + esc(c.error) + "</div>";
+    (c.trade_errors || []).forEach(function (e) { h += '<div class="ia-warn">' + esc(e) + "</div>"; });
+    var p = c.pine;
+    if (p) {
+      h += "<h4>" + esc(p.a) + " → " + esc(p.b) + "</h4><p>" + (p.identical ? "The two files are identical." : "The files differ.") + " Orders: A " + p.counts.A.entries + " entries / " + p.counts.A.exits + " exits, B " + p.counts.B.entries + " / " + p.counts.B.exits + ".</p>";
+      if (p.score) {
+        var v = p.score;
+        h += '<div class="ia-tiles">' + tile("Health A", v.overall_A == null ? "n/a" : v.overall_A) + tile("Health B", v.overall_B == null ? "n/a" : v.overall_B) + tile("Change, same categories", v.delta == null ? "n/a" : (v.delta > 0 ? "+" : "") + v.delta, "", v.delta > 0 ? "ok" : v.delta < 0 ? "bad" : "") + "</div>" +
+          "<ul>" + v.verdict_lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" + rowsTable(v.health_rows);
+        [["Fixed in B", "fixed"], ["New in B", "new"], ["More hits in B", "more"], ["Fewer hits in B", "fewer"]].forEach(function (x) { if (v[x[1]] && v[x[1]].length) h += "<h4>" + x[0] + "</h4>" + rowsTable(v[x[1]]); });
+      } else h += lockCard(c.score_plan, "the Health Score comparison between two versions (what was fixed, what is new)");
+      h += "<h4>Declaration / risk settings changed</h4>" + (p.declaration_changes.length ? rowsTable(p.declaration_changes) : '<p class="ia-meta">None.</p>') +
+        "<h4>Inputs changed</h4>" + (p.input_changes.length ? rowsTable(p.input_changes) : '<p class="ia-meta">None.</p>') +
+        "<h4>Findings only in A <small>gone in B</small></h4>" + cmpFindings(p.only_a) + "<h4>Findings only in B <small>new in B</small></h4>" + cmpFindings(p.only_b) +
+        '<details class="ia-more"><summary>Line-by-line differences</summary><pre class="ia-code ia-diff">' + (p.diff.length ? p.diff.map(function (l) {
+          var k = l.charAt(0) === "+" && l.slice(0, 3) !== "+++" ? "add" : l.charAt(0) === "-" && l.slice(0, 3) !== "---" ? "del" : l.slice(0, 2) === "@@" ? "hunk" : "";
+          return '<span class="' + k + '">' + esc(l) + "</span>"; }).join("\n") : "(no differences)") + (p.diff_cut ? "\n… (cut short)" : "") + "</pre></details>";
+    }
+    if (c.trades) h += "<h4>" + (c.trades.mode === "files" ? "Trade exports side by side" : "Engines in " + esc(c.trades.file)) + ' <small>first row is the baseline</small></h4>' + mrows(c.trades.rows) +
+      '<p class="ia-disc">Historical statistics, not a prediction.</p>';
+    return h;
+  }
+  var GTF = ["5M", "15M", "30M", "1H", "2H", "4H"];
+  function guessTf(n) { var m = n.toUpperCase().match(/(?:^|[_\s-])(5M|15M|30M|1H|2H|4H)(?:[_\s.-]|$)/); return m ? m[1] : ""; }
+  function gd() {
+    var h = '<p class="ia-lead">Optional, for <b>gold (XAUUSD)</b> trade exports only: results by timeframe, by Asia / London / New York session and by engine, and all files together as one portfolio.</p>';
+    if (!S.trades.length) return h + '<div class="ia-empty"><p>Add your XAUUSD "List of trades" export(s) in step 2. You can add one file per timeframe.</p></div>';
+    S.gtf = S.gtf || {};
+    h += '<div class="ia-row">' + S.trades.map(function (f, i) {
+      var cur = S.gtf[f.name] != null ? S.gtf[f.name] : guessTf(f.name);
+      return "<label>" + esc(f.name) + ' <select data-gtf="' + i + '"><option value="">(skip)</option>' + GTF.map(function (t) { return "<option" + (t === cur ? " selected" : "") + ">" + t + "</option>"; }).join("") + "</select></label>";
+    }).join("") + '</div><p><button class="btn" type="button" id="ia-gold-go">Analyse gold trades</button></p>';
+    var g = S.gold;
+    if (!g) return h;
+    if (g.error) return h + '<div class="ia-warn">' + esc(g.error) + "</div>";
+    (g.trade_errors || []).forEach(function (e) { h += '<div class="ia-warn">' + esc(e) + "</div>"; });
+    var pm = g.portfolio_metrics || {}, ex = g.portfolio_exposure || {};
+    h += "<h4>All timeframes together</h4>" + '<div class="ia-tiles">' + tile("Trades", pm.trades) + tile("Win rate", pct(pm.win_rate_pct)) + tile("Profit factor", n2(pm.profit_factor), "", pm.profit_factor >= 1 ? "ok" : "bad") +
+      tile("Net P&L", n2(pm.net_pnl), "", pm.net_pnl >= 0 ? "ok" : "bad") + tile("Max drawdown", n2(pm.max_drawdown_abs)) + tile("Most positions at once", ex.max_concurrent_positions) + "</div>";
+    h += "<h4>By timeframe</h4>" + grp(g.timeframes, "timeframe") + "<h4>By session <small>" + esc((g.sessions_def || []).map(function (x) { return x.name + " " + x.start + "–" + x.end; }).join(" · ")) + " UTC</small></h4>" + grp(g.sessions, "session") +
+      "<h4>By engine</h4>" + grp(g.engines, "engine") + '<details class="ia-more"><summary>Engine × timeframe</summary>' + grp(g.engine_by_timeframe, "k") + "</details>" +
+      '<details class="ia-more"><summary>Engine × session</summary>' + grp(g.engine_by_session, "k") + "</details>";
+    (g.notes || []).forEach(function (n) { h += '<p class="ia-meta">' + esc(n) + "</p>"; });
+    return h + '<p class="ia-disc">Historical statistics from your exports, not a prediction. Session hours are common UTC approximations, not official exchange hours.</p>';
+  }
+  function ak() {
+    var st = S.askst;
+    if (!st) { fetch(API + "/ask/status").then(function (r) { return r.json(); }).then(function (j) { S.askst = j; if (S.tab === "ak") render(); }, function () { S.askst = { enabled: false }; }); return '<p class="ia-meta"><span class="ia-spin"></span> Loading…</p>'; }
+    if (!st.enabled) return '<div class="ia-empty"><p><b>Ask the Inspector is switched off right now.</b></p><p>The plain-language explanations in the <a href="#" data-go="re">Report</a> tab cover every finding: what it means, why it matters and how to fix it.</p></div>';
+    S.chat = S.chat || [];
+    var h = '<p class="ia-lead">Ask about this audit in plain words. Answers come only from the findings and statistics above, never from your code: code lines are not sent. The findings and numbers are sent to an AI service to write the answer. Not trading advice.</p>' +
+      '<div class="ia-row"><label>Explain it for a <select id="ia-lv">' + st.levels.map(function (l) { return "<option" + (l === (S.lv || "Trader") ? " selected" : "") + ">" + esc(l) + "</option>"; }).join("") + "</select></label>" +
+      '<label>Mode <select id="ia-md">' + st.modes.map(function (m) { return "<option" + (m === (S.md || "Explain") ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select></label></div>";
+    h += '<div class="ia-chat">' + S.chat.map(function (m) { return '<div class="ia-q ia-' + m.role + '">' + esc(m.content).replace(/\n/g, "<br>") + "</div>"; }).join("") + "</div>";
+    h += '<div class="ia-ask"><textarea id="ia-q" rows="3" maxlength="' + st.max_chars + '" placeholder="e.g. Which finding should I fix first, and why?"></textarea><button class="btn" type="button" id="ia-ask-go">Ask</button></div>' +
+      '<p class="ia-meta">' + (S.left != null ? S.left + " questions left for now · " : "Up to " + st.limit + " questions every few hours · ") + "max " + st.max_chars + " characters.</p>";
+    return h;
+  }
+  function doCompare(b) {
+    var fd = form({ a: ($("ia-ca") || {}).value || 0, b: ($("ia-cb") || {}).value || 1 });
+    b.disabled = true; b.textContent = "Comparing…";
+    post("/inspect/compare", fd).then(function (j) { S.cmp = j; }, function (e) { S.cmp = { error: e.message }; }).then(render);
+  }
+  function doGold(b) {
+    var m = {}; [].forEach.call(document.querySelectorAll("[data-gtf]"), function (x) { var f = S.trades[+x.getAttribute("data-gtf")]; S.gtf[f.name] = x.value; if (x.value) m[f.name] = x.value; });
+    var fd = new FormData(); S.trades.forEach(function (f) { fd.append("trades", f, f.name); }); fd.append("tfs", JSON.stringify(m));
+    b.disabled = true; b.textContent = "Analysing…";
+    post("/inspect/gold", fd).then(function (j) { S.gold = j; }, function (e) { S.gold = { error: e.message }; }).then(render);
+  }
+  function doAsk(b) {
+    var q = $("ia-q").value.trim(); if (!q) return;
+    S.lv = $("ia-lv").value; S.md = $("ia-md").value;
+    var fd = new FormData(); S.pine.forEach(function (f) { fd.append("pine", f, f.name); }); S.trades.forEach(function (f) { fd.append("trades", f, f.name); });
+    fd.append("question", q); fd.append("history", JSON.stringify(S.chat)); fd.append("mode", S.md); fd.append("level", S.lv);
+    b.disabled = true; b.textContent = "Thinking…";
+    post("/ask", fd).then(function (j) { S.chat.push({ role: "user", content: j.question }, { role: "assistant", content: j.answer }); S.left = j.left; },
+      function (e) { S.chat.push({ role: "user", content: q }, { role: "assistant", content: e.message }); }).then(render);
+  }
+  var TABS = { ov: ov, fi: fi, rp: rp, sl: sl, pf: pf, cm: cm, gd: gd, ak: ak, re: rpt };
   function render() {
     var j = S.res, n = 0;
     j.scripts.forEach(function (s) { n += s.counts.confirmed + s.counts.potential; });
@@ -298,6 +403,9 @@
       }).catch(function (e) { alert(e.message); }).then(function () { t.disabled = false; t.textContent = old; });
       return;
     }
+    if (t.id === "ia-cmp-go") { doCompare(t); return; }
+    if (t.id === "ia-gold-go") { doGold(t); return; }
+    if (t.id === "ia-ask-go") { doAsk(t); return; }
     if (t.id === "ia-save") {
       t.disabled = true; t.textContent = "Saving…";
       var fd = new FormData(); S.pine.forEach(function (f) { fd.append("pine", f, f.name); }); fd.append("profile", profile());

@@ -61,22 +61,85 @@
     box.addEventListener("input", calc); box.addEventListener("change", calc); calc();
   }
 
-  function cost(box) {
-    box.appendChild(el("p", "cnote", "What one round trip (open and close) costs you before the market moves. Use your broker's numbers; they differ a lot."));
-    var cs = field(box, "Ounces per 1.00 lot", 100, "1", "Broker contract size");
-    var lt = field(box, "Lot size", 0.1, "0.01");
-    var sp = field(box, "Spread (USD per oz)", 0.3, "0.01", "Ask minus bid, e.g. 2650.30 - 2650.00 = 0.30");
-    var cm = field(box, "Commission per 1.00 lot, round trip (USD)", 7, "0.01", "0 for most spread-only accounts");
-    var sl = field(box, "Slippage per side (USD per oz)", 0, "0.01", "Extra price you lose filling the order, each way");
-    var n = field(box, "Trades per month", 20, "1");
-    var oS = out(box, "Spread cost"), oC = out(box, "Commission"), oL = out(box, "Slippage"), oT = out(box, "Total per trade"), oB = out(box, "Move needed to break even"), oM = out(box, "Cost per month");
-    function calc() {
-      var oz = v(lt) * v(cs), s = v(sp) * oz, c = v(cm) * v(lt), l = 2 * v(sl) * oz, t = s + c + l;
-      oS.textContent = usd(s); oC.textContent = usd(c); oL.textContent = usd(l); oT.textContent = usd(t);
-      oB.textContent = oz > 0 && isFinite(t) ? "$" + num(t / oz, 2) + " per oz" : "-";
-      oM.textContent = usd(t * v(n));
+  /* Trading cost calculator, every market. Contract sizes and pip sizes are the common broker defaults and can be edited.
+     Currency conversion: quote currency -> account currency from the price when one side is the account currency,
+     otherwise from approximate USD rates the visitor can overwrite with today's rate. */
+  var USDV = { USD: 1, EUR: 1.08, GBP: 1.27, AUD: 0.66, NZD: 0.60, CAD: 0.735, CHF: 1.136, JPY: 0.00667 };
+  var MK = [
+    ["Forex majors", [["EURUSD", 1.08], ["GBPUSD", 1.27], ["AUDUSD", 0.66], ["NZDUSD", 0.60], ["USDJPY", 150], ["USDCHF", 0.88], ["USDCAD", 1.36]]],
+    ["Forex crosses", [["EURGBP", 0.85], ["EURJPY", 162], ["GBPJPY", 190], ["EURCHF", 0.95], ["EURAUD", 1.64], ["EURCAD", 1.47], ["EURNZD", 1.80], ["GBPCHF", 1.12], ["GBPAUD", 1.93], ["GBPCAD", 1.73], ["GBPNZD", 2.12],
+      ["AUDJPY", 99], ["AUDCAD", 0.90], ["AUDCHF", 0.58], ["AUDNZD", 1.10], ["NZDJPY", 90], ["NZDCAD", 0.82], ["NZDCHF", 0.53], ["CADJPY", 110], ["CADCHF", 0.65], ["CHFJPY", 170]]],
+    ["Metals", [["XAUUSD", 3600, 100, 0.01, "oz"], ["XAGUSD", 41, 5000, 0.001, "oz"], ["XPTUSD", 1000, 100, 0.01, "oz"]]],
+    ["Indices (CFD)", [["US30", 44000, 1, 1, "", "USD"], ["NAS100", 21000, 1, 1, "", "USD"], ["SPX500", 6000, 1, 0.1, "", "USD"], ["GER40", 20000, 1, 1, "", "EUR"], ["UK100", 8300, 1, 1, "", "GBP"], ["JP225", 39000, 1, 1, "", "JPY"]]],
+    ["Crypto", [["BTCUSD", 45000, 1, 1, "coins"], ["ETHUSD", 3000, 1, 0.1, "coins"], ["SOLUSD", 150, 1, 0.01, "coins"], ["XRPUSD", 0.6, 1, 0.0001, "coins"]]],
+    ["Energy", [["USOIL (WTI)", 70, 1000, 0.01, "barrels", "USD"], ["UKOIL (Brent)", 74, 1000, 0.01, "barrels", "USD"], ["NATGAS", 3, 10000, 0.001, "MMBtu", "USD"]]],
+    ["Stocks (CFD)", [["Stock in USD", 100, 1, 0.01, "shares", "USD"], ["Stock in EUR", 100, 1, 0.01, "shares", "EUR"], ["Stock in GBP", 100, 1, 0.01, "shares", "GBP"]]]
+  ];
+  function spec(name) {
+    for (var g = 0; g < MK.length; g++) for (var i = 0; i < MK[g][1].length; i++) {
+      var m = MK[g][1][i]; if (m[0] !== name) continue;
+      if (g < 2) return { name: name, price: m[1], cs: 100000, pip: /JPY$/.test(name) ? 0.01 : 0.0001, unit: "units", q: name.slice(3, 6), b: name.slice(0, 3), fx: 1 };
+      return { name: name, price: m[1], cs: m[2], pip: m[3], unit: m[4] || "contracts", q: m[5] || name.replace(/\s.*$/, "").slice(-3), b: "", fx: 0 };
     }
-    box.addEventListener("input", calc); calc();
+  }
+  function cost(box) {
+    box.appendChild(el("p", "cnote", "What one round trip (open and close) costs on any market: forex, metals, indices, crypto, energy and stocks. Contract and pip sizes below are common defaults; use your broker's numbers."));
+    var row = function (label, opts, hint) {
+      var w = el("div", "cf"), l = el("label", "", label), s = el("select"); s.id = "tt" + (++uid); l.htmlFor = s.id;
+      opts.forEach(function (o) { if (o.group) { var og = el("optgroup"); og.label = o.group; o.items.forEach(function (x) { var op = el("option", "", x); op.value = x; og.appendChild(op); }); s.appendChild(og); } else { var op = el("option", "", o); op.value = o; s.appendChild(op); } });
+      w.appendChild(l); w.appendChild(s); if (hint) w.appendChild(el("small", "", hint)); box.appendChild(w); return s;
+    };
+    var mk = row("Market", MK.map(function (g) { return { group: g[0], items: g[1].map(function (m) { return m[0]; }) }; }));
+    var ac = row("Account currency", ["USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "NZD"]);
+    var lt = field(box, "Lot size", 1, "0.01");
+    var px = field(box, "Current price", 1.08, "any", "Used for currency conversion and percent commission");
+    box.appendChild(el("h4", "", "Contract"));
+    var cs = field(box, "Contract size (per 1.00 lot)", 100000, "any"), pp = field(box, "Pip / point size", 0.0001, "any");
+    var cv = field(box, "1 quote currency = ? account currency", 1, "any", "Same currency: 1");
+    box.appendChild(el("h4", "", "Costs"));
+    var sp = field(box, "Spread (pips)", 1.2, "0.1", "Ask minus bid, in pips / points of the size above");
+    var ct = row("Commission type", ["Per 1.00 lot, round trip", "Percent of trade value, per side", "None (spread only)"]);
+    var cm = field(box, "Commission", 7, "any", "Account currency per lot, or percent");
+    var sl = field(box, "Slippage per side (pips)", 0, "0.1");
+    var sw = field(box, "Swap per lot per night", 0, "any", "Account currency; enter a charge as a positive number, a credit as negative");
+    var nt = field(box, "Nights held", 0, "1");
+    var n = field(box, "Trades per month", 20, "1");
+    var oPv = out(box, "Pip / point value"), oS = out(box, "Spread cost"), oC = out(box, "Commission"), oL = out(box, "Slippage"), oW = out(box, "Swap"),
+      oT = out(box, "Total per trade"), oB = out(box, "Move needed to break even"), oM = out(box, "Cost per month");
+    var lab = function (i) { return i.parentNode.querySelector("label"); }, hint = function (i) { return i.parentNode.querySelector("small"); };
+    function money(x) { return isFinite(x) ? x.toLocaleString("en-US", { style: "currency", currency: ac.value }) : "-"; }
+    function rate(m) {
+      if (m.q === ac.value) return 1;
+      if (m.b === ac.value && v(px) > 0) return 1 / v(px);
+      return (USDV[m.q] || 1) / (USDV[ac.value] || 1);
+    }
+    function setMarket() {
+      var m = spec(mk.value); px.value = m.price; cs.value = m.cs; pp.value = m.pip;
+      var u = m.fx ? "pips" : "points";
+      lab(sp).textContent = "Spread (" + u + ")"; lab(sl).textContent = "Slippage per side (" + u + ")";
+      lab(cs).textContent = "Contract size (" + m.unit + " per 1.00 lot)";
+      sp.value = m.fx ? (m.b !== "USD" && m.q !== "USD" ? 2 : 1.2) : (m.name === "XAUUSD" ? 30 : m.name === "BTCUSD" ? 30 : 2);
+      setRate();
+    }
+    function setRate() {
+      var m = spec(mk.value), r = rate(m);
+      cv.value = +r.toPrecision(6); lab(cv).textContent = "1 " + m.q + " = ? " + ac.value;
+      hint(cv).textContent = m.q === ac.value ? "Same currency: 1" : m.b === ac.value ? "Worked out from the price" : "Approximate rate: enter today's rate for exact numbers";
+    }
+    function calc() {
+      var m = spec(mk.value), units = v(lt) * v(cs), pv = units * v(pp) * v(cv), pct = /^Percent/.test(ct.value), none = /^None/.test(ct.value);
+      var s = v(sp) * pv, c = none ? 0 : pct ? 2 * units * v(px) * v(cv) * v(cm) / 100 : v(cm) * v(lt), l = 2 * v(sl) * pv, w = v(sw) * v(lt) * (v(nt) || 0), t = s + c + l + w;
+      oPv.textContent = money(pv) + " per " + (m.fx ? "pip" : "point");
+      oS.textContent = money(s); oC.textContent = money(c); oL.textContent = money(l); oW.textContent = money(w); oT.textContent = money(t);
+      oB.textContent = pv > 0 && isFinite(t) ? num(t / pv, 1) + (m.fx ? " pips" : " points") : "-";
+      oM.textContent = money(t * v(n));
+      cm.disabled = none; hint(cm).textContent = pct ? "Percent of the trade value, charged on opening and on closing" : "Account currency per 1.00 lot, open and close together";
+    }
+    ct.addEventListener("change", function () { cm.value = /^Percent/.test(ct.value) ? 0.05 : /^Per/.test(ct.value) ? 7 : 0; });
+    mk.addEventListener("change", function () { setMarket(); calc(); });
+    ac.addEventListener("change", function () { setRate(); calc(); });
+    px.addEventListener("input", function () { var m = spec(mk.value); if (m.b === ac.value) setRate(); });
+    box.addEventListener("input", calc); box.addEventListener("change", calc); setMarket(); calc();
   }
 
   document.querySelectorAll(".calc[data-k]").forEach(function (b) { ({lot: lot, cost: cost, compound: compound}[b.getAttribute("data-k")] || compound)(b); });

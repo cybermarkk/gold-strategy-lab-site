@@ -33,7 +33,7 @@ TOOLS_CARD=('<aside class="tc" aria-label="Trader tools"><div class="tc-h"><b>Tr
  f'<a class="tc-i" href="news-impact.html"><span class="tc-k">News Impact Radar</span><span class="tc-v">On FOMC days gold moved <b>&times;{_TC_FOMC:.1f}</b> its normal hour.</span><span class="tc-go">See before and after &rarr;</span></a>'
  '<a class="tc-i" href="gold-calculators.html#calendar" data-open-tools="calendar"><span class="tc-k"><span class="rc-dot"></span>Next red-news day</span><span class="tc-v" data-rc-next>Red-news calendar</span><span class="tc-go">Open calendar &rarr;</span></a>'
  '<a class="tc-i" href="gold-calculators.html#lot" data-open-tools="lot"><span class="tc-k">Gold lot calculator (USD)</span><span class="tc-v">Example: $1,000 &middot; 1% risk &middot; $5 stop = <b>0.02 lots</b></span><span class="tc-go">Size your trade &rarr;</span></a>'
- '<a class="tc-i" href="gold-calculators.html#cost" data-open-tools="cost"><span class="tc-k">Trading cost calculator</span><span class="tc-v">Example: 0.10 lots &middot; $0.30 spread &middot; $7 commission = <b>$3.70 a trade</b></span><span class="tc-go">Check your costs &rarr;</span></a>'
+ '<a class="tc-i" href="gold-calculators.html#cost" data-open-tools="cost"><span class="tc-k">Trading cost calculator</span><span class="tc-v">Forex, metals, indices, crypto, oil. EURUSD 1 lot &middot; 1.2 pips &middot; $7 = <b>$19 a trade</b></span><span class="tc-go">Check your costs &rarr;</span></a>'
  '<a class="tc-i" href="gold-calculators.html#compound" data-open-tools="compound"><span class="tc-k">Compound interest</span><span class="tc-v">Example: $1,000 at 10% a year for 5 years = <b>$1,645</b></span><span class="tc-go">Run your numbers &rarr;</span></a>'
  '</aside>')
 SESSIONS_CARD=('<section class="sess"><div class="wrap sess-row"><div class="ss"><div class="ss-head"><div><div class="ss-ttl">Market sessions</div>'
@@ -110,7 +110,7 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<details data-sec="radar"><summary>News Impact Radar</summary><div class="tt-news"><p>How gold, forex, Bitcoin and the indices moved in the hour before and after past high-impact US news.</p><a class="btn" href="news-impact.html">Open News Impact Radar</a></div></details>'
  '<details open data-sec="calendar"><summary>Red-news calendar</summary><div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></details>'
  '<details data-sec="lot"><summary>Gold lot calculator (USD)</summary><div class="calc" data-k="lot"></div></details>'
- '<details data-sec="cost"><summary>Trading cost calculator</summary><div class="calc" data-k="cost"></div></details>'
+ '<details data-sec="cost"><summary>Trading cost calculator (all markets)</summary><div class="calc" data-k="cost"></div></details>'
  '<details data-sec="compound"><summary>Compound interest calculator</summary><div class="calc" data-k="compound"></div></details>'
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
 
@@ -463,11 +463,11 @@ page("trust.html","Trust and transparency | Gold Strategy Lab","What the Gold St
 page("gold-calculators.html","Gold Lot Size Calculator (XAUUSD), Compound Interest and Red-News Calendar | Gold Strategy Lab",
   "Free XAUUSD lot size calculator in USD: lots from account risk and stop distance, profit per price move, a compound interest calculator and the high-impact US news calendar for gold.",
   '<section style="padding-top:56px"><div class="wrap"><div class="eyebrow">Trader tools</div><h1 style="font-size:38px">Gold calculators and red-news calendar</h1>'
-  '<p class="lead">Size an XAUUSD position from your risk, see what a price move is worth, add up spread, commission and slippage, check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.</p>'
+  '<p class="lead">Size an XAUUSD position from your risk, see what a price move is worth, add up spread, commission, slippage and swap on any market (forex, metals, indices, crypto, energy, stocks), check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.</p>'
   '<div class="tools-grid">'
   '<div class="card" id="lot"><h2 style="font-size:24px">Gold lot size calculator (USD)</h2><div class="calc" data-k="lot"></div></div>'
   '<div class="card" id="calendar"><h2 style="font-size:24px">Red-news calendar</h2><div class="rc rc-big" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></div>'
-  '<div class="card" id="cost"><h2 style="font-size:24px">Trading cost calculator</h2><div class="calc" data-k="cost"></div></div>'
+  '<div class="card" id="cost"><h2 style="font-size:24px">Trading cost calculator (all markets)</h2><div class="calc" data-k="cost"></div></div>'
  '<div class="card" id="compound"><h2 style="font-size:24px">Compound interest calculator</h2><div class="calc" data-k="compound"></div></div>'
   '</div>'
   '<div class="banner" style="margin-top:26px"><b>How the lot size is worked out.</b> Amount at risk = balance &times; risk %. Lots = amount at risk &divide; (stop distance in USD per ounce &times; ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.</div>'
@@ -614,15 +614,15 @@ page("audit.html","Strategy Inspector | Gold Strategy Lab","Inspect your Trading
 <div class="ia-steps">
 <div><h3><span>1</span> Pine Script</h3><label class="ia-drop" id="ia-pine-drop"><input type="file" accept=".pine,.txt" multiple><b>Drop .pine or .txt files here</b><small>or click to choose · up to 5 files</small></label>
 <details class="ia-paste" id="ia-paste"><summary>…or paste your code</summary><textarea id="ia-paste-txt" rows="9" spellcheck="false" placeholder="//@version=6&#10;strategy(&quot;My strategy&quot;)&#10;…"></textarea></details>
+<details class="ia-paste" id="ia-cn"><summary>…add TradingView's compiler messages <small>optional, recorded in the report</small></summary><textarea id="ia-cn-txt" rows="5" spellcheck="false" placeholder="Paste the errors or warnings from the Pine Editor console, exactly as shown"></textarea></details>
 <div class="ia-files" id="ia-pine-list"></div></div>
 <div><h3><span>2</span> Trade export <small>optional</small></h3><label class="ia-drop" id="ia-trades-drop"><input type="file" accept=".csv,.xlsx,.xls" multiple><b>Drop the "List of trades" export</b><small>CSV or Excel · TradingView → Strategy Tester → List of trades → Export</small></label>
 <div class="ia-files" id="ia-trades-list"></div></div></div>
 <div class="ia-go"><button class="btn" id="ia-run" type="button" disabled>Inspect now</button><span>Files are checked in memory and not stored. <a href="trust.html">How your files are handled</a></span></div>
 <p class="ia-msg" id="ia-msg" hidden></p></div>
 <div id="ia-res" hidden><div class="ia-tabs" id="ia-tabs" role="tablist">
-<button type="button" role="tab" data-t="ov" class="on">Overview</button><button type="button" role="tab" data-t="fi">Findings <small></small></button><button type="button" role="tab" data-t="rp">Repainting</button><button type="button" role="tab" data-t="sl">Strategy logic</button><button type="button" role="tab" data-t="pf">Performance</button><button type="button" role="tab" data-t="re">Report &amp; download</button></div>
+<button type="button" role="tab" data-t="ov" class="on">Overview</button><button type="button" role="tab" data-t="fi">Findings <small></small></button><button type="button" role="tab" data-t="rp">Repainting</button><button type="button" role="tab" data-t="sl">Strategy logic</button><button type="button" role="tab" data-t="pf">Performance</button><button type="button" role="tab" data-t="cm">Compare</button><button type="button" role="tab" data-t="gd">Gold (XAUUSD)</button><button type="button" role="tab" data-t="ak">Ask</button><button type="button" role="tab" data-t="re">Report &amp; download</button></div>
 <div class="ia-card ia-panel" id="ia-panel" role="tabpanel"></div></div>
-<p class="ia-note">Version comparison, the Gold (XAUUSD) module, Ask the Inspector and checkout are still in the <a href="{APP}" target="_blank" rel="noopener">previous inspector app</a> while we move them here.</p>
 </div></section><script src="assets/audit.js" defer></script>''')
 PAGES.remove("audit.html")  # English only for now: kept out of the translations (it is still indexed)
 
