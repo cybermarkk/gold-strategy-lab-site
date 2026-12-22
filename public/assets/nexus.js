@@ -301,3 +301,63 @@
   });
   var tries = 0, t = setInterval(function () { if (!document.getElementById("nx-body").hidden || ++tries > 40) { clearInterval(t); if (tries <= 40) list(); } }, 500);
 })();
+
+/* GSL NEXUS inbox: mail to admin@ / support@ (copied here by the Cloudflare Email Worker). Read, reply (sent from that
+   address through Resend), mark unread, delete. Owner only: the API checks the sign-in. Message text is always escaped. */
+(function () {
+  var root = document.getElementById("nx"), list = document.getElementById("nx-iblist");
+  if (!root || !list) return;
+  var API = root.getAttribute("data-api"), view = document.getElementById("nx-ibread"), box = "", cur = null;
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  function req(path, body) {
+    var o = { method: body ? "POST" : "GET", credentials: "include" };
+    if (body) { o.headers = { "Content-Type": "application/json" }; o.body = JSON.stringify(body); }
+    return fetch(API + path, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; return j; }); }, function () { return { _s: 0 }; });
+  }
+  function when(t) { var d = new Date(String(t).replace(" ", "T") + "Z"); return isNaN(d) ? t : d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); }
+  function load() {
+    req("/nexus/inbox" + (box ? "?box=" + box : "")).then(function (j) {
+      if (j._s !== 200) { list.innerHTML = '<p class="nx-down">' + esc(j.detail || "Could not load the inbox.") + "</p>"; return; }
+      var head = j.configured ? "" : '<p class="nx-ibwarn">Not connected yet: INBOUND_SECRET is not set on gsl-api. Mail still arrives in Gmail.</p>';
+      var unread = j.mail.filter(function (m) { return !m.is_read; }).length;
+      var h2 = document.querySelector("#nx-inbox-sec h2"); if (h2) h2.firstChild.nodeValue = "Inbox" + (unread ? " (" + unread + ") " : " ");
+      list.innerHTML = head + (j.mail.length ? j.mail.map(function (m) {
+        return '<button type="button" class="nx-ibrow' + (m.is_read ? "" : " un") + (cur === m.id ? " sel" : "") + '" data-id="' + esc(m.id) + '"><span class="nx-ibtop"><b>' + esc(m.sender_name || m.sender) +
+          "</b><em>" + esc(when(m.received_at)) + '</em></span><span class="nx-ibsub">' + (m.replied_at ? "↩ " : "") + esc(m.subject) + '</span><span class="nx-ibpre"><i class="nx-ibbox">' + esc(m.mailbox) + "@</i> " +
+          esc(m.preview) + (m.files ? " 📎" + m.files : "") + "</span></button>"; }).join("") : '<p class="nx-ibhint">No messages yet.</p>');
+    });
+  }
+  function open(id) {
+    cur = id; view.innerHTML = '<p class="nx-load">Loading…</p>';
+    req("/nexus/inbox/" + encodeURIComponent(id)).then(function (m) {
+      if (m._s !== 200) { view.innerHTML = '<p class="nx-down">' + esc(m.detail || "Could not open this message.") + "</p>"; return; }
+      view.innerHTML = '<div class="nx-ibhead"><h3>' + esc(m.subject) + '</h3><p><b>' + esc(m.sender_name || "") + "</b> &lt;" + esc(m.sender) + "&gt; → " + esc(m.mailbox) + "@goldstrategyinspector.com · " + esc(when(m.received_at)) + " " +
+        (m.replied_at ? '<span class="nx-ibrep">Replied</span>' : "") + "</p>" + (m.attachments.length ? '<p class="nx-ibfiles">📎 ' + m.attachments.map(esc).join(", ") + " <small>(open the original in Gmail to download)</small></p>" : "") +
+        '</div><div class="nx-ibbody">' + esc(m.body || "(no text)") + '</div><div class="nx-ibreply"><textarea id="nx-ibtext" rows="6" placeholder="Write your reply. It is sent from ' + esc(m.mailbox) + '@goldstrategyinspector.com"></textarea>' +
+        '<div class="nx-ibbtns"><button class="btn" type="button" id="nx-ibsend">Send reply</button><button class="btn ghost" type="button" id="nx-ibun">Mark unread</button><button class="btn ghost" type="button" id="nx-ibdel">Delete</button></div><p class="nx-out" id="nx-ibout" hidden></p></div>';
+      load();
+    });
+  }
+  list.addEventListener("click", function (ev) { var b = ev.target.closest("[data-id]"); if (b) open(b.getAttribute("data-id")); });
+  view.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b || !cur) return;
+    var out = document.getElementById("nx-ibout");
+    if (b.id === "nx-ibsend") {
+      var t = document.getElementById("nx-ibtext").value.trim(); if (!t) return;
+      b.disabled = true; req("/nexus/inbox/" + encodeURIComponent(cur) + "/reply", { text: t }).then(function (j) {
+        b.disabled = false; out.hidden = false; out.className = "nx-out " + (j.ok ? "nx-up" : "nx-down"); out.textContent = j.text || j.detail || "No answer.";
+        if (j.ok) { document.getElementById("nx-ibtext").value = ""; load(); }
+      });
+    } else if (b.id === "nx-ibun") {
+      req("/nexus/inbox/" + encodeURIComponent(cur) + "/unread", {}).then(function () { cur = null; view.innerHTML = '<p class="nx-ibhint">Marked unread.</p>'; load(); });
+    } else if (b.id === "nx-ibdel" && confirm("Delete this message from the NEXUS inbox? The copy in Gmail stays.")) {
+      req("/nexus/inbox/" + encodeURIComponent(cur) + "/delete", {}).then(function () { cur = null; view.innerHTML = '<p class="nx-ibhint">Deleted.</p>'; load(); });
+    }
+  });
+  document.getElementById("nx-ibtabs").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    if (b.id !== "nx-ib-ref") { box = b.getAttribute("data-box"); this.querySelectorAll("[data-box]").forEach(function (x) { x.classList.toggle("on", x === b); }); }
+    load();
+  });
+  var tries = 0, t = setInterval(function () { if (!document.getElementById("nx-body").hidden || ++tries > 40) { clearInterval(t); if (tries <= 40) { load(); setInterval(load, 60000); } } }, 500);
+})();
