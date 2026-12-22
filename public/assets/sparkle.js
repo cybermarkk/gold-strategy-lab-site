@@ -53,15 +53,21 @@
 
   var ac = null, last = 0;
   function ting() {
-    var now = Date.now(); if (now - last < 90) return; last = now;
+    var now = Date.now(); if (now - last < 40) return; last = now;
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      var t = ac.currentTime, g = ac.createGain(); g.connect(ac.destination);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
-      [1568, 2349].forEach(function (f, i) {            // G6 + D7: a soft "ting"
-        var o = ac.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(f * (1 + Math.random() * 0.02), t);
-        var og = ac.createGain(); og.gain.value = i ? 0.45 : 1; o.connect(og); og.connect(g); o.start(t); o.stop(t + 0.5);
-      });
+      var t = ac.currentTime;                         // "premium UI tap": tiny filtered click + faint tick (owner's pick)
+      var nb = ac.createBuffer(1, Math.max(1, ac.sampleRate * 0.018 | 0), ac.sampleRate), d = nb.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      var n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      n.buffer = nb; f.type = "bandpass"; f.frequency.value = 3200; f.Q.value = 1.4;
+      n.connect(f); f.connect(g); g.connect(ac.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.021);
+      n.start(t); n.stop(t + 0.06);
+      var o = ac.createOscillator(), og = ac.createGain(); o.type = "sine"; o.frequency.value = 1800;
+      o.connect(og); og.connect(ac.destination);
+      og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.015, t + 0.001); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.021);
+      o.start(t); o.stop(t + 0.05);
     } catch (e) {}
   }
 
