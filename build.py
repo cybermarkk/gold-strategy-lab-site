@@ -707,16 +707,42 @@ _STUDIOS=[("AI Inspector Studio","Inspect. Diagnose. Understand.","Comprehensive
           ("AI Repair Studio","Repair. Verify. Optimize.","Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.",
            ["Preview corrections before applying","Selective fixes with your approval","Post-repair code verification","Original trading logic preserved"],
            "Pine Script, Python, Java, MQL5/MQL4, JavaScript","/repair.html","Launch AI Repair Studio","g-rep","")]
+import random as _r
+def _core():
+    # decorative gold "core": rings, orb and a node network (style guide: gold network on black)
+    g=_r.Random(7); pts=[]
+    for i in range(26):
+        a=g.uniform(0,6.283); d=g.uniform(70,150); import math
+        pts.append((200+d*math.cos(a),150+d*math.sin(a)*.72))
+    lines="".join(f'<line x1="{x:.0f}" y1="{y:.0f}" x2="{pts[(i*7+3)%26][0]:.0f}" y2="{pts[(i*7+3)%26][1]:.0f}"/>' for i,(x,y) in enumerate(pts))
+    spokes="".join(f'<line x1="200" y1="150" x2="{x:.0f}" y2="{y:.0f}"/>' for x,y in pts[::3])
+    dots="".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{1.6 if i%3 else 2.6}"/>' for i,(x,y) in enumerate(pts))
+    return ('<svg class="st-core" viewBox="0 0 400 300" aria-hidden="true">'
+      '<defs><radialGradient id="cg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff4c2"/><stop offset=".35" stop-color="#e6b73c"/><stop offset="1" stop-color="#7a5212"/></radialGradient>'
+      '<radialGradient id="ch" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e3bb55" stop-opacity=".35"/><stop offset="1" stop-color="#e3bb55" stop-opacity="0"/></radialGradient></defs>'
+      '<ellipse cx="200" cy="150" rx="190" ry="140" fill="url(#ch)"/>'
+      f'<g class="st-net" stroke="#e3bb55" stroke-opacity=".22" stroke-width=".8">{lines}{spokes}</g>'
+      f'<g class="st-dots" fill="#f3d27a">{dots}</g>'
+      '<g fill="none" stroke="#e3bb55"><circle class="st-r1" cx="200" cy="150" r="62" stroke-opacity=".5" stroke-dasharray="2 6"/><circle class="st-r2" cx="200" cy="150" r="80" stroke-opacity=".25" stroke-dasharray="40 14 4 14"/><circle cx="200" cy="150" r="46" stroke-opacity=".7"/></g>'
+      '<circle cx="200" cy="150" r="34" fill="url(#cg)"/>'
+      '<g fill="none" stroke="#1c1302" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="193" cy="143" r="11"/><path d="M201 151l11 11"/></g>'
+      '<circle class="st-pulse" cx="200" cy="150" r="34" fill="none" stroke="#f3d27a"/></svg>')
+_CORE=_core()
+# circuit traces from the core down to the two cards (hidden on phones)
+_WIRE=('<svg viewBox="0 0 1000 60" preserveAspectRatio="none"><g fill="none" stroke="#e3bb55" stroke-width="1.2" stroke-opacity=".55">'
+       '<path class="st-tr" d="M500 0V22H250V60"/><path class="st-tr" d="M500 0V22H750V60"/><path d="M500 22H130V40" stroke-opacity=".25"/><path d="M500 22H870V40" stroke-opacity=".25"/></g>'
+       '<g fill="#f3d27a"><circle cx="500" cy="22" r="3.5"/><circle cx="250" cy="22" r="2.5"/><circle cx="750" cy="22" r="2.5"/><circle cx="130" cy="40" r="2"/><circle cx="870" cy="40" r="2"/></g></svg>')
 def _studio(n,tag,lead,pts,langs,href,btn,cls,badge):
     return (f'<article class="st-card {cls}"><div class="st-head"><span class="st-ic" aria-hidden="true"></span><div><h2>{n}</h2><p class="st-tag">{tag}</p></div></div>'
             +(f'<span class="st-badge">{badge}</span>' if badge else '')+
             f'<p class="st-lead">{lead}</p><ul class="tick">'+"".join(f"<li>{x}</li>" for x in pts)+'</ul>'
             f'<p class="st-langs"><b>Languages</b> {langs}</p><a class="btn" href="{href}">{btn} &rarr;</a></article>')
 page("launch.html","Launch: AI Inspector Studio and AI Repair Studio | Gold Strategy Lab","Choose your studio: AI Inspector Studio finds errors and risks in Pine Script; AI Repair Studio previews, applies and verifies fixes.",
-  '<section class="studios"><div class="wrap"><div class="eyebrow">Gold Strategy Lab studios</div><h1>Inspect. Diagnose. Repair. Improve.</h1>'
-  '<p class="lead">Two studios that work together. Start with AI Inspector Studio to find the problems, then fix them in AI Repair Studio.</p>'
+  '<section class="studios"><div class="wrap"><div class="st-hero"><div class="st-hero-t"><div class="eyebrow">Gold Strategy Lab studios</div><h1>Inspect. Diagnose. Repair. Improve.</h1>'
+  '<p class="lead">Two studios that work together. Start with AI Inspector Studio to find the problems, then fix them in AI Repair Studio.</p></div>'
+  +_CORE+'</div><div class="st-wire" aria-hidden="true">'+_WIRE+'</div>'
   '<div class="st-grid">'+"".join(_studio(*x) for x in _STUDIOS)+'</div>'
-  '<div class="st-flow"><b>One workflow. Two powerful studios.</b><p class="st-steps"><span>Inspect</span><i>&rarr;</i><span>Diagnose</span><i>&rarr;</i><span>Repair</span><i>&rarr;</i><span>Verify</span></p></div>'
+  '<div class="st-flow"><b>One workflow. Two powerful studios.</b><p class="st-steps"><span>Inspect</span><i></i><span>Diagnose</span><i></i><span>Repair</span><i></i><span>Verify</span></p></div>'
   '<div class="st-priv"><b>Privacy first</b><p>Your source code is processed in memory and never stored.</p>'
   '<p>Both studios currently use rule-based checks and corrections: the same code always gets the same result. <a href="pricing.html">See plans</a></p></div>'
   '</div></section>')

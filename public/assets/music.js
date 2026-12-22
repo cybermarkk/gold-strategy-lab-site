@@ -326,6 +326,15 @@
       var r = strip.getBoundingClientRect(); box.style.top = Math.round(r.bottom + 8) + "px"; var rt = Math.max(8, Math.round(innerWidth - r.right)), tc = document.querySelector("aside.tc"), cr = tc && tc.offsetParent ? tc.getBoundingClientRect() : null;
       // keep the Trader tools card clear: open just to its left when it is beside the header and there is room
       if (cr && cr.width && cr.top < innerHeight && cr.left - 12 - box.offsetWidth >= 8 && innerWidth - rt > cr.left) rt = Math.round(innerWidth - cr.left + 12);
+      var top = Math.round(r.bottom + 8), wr = 0, rb = document.querySelector(".ribbon");
+      // best spot: the empty space right of the page content, below the price ribbon, so no card is covered
+      [].forEach.call(document.querySelectorAll("body > section .wrap, body > div .wrap"), function (w) { var b = w.getBoundingClientRect(); if (b.width > 300 && b.bottom > 0 && b.top < innerHeight) wr = Math.max(wr, b.right); });
+      var side = 64; // keep clear of the side tabs on the screen edge
+      if (wr && innerWidth - side - wr >= box.offsetWidth + 24) {
+        rt = Math.round(side + (innerWidth - side - wr - box.offsetWidth) / 2);
+        if (rb) top = Math.round(Math.max(top, rb.getBoundingClientRect().bottom + 14));
+      }
+      box.style.top = top + "px";
       box.style.right = rt + "px";
       if (S.tab === "r" && !S.rl.length) fetchStations();
     }
