@@ -48,7 +48,7 @@
   strip.innerHTML = '<button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev") + '</button>' +
     '<button type="button" class="mp-b mp-play" data-a="play" aria-label="Play">' + sv("play") + '</button>' +
     '<button type="button" class="mp-b" data-a="next" aria-label="Next">' + sv("next") + '</button>' +
-    '<button type="button" class="mp-info" data-a="menu" aria-label="Open music player" aria-expanded="false"><span class="mp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+    '<button type="button" class="mp-info" data-a="menu" aria-label="Open music player" aria-expanded="false"><svg class="mp-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.2l12-2.2v12.5a3 3 0 1 1-2-2.83V7.3L9 8.75z"/></svg>' +
     '<span class="mp-txt"><b class="mp-ti">Play music</b><i class="mp-bar"><b></b></i></span></button>';
   var box = document.createElement("div");
   box.className = "mp"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Music player");
@@ -270,7 +270,7 @@
     seek.style.setProperty("--p", (seek.value / 10) + "%");
     vol.style.setProperty("--p", vol.value + "%");
   }
-  var tick = 0, sm = [], bands = null, sbars = strip.querySelectorAll(".mp-eq i");
+  var tick = 0, sm = [], bands = null, sbars = document.querySelectorAll(".mp-eq i");
   /* 32 log-spaced bands from 40 Hz to 14 kHz, so every bar follows its own part of the music (bass left, treble right) */
   function level(n) {
     if (!bands) { bands = []; var ny = ctx.sampleRate / 2, N = data.length; for (var k = 0; k <= n; k++) bands.push(Math.max(1, Math.round(40 * Math.pow(14000 / 40, k / n) / ny * N))); }
