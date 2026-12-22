@@ -674,5 +674,10 @@
 "Each range is compared with the same hour on weekdays without a release. ×3 means the market moved three times more than usual in that hour.": "Her aralık, açıklama olmayan hafta içi günlerdeki aynı saatle karşılaştırılır. ×3, piyasanın o saatte normalin üç katı hareket ettiği anlamına gelir.",
 "Updated": "Güncellendi",
 "Not a forecast.": "Bu bir tahmin değildir.",
-"These are historical statistics of past releases. They do not say which way the next release will move any market, and past behaviour can change. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.": "Bunlar geçmiş açıklamaların tarihsel istatistikleridir. Bir sonraki açıklamanın herhangi bir piyasayı hangi yöne hareket ettireceğini söylemezler ve geçmiş davranış değişebilir. Bu sayfa yalnızca bilgi amaçlıdır ve alım satım veya yatırım tavsiyesi değildir. Alım satım yüksek kayıp riski taşır."
+"These are historical statistics of past releases. They do not say which way the next release will move any market, and past behaviour can change. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.": "Bunlar geçmiş açıklamaların tarihsel istatistikleridir. Bir sonraki açıklamanın herhangi bir piyasayı hangi yöne hareket ettireceğini söylemezler ve geçmiş davranış değişebilir. Bu sayfa yalnızca bilgi amaçlıdır ve alım satım veya yatırım tavsiyesi değildir. Alım satım yüksek kayıp riski taşır.",
+"Actual results as they are released, plus live gold and forex headlines.": "Açıklandığı anda gerçek sonuçlar, ayrıca canlı altın ve forex başlıkları.",
+"Open market news →": "Piyasa haberlerini aç →",
+"On FOMC days gold moved": "FOMC günlerinde altın normal saatinin",
+"its normal hour.": "katı hareket etti.",
+"See before and after →": "Önce ve sonrayı gör →"
 }

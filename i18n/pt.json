@@ -674,5 +674,10 @@
 "Each range is compared with the same hour on weekdays without a release. ×3 means the market moved three times more than usual in that hour.": "Cada amplitude é comparada com a mesma hora em dias úteis sem divulgação. ×3 significa que o mercado se moveu três vezes mais do que o normal naquela hora.",
 "Updated": "Atualizado",
 "Not a forecast.": "Não é uma previsão.",
-"These are historical statistics of past releases. They do not say which way the next release will move any market, and past behaviour can change. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.": "São estatísticas históricas de divulgações passadas. Não dizem em que direção a próxima divulgação vai mover qualquer mercado, e o comportamento passado pode mudar. Esta página é apenas informativa e não é conselho de trading ou investimento. Operar envolve alto risco de perda."
+"These are historical statistics of past releases. They do not say which way the next release will move any market, and past behaviour can change. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.": "São estatísticas históricas de divulgações passadas. Não dizem em que direção a próxima divulgação vai mover qualquer mercado, e o comportamento passado pode mudar. Esta página é apenas informativa e não é conselho de trading ou investimento. Operar envolve alto risco de perda.",
+"Actual results as they are released, plus live gold and forex headlines.": "Resultados reais assim que saem, mais manchetes ao vivo de ouro e forex.",
+"Open market news →": "Abrir notícias do mercado →",
+"On FOMC days gold moved": "Nos dias de FOMC o ouro se moveu",
+"its normal hour.": "a sua hora normal.",
+"See before and after →": "Ver antes e depois →"
 }

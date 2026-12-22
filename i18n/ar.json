@@ -675,5 +675,10 @@
 "Each range is compared with the same hour on weekdays without a release. ×3 means the market moved three times more than usual in that hour.": "يُقارن كل نطاق بالساعة نفسها في أيام الأسبوع التي لا إصدار فيها. ×3 تعني أن السوق تحرك ثلاثة أضعاف المعتاد في تلك الساعة.",
 "Updated": "آخر تحديث",
 "Not a forecast.": "ليس توقعًا.",
-"These are historical statistics of past releases. They do not say which way the next release will move any market, and past behaviour can change. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.": "هذه إحصاءات تاريخية لإصدارات سابقة. لا تحدد في أي اتجاه سيحرك الإصدار القادم أي سوق، وقد يتغير السلوك السابق. هذه الصفحة للمعلومات فقط وليست نصيحة تداول أو استثمار. ينطوي التداول على مخاطر عالية للخسارة."
+"These are historical statistics of past releases. They do not say which way the next release will move any market, and past behaviour can change. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.": "هذه إحصاءات تاريخية لإصدارات سابقة. لا تحدد في أي اتجاه سيحرك الإصدار القادم أي سوق، وقد يتغير السلوك السابق. هذه الصفحة للمعلومات فقط وليست نصيحة تداول أو استثمار. ينطوي التداول على مخاطر عالية للخسارة.",
+"Actual results as they are released, plus live gold and forex headlines.": "النتائج الفعلية فور صدورها، مع عناوين مباشرة للذهب والفوركس.",
+"Open market news →": "افتح أخبار السوق →",
+"On FOMC days gold moved": "في أيام FOMC تحرك الذهب",
+"its normal hour.": "ساعته المعتادة.",
+"See before and after →": "شاهد قبل وبعد →"
 }

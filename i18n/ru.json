@@ -674,5 +674,10 @@
 "Each range is compared with the same hour on weekdays without a release. ×3 means the market moved three times more than usual in that hour.": "Каждый диапазон сравнивается с тем же часом в будние дни без публикаций. ×3 означает, что рынок в этот час двигался втрое сильнее обычного.",
 "Updated": "Обновлено",
 "Not a forecast.": "Это не прогноз.",
-"These are historical statistics of past releases. They do not say which way the next release will move any market, and past behaviour can change. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.": "Это историческая статистика прошлых публикаций. Она не говорит, в какую сторону следующая публикация сдвинет какой-либо рынок, а поведение в прошлом может измениться. Эта страница носит только информационный характер и не является торговой или инвестиционной рекомендацией. Торговля связана с высоким риском убытков."
+"These are historical statistics of past releases. They do not say which way the next release will move any market, and past behaviour can change. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.": "Это историческая статистика прошлых публикаций. Она не говорит, в какую сторону следующая публикация сдвинет какой-либо рынок, а поведение в прошлом может измениться. Эта страница носит только информационный характер и не является торговой или инвестиционной рекомендацией. Торговля связана с высоким риском убытков.",
+"Actual results as they are released, plus live gold and forex headlines.": "Фактические результаты сразу после публикации и свежие заголовки по золоту и форексу.",
+"Open market news →": "Открыть новости рынков →",
+"On FOMC days gold moved": "В дни FOMC золото двигалось в",
+"its normal hour.": "от обычного часа.",
+"See before and after →": "Смотреть до и после →"
 }
