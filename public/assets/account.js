@@ -135,7 +135,12 @@
     $("acc-sub").innerHTML = sub(j);
     $("acc-admin").hidden = !j.admin;
     (j.notes || []).forEach(function (n) { msg(n, /received|active/i.test(n) ? "ok" : ""); });
-    var h = "", hs = j.history || [];
+    var h = "", hs = j.history || [], rc = j.receipts || [];
+    h += "<h2>Payments &amp; receipts <small>" + rc.length + "</small></h2>";
+    h += rc.length ? '<div class="acc-tw"><table class="acc-tb acc-rc"><tr><th>Date</th><th>Receipt</th><th>Item</th><th>Paid with</th><th>Amount</th><th></th></tr>' + rc.map(function (r) {
+      return "<tr><td>" + esc(r.date) + "</td><td>" + esc(r.no) + "</td><td>" + esc(r.item) + "</td><td>" + esc(r.method) + "</td><td><b>" + esc(r.amount) +
+        '</b></td><td><a class="btn ghost acc-rcb" href="' + API + "/account/receipt?ref=" + encodeURIComponent(r.ref) + '">PDF receipt</a></td></tr>'; }).join("") + "</table></div>"
+      : '<p class="acc-small">No payments yet. After you pay, your receipt appears here and is e-mailed to you.</p>';
     h += "<h2>Score history</h2>";
     if (!j.dashboard) h += '<div class="acc-lock">🔒 The score-history dashboard is included in the ' + esc(j.dashboard_plan) + " plan.</div>";
     else {
