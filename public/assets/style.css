@@ -576,10 +576,10 @@ button.nx-t{cursor:pointer}button.nx-t.on{border-color:#4c8dff;box-shadow:inset 
 
 /* music: gold note in the player button, candle-colour bars inside LIVE CHART */
 .mp-note{width:18px;height:18px;fill:#e3bb55;flex:0 0 auto;filter:drop-shadow(0 0 3px rgba(227,187,85,.35))}.mp-info:hover .mp-note{fill:#f3d27a}
-.live-tab .lt-eq{height:19px;box-sizing:border-box;padding:3px 6px;margin-left:1px;border-radius:999px;background:#0b0b0d;gap:2px}
-.live-tab .lt-eq i{width:2.5px;height:5px;border-radius:2px;background:#2bd4a8;animation:none;opacity:1}.live-tab .lt-eq i:nth-child(2n){background:#ff5a5f}
-.live-tab .lt-eq i:nth-child(2){height:11px}.live-tab .lt-eq i:nth-child(3){height:8px}.live-tab .lt-eq i:nth-child(4){height:13px}
-@media(max-width:700px){.live-tab .lt-eq{height:15px;padding:2px 4px}.live-tab .lt-eq i{width:2px}.live-tab .lt-eq i:nth-child(2){height:8px}.live-tab .lt-eq i:nth-child(3){height:6px}.live-tab .lt-eq i:nth-child(4){height:10px}}
+.live-tab .lt-eq{height:21px;box-sizing:border-box;padding:3px 7px;margin-left:1px;border-radius:999px;background:#fff;gap:2.5px}
+.live-tab .lt-eq i{width:3px;height:6px;border-radius:2px;background:#0fa37f;animation:none;opacity:1}.live-tab .lt-eq i:nth-child(2n){background:#e5303a}
+.live-tab .lt-eq i:nth-child(2){height:13px}.live-tab .lt-eq i:nth-child(3){height:9px}.live-tab .lt-eq i:nth-child(4){height:15px}
+@media(max-width:700px){.live-tab .lt-eq{height:16px;padding:2px 5px;gap:2px}.live-tab .lt-eq i{width:2.5px;height:4px}.live-tab .lt-eq i:nth-child(2){height:10px}.live-tab .lt-eq i:nth-child(3){height:7px}.live-tab .lt-eq i:nth-child(4){height:12px}}
 
 .hdr-x .mp-s.mini{width:34px;height:31px;border-color:var(--line2)}.hdr-x .mp-s.mini .mp-info{width:32px;height:29px}
 @media(max-width:370px){.hdr-x .mp-s.mini{width:30px}.hdr-x .mp-s.mini .mp-info{width:28px}}

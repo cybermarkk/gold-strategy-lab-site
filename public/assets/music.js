@@ -291,7 +291,7 @@
     strip.classList.toggle("live", !!real);
     if (real) for (var q = 0; q < sbars.length; q++) {
       var z = 0; for (var u = q * 8; u < q * 8 + 8; u++) z = Math.max(z, lv[u]);
-      sbars[q].style.height = Math.round(3 + 10 * z) + "px";
+      sbars[q].style.height = Math.round(3 + 12 * z) + "px";
     }
     if (box.hidden) return;
     var W = cv.width, H = cv.height, n = 32, bw = W / n;
