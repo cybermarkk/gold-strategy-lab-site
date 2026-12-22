@@ -33,6 +33,7 @@ TOOLS_CARD=('<aside class="tc" aria-label="Trader tools"><div class="tc-h"><b>Tr
  f'<a class="tc-i" href="news-impact.html"><span class="tc-k">News Impact Radar</span><span class="tc-v">On FOMC days gold moved <b>&times;{_TC_FOMC:.1f}</b> its normal hour.</span><span class="tc-go">See before and after &rarr;</span></a>'
  '<a class="tc-i" href="gold-calculators.html#calendar" data-open-tools="calendar"><span class="tc-k"><span class="rc-dot"></span>Next red-news day</span><span class="tc-v" data-rc-next>Red-news calendar</span><span class="tc-go">Open calendar &rarr;</span></a>'
  '<a class="tc-i" href="gold-calculators.html#lot" data-open-tools="lot"><span class="tc-k">Gold lot calculator (USD)</span><span class="tc-v">Example: $1,000 &middot; 1% risk &middot; $5 stop = <b>0.02 lots</b></span><span class="tc-go">Size your trade &rarr;</span></a>'
+ '<a class="tc-i" href="gold-calculators.html#cost" data-open-tools="cost"><span class="tc-k">Trading cost calculator</span><span class="tc-v">Example: 0.10 lots &middot; $0.30 spread &middot; $7 commission = <b>$3.70 a trade</b></span><span class="tc-go">Check your costs &rarr;</span></a>'
  '<a class="tc-i" href="gold-calculators.html#compound" data-open-tools="compound"><span class="tc-k">Compound interest</span><span class="tc-v">Example: $1,000 at 10% a year for 5 years = <b>$1,645</b></span><span class="tc-go">Run your numbers &rarr;</span></a>'
  '</aside>')
 SESSIONS_CARD=('<section class="sess"><div class="wrap sess-row"><div class="ss"><div class="ss-head"><div><div class="ss-ttl">Market sessions</div>'
@@ -109,6 +110,7 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<details data-sec="radar"><summary>News Impact Radar</summary><div class="tt-news"><p>How gold, forex, Bitcoin and the indices moved in the hour before and after past high-impact US news.</p><a class="btn" href="news-impact.html">Open News Impact Radar</a></div></details>'
  '<details open data-sec="calendar"><summary>Red-news calendar</summary><div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></details>'
  '<details data-sec="lot"><summary>Gold lot calculator (USD)</summary><div class="calc" data-k="lot"></div></details>'
+ '<details data-sec="cost"><summary>Trading cost calculator</summary><div class="calc" data-k="cost"></div></details>'
  '<details data-sec="compound"><summary>Compound interest calculator</summary><div class="calc" data-k="compound"></div></details>'
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
 
@@ -461,11 +463,12 @@ page("trust.html","Trust and transparency | Gold Strategy Lab","What the Gold St
 page("gold-calculators.html","Gold Lot Size Calculator (XAUUSD), Compound Interest and Red-News Calendar | Gold Strategy Lab",
   "Free XAUUSD lot size calculator in USD: lots from account risk and stop distance, profit per price move, a compound interest calculator and the high-impact US news calendar for gold.",
   '<section style="padding-top:56px"><div class="wrap"><div class="eyebrow">Trader tools</div><h1 style="font-size:38px">Gold calculators and red-news calendar</h1>'
-  '<p class="lead">Size an XAUUSD position from your risk, see what a price move is worth, check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.</p>'
+  '<p class="lead">Size an XAUUSD position from your risk, see what a price move is worth, add up spread, commission and slippage, check compound growth, and know which days carry high-impact US news. Everything runs in your browser and nothing is sent anywhere.</p>'
   '<div class="tools-grid">'
   '<div class="card" id="lot"><h2 style="font-size:24px">Gold lot size calculator (USD)</h2><div class="calc" data-k="lot"></div></div>'
   '<div class="card" id="calendar"><h2 style="font-size:24px">Red-news calendar</h2><div class="rc rc-big" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></div>'
-  '<div class="card" id="compound"><h2 style="font-size:24px">Compound interest calculator</h2><div class="calc" data-k="compound"></div></div>'
+  '<div class="card" id="cost"><h2 style="font-size:24px">Trading cost calculator</h2><div class="calc" data-k="cost"></div></div>'
+ '<div class="card" id="compound"><h2 style="font-size:24px">Compound interest calculator</h2><div class="calc" data-k="compound"></div></div>'
   '</div>'
   '<div class="banner" style="margin-top:26px"><b>How the lot size is worked out.</b> Amount at risk = balance &times; risk %. Lots = amount at risk &divide; (stop distance in USD per ounce &times; ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.</div>'
   '<p style="margin-top:22px"><a class="btn" href="/audit.html">Audit your strategy</a></p></div></section>')
@@ -614,20 +617,6 @@ page("audit.html","Strategy Inspector | Gold Strategy Lab","Inspect your Trading
 <div class="ia-files" id="ia-pine-list"></div></div>
 <div><h3><span>2</span> Trade export <small>optional</small></h3><label class="ia-drop" id="ia-trades-drop"><input type="file" accept=".csv,.xlsx,.xls" multiple><b>Drop the "List of trades" export</b><small>CSV or Excel · TradingView → Strategy Tester → List of trades → Export</small></label>
 <div class="ia-files" id="ia-trades-list"></div></div></div>
-<details class="ia-set"><summary>Market and cost settings <small>defaults are zero: nothing is assumed</small></summary><div class="ia-grid">
-<label>Asset class<select id="ia-ac">{_IA_OPT(_IA_AC,"Precious metals")}</select></label>
-<label>Symbol<input id="ia-sym" placeholder="e.g. XAUUSD, EURUSD, BTCUSD"></label>
-<label>Exchange / data source<input id="ia-ex" placeholder="e.g. OANDA, CME"></label>
-<label>Chart timeframe<select id="ia-tf">{_IA_OPT(_IA_TF,"1H")}</select></label>
-<label>Timezone of the trade times<input id="ia-tz" value="UTC"></label>
-<label>Tick size<input id="ia-tick" type="number" step="any" min="0" value="0.01"></label>
-<label>Point value<input id="ia-pv" type="number" step="any" min="0" value="1"></label>
-<label>Commission model<select id="ia-cm"><option value="none">none</option><option value="per_trade">per trade</option><option value="per_unit_per_side">per unit per side</option><option value="percent_per_side">percent per side</option></select></label>
-<label>Commission value<input id="ia-cv" type="number" step="any" min="0" value="0"></label>
-<label>Slippage (ticks per side)<input id="ia-sl" type="number" step="any" min="0" value="0"></label>
-<label>Initial capital <small>0 = unknown</small><input id="ia-ic" type="number" step="any" min="0" value="0"></label>
-<label class="ia-ck"><input id="ia-uc" type="checkbox"> Deduct these costs from the exported P&amp;L <small>leave off if TradingView already included them</small></label>
-</div></details>
 <div class="ia-go"><button class="btn" id="ia-run" type="button" disabled>Inspect now</button><span>Files are checked in memory and not stored. <a href="trust.html">How your files are handled</a></span></div>
 <p class="ia-msg" id="ia-msg" hidden></p></div>
 <div id="ia-res" hidden><div class="ia-tabs" id="ia-tabs" role="tablist">

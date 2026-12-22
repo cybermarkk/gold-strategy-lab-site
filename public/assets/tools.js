@@ -1,4 +1,4 @@
-/* Trader tools: the slide-out panel (closed by default) and two calculators.
+/* Trader tools: the slide-out panel (closed by default) and three calculators.
    Plain arithmetic on the numbers typed; nothing is sent anywhere, nothing is stored, nothing is predicted. Not advice. */
 (function () {
   var usd = function (v) { return isFinite(v) ? v.toLocaleString("en-US", {style: "currency", currency: "USD"}) : "-"; };
@@ -61,7 +61,25 @@
     box.addEventListener("input", calc); box.addEventListener("change", calc); calc();
   }
 
-  document.querySelectorAll(".calc[data-k]").forEach(function (b) { (b.getAttribute("data-k") === "lot" ? lot : compound)(b); });
+  function cost(box) {
+    box.appendChild(el("p", "cnote", "What one round trip (open and close) costs you before the market moves. Use your broker's numbers; they differ a lot."));
+    var cs = field(box, "Ounces per 1.00 lot", 100, "1", "Broker contract size");
+    var lt = field(box, "Lot size", 0.1, "0.01");
+    var sp = field(box, "Spread (USD per oz)", 0.3, "0.01", "Ask minus bid, e.g. 2650.30 - 2650.00 = 0.30");
+    var cm = field(box, "Commission per 1.00 lot, round trip (USD)", 7, "0.01", "0 for most spread-only accounts");
+    var sl = field(box, "Slippage per side (USD per oz)", 0, "0.01", "Extra price you lose filling the order, each way");
+    var n = field(box, "Trades per month", 20, "1");
+    var oS = out(box, "Spread cost"), oC = out(box, "Commission"), oL = out(box, "Slippage"), oT = out(box, "Total per trade"), oB = out(box, "Move needed to break even"), oM = out(box, "Cost per month");
+    function calc() {
+      var oz = v(lt) * v(cs), s = v(sp) * oz, c = v(cm) * v(lt), l = 2 * v(sl) * oz, t = s + c + l;
+      oS.textContent = usd(s); oC.textContent = usd(c); oL.textContent = usd(l); oT.textContent = usd(t);
+      oB.textContent = oz > 0 && isFinite(t) ? "$" + num(t / oz, 2) + " per oz" : "-";
+      oM.textContent = usd(t * v(n));
+    }
+    box.addEventListener("input", calc); calc();
+  }
+
+  document.querySelectorAll(".calc[data-k]").forEach(function (b) { ({lot: lot, cost: cost, compound: compound}[b.getAttribute("data-k")] || compound)(b); });
 
   // Phones: the side tabs (GSL Spotlight, GSL NEXUS, Trader tools) show near the top of the page and when the visitor
   // scrolls up, hide while scrolling down, and tuck away again after a few seconds so they don't cover the page.

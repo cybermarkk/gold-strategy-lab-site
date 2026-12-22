@@ -77,12 +77,7 @@
     ["dragleave", "drop"].forEach(function (e) { z.addEventListener(e, function (ev) { ev.preventDefault(); z.classList.remove("on"); }); });
     z.addEventListener("drop", function (ev) { if (ev.dataTransfer) addFiles(ev.dataTransfer.files, kind); });
   }
-  function profile() {
-    var g = function (id) { return $(id).value; };
-    return JSON.stringify({ asset_class: g("ia-ac"), symbol: g("ia-sym").trim(), exchange: g("ia-ex").trim(), timeframe: g("ia-tf"),
-      data_tz: g("ia-tz").trim() || "UTC", tick_size: g("ia-tick"), point_value: g("ia-pv"), commission_model: g("ia-cm"),
-      commission_value: g("ia-cv"), slippage_ticks: g("ia-sl"), initial_capital: g("ia-ic"), use_costs: $("ia-uc").checked });
-  }
+  function profile() { return "{}"; } /* market and cost settings now live in Trader tools (trading cost calculator) */
   function form(extra) {
     var fd = new FormData();
     S.pine.forEach(function (f) { fd.append("pine", f, f.name); });
