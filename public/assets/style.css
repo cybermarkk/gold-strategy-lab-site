@@ -509,6 +509,14 @@ button.nx-t{cursor:pointer}button.nx-t.on{border-color:#4c8dff;box-shadow:inset 
 .mp-list li button{background:none;border:0;color:#e4e4e7;text-align:left;cursor:pointer;padding:6px 8px;font-size:12.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mp-list li button small{color:#8b8b92}
 .mp-list .mp-rm{flex:0 0 auto;color:#8b8b92;font-size:15px}.mp-list .mp-rm:hover{color:var(--mr2)}
 .mp-note{display:block;margin-top:8px;color:#71717a;font-size:11px}
+.mp-tabs{display:flex;gap:4px;margin:12px 0 8px;padding:3px;background:#141416;border-radius:999px}.mp-tabs button{flex:1;border:0;background:none;color:#a1a1aa;font:600 12px system-ui,sans-serif;padding:6px 0;border-radius:999px;cursor:pointer}.mp-tabs button.on{background:var(--mr);color:#fff}
+.mp-pn[hidden]{display:none}.mp-pn .mp-foot{margin-top:2px}
+.mp-lang{width:100%;background:#141416;color:#e4e4e7;border:1px solid #2a2a2f;border-radius:8px;padding:6px 8px;font-size:12.5px}
+.mp-tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}.mp-tags button{border:1px solid #2e2e33;background:none;color:#c4c4c8;border-radius:999px;padding:3px 9px;font-size:11.5px;cursor:pointer}.mp-tags button.on{border-color:var(--mr);color:#fff;background:rgba(229,72,77,.18)}
+.mp-list .mp-msg{color:#8b8b92;font-size:12px;padding:8px}
+.mp-live{display:flex;align-items:center;gap:6px;margin:10px 0 6px;font:700 11px system-ui,sans-serif;letter-spacing:.08em;color:var(--mr2)}.mp-live i{width:7px;height:7px;border-radius:50%;background:var(--mr);box-shadow:0 0 8px var(--mr)}.mp-live[hidden]{display:none}
+.mp-pr[hidden]{display:none}.mp-row .mp-b:disabled{opacity:.3;cursor:default}
+.mp{max-height:calc(100vh - 90px);overflow:auto}
 @media(max-width:1300px){.mp-txt{width:84px}}
 .hdr-x .mp-s.mini{padding:0;width:31px;justify-content:center;gap:0}.hdr-x .mp-s.mini .mp-b,.hdr-x .mp-s.mini .mp-txt{display:none}.hdr-x .mp-s.mini .mp-info{padding:0;width:29px;justify-content:center}
 .mp-ctl{display:flex;justify-content:center;gap:10px;margin:2px 0 6px}.mp-ctl .mp-b{width:34px;height:34px;background:#1d1d21}.mp-ctl .mp-play2{width:40px;height:40px;background:var(--mr);color:#fff}.mp-ctl .mp-play2:hover{background:var(--mr2)}

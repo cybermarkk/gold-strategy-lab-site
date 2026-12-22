@@ -1,12 +1,25 @@
-/* Music player (header, top right). Visitors play their OWN audio files: the files are kept in this browser
-   (IndexedDB) so the playlist survives page changes, and are never uploaded or sent anywhere. */
+/* Music player (header, top right).
+   Three sources:
+   - Built-in: 6 original instrumentals made for this site (assets/music/).
+   - Online: live internet radio from the public radio-browser.info directory, audio only, in the page's language.
+   - My music: the visitor's OWN files, kept in this browser (IndexedDB), never uploaded or sent anywhere. */
 (function () {
   var strip = document.querySelector(".mp-s");
-  if (!strip || !window.indexedDB) { if (strip) strip.hidden = true; return; }
+  if (!strip) return;
   var K = "gsl-music", st = {};
   try { st = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
-  var S = { list: [], i: st.i || 0, rep: st.rep || 0, shuf: !!st.shuf, vol: st.vol == null ? 0.8 : st.vol, mute: false };
+  var BUILT = [
+    { f: "01-golden-hour.mp3", t: "Golden Hour", a: "Piano + electric guitar" },
+    { f: "02-aurum-trance.mp3", t: "Aurum", a: "Trance" },
+    { f: "03-late-session.mp3", t: "Late Session", a: "Lo-fi" },
+    { f: "04-night-drive.mp3", t: "Night Drive", a: "Synthwave" },
+    { f: "05-deep-focus.mp3", t: "Deep Focus", a: "Ambient piano" },
+    { f: "06-slow-ascent.mp3", t: "Slow Ascent", a: "Chill, slow build" }
+  ];
+  var S = { src: st.src || "b", tab: st.tab || st.src || "b", i: st.i || 0, bi: st.bi || 0, rep: st.rep == null ? 1 : st.rep, shuf: !!st.shuf,
+    vol: st.vol == null ? 0.8 : st.vol, list: [], st: st.st || null, rl: [], ri: -1, lang: null, tag: st.tag || "" };
   var au = new Audio(); au.preload = "metadata"; au.volume = S.vol;
+  var ra = new Audio(); ra.preload = "none"; ra.volume = S.vol; // radio: separate element, never routed through the analyser (cross-origin)
   var ctx, an, data, url;
   var I = {
     rep: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/>',
@@ -18,45 +31,62 @@
     vol: '<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 010 6"/><path d="M19 6a8 8 0 010 12"/>',
     mute: '<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6"/><path d="M22 9l-5 6"/>'
   };
-  var svg = function (k) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + "</svg>"; };
+  var sv = function (k, z) { z = z || 14; return '<svg viewBox="0 0 24 24" width="' + z + '" height="' + z + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + "</svg>"; };
   var fmt = function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
 
-  I.menu = '<path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h7"/><circle cx="18" cy="16" r="2.5" fill="currentColor"/><path d="M20.5 16V8"/>';
-  var sv = function (k, z) { return svg(k).replace('width="18" height="18"', 'width="' + (z || 14) + '" height="' + (z || 14) + '"'); };
+  /* site language -> radio-browser language */
+  var LANGS = [["english", "English"], ["french", "Français"], ["spanish", "Español"], ["arabic", "العربية"], ["portuguese", "Português"], ["bengali", "বাংলা"],
+    ["tagalog", "Tagalog"], ["hindi", "हिन्दी"], ["urdu", "اردو"], ["indonesian", "Bahasa Indonesia"], ["turkish", "Türkçe"], ["russian", "Русский"], ["", "Any language"]];
+  var CODE = { en: "english", fr: "french", es: "spanish", ar: "arabic", pt: "portuguese", bn: "bengali", tl: "tagalog", fil: "tagalog", hi: "hindi", ur: "urdu", id: "indonesian", tr: "turkish", ru: "russian" };
+  if (S.lang == null) S.lang = CODE[(document.documentElement.lang || "en").toLowerCase().split("-")[0]] || "english";
+  var TAGS = [["", "Top"], ["pop", "Pop"], ["dance", "Dance"], ["chillout", "Chill"], ["jazz", "Jazz"], ["rock", "Rock"], ["classical", "Classical"], ["news", "News"]];
+  var API = ["https://fi1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://de1.api.radio-browser.info", "https://nl1.api.radio-browser.info", "https://at1.api.radio-browser.info"];
+
   strip.innerHTML = '<button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev") + '</button>' +
     '<button type="button" class="mp-b mp-play" data-a="play" aria-label="Play">' + sv("play") + '</button>' +
     '<button type="button" class="mp-b" data-a="next" aria-label="Next">' + sv("next") + '</button>' +
-    '<button type="button" class="mp-info" data-a="menu" aria-label="Open playlist and volume" aria-expanded="false"><span class="mp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
-    '<span class="mp-txt"><b class="mp-ti">Play your music</b><i class="mp-bar"><b></b></i></span></button>';
+    '<button type="button" class="mp-info" data-a="menu" aria-label="Open music player" aria-expanded="false"><span class="mp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+    '<span class="mp-txt"><b class="mp-ti">Play music</b><i class="mp-bar"><b></b></i></span></button>';
   var box = document.createElement("div");
   box.className = "mp"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Music player");
   box.innerHTML =
-    '<div class="mp-hd"><canvas class="mp-cv" width="240" height="96" aria-hidden="true"></canvas><div class="mp-now"><b class="mp-ti2">No music yet</b><span class="mp-ar">Add songs from your phone or computer</span></div></div>' +
+    '<div class="mp-hd"><canvas class="mp-cv" width="240" height="96" aria-hidden="true"></canvas><div class="mp-now"><b class="mp-ti2">Play music</b><span class="mp-ar">Built-in, online radio or your own</span></div></div>' +
     '<div class="mp-pr"><span class="mp-c">0:00</span><input class="mp-seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="mp-d">0:00</span></div>' +
+    '<div class="mp-live" hidden><i></i> LIVE radio</div>' +
     '<div class="mp-ctl"><button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev", 16) + '</button><button type="button" class="mp-b mp-play2" data-a="play" aria-label="Play">' + sv("play", 18) + '</button><button type="button" class="mp-b" data-a="next" aria-label="Next">' + sv("next", 16) + '</button></div>' +
     '<div class="mp-row"><button type="button" class="mp-b" data-a="rep" aria-label="Repeat">' + sv("rep", 15) + '<i class="mp-one">1</i></button><button type="button" class="mp-b" data-a="shuf" aria-label="Shuffle">' + sv("shuf", 15) + '</button>' +
     '<button type="button" class="mp-b" data-a="mute" aria-label="Mute">' + sv("vol", 15) + '</button><input class="mp-v" type="range" min="0" max="100" aria-label="Volume"></div>' +
-    '<div class="mp-foot"><label class="mp-add"><input type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.aac,.ogg,.wav,.flac" multiple hidden>+ Add music</label>' +
-    '<button type="button" class="mp-clr" data-a="clear">Remove all</button></div><ol class="mp-list"></ol>' +
-    '<small class="mp-note">Your music stays on this device. Nothing is uploaded.</small>';
+    '<div class="mp-tabs" role="tablist"><button type="button" data-t="b" role="tab">Built-in</button><button type="button" data-t="r" role="tab">Online</button><button type="button" data-t="m" role="tab">My music</button></div>' +
+    '<div class="mp-pn" data-p="b"><ol class="mp-list mp-bl"></ol><small class="mp-note">Original instrumentals made for Gold Strategy Lab.</small></div>' +
+    '<div class="mp-pn" data-p="r"><select class="mp-lang" aria-label="Radio language">' + LANGS.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + "</option>"; }).join("") + '</select>' +
+    '<div class="mp-tags">' + TAGS.map(function (g) { return '<button type="button" data-g="' + g[0] + '">' + g[1] + "</button>"; }).join("") + '</div>' +
+    '<ol class="mp-list mp-rl"></ol><small class="mp-note">Live public radio stations, sound only (directory: radio-browser.info).</small></div>' +
+    '<div class="mp-pn" data-p="m"><div class="mp-foot"><label class="mp-add"><input type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.aac,.ogg,.wav,.flac" multiple hidden>+ Add music</label>' +
+    '<button type="button" class="mp-clr" data-a="clear">Remove all</button></div><ol class="mp-list mp-ml"></ol>' +
+    '<small class="mp-note">MP3 or MP4 (sound only). Your music stays on this device. Nothing is uploaded.</small></div>';
   document.body.appendChild(box);
   /* phones: the header row has no free room, so the strip moves to the top of the MENU list (nothing gets bigger) */
   var home = strip.parentNode, mlist = document.querySelector(".mnav-list"), mq = window.matchMedia("(max-width:700px)");
   function place() { if (mq.matches && mlist) { if (strip.parentNode !== mlist) mlist.insertBefore(strip, mlist.firstChild); } else if (strip.parentNode !== home) home.insertBefore(strip, home.firstChild); }
   place(); if (mq.addEventListener) mq.addEventListener("change", place); else if (mq.addListener) mq.addListener(place);
-  var q = function (s) { return box.querySelector(s) || strip.querySelector(s); };
-  var cv = box.querySelector(".mp-cv"), g = cv.getContext("2d"), seek = box.querySelector(".mp-seek"), vol = box.querySelector(".mp-v");
-  vol.value = Math.round(S.vol * 100);
+  var Q = function (s) { return box.querySelector(s); };
+  var cv = Q(".mp-cv"), g = cv.getContext("2d"), seek = Q(".mp-seek"), vol = Q(".mp-v"), lang = Q(".mp-lang");
+  vol.value = Math.round(S.vol * 100); lang.value = S.lang;
 
-  /* ---------- storage ---------- */
+  /* ---------- storage (own files) ---------- */
   function db(cb) {
+    if (!window.indexedDB) return cb(null);
     var r = indexedDB.open(K, 1);
     r.onupgradeneeded = function () { r.result.createObjectStore("t", { keyPath: "id" }); };
     r.onsuccess = function () { cb(r.result); };
     r.onerror = function () { cb(null); };
   }
   function tx(mode, fn, done) { db(function (d) { if (!d) return done && done(); var t = d.transaction("t", mode); fn(t.objectStore("t")); t.oncomplete = function () { d.close(); if (done) done(); }; t.onerror = t.oncomplete; }); }
-  function save() { try { sessionStorage.setItem(K, JSON.stringify({ i: S.i, t: au.currentTime || 0, playing: !au.paused, rep: S.rep, shuf: S.shuf, vol: S.vol })); } catch (e) {} }
+  function playing() { return S.src === "r" ? !ra.paused : !au.paused; }
+  function save() {
+    try { sessionStorage.setItem(K, JSON.stringify({ src: S.src, tab: S.tab, i: S.i, bi: S.bi, t: au.currentTime || 0, playing: playing(), rep: S.rep, shuf: S.shuf, vol: S.vol, st: S.st, tag: S.tag })); } catch (e) {}
+  }
   function load(cb) {
     db(function (d) {
       if (!d) return cb();
@@ -71,18 +101,23 @@
     var b = n.replace(/\.[a-z0-9]{2,4}$/i, "").replace(/_/g, " ").trim(), p = b.split(/\s+-\s+/);
     return p.length > 1 ? { t: p.slice(1).join(" - "), a: p[0] } : { t: b, a: "Your music" };
   }
-  function setTrack(i, t, go) {
-    if (!S.list.length) { au.removeAttribute("src"); paint(); return; }
-    S.i = (i + S.list.length) % S.list.length;
-    if (url) URL.revokeObjectURL(url);
-    url = URL.createObjectURL(S.list[S.i].blob); au.src = url;
+  function len() { return S.src === "b" ? BUILT.length : S.src === "m" ? S.list.length : S.rl.length; }
+  function idx() { return S.src === "b" ? S.bi : S.i; }
+  function load_src(i, t, go) {
+    if (S.src === "b") {
+      S.bi = (i + BUILT.length) % BUILT.length; au.src = "/assets/music/" + BUILT[S.bi].f;
+    } else {
+      if (!S.list.length) { au.removeAttribute("src"); paint(); return; }
+      S.i = (i + S.list.length) % S.list.length;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(S.list[S.i].blob); au.src = url;
+    }
     if (t) au.addEventListener("loadedmetadata", function f() { au.removeEventListener("loadedmetadata", f); try { au.currentTime = t; } catch (e) {} });
     if (go) play();
     paint(); save();
   }
-  function play() {
-    if (!S.list.length) { q(".mp-add input").click(); return; }
-    if (!au.src) setTrack(S.i);
+  function setTrack(src, i, t, go) { ra.pause(); S.src = src; load_src(i, t, go); }
+  function analyser() {
     try {
       if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
         ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 64;
@@ -90,50 +125,129 @@
       }
       if (ctx && ctx.state === "suspended") ctx.resume();
     } catch (e) {}
+  }
+  function play() {
+    if (S.src === "r") { if (S.st) radio(S.st); else { S.tab = "r"; open(true); paint(); } return; }
+    if (S.src === "m" && !S.list.length) S.src = "b";
+    if (!au.getAttribute("src")) load_src(idx());
+    ra.pause(); analyser();
     var p = au.play(); if (p && p.catch) p.catch(function () { paint(); });
   }
+  function pause() { au.pause(); ra.pause(); conn = false; paint(); }
   function nextIdx(d) {
-    if (S.shuf && S.list.length > 1) { var j; do { j = Math.floor(Math.random() * S.list.length); } while (j === S.i); return j; }
-    return S.i + d;
+    var n = len();
+    if (S.src !== "r" && S.shuf && n > 1) { var j; do { j = Math.floor(Math.random() * n); } while (j === idx()); return j; }
+    return (S.src === "r" ? S.ri : idx()) + d;
+  }
+  function step(d) {
+    if (S.src === "r") { if (S.rl.length) { S.ri = (nextIdx(d) + S.rl.length) % S.rl.length; radio(S.rl[S.ri]); } return; }
+    if (d < 0 && au.currentTime > 3) { au.currentTime = 0; return; }
+    load_src(nextIdx(d), 0, true);
   }
   function add(files) {
     var base = Date.now(), n = 0, list = [].filter.call(files, function (f) { return /^audio\//.test(f.type) || f.type === "video/mp4" || /\.(mp3|mp4|m4a|aac|ogg|wav|flac)$/i.test(f.name); });
     if (!list.length) return;
     var first = S.list.length;
-    tx("readwrite", function (o) { list.forEach(function (f) { var x = { id: base + n++, name: f.name, blob: f }; o.put(x); S.list.push(x); }); },
-      function () { if (!au.src || first === 0) setTrack(first, 0, true); else paint(); });
+    list.forEach(function (f) { S.list.push({ id: base + n++, name: f.name, blob: f }); });
+    tx("readwrite", function (o) { S.list.slice(first).forEach(function (x) { o.put(x); }); });
+    setTrack("m", first, 0, true);
   }
   function remove(k) {
     var x = S.list[k]; if (!x) return;
     S.list.splice(k, 1); tx("readwrite", function (o) { o.delete(x.id); });
-    if (k === S.i) { au.pause(); setTrack(Math.min(k, S.list.length - 1)); } else { if (k < S.i) S.i--; paint(); save(); }
+    if (S.src === "m" && k === S.i) { au.pause(); if (S.list.length) load_src(Math.min(k, S.list.length - 1)); else { S.src = "b"; load_src(S.bi); } }
+    else { if (k < S.i) S.i--; paint(); save(); }
   }
 
+  /* ---------- online radio ---------- */
+  var rq = 0, conn = false;
+  function fetchStations() {
+    var my = ++rq, ol = Q(".mp-rl");
+    ol.innerHTML = '<li class="mp-msg">Loading stations…</li>';
+    var qs = function (lng) { return "/json/stations/search?hidebroken=true&is_https=true&order=clickcount&reverse=true&limit=60" + (lng ? "&language=" + encodeURIComponent(lng) : "") + (S.tag ? "&tag=" + encodeURIComponent(S.tag) : ""); };
+    function get(path, k, cb) {
+      if (k >= API.length) return cb(null);
+      var c = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (c) c.abort(); }, 6000);
+      fetch(API[k] + path, c ? { signal: c.signal } : {}).then(function (r) { clearTimeout(to); if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { cb(j); }, function () { clearTimeout(to); get(path, k + 1, cb); });
+    }
+    function ok(j) {
+      var seen = {};
+      return (j || []).filter(function (s) {
+        var u = s.url_resolved || "", key = (s.name || "").trim().toLowerCase();
+        if (!/^https:/.test(u) || s.hls === 1 || /\.m3u8|\.pls|\.m3u(\?|$)/i.test(u) || !key || seen[key]) return false;
+        if (s.codec && !/mp3|aac|ogg|opus/i.test(s.codec)) return false;
+        seen[key] = 1; return true;
+      }).slice(0, 40).map(function (s) { return { n: s.name.trim().slice(0, 60), u: s.url_resolved, c: s.countrycode || "", b: s.bitrate || 0 }; });
+    }
+    get(qs(S.lang), 0, function (j) {
+      if (my !== rq) return;
+      var l = ok(j), wide = false;
+      var done = function (failed) {
+        if (my !== rq) return;
+        S.rl = l; S.ri = S.st ? l.map(function (x) { return x.u; }).indexOf(S.st.u) : -1;
+        if (failed && !l.length) { ol.innerHTML = '<li class="mp-msg">The radio directory is not answering right now. Please try again in a moment.</li>'; return; }
+        ol.innerHTML = (wide && l.length ? '<li class="mp-msg">No stations for this choice in this language, showing worldwide.</li>' : "") +
+          (l.length ? l.map(function (s, k) {
+            return '<li class="' + (S.st && S.st.u === s.u ? "on" : "") + '"><button type="button" data-s="' + k + '">' + esc(s.n) + " <small>" + esc(s.c) + (s.b ? " · " + s.b + " kbps" : "") + "</small></button></li>";
+          }).join("") : '<li class="mp-msg">No stations found.</li>');
+      };
+      if (!l.length && S.lang && j) { wide = true; get(qs(""), 0, function (j2) { l = ok(j2); done(!j2); }); } else done(!j);
+    });
+  }
+  var rTry = 0;
+  function radio(s) {
+    S.st = s; S.src = "r"; au.pause();
+    if (ra.getAttribute("src") !== s.u) { ra.src = s.u; rTry = 0; }
+    conn = true;
+    var p = ra.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === "NotAllowedError") { conn = false; paint(); } });
+    paint(); save();
+  }
+  ra.addEventListener("error", function () {
+    if (S.src !== "r" || !S.st) return;
+    conn = false;
+    Q(".mp-ar").textContent = "This station is off air. Trying the next one…";
+    if (S.rl.length > 1 && rTry++ < 4) setTimeout(function () { step(1); }, 900);
+  });
+  ra.addEventListener("playing", function () { rTry = 0; conn = false; paint(); });
+
   /* ---------- drawing ---------- */
+  function cur() {
+    if (S.src === "r") return S.st ? { t: S.st.n, a: (conn ? "Connecting…" : "Live radio") + (S.st.c ? " · " + S.st.c : "") } : null;
+    if (S.src === "b") { var b = BUILT[S.bi]; return { t: b.t, a: b.a + " · Built-in" }; }
+    var x = S.list[S.i]; return x ? meta(x.name) : null;
+  }
   function paint() {
-    var x = S.list[S.i], m = x ? meta(x.name) : null, pz = au.paused;
-    strip.querySelector(".mp-ti").textContent = m ? m.t + (m.a !== "Your music" ? " · " + m.a : "") : "Play your music";
-    q(".mp-ti2").textContent = m ? m.t : "No music yet"; q(".mp-ar").textContent = m ? m.a : "Add songs from your phone or computer";
-    var pb = strip.querySelector(".mp-play"); pb.innerHTML = sv(pz ? "play" : "pause"); pb.setAttribute("aria-label", pz ? "Play" : "Pause");
-    var p2 = box.querySelector(".mp-play2"); p2.innerHTML = sv(pz ? "play" : "pause", 18); p2.setAttribute("aria-label", pz ? "Play" : "Pause");
-    strip.classList.toggle("mini", pz);
-    q('[data-a="rep"]').classList.toggle("on", !!S.rep); q(".mp-one").hidden = S.rep !== 2;
-    q('[data-a="shuf"]').classList.toggle("on", S.shuf);
-    q('[data-a="mute"]').innerHTML = sv(au.muted || !S.vol ? "mute" : "vol", 15);
-    q(".mp-list").innerHTML = S.list.map(function (t, k) {
-      var mm = meta(t.name);
-      return '<li class="' + (k === S.i ? "on" : "") + '"><button type="button" data-p="' + k + '">' + esc(mm.t) + " <small>" + esc(mm.a) + '</small></button><button type="button" class="mp-rm" data-r="' + k + '" aria-label="Remove">×</button></li>';
+    var m = cur(), on = playing(), live = S.src === "r";
+    strip.querySelector(".mp-ti").textContent = m ? m.t : "Play music";
+    Q(".mp-ti2").textContent = m ? m.t : "Play music";
+    Q(".mp-ar").textContent = m ? m.a : "Built-in, online radio or your own";
+    [strip.querySelector(".mp-play"), Q(".mp-play2")].forEach(function (b, k) { b.innerHTML = sv(on ? "pause" : "play", k ? 18 : 14); b.setAttribute("aria-label", on ? "Pause" : "Play"); });
+    strip.classList.toggle("mini", !on); strip.classList.toggle("on", on); box.classList.toggle("on", on);
+    Q(".mp-pr").hidden = live; Q(".mp-live").hidden = !live;
+    Q('[data-a="rep"]').classList.toggle("on", !!S.rep); Q(".mp-one").hidden = S.rep !== 2;
+    Q('[data-a="shuf"]').classList.toggle("on", S.shuf);
+    Q('[data-a="rep"]').disabled = Q('[data-a="shuf"]').disabled = live;
+    Q('[data-a="mute"]').innerHTML = sv(au.muted || !S.vol ? "mute" : "vol", 15);
+    Q(".mp-bl").innerHTML = BUILT.map(function (t, k) {
+      return '<li class="' + (S.src === "b" && k === S.bi ? "on" : "") + '"><button type="button" data-b="' + k + '">' + esc(t.t) + " <small>" + esc(t.a) + "</small></button></li>";
     }).join("");
-    q(".mp-clr").hidden = !S.list.length;
-    strip.classList.toggle("on", !pz); box.classList.toggle("on", !pz);
+    Q(".mp-ml").innerHTML = S.list.length ? S.list.map(function (t, k) {
+      var mm = meta(t.name);
+      return '<li class="' + (S.src === "m" && k === S.i ? "on" : "") + '"><button type="button" data-p="' + k + '">' + esc(mm.t) + " <small>" + esc(mm.a) + '</small></button><button type="button" class="mp-rm" data-r="' + k + '" aria-label="Remove">×</button></li>';
+    }).join("") : '<li class="mp-msg">No songs yet. Add MP3 or MP4 files from your phone or computer.</li>';
+    Q(".mp-clr").hidden = !S.list.length;
+    [].forEach.call(box.querySelectorAll(".mp-rl [data-s]"), function (b) { var s = S.rl[+b.getAttribute("data-s")]; b.parentNode.classList.toggle("on", live && !!s && !!S.st && s.u === S.st.u); });
+    [].forEach.call(box.querySelectorAll(".mp-tabs [data-t]"), function (b) { var o = b.getAttribute("data-t") === S.tab; b.classList.toggle("on", o); b.setAttribute("aria-selected", o); });
+    [].forEach.call(box.querySelectorAll(".mp-pn"), function (p) { p.hidden = p.getAttribute("data-p") !== S.tab; });
+    [].forEach.call(box.querySelectorAll(".mp-tags [data-g]"), function (b) { b.classList.toggle("on", b.getAttribute("data-g") === S.tag); });
     time();
   }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function time() {
-    var d = au.duration || 0;
-    q(".mp-c").textContent = fmt(au.currentTime); q(".mp-d").textContent = fmt(d);
+    var d = au.duration || 0, live = S.src === "r";
+    Q(".mp-c").textContent = fmt(au.currentTime); Q(".mp-d").textContent = fmt(d);
     if (!seek.matches(":active")) seek.value = d ? Math.round(au.currentTime / d * 1000) : 0;
-    strip.querySelector(".mp-bar b").style.width = (d ? au.currentTime / d * 100 : 0) + "%";
+    strip.querySelector(".mp-bar b").style.width = live ? (playing() ? "100%" : "0") : (d ? au.currentTime / d * 100 : 0) + "%";
     seek.style.setProperty("--p", (seek.value / 10) + "%");
     vol.style.setProperty("--p", vol.value + "%");
   }
@@ -141,15 +255,17 @@
   function draw() {
     requestAnimationFrame(draw);
     if (box.hidden) return;
-    var W = cv.width, H = cv.height, n = 32, bw = W / n;
+    var W = cv.width, H = cv.height, n = 32, bw = W / n, real = an && S.src !== "r" && !au.paused, fake = S.src === "r" && !ra.paused;
     g.clearRect(0, 0, W, H);
-    if (an && !au.paused) an.getByteFrequencyData(data);
+    if (real) an.getByteFrequencyData(data);
     tick += 0.03;
     var gr = g.createLinearGradient(0, H, 0, 0); gr.addColorStop(0, "#5c0b10"); gr.addColorStop(0.55, "#e5484d"); gr.addColorStop(1, "#ffb3b5");
     g.fillStyle = gr;
     var base = H * 0.78;
     for (var k = 0; k < n; k++) {
-      var v = an && !au.paused ? data[Math.min(data.length - 1, Math.floor(k * data.length / n))] / 255 : 0.07 + 0.05 * Math.sin(tick + k * 0.6);
+      var v = real ? data[Math.min(data.length - 1, Math.floor(k * data.length / n))] / 255
+        : fake ? 0.25 + 0.3 * Math.abs(Math.sin(tick * 3.1 + k * 0.7) * Math.cos(tick * 1.7 + k * 0.33)) * (1 - k / n * 0.6)
+        : 0.07 + 0.05 * Math.sin(tick + k * 0.6);
       sm[k] = sm[k] == null ? v : sm[k] + (v - sm[k]) * 0.35; v = sm[k];
       var h = Math.max(5, v * base * 0.95), x = k * bw + 2, w = bw - 4, r = Math.min(w / 2, 4);
       g.globalAlpha = 0.45 + 0.55 * v;
@@ -161,13 +277,15 @@
   }
 
   /* ---------- events ---------- */
-  var mb = strip.querySelector(".mp-info");
-  var idle;
-  function arm() { clearTimeout(idle); if (!box.hidden) idle = setTimeout(function () { if (box.matches(":hover")) arm(); else open(false); }, 5000); }
-  ["pointerdown", "pointermove", "input", "keydown", "wheel"].forEach(function (k) { box.addEventListener(k, arm, { passive: true }); });
+  var mb = strip.querySelector(".mp-info"), idle;
+  function arm() { clearTimeout(idle); if (!box.hidden) idle = setTimeout(function () { if (box.matches(":hover") || document.activeElement === lang) arm(); else open(false); }, 5000); }
+  ["pointerdown", "pointermove", "input", "keydown", "wheel", "scroll", "change"].forEach(function (k) { box.addEventListener(k, arm, { passive: true, capture: true }); });
   function open(on) {
     box.hidden = !on; if (on) arm(); else clearTimeout(idle); mb.setAttribute("aria-expanded", on ? "true" : "false");
-    if (on) { var r = strip.getBoundingClientRect(); box.style.top = Math.round(r.bottom + 8) + "px"; box.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px"; }
+    if (on) {
+      var r = strip.getBoundingClientRect(); box.style.top = Math.round(r.bottom + 8) + "px"; box.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px";
+      if (S.tab === "r" && !S.rl.length) fetchStations();
+    }
   }
   document.addEventListener("click", function (e) { if (!box.hidden && !box.contains(e.target) && !strip.contains(e.target)) open(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) open(false); });
@@ -175,36 +293,40 @@
   function act(e) {
     var t = e.target.closest("button"); if (!t) return;
     var a = t.getAttribute("data-a");
-    if (t.hasAttribute("data-p")) { setTrack(+t.getAttribute("data-p"), 0, true); return; }
+    if (t.hasAttribute("data-t")) { S.tab = t.getAttribute("data-t"); paint(); save(); if (S.tab === "r" && !S.rl.length) fetchStations(); return; }
+    if (t.hasAttribute("data-g")) { S.tag = t.getAttribute("data-g"); paint(); save(); fetchStations(); return; }
+    if (t.hasAttribute("data-b")) { setTrack("b", +t.getAttribute("data-b"), 0, true); return; }
+    if (t.hasAttribute("data-p")) { setTrack("m", +t.getAttribute("data-p"), 0, true); return; }
     if (t.hasAttribute("data-r")) { remove(+t.getAttribute("data-r")); return; }
+    if (t.hasAttribute("data-s")) { S.ri = +t.getAttribute("data-s"); radio(S.rl[S.ri]); return; }
     if (a === "menu") { e.stopPropagation(); open(box.hidden); }
-    else if (a === "play") { if (!S.list.length) { open(true); q(".mp-add input").click(); } else if (au.paused) play(); else au.pause(); }
-    else if (a === "next") { if (S.list.length) setTrack(nextIdx(1), 0, true); }
-    else if (a === "prev") { if (!S.list.length) return; if (au.currentTime > 3) au.currentTime = 0; else setTrack(nextIdx(-1), 0, true); }
+    else if (a === "play") { if (playing()) pause(); else play(); }
+    else if (a === "next") step(1);
+    else if (a === "prev") step(-1);
     else if (a === "rep") { S.rep = (S.rep + 1) % 3; paint(); save(); }
     else if (a === "shuf") { S.shuf = !S.shuf; paint(); save(); }
-    else if (a === "mute") { au.muted = !au.muted; paint(); }
-    else if (a === "clear") { if (confirm("Remove all songs from this player? (Your own files are not touched.)")) { au.pause(); S.list = []; tx("readwrite", function (o) { o.clear(); }); setTrack(0); } }
+    else if (a === "mute") { au.muted = ra.muted = !au.muted; paint(); }
+    else if (a === "clear") { if (confirm("Remove all your songs from this player? (Your own files are not touched.)")) { S.list = []; tx("readwrite", function (o) { o.clear(); }); if (S.src === "m") { au.pause(); S.src = "b"; load_src(S.bi); } paint(); save(); } }
   }
   box.addEventListener("click", act); strip.addEventListener("click", act);
-  q(".mp-add input").addEventListener("change", function () { add(this.files); this.value = ""; });
+  Q(".mp-add input").addEventListener("change", function () { add(this.files); this.value = ""; });
+  lang.addEventListener("change", function () { S.lang = lang.value; save(); fetchStations(); });
   seek.addEventListener("input", function () { if (au.duration) au.currentTime = seek.value / 1000 * au.duration; time(); });
-  vol.addEventListener("input", function () { S.vol = vol.value / 100; au.volume = S.vol; au.muted = false; paint(); save(); });
+  vol.addEventListener("input", function () { S.vol = vol.value / 100; au.volume = ra.volume = S.vol; au.muted = ra.muted = false; paint(); save(); });
   au.addEventListener("timeupdate", time);
-  au.addEventListener("play", paint); au.addEventListener("pause", function () { paint(); save(); });
+  [au, ra].forEach(function (x) { x.addEventListener("play", paint); x.addEventListener("pause", function () { paint(); save(); }); });
   au.addEventListener("ended", function () {
     if (S.rep === 2) { au.currentTime = 0; play(); return; }
-    if (!S.shuf && S.i === S.list.length - 1 && !S.rep) { paint(); return; }
-    setTrack(nextIdx(1), 0, true);
+    if (!S.shuf && idx() === len() - 1 && !S.rep) { paint(); return; }
+    load_src(nextIdx(1), 0, true);
   });
   window.addEventListener("pagehide", save);
-  setInterval(function () { if (!au.paused) save(); }, 2000);
+  setInterval(function () { if (playing()) save(); }, 2000);
 
   load(function () {
-    if (S.list.length) {
-      setTrack(Math.min(S.i, S.list.length - 1), st.t || 0, false);
-      if (st.playing) play(); // browsers may block this until the visitor clicks; the play button then works as normal
-    }
+    if (S.src === "m" && !S.list.length) S.src = "b";
+    if (S.src === "r") { if (S.st && st.playing) radio(S.st); }
+    else { load_src(idx(), st.t || 0, false); if (st.playing) play(); } // browsers may block auto-resume until a click; the play button then works as normal
     paint(); draw();
   });
 })();
