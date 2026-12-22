@@ -336,7 +336,7 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your TradingView Pine Script in the browser: upload, review the findings and download a report. Free to start.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">The inspector</div><h1>Audit your Pine Script in minutes</h1>
 <p class="lead">Upload an indicator or strategy, see confirmed errors and potential problems with line numbers, add your trade export, and download a report. It runs in your browser and never edits your code.</p>
-<div class="cta"><a class="btn" id="launch" href="{APP}" target="_blank" rel="noopener">Launch the inspector</a><a class="btn ghost" href="pricing.html">See plans and payment options</a></div>
+<div class="cta"><a class="btn" id="launch" href="{APP}" target="_blank" rel="noopener">Launch the inspector</a><a class="btn ghost" href="audit.html">Try the new fast inspector (preview)</a><a class="btn ghost" href="pricing.html">See plans and payment options</a></div>
 <p style="margin-top:14px;color:var(--mute)">Before you upload, see <a href="trust.html">how your files are handled</a>. The first start can take up to a minute while the inspector wakes up. After that it is quick.</p></div></section>
 <section><div class="wrap"><h2>How it works</h2><div class="steps" style="max-width:760px">
 <div class="step"><div><h3>1. Upload your Pine Script</h3><p style="color:var(--mute);margin:0">Add one or more <code>.pine</code> or <code>.txt</code> files. They are analysed as they are.</p></div></div>
@@ -599,6 +599,45 @@ page("nexus.html","GSL NEXUS - Admin Portal | Gold Strategy Lab","Private owner 
 PAGES.remove("nexus.html")  # private: never in the sitemap or translations
 _a=open("nexus.html",encoding="utf8").read().replace('<meta name="viewport"','<meta name="robots" content="noindex,nofollow"><meta name="viewport"',1)
 open("nexus.html","w",encoding="utf8").write(_a)
+
+# ---------------- INSPECTOR app page (stage 2 of the move off Streamlit): checks run on api.goldstrategyinspector.com ----------------
+_IA_OPT=lambda xs,d:"".join(f'<option{" selected" if x==d else ""}>{x}</option>' for x in xs)
+_IA_AC=["Forex","Precious metals","Stock indices","Stocks / ETFs","Cryptocurrency","Futures","Commodities"]
+_IA_TF=["1M","5M","15M","30M","1H","2H","4H","1D","1W"]
+page("audit.html","Strategy Inspector | Gold Strategy Lab","Inspect your TradingView Pine Script: confirmed errors, repainting and look-ahead checks, strategy logic, performance statistics and reports.",f'''<section class="ia" id="ia" data-api="{API}" data-site="{SITE}"><div class="wrap">
+<div class="ia-top"><div><span class="eyebrow">Strategy Inspector</span><h1>Inspect your <em>Pine Script</em></h1>
+<p class="lead">Add your script and, if you have it, the TradingView trade export. You get every confirmed error and potential problem with its line number, repainting checks, strategy logic and performance statistics. Your code is never changed.</p></div><div id="ia-who" class="ia-who"></div></div>
+<div class="ia-card">
+<div class="ia-steps">
+<div><h3><span>1</span> Pine Script</h3><label class="ia-drop" id="ia-pine-drop"><input type="file" accept=".pine,.txt" multiple><b>Drop .pine or .txt files here</b><small>or click to choose · up to 5 files</small></label>
+<details class="ia-paste" id="ia-paste"><summary>…or paste your code</summary><textarea id="ia-paste-txt" rows="9" spellcheck="false" placeholder="//@version=6&#10;strategy(&quot;My strategy&quot;)&#10;…"></textarea></details>
+<div class="ia-files" id="ia-pine-list"></div></div>
+<div><h3><span>2</span> Trade export <small>optional</small></h3><label class="ia-drop" id="ia-trades-drop"><input type="file" accept=".csv,.xlsx,.xls" multiple><b>Drop the "List of trades" export</b><small>CSV or Excel · TradingView → Strategy Tester → List of trades → Export</small></label>
+<div class="ia-files" id="ia-trades-list"></div></div></div>
+<details class="ia-set"><summary>Market and cost settings <small>defaults are zero: nothing is assumed</small></summary><div class="ia-grid">
+<label>Asset class<select id="ia-ac">{_IA_OPT(_IA_AC,"Precious metals")}</select></label>
+<label>Symbol<input id="ia-sym" placeholder="e.g. XAUUSD, EURUSD, BTCUSD"></label>
+<label>Exchange / data source<input id="ia-ex" placeholder="e.g. OANDA, CME"></label>
+<label>Chart timeframe<select id="ia-tf">{_IA_OPT(_IA_TF,"1H")}</select></label>
+<label>Timezone of the trade times<input id="ia-tz" value="UTC"></label>
+<label>Tick size<input id="ia-tick" type="number" step="any" min="0" value="0.01"></label>
+<label>Point value<input id="ia-pv" type="number" step="any" min="0" value="1"></label>
+<label>Commission model<select id="ia-cm"><option value="none">none</option><option value="per_trade">per trade</option><option value="per_unit_per_side">per unit per side</option><option value="percent_per_side">percent per side</option></select></label>
+<label>Commission value<input id="ia-cv" type="number" step="any" min="0" value="0"></label>
+<label>Slippage (ticks per side)<input id="ia-sl" type="number" step="any" min="0" value="0"></label>
+<label>Initial capital <small>0 = unknown</small><input id="ia-ic" type="number" step="any" min="0" value="0"></label>
+<label class="ia-ck"><input id="ia-uc" type="checkbox"> Deduct these costs from the exported P&amp;L <small>leave off if TradingView already included them</small></label>
+</div></details>
+<div class="ia-go"><button class="btn" id="ia-run" type="button" disabled>Inspect now</button><span>Files are checked in memory and not stored. <a href="trust.html">How your files are handled</a></span></div>
+<p class="ia-msg" id="ia-msg" hidden></p></div>
+<div id="ia-res" hidden><div class="ia-tabs" id="ia-tabs" role="tablist">
+<button type="button" role="tab" data-t="ov" class="on">Overview</button><button type="button" role="tab" data-t="fi">Findings <small></small></button><button type="button" role="tab" data-t="rp">Repainting</button><button type="button" role="tab" data-t="sl">Strategy logic</button><button type="button" role="tab" data-t="pf">Performance</button><button type="button" role="tab" data-t="re">Report &amp; download</button></div>
+<div class="ia-card ia-panel" id="ia-panel" role="tabpanel"></div></div>
+<p class="ia-note">New, faster inspector (preview). The <a href="{APP}" target="_blank" rel="noopener">previous inspector app</a> still works while we move everything here.</p>
+</div></section><script src="assets/audit.js" defer></script>''')
+PAGES.remove("audit.html")  # preview: not in the sitemap or translations yet
+_a=open("audit.html",encoding="utf8").read().replace('<meta name="viewport"','<meta name="robots" content="noindex"><meta name="viewport"',1)
+open("audit.html","w",encoding="utf8").write(_a)
 
 # ---------------- LIVE page: live gold chart + market open/closed countdown ----------------
 _LV_CFG=_json.dumps({"autosize":True,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":True,"calendar":False,"hide_volume":True,"support_host":"https://www.tradingview.com"})
