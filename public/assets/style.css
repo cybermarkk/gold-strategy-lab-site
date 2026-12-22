@@ -580,7 +580,11 @@ button.nx-t{cursor:pointer}button.nx-t.on{border-color:#4c8dff;box-shadow:inset 
 .mp-list .mp-msg{color:#8b8b92;font-size:12px;padding:8px}
 .mp-live{display:flex;align-items:center;gap:6px;margin:10px 0 6px;font:700 11px system-ui,sans-serif;letter-spacing:.08em;color:var(--mr2)}.mp-live i{width:7px;height:7px;border-radius:50%;background:var(--mr);box-shadow:0 0 8px var(--mr)}.mp-live[hidden]{display:none}
 .mp-pr[hidden]{display:none}.mp-row .mp-b:disabled{opacity:.3;cursor:default}
-.mp{max-height:calc(100vh - 90px);overflow:auto}
+.mp{max-height:calc(100vh - 90px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#2e2e33 transparent;border:1px solid #1c1c20}
+.mp::-webkit-scrollbar{width:6px}.mp::-webkit-scrollbar-thumb{background:#2e2e33;border-radius:6px}
+.mp .mp-note{display:flex;gap:6px;align-items:flex-start;margin-top:10px;padding-top:9px;border-top:1px solid #1c1c20;color:#8b8b92;font:400 11px/1.45 system-ui,sans-serif;white-space:normal}
+.mp .mp-note:before{content:"";flex:0 0 12px;height:12px;margin-top:1px;background:#71717a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.mp-list li{transition:background .15s}.mp-list li:hover{background:#141416}.mp-list li.on{background:rgba(229,72,77,.14)}
 
 .hdr-x .mp-s.mini{padding:0;width:31px;justify-content:center;gap:0}.hdr-x .mp-s.mini .mp-b,.hdr-x .mp-s.mini .mp-txt{display:none}.hdr-x .mp-s.mini .mp-info{padding:0;width:29px;justify-content:center}
 .mp-ctl{display:flex;justify-content:center;gap:10px;margin:2px 0 6px}.mp-ctl .mp-b{width:34px;height:34px;background:#1d1d21}.mp-ctl .mp-play2{width:40px;height:40px;background:var(--mr);color:#fff}.mp-ctl .mp-play2:hover{background:var(--mr2)}
@@ -605,7 +609,7 @@ button.nx-t{cursor:pointer}button.nx-t.on{border-color:#4c8dff;box-shadow:inset 
 @media(max-width:560px){.guide p > .btn{white-space:normal;text-align:center;max-width:100%}}
 
 /* music: gold note in the player button, candle-colour bars inside LIVE CHART */
-.mp-note{font:700 12px/1 system-ui,sans-serif;letter-spacing:.05em;color:var(--gold2,#e3bb55);-webkit-text-fill-color:var(--gold2,#e3bb55);white-space:nowrap}
+.mp-info .mp-note{font:700 12px/1 system-ui,sans-serif;letter-spacing:.05em;color:var(--gold2,#e3bb55);-webkit-text-fill-color:var(--gold2,#e3bb55);white-space:nowrap}
 .live-tab .lt-eq{height:21px;box-sizing:border-box;padding:3px 7px;margin-left:1px;border-radius:999px;background:#fff;gap:2.5px}
 .live-tab .lt-eq i{width:3px;height:6px;border-radius:2px;background:#0fa37f;animation:none;opacity:1}.live-tab .lt-eq i:nth-child(2n){background:#e5303a}
 .live-tab .lt-eq i:nth-child(2){height:13px}.live-tab .lt-eq i:nth-child(3){height:9px}.live-tab .lt-eq i:nth-child(4){height:15px}
