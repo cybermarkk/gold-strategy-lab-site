@@ -707,26 +707,22 @@ _STUDIOS=[("AI Inspector Studio","Inspect. Diagnose. Understand.","Comprehensive
           ("AI Repair Studio","Repair. Verify. Optimize.","Review, preview and apply code corrections with complete control. Verify every repair while preserving your original trading logic.",
            ["Preview corrections before applying","Selective fixes with your approval","Post-repair code verification","Original trading logic preserved"],
            "Pine Script, Python, Java, MQL5/MQL4, JavaScript","/repair.html","Launch AI Repair Studio","g-rep","")]
-import random as _r
 def _core():
-    # decorative gold "core": rings, orb and a node network (style guide: gold network on black)
-    g=_r.Random(7); pts=[]
-    for i in range(26):
-        a=g.uniform(0,6.283); d=g.uniform(70,150); import math
-        pts.append((200+d*math.cos(a),150+d*math.sin(a)*.72))
-    lines="".join(f'<line x1="{x:.0f}" y1="{y:.0f}" x2="{pts[(i*7+3)%26][0]:.0f}" y2="{pts[(i*7+3)%26][1]:.0f}"/>' for i,(x,y) in enumerate(pts))
-    spokes="".join(f'<line x1="200" y1="150" x2="{x:.0f}" y2="{y:.0f}"/>' for x,y in pts[::3])
-    dots="".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{1.6 if i%3 else 2.6}"/>' for i,(x,y) in enumerate(pts))
+    # decorative emblem (style guide: gold circuit board): hexagon badge with magnifier + wrench, straight circuit traces
+    tr=[("M150 150H96L78 132H20",(20,132)),("M150 168H70L52 186H8",(8,186)),("M150 186H112L96 202H40",(40,202)),
+        ("M250 150H304L322 132H380",(380,132)),("M250 168H330L348 186H392",(392,186)),("M250 186H288L304 202H360",(360,202)),
+        ("M182 106V60L166 44V12",(166,12)),("M218 106V70L234 54V22",(234,22)),("M200 236V270L184 286",(184,286)),("M216 232V262L232 278",(232,278))]
+    paths="".join(f'<path class="st-tr" d="{d}"/>' for d,_ in tr)
+    ends="".join(f'<rect x="{x-3}" y="{y-3}" width="6" height="6" rx="1"/>' for _,(x,y) in tr)
     return ('<svg class="st-core" viewBox="0 0 400 300" aria-hidden="true">'
-      '<defs><radialGradient id="cg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff4c2"/><stop offset=".35" stop-color="#e6b73c"/><stop offset="1" stop-color="#7a5212"/></radialGradient>'
-      '<radialGradient id="ch" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e3bb55" stop-opacity=".35"/><stop offset="1" stop-color="#e3bb55" stop-opacity="0"/></radialGradient></defs>'
-      '<ellipse cx="200" cy="150" rx="190" ry="140" fill="url(#ch)"/>'
-      f'<g class="st-net" stroke="#e3bb55" stroke-opacity=".22" stroke-width=".8">{lines}{spokes}</g>'
-      f'<g class="st-dots" fill="#f3d27a">{dots}</g>'
-      '<g fill="none" stroke="#e3bb55"><circle class="st-r1" cx="200" cy="150" r="62" stroke-opacity=".5" stroke-dasharray="2 6"/><circle class="st-r2" cx="200" cy="150" r="80" stroke-opacity=".25" stroke-dasharray="40 14 4 14"/><circle cx="200" cy="150" r="46" stroke-opacity=".7"/></g>'
-      '<circle cx="200" cy="150" r="34" fill="url(#cg)"/>'
-      '<g fill="none" stroke="#1c1302" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="193" cy="143" r="11"/><path d="M201 151l11 11"/></g>'
-      '<circle class="st-pulse" cx="200" cy="150" r="34" fill="none" stroke="#f3d27a"/></svg>')
+      '<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1bd"/><stop offset=".45" stop-color="#e6b73c"/><stop offset="1" stop-color="#8a5f16"/></linearGradient></defs>'
+      f'<g fill="none" stroke="#e3bb55" stroke-width="1.4" stroke-opacity=".7" stroke-linejoin="round">{paths}</g>'
+      f'<g fill="#f3d27a">{ends}</g>'
+      '<path d="M200 96 258 129.5V196.5L200 230 142 196.5V129.5Z" fill="#10161f" stroke="#e3bb55" stroke-opacity=".45" stroke-width="1.2"/>'
+      '<path d="M200 108 248 135.7V191.3L200 219 152 191.3V135.7Z" fill="url(#cg)"/>'
+      '<g fill="none" stroke="#1c1302" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
+      '<circle cx="195" cy="158" r="18"/><path d="M208 171 222 185" stroke-width="6"/></g>'
+      '<path class="st-shine" d="M200 108 248 135.7V191.3L200 219 152 191.3V135.7Z" fill="none" stroke="#fff4c2" stroke-width="1.5"/></svg>')
 _CORE=_core()
 # circuit traces from the core down to the two cards (hidden on phones)
 _WIRE=('<svg viewBox="0 0 1000 60" preserveAspectRatio="none"><g fill="none" stroke="#e3bb55" stroke-width="1.2" stroke-opacity=".55">'
