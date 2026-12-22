@@ -155,11 +155,12 @@
     j.scripts.forEach(function (s) {
       h += '<div class="ia-sc"><h3>' + esc(s.name) + '</h3><p class="ia-meta">Pine v' + esc(s.pine_version || "?") + " · " + esc(s.type || "no declaration") + " · " + s.lines + " lines</p>" +
         '<div class="ia-tiles ia-4">' + tile("Confirmed", s.counts.confirmed, "errors found", s.counts.confirmed ? "bad" : "ok") + tile("Potential", s.counts.potential, "need review", s.counts.potential ? "warn" : "") +
-        tile("Not analysed", s.counts.unsupported, "outside the rules") + tile("Info", s.counts.info, "notes") + "</div></div>";
+        tile("Not analysed", s.counts.unsupported, "outside the rules") + tile("Info", s.counts.info, "notes") + "</div>" +
+        (S.src[s.name] ? '<p class="ia-fixit"><button type="button" class="btn" data-fix="' + esc(s.name) + '">Fix ' + (j.scripts.length > 1 ? esc(s.name) : "this script") + ' in AI Repair Studio →</button> <span class="ia-meta">Opens AI Repair Studio with this script already loaded. No upload again.</span></p>' : "") + "</div>";
     });
     if (j.trade_errors.length) h += '<div class="ia-warn">' + j.trade_errors.map(esc).join("<br>") + "</div>";
     if (!j.scripts.length) h += '<p class="ia-empty">No Pine Script added: only the trade statistics were checked.</p>';
-    h += '<p class="ia-next"><b>Next step →</b> ' + (j.scripts.length ? 'Open <a href="#" data-go="fi">Findings</a> to see each problem with its line number. Want them fixed? <a href="/repair.html">Open AI Repair Studio</a>.' : 'Open <a href="#" data-go="pf">Performance</a>.') + "</p>";
+    h += '<p class="ia-next"><b>Next step →</b> ' + (j.scripts.length ? 'Open <a href="#" data-go="fi">Findings</a> to see each problem with its line number. Want them fixed? <a href="#" data-fix="' + esc(j.scripts[0].name) + '">Fix in AI Repair Studio</a>.' : 'Open <a href="#" data-go="pf">Performance</a>.') + "</p>";
     return h + '<p class="ia-disc">' + esc(rp.disclaimer) + "</p>";
   }
   function fi() {
@@ -376,6 +377,13 @@
       function (e) { S.chat.push({ role: "user", content: q }, { role: "assistant", content: e.message }); }).then(render);
   }
   var TABS = { ov: ov, fi: fi, rp: rp, sl: sl, pf: pf, cm: cm, gd: gd, ak: ak, re: rpt };
+  /* hand the script to AI Repair Studio: kept in this tab only (sessionStorage), never uploaded twice or stored on a server */
+  function handoff(name) {
+    var L = S.src[name];
+    if (!L) { location.href = "/repair.html"; return; }
+    try { sessionStorage.setItem("gsl_handoff", JSON.stringify({ name: name, code: L.join("\n"), t: Date.now() })); } catch (e) {}
+    location.href = "/repair.html?from=inspector";
+  }
   function render() {
     var j = S.res, n = 0;
     j.scripts.forEach(function (s) { n += s.counts.confirmed + s.counts.potential; });
@@ -390,6 +398,7 @@
     var t = ev.target.closest("button,a"); if (!t) return;
     if (t.matches(".ia-file button")) { S[t.getAttribute("data-k")].splice(+t.getAttribute("data-i"), 1); chips(); return; }
     if (t.id === "ia-run") { run(); return; }
+    if (t.hasAttribute("data-fix")) { ev.preventDefault(); handoff(t.getAttribute("data-fix")); return; }
     if (t.matches("#ia-tabs button")) { S.tab = t.getAttribute("data-t"); render(); return; }
     if (t.hasAttribute("data-go")) { ev.preventDefault(); S.tab = t.getAttribute("data-go"); render(); $("ia-res").scrollIntoView({ behavior: "smooth" }); return; }
     if (t.matches(".ia-filt button")) { var c = t.getAttribute("data-c"); S.filt[c] = S.filt[c] ? 0 : 1; render(); return; }

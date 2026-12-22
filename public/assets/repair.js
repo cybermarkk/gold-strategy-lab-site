@@ -212,4 +212,12 @@
     }
   });
   who(); chip();
+  /* handoff from AI Inspector Studio: the script arrives in this tab (sessionStorage) and is scanned straight away */
+  (function () {
+    var h = null;
+    try { h = JSON.parse(sessionStorage.getItem("gsl_handoff") || "null"); sessionStorage.removeItem("gsl_handoff"); } catch (e) {}
+    if (!h || !h.code || Date.now() - (h.t || 0) > 30 * 60000) return;
+    $("rs-lang").value = "pine"; S.name = h.name || "script.pine";
+    scan(h.code, "Loaded from AI Inspector Studio: <b>" + esc(S.name) + "</b>. Tick the fixes you want, then apply them.");
+  })();
 })();
