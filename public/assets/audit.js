@@ -68,7 +68,7 @@
         return '<span class="ia-file">' + esc(f.name) + ' <small>' + Math.max(1, Math.round(f.size / 1024)) + ' KB</small><button type="button" data-k="' + k + '" data-i="' + i + '" aria-label="Remove ' + esc(f.name) + '">×</button></span>';
       }).join("");
     });
-    $("ia-run").disabled = !S.pine.length && !S.trades.length;
+    $("ia-run").disabled = !S.pine.length && !S.trades.length && !$("ia-paste-txt").value.trim();
   }
   function drop(id, kind) {
     var z = $(id), inp = z.querySelector("input");
@@ -104,7 +104,7 @@
   /* ---------- run ---------- */
   function run() {
     var paste = $("ia-paste-txt").value;
-    if ($("ia-paste").open && paste.trim()) {
+    if (paste.trim()) {
       var pf = new File([paste], "pasted-script.pine", { type: "text/plain" });
       S.pine = S.pine.filter(function (x) { return x.name !== pf.name; }); S.pine.push(pf); S.src[pf.name] = paste.split(/\r?\n/);
       $("ia-paste-txt").value = ""; $("ia-paste").open = false; chips();
@@ -310,6 +310,7 @@
         .catch(function (e) { t.disabled = false; t.textContent = "Save this audit to my history"; alert(e.message); });
     }
   });
-  $("ia-paste").addEventListener("toggle", function () { if ($("ia-paste").open) { $("ia-paste-txt").focus(); $("ia-run").disabled = false; } else chips(); });
+  $("ia-paste").addEventListener("toggle", function () { if ($("ia-paste").open) $("ia-paste-txt").focus(); chips(); });
+  $("ia-paste-txt").addEventListener("input", chips);
   who(); chips();
 })();
