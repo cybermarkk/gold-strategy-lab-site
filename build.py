@@ -480,6 +480,12 @@ page("pine-script-repainting.html",_G_TITLE+" | Gold Strategy Lab",_G_DESC,
 
 # ---------------- Insights (articles) ----------------
 _INSIGHTS=[
+  ("convert-pine-script-v4-to-v5.html","Convert Pine Script v4 to v5: the changes that break old scripts",
+   "Why old TradingView scripts stop compiling and how to convert Pine Script v4 to v5 (and v6): study(), ta., request.security, input.int, transp, iff and when=.","2026-12-23","8 min read","Pine Script"),
+  ("tradingview-alerts-alertcondition.html","How to add alerts to a TradingView indicator: alertcondition() vs alert()",
+   "Add alerts to a Pine Script indicator: alertcondition() vs alert(), placeholders, once per bar close, alerts that vanish, strategy alerts and webhooks for bots.","2026-12-23","7 min read","Pine Script"),
+  ("mql-expert-advisor-mistakes.html","MQL4 and MQL5 Expert Advisor mistakes: 7 checks before you trade live",
+   "7 coding mistakes that make MetaTrader Expert Advisors lose money live: unchecked OrderSend, no stop, price ==, bar 0 signals, Sleep(), MQL5 handles, strict mode.","2026-12-23","8 min read","MetaTrader"),
   ("pine-script-lookahead-bias.html","Lookahead bias in Pine Script: how to spot it and fix it",
    "How lookahead bias gets into TradingView Pine Script strategies (request.security, pivots, same-bar fills, plot offsets), how to spot it fast and the fixes.","2026-12-22","9 min read","Pine Script"),
   ("tradingview-backtest-misleading.html","Why your TradingView backtest may be misleading: 8 assumptions to check",

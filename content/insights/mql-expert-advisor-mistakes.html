@@ -1,0 +1,80 @@
+<p class="lead" style="margin-top:6px">An Expert Advisor can look perfect in the Strategy Tester and still lose money live, not because the idea is wrong, but because of small coding mistakes: an order the broker rejected that nobody noticed, a price comparison that is never true, a signal read from a candle that has not closed yet. Here are 7 checks for MQL4 and MQL5 EAs, with the code fix for each.</p>
+
+<nav class="toc" aria-label="On this page"><b>On this page</b>
+<a href="#c1">1. Check every order result</a>
+<a href="#c2">2. Never send an order without a stop</a>
+<a href="#c3">3. Do not compare prices with ==</a>
+<a href="#c4">4. Read signals from closed bars</a>
+<a href="#c5">5. No Sleep() in OnTick()</a>
+<a href="#c6">6. MQL5: create indicator handles once</a>
+<a href="#c7">7. MQL4: use #property strict</a>
+<a href="#auto">Check your EA automatically</a>
+<a href="#faq">FAQ</a></nav>
+
+<h2 id="c1">1. Check every order result</h2>
+<p>Brokers reject orders all the time: requotes, not enough margin, market closed, invalid stops. If the EA does not check the result, it carries on as if the trade is open, and you only find out from the account balance.</p>
+<pre>// MQL4: OrderSend returns the ticket, or -1 on failure
+int ticket = OrderSend(Symbol(), OP_BUY, lots, Ask, 3, sl, tp, "EA", magic, 0, clrGreen);
+if(ticket &lt; 0)
+   Print("OrderSend failed, error ", GetLastError());</pre>
+<pre>// MQL5 with CTrade: Buy() returns false on failure
+if(!trade.Buy(lots, _Symbol, 0, sl, tp))
+   Print("Buy failed, retcode ", trade.ResultRetcode(), " ", trade.ResultRetcodeDescription());</pre>
+<p>The same applies to <code>OrderClose</code>, <code>OrderModify</code>, <code>trade.Sell</code>, <code>trade.PositionClose</code> and <code>trade.PositionModify</code>.</p>
+
+<h2 id="c2">2. Never send an order without a stop</h2>
+<p><code>OrderSend(..., 0, 0, ...)</code> means no stop-loss and no take-profit. One gap or a lost connection and the loss has no limit. Pass a stop price with the order, or set it right after the order opens, and respect the broker's minimum stop distance (<code>MODE_STOPLEVEL</code> in MQL4, <code>SYMBOL_TRADE_STOPS_LEVEL</code> in MQL5).</p>
+
+<h2 id="c3">3. Do not compare prices with ==</h2>
+<p>Prices are <code>double</code> values. <code>1.23450</code> stored in binary is not exactly 1.23450, so <code>if(Bid == level)</code> is almost never true.</p>
+<pre>// instead of: if(Bid == level)
+if(MathAbs(Bid - level) &lt; _Point / 2)
+   ...</pre>
+<p>For "price crossed the level", compare the previous and the current value with <code>&lt;</code> and <code>&gt;</code> instead.</p>
+
+<h2 id="c4">4. Read signals from closed bars</h2>
+<p>Bar 0 is the candle that is still forming. A signal read from <code>Close[0]</code> or <code>iMA(..., 0)</code> can appear and disappear many times before the candle closes, and the EA may trade on a signal that never existed on the final chart. Read bar 1 (the last closed candle) and act once per new bar:</p>
+<pre>datetime lastBar = 0;
+void OnTick()
+{
+   datetime t = iTime(_Symbol, _Period, 0);
+   if(t == lastBar) return;      // still the same bar
+   lastBar = t;
+   // read signals from bar 1 here
+}</pre>
+
+<h2 id="c5">5. No Sleep() in OnTick()</h2>
+<p><code>Sleep()</code> freezes the EA. Ticks that arrive meanwhile are not handled, so stops, exits and new signals are delayed, and the Strategy Tester does not show that effect. To wait, store the time and check it on later ticks, or use <code>OnTimer()</code> with <code>EventSetTimer()</code>.</p>
+
+<h2 id="c6">6. MQL5: create indicator handles once</h2>
+<p>In MQL5, <code>iMA()</code>, <code>iRSI()</code> and similar functions return a handle. Calling them in <code>OnTick()</code> creates a new indicator on every tick: memory grows and the EA slows down.</p>
+<pre>int maHandle;
+int OnInit()
+{
+   maHandle = iMA(_Symbol, _Period, 50, 0, MODE_EMA, PRICE_CLOSE);
+   return(maHandle == INVALID_HANDLE ? INIT_FAILED : INIT_SUCCEEDED);
+}
+void OnTick()
+{
+   double ma[];
+   if(CopyBuffer(maHandle, 0, 1, 1, ma) != 1) return;   // value of bar 1
+   // use ma[0]
+}
+void OnDeinit(const int reason) { IndicatorRelease(maHandle); }</pre>
+
+<h2 id="c7">7. MQL4: use #property strict</h2>
+<p>Without <code>#property strict</code> at the top, MQL4 compiles in an old, forgiving mode that hides mistakes such as missing return values and wrong types. Add it, compile again, and fix what the compiler now reports.</p>
+
+<h2 id="auto">Check your EA automatically</h2>
+<p><a href="/repair.html">AI Repair Studio</a> reads MQL4 and MQL5 files and flags all 7 problems above with their line numbers. Some it fixes for you, and you see each change first: it adds <code>#property strict</code>, and adds a check with an error message to every order call whose result is ignored. The same orders are still sent. The rest, such as stops, price comparisons and when to trade, change how the EA trades, so they are listed under "Needs your decision" with advice and are never changed automatically.</p>
+<p>The studio reads code; it does not compile or run it. Open the repaired file in MetaEditor, compile it (F7), and test it in the Strategy Tester and on a demo account before going live.</p>
+<p style="margin-top:22px"><a class="btn" href="/repair.html">Check my Expert Advisor</a></p>
+
+<h2 id="faq">FAQ</h2>
+<h3>My EA works in the Strategy Tester. Why check the code?</h3>
+<p>The tester does not reject orders the way a broker does, does not show the cost of a frozen EA, and on "Open prices only" never sees bar 0 change. Several of these mistakes only cost money live.</p>
+<h3>Which error codes should I look for?</h3>
+<p>In MQL4, <code>GetLastError()</code> after a failed order. 134 means not enough money, 130 means invalid stops, 138 means requote. In MQL5, <code>trade.ResultRetcode()</code>: 10009 means done, other codes mean the request was not completed.</p>
+<h3>Is MQL5 safer than MQL4?</h3>
+<p>The language is stricter, but checks 1 to 5 apply to both. The handle mistake (check 6) only exists in MQL5.</p>
+<p class="draft" style="color:var(--mute);margin-top:30px">Educational content, not financial advice. MetaTrader, MQL4 and MQL5 are trademarks of their owner; Gold Strategy Lab is not affiliated with MetaQuotes Ltd.</p>

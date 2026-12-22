@@ -1,0 +1,112 @@
+<p class="lead" style="margin-top:6px">An old Pine Script that worked for years suddenly will not compile, or a script copied from a forum shows a wall of red errors. In almost every case it was written for Pine v4 (or older) and you are now on v5 or v6. Here are the changes that break old scripts, the exact code for each, and how to convert a script without changing what it does.</p>
+
+<nav class="toc" aria-label="On this page"><b>On this page</b>
+<a href="#which">Which version is my script?</a>
+<a href="#changes">The 8 changes that break v4 scripts</a>
+<a href="#v6">Moving on to Pine v6</a>
+<a href="#bugs">Two old bugs to fix while you are there</a>
+<a href="#how">A safe way to convert</a>
+<a href="#auto">Convert it automatically</a>
+<a href="#faq">FAQ</a></nav>
+
+<h2 id="which">Which version is my script?</h2>
+<p>Look at the first line. <code>//@version=4</code> means Pine v4, <code>//@version=5</code> means v5. If there is no version line at all, TradingView reads the script as Pine v1, and almost no modern code compiles. The Pine Editor can convert a v4 script for you, and that converter handles most renames. It cannot fix a script that has no version line, and it does not fix logic bugs that were already in the script. So it helps to know what changed.</p>
+
+<h2 id="changes">The 8 changes that break v4 scripts</h2>
+
+<h3>1. study() is now indicator()</h3>
+<pre>// v4
+study("My indicator", overlay=true)
+// v5
+indicator("My indicator", overlay=true)</pre>
+
+<h3>2. Technical functions moved into ta.</h3>
+<p>Most built-in calculations got a namespace. The maths does not change.</p>
+<pre>// v4
+fast = sma(close, 10)
+r    = rsi(close, 14)
+buy  = crossover(fast, sma(close, 30))
+// v5
+fast = ta.sma(close, 10)
+r    = ta.rsi(close, 14)
+buy  = ta.crossover(fast, ta.sma(close, 30))</pre>
+<p>The same goes for <code>ema</code>, <code>atr</code>, <code>highest</code>, <code>lowest</code>, <code>stoch</code>, <code>crossunder</code>, <code>pivothigh</code>, <code>pivotlow</code>, <code>valuewhen</code>, <code>barssince</code> and <code>change</code>. Maths functions moved into <code>math.</code>: <code>math.abs</code>, <code>math.max</code>, <code>math.min</code>, <code>math.round</code>.</p>
+
+<h3>3. security() is now request.security()</h3>
+<pre>// v4
+d = security(syminfo.tickerid, "D", close)
+// v5
+d = request.security(syminfo.tickerid, "D", close)</pre>
+<p>While you are on this line, check it for repainting. Without an offset, this value follows the still-forming daily bar. See <a href="pine-script-lookahead-bias.html">lookahead bias in Pine Script</a> for the safe <code>close[1]</code> pattern.</p>
+
+<h3>4. input() got one function per type</h3>
+<pre>// v4
+len = input(14, "Length", type=input.integer)
+src = input(close, "Source", type=input.source)
+// v5
+len = input.int(14, "Length")
+src = input.source(close, "Source")</pre>
+<p>Also <code>input.float</code>, <code>input.bool</code>, <code>input.string</code>, <code>input.timeframe</code> and <code>input.color</code>.</p>
+
+<h3>5. transp= is gone: transparency goes inside the colour</h3>
+<pre>// v4
+plot(fast, color=color.red, transp=50)
+// v5
+plot(fast, color=color.new(color.red, 50))</pre>
+
+<h3>6. iff() is gone: use the ternary operator</h3>
+<pre>// v4
+trend = iff(close &gt; fast, 1, -1)
+// v5
+trend = close &gt; fast ? 1 : -1</pre>
+
+<h3>7. Renamed built-in variables and helpers</h3>
+<ul>
+<li><code>tostring()</code> → <code>str.tostring()</code></li>
+<li><code>period</code> → <code>timeframe.period</code>, <code>isintraday</code> → <code>timeframe.isintraday</code></li>
+<li><code>tickerid</code> → <code>syminfo.tickerid</code></li>
+</ul>
+
+<h3>8. Your own functions can now clash with built-in names</h3>
+<p>If the old script defines its own <code>sma()</code> or <code>crossover()</code>, do not add <code>ta.</code> to those calls: they call the script's own function. A careful conversion only renames calls to the built-in versions.</p>
+
+<h2 id="v6">Moving on to Pine v6</h2>
+<p>v5 to v6 is a smaller step. Two changes catch most people:</p>
+<ul>
+<li><b>The when= parameter is gone</b> from <code>strategy.entry</code>, <code>strategy.exit</code>, <code>strategy.close</code> and the other order functions. Put the order inside an <code>if</code> block:
+<pre>// v5
+strategy.entry("L", strategy.long, when = buy)
+// v6
+if buy
+    strategy.entry("L", strategy.long)</pre></li>
+<li><b>A bool can no longer be na.</b> Code such as <code>bool signal = na</code> must start with <code>false</code> instead.</li>
+</ul>
+
+<h2 id="bugs">Two old bugs to fix while you are there</h2>
+<p>Converting does not fix logic. Two bugs are very common in old scripts:</p>
+<ul>
+<li><b>Comparing with na:</b> <code>x == na</code> is never true, in any version. Use <code>na(x)</code>.</li>
+<li><b>Higher-timeframe data without an offset,</b> or with <code>lookahead_on</code> and no <code>[1]</code>. The first repaints on the live bar; the second leaks future data into the backtest.</li>
+</ul>
+
+<h2 id="how">A safe way to convert</h2>
+<ol>
+<li>Save a copy of the original, and note its Strategy Tester results (net profit, number of trades, drawdown).</li>
+<li>Convert, then compile. Fix errors one by one from the top: one early error often causes several later ones.</li>
+<li>Compare the results with your notes. A pure conversion gives the <b>same trades</b>. If the numbers change, something other than a rename changed.</li>
+<li>Only after that, fix the logic bugs above, one at a time, and compare again.</li>
+</ol>
+
+<h2 id="auto">Convert it automatically</h2>
+<p><a href="/repair.html">AI Repair Studio</a> does the renames for you and shows each change before it is made: <code>study()</code> to <code>indicator()</code>, <code>ta.</code> for built-in functions (it leaves your own functions alone), <code>request.security</code>, <code>transp</code> to <code>color.new()</code>, <code>na(x)</code>, <code>when=</code> to <code>if</code> blocks in v6, and a missing version line. You tick the fixes you want, download the repaired file, and the repaired code is checked again by the same rules. Not sure what is wrong yet? Start with <a href="/audit.html">AI Inspector Studio</a>, which lists every finding with its line number.</p>
+<p>Both studios use fixed rules: the same script always gets the same result. Always compile the repaired script in TradingView and compare the results before you trade with it.</p>
+<p style="margin-top:22px"><a class="btn" href="/repair.html">Convert my script in AI Repair Studio</a></p>
+
+<h2 id="faq">FAQ</h2>
+<h3>Will converting change my backtest?</h3>
+<p>A pure rename does not. If your results change after converting, look for a fixed bug (such as <code>== na</code>) or a changed function that is not just a rename.</p>
+<h3>Should I go straight to v6?</h3>
+<p>For new work, yes. For an old script, convert to v5 first, check that the results match, then move to v6. Two smaller steps are easier to check than one big one.</p>
+<h3>Can I keep using v4?</h3>
+<p>Old versions still compile, but new features and fixes only come to the latest version, and most help you find online is written for v5 and v6.</p>
+<p class="draft" style="color:var(--mute);margin-top:30px">Educational content, not financial advice. TradingView and Pine Script are trademarks of their owner; Gold Strategy Lab is not affiliated with TradingView, Inc.</p>

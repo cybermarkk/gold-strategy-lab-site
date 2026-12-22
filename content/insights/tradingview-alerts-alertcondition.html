@@ -1,0 +1,76 @@
+<p class="lead" style="margin-top:6px">An indicator that draws buy and sell arrows is only half useful if you have to watch the chart to see them. Pine Script has two ways to send an alert: <code>alertcondition()</code> and <code>alert()</code>. Here is when to use each, the code, how to stop alerts that fire and then vanish, and how to send them to a bot.</p>
+
+<nav class="toc" aria-label="On this page"><b>On this page</b>
+<a href="#two">Two ways to alert</a>
+<a href="#ac">alertcondition(): one alert per signal</a>
+<a href="#al">alert(): messages built from data</a>
+<a href="#repaint">Alerts that fire and then vanish</a>
+<a href="#strategy">Alerts from a strategy</a>
+<a href="#bot">Sending alerts to a bot (webhooks)</a>
+<a href="#auto">Add them automatically</a>
+<a href="#faq">FAQ</a></nav>
+
+<h2 id="two">Two ways to alert</h2>
+<table><thead><tr><th></th><th>alertcondition()</th><th>alert()</th></tr></thead><tbody>
+<tr><td>Where it works</td><td>Indicators</td><td>Indicators and strategies</td></tr>
+<tr><td>Where you call it</td><td>Top level of the script only</td><td>Anywhere, usually inside an <code>if</code></td></tr>
+<tr><td>In the alert dialog</td><td>One entry per alertcondition, by its title</td><td>One entry: "Any alert() function call"</td></tr>
+<tr><td>Message</td><td>Fixed text with placeholders</td><td>Any text built from values in the script</td></tr>
+</tbody></table>
+<p>Simple rule: <code>alertcondition()</code> when users should pick which signal they want, <code>alert()</code> when one alert should carry a detailed message.</p>
+
+<h2 id="ac">alertcondition(): one alert per signal</h2>
+<pre>//@version=5
+indicator("EMA cross", overlay = true)
+fast = ta.ema(close, 9)
+slow = ta.ema(close, 21)
+buy  = ta.crossover(fast, slow)
+sell = ta.crossunder(fast, slow)
+plotshape(buy,  "Buy",  shape.triangleup,   location.belowbar, color.green)
+plotshape(sell, "Sell", shape.triangledown, location.abovebar, color.red)
+
+alertcondition(buy,  "Buy",  "Buy on {{ticker}} at {{close}}")
+alertcondition(sell, "Sell", "Sell on {{ticker}} at {{close}}")</pre>
+<p>The message is fixed text, but TradingView fills in placeholders when the alert fires, for example <code>{{ticker}}</code>, <code>{{close}}</code>, <code>{{interval}}</code> and <code>{{time}}</code>.</p>
+<p><b>To use it:</b> add the indicator to a chart, open <b>Create alert</b> (the alarm-clock button or Alt+A), choose the indicator as the condition, then pick "Buy" or "Sell".</p>
+
+<h2 id="al">alert(): messages built from data</h2>
+<pre>if buy
+    alert("BUY " + syminfo.ticker + " at " + str.tostring(close) + ", stop " + str.tostring(low), alert.freq_once_per_bar_close)</pre>
+<p>In the alert dialog choose the indicator, then <b>Any alert() function call</b>. The <code>freq</code> argument controls how often it may fire:</p>
+<ul>
+<li><code>alert.freq_once_per_bar</code> (the default): the first time the condition is true on a bar, even if it turns false again before the bar closes.</li>
+<li><code>alert.freq_once_per_bar_close</code>: only when the bar closes with the condition true.</li>
+<li><code>alert.freq_all</code>: on every update of the bar. This can send many alerts per bar, so use it with care.</li>
+</ul>
+
+<h2 id="repaint">Alerts that fire and then vanish</h2>
+<p>The most common complaint: "the alert fired, but there is no arrow on the chart". On the live bar the signal was true for a moment, the alert went out, then price moved and the signal disappeared before the bar closed. History only shows bars that closed with the signal, so the arrow is gone.</p>
+<p>Two fixes, use either:</p>
+<ul>
+<li>Create the alert with the option <b>Once Per Bar Close</b> (or use <code>alert.freq_once_per_bar_close</code>).</li>
+<li>Build the condition so it can only be true on a closed bar:
+<pre>alertcondition(barstate.isconfirmed and buy, "Buy", "Buy on {{ticker}} at {{close}}")</pre></li>
+</ul>
+<p>Apply the same idea to the arrows themselves with <code>plotshape(barstate.isconfirmed and buy, ...)</code>, so the chart shows exactly what the alerts send. Past bars do not change, because every historical bar is already closed. More on this in <a href="pine-script-repainting.html">how to check if a Pine Script repaints</a>.</p>
+
+<h2 id="strategy">Alerts from a strategy</h2>
+<p><code>alertcondition()</code> does nothing in a strategy. A strategy sends alerts in two ways: <b>order-fill alerts</b>, created on the strategy itself, which fire whenever the strategy places an order, and <code>alert()</code> calls in the code. Order-fill alert messages can include placeholders such as <code>{{strategy.order.action}}</code> and <code>{{strategy.order.contracts}}</code>.</p>
+
+<h2 id="bot">Sending alerts to a bot (webhooks)</h2>
+<p>An alert can call a web address (a webhook) instead of, or as well as, notifying you. Webhooks need a paid TradingView plan. Make the message machine-readable, for example JSON:</p>
+<pre>alertcondition(buy, "Buy", '{"action": "buy", "symbol": "{{ticker}}", "price": {{close}}}')</pre>
+<p>Two habits save money here: always send the alert on a closed bar (see above), and remember that an alert keeps the version of the script it was created with. After you change the script, delete the old alert and create it again.</p>
+
+<h2 id="auto">Add them automatically</h2>
+<p>If your indicator draws signal markers but has no alerts, <a href="/repair.html">AI Repair Studio</a> can add one <code>alertcondition()</code> per marker for you, firing when the candle closes. It can also make the markers themselves wait for the candle to close. You see each change before it is made, and the repaired script is checked again. <a href="/audit.html">AI Inspector Studio</a> shows which markers can repaint and which alerts are missing.</p>
+<p style="margin-top:22px"><a class="btn" href="/repair.html">Add alerts to my indicator</a></p>
+
+<h2 id="faq">FAQ</h2>
+<h3>Why does my alertcondition not show in the alert dialog?</h3>
+<p>Check three things: the script is an indicator, not a strategy; the alertcondition is at the top level of the script, not inside an <code>if</code> or a function; and the indicator is added to the chart you are creating the alert on.</p>
+<h3>Can the alertcondition message include a value from my script?</h3>
+<p>Only through placeholders such as <code>{{close}}</code> or <code>{{plot_0}}</code>. For free text built from your own values, use <code>alert()</code>.</p>
+<h3>How many alerts can I have?</h3>
+<p>That depends on your TradingView plan. Many signals can share one <code>alert()</code> call, which uses only one alert slot.</p>
+<p class="draft" style="color:var(--mute);margin-top:30px">Educational content, not financial advice. TradingView and Pine Script are trademarks of their owner; Gold Strategy Lab is not affiliated with TradingView, Inc.</p>
