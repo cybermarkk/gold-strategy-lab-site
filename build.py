@@ -166,7 +166,7 @@ WATCH_PANEL=("" if not TOUR_YT else
    f'<span class="wt-th"><img src="assets/yt/{v}.jpg" width="270" height="480" alt="" loading="lazy"><span class="wt-pl" aria-hidden="true"></span></span>'
    f'<span class="wt-t">{html.escape(t)}</span></button>' for v, t in TOUR_VIDEOS) + '</div>'
  + '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
- '<a class="wt-btn" href="inspector.html">Audit your strategy free &rarr;</a></aside>')
+ '<a class="wt-btn" href="/audit.html">Audit your strategy free &rarr;</a></aside>')
 
 # "Owner" tab (left edge, under GSL Spotlight). Visible to everyone, but it only links to the app's private page,
 # which checks the owner's Google sign-in. No private data is ever placed in this public website.
@@ -187,14 +187,14 @@ def page(fn,title,desc,body,on=None):
 
 {_GSC_META}{_JSONLD if fn=="index.html" else ""}<link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="live-tab{" on" if fn=="live.html" else ""}" href="live.html" aria-label="LIVE gold chart"><i aria-hidden="true"></i>LIVE CHART</a><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
-<nav class="main">{nav}<a class="btn ghost login-b" href="{APP}/?login=1">Log in</a><a class="btn" href="inspector.html">Open the inspector</a></nav></div>
+<nav class="main">{nav}<a class="btn ghost login-b" href="{APP}/?login=1">Log in</a><a class="btn" href="/audit.html">Open the inspector</a></nav></div>
 <details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}<a class="mnav-login" href="{APP}/?login=1">Log in</a></div></details>
 {RIBBON}</header>
 {SESSIONS_CARD if fn=='index.html' else ''}
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
-<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="inspector.html">Open the inspector</a></div>
+<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a><a href="news-impact.html">News Impact Radar</a>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
@@ -210,7 +210,7 @@ page("index.html","Gold Strategy Lab | Independent Pine Script auditing and stra
 <div class="eyebrow">Pine Script audit lab</div>
 <h1>Know what's inside your trading strategy before you <em>trust</em> its results.</h1>
 <p class="lead">Independent Pine Script auditing, repainting analysis, backtest reliability checks and professional strategy reports.</p>
-<div class="cta"><a class="btn" href="inspector.html">Audit your strategy</a><a class="btn ghost" href="scripts.html">Explore our strategies</a><a class="btn ghost" href="pricing.html#reports">Request a professional audit</a></div>
+<div class="cta"><a class="btn" href="/audit.html">Audit your strategy</a><a class="btn ghost" href="scripts.html">Explore our strategies</a><a class="btn ghost" href="pricing.html#reports">Request a professional audit</a></div>
 <p class="note">Start with the free plan. No sign-up needed for a free audit. Your files are analysed in memory and never modified. <a href="trust.html">How we handle your files</a>.</p></div>
 <div class="panel" aria-label="Illustrative audit output"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;demo_strategy.pine<b>Audit readout</b></div>
 <div class="body">
@@ -233,7 +233,7 @@ page("index.html","Gold Strategy Lab | Independent Pine Script auditing and stra
 <div class="card"><h3>Compare and report</h3><p>Compare two versions side by side and export a PDF or Excel audit report.</p></div></div>
 <p style="margin-top:28px"><a class="btn ghost" href="features.html">All features</a></p></div></section>
 <section class="alt"><div class="wrap"><div class="banner"><b>Backtests are not proof.</b> The inspector reports what happened in historical data and what your code does. It never claims a strategy is or will be profitable, and it is not a replacement for the TradingView compiler or for forward testing.</div></div></section>
-<section><div class="wrap" style="text-align:center"><h2>Audit your first script in a few minutes</h2><p class="lead" style="margin:0 auto 26px">No account, no installation. Open it in your browser.</p><a class="btn" href="inspector.html">Open the inspector</a></div></section>''')
+<section><div class="wrap" style="text-align:center"><h2>Audit your first script in a few minutes</h2><p class="lead" style="margin:0 auto 26px">No account, no installation. Open it in your browser.</p><a class="btn" href="/audit.html">Open the inspector</a></div></section>''')
 
 page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity analyzer, strategy audit, performance analyzer, XAUUSD module, comparison and PDF/Excel reports.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Features</div><h1>Everything needed to audit a Pine strategy</h1>
@@ -252,7 +252,7 @@ page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity a
 <div class="card"><p><span class="tag t-pot">Potential</span> A pattern that is risky depending on context. Review it, it may be fine.</p></div>
 <div class="card"><p><span class="tag t-info">Info</span> A safe pattern or a note. No action needed.</p></div>
 <div class="card"><p><span class="tag t-uns">Unsupported</span> A feature the inspector cannot analyse. It is listed so you know what was not checked.</p></div></div></div></section>
-<section><div class="wrap" style="text-align:center"><a class="btn" href="inspector.html">Open the inspector</a></div></section>''')
+<section><div class="wrap" style="text-align:center"><a class="btn" href="/audit.html">Open the inspector</a></div></section>''')
 
 page("how-it-works.html","How it works | Gold Strategy Lab","Upload, inspect, review and export. How the Gold Strategy Lab inspector audits Pine Script and trade results.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">How it works</div><h1>From upload to audit report in four steps</h1></div></section>
@@ -262,7 +262,7 @@ page("how-it-works.html","How it works | Gold Strategy Lab","Upload, inspect, re
 <div class="step"><div><h3>Add your trade export</h3><p style="color:var(--mute);margin:0">Export "List of trades" from TradingView's Strategy Tester and upload it. Choose your market profile and costs.</p></div></div>
 <div class="step"><div><h3>Download the report</h3><p style="color:var(--mute);margin:0">Get a PDF or Excel audit with a file hash and manifest, so anyone can reproduce your result.</p></div></div></div></div></section>
 <section class="alt"><div class="wrap"><h2>Our rules</h2><ul class="tick"><li>Your source code is never modified.</li><li>Confirmed errors are kept apart from potential problems.</li><li>We never claim a strategy is profitable from a historical backtest.</li><li>Missing data is reported as missing, never made up.</li><li>Unsupported Pine features are listed, not ignored.</li><li>We do not publish scripts or place trades for you.</li></ul></div></section>
-<section><div class="wrap"><h2>Limits you should know</h2><p class="lead">Static analysis reads code; it does not run it. It cannot replace the TradingView compiler or forward testing. Drawdown is measured on closed trades, so it is usually lower than TradingView's intrabar figure.</p><p style="margin-top:26px"><a class="btn" href="inspector.html">Try it now</a></p></div></section>''')
+<section><div class="wrap"><h2>Limits you should know</h2><p class="lead">Static analysis reads code; it does not run it. It cannot replace the TradingView compiler or forward testing. Drawdown is measured on closed trades, so it is usually lower than TradingView's intrabar figure.</p><p style="margin-top:26px"><a class="btn" href="/audit.html">Try it now</a></p></div></section>''')
 
 def _tier(name,tag,price,per,cta,href,items,hot=None,ghost=False,lead_in=None):
     badge=f'<span class="pr-badge">{hot}</span>' if hot else ""
@@ -291,7 +291,7 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 
 <section id="plans" class="pr-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">01</span><h2>Inspector plans</h2></div><p>Billed monthly. Cancel any time.</p></div>
 <div class="pr-grid">
-{_tier("Free","Audit your code at no cost","$0","","Open the inspector","inspector.html",["Pine code audit","Integrity and strategy checks","Performance metrics","Calculators and watchlist"],ghost=True)}
+{_tier("Free","Audit your code at no cost","$0","","Open the inspector","/audit.html",["Pine code audit","Integrity and strategy checks","Performance metrics","Calculators and watchlist"],ghost=True)}
 {_tier("Plus","Reports and deeper checks","$19","/ month","Subscribe to Plus",APP+"/?buy=plus",["Strategy Health Score","Backtest reliability checks","Plain-language explanations","PDF and Excel reports"],hot="Recommended",lead_in="Everything in Free, plus")}
 {_tier("Premium","Track every version","$49","/ month","Subscribe to Premium",APP+"/?buy=premium",["Version comparison","Score-history dashboard"],lead_in="Everything in Plus, plus")}
 </div>
@@ -336,15 +336,15 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 page("inspector.html","Try the inspector | Gold Strategy Lab","Audit your TradingView Pine Script in the browser: upload, review the findings and download a report. Free to start.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">The inspector</div><h1>Audit your Pine Script in minutes</h1>
 <p class="lead">Upload an indicator or strategy, see confirmed errors and potential problems with line numbers, add your trade export, and download a report. It runs in your browser and never edits your code.</p>
-<div class="cta"><a class="btn" id="launch" href="{APP}" target="_blank" rel="noopener">Launch the inspector</a><a class="btn ghost" href="audit.html">Try the new fast inspector (preview)</a><a class="btn ghost" href="pricing.html">See plans and payment options</a></div>
-<p style="margin-top:14px;color:var(--mute)">Before you upload, see <a href="trust.html">how your files are handled</a>. The first start can take up to a minute while the inspector wakes up. After that it is quick.</p></div></section>
+<div class="cta"><a class="btn" id="launch" href="/audit.html">Launch the inspector</a><a class="btn ghost" href="pricing.html">See plans and payment options</a></div>
+<p style="margin-top:14px;color:var(--mute)">Before you upload, see <a href="trust.html">how your files are handled</a>. Results come back in a few seconds.</p></div></section>
 <section><div class="wrap"><h2>How it works</h2><div class="steps" style="max-width:760px">
 <div class="step"><div><h3>1. Upload your Pine Script</h3><p style="color:var(--mute);margin:0">Add one or more <code>.pine</code> or <code>.txt</code> files. They are analysed as they are.</p></div></div>
 <div class="step"><div><h3>2. Review the findings</h3><p style="color:var(--mute);margin:0">Each finding has a rule id, line number, certainty level and a recommendation.</p></div></div>
 <div class="step"><div><h3>3. Add your trade export and download the report</h3><p style="color:var(--mute);margin:0">Upload the TradingView "List of trades", then get a PDF or Excel report.</p></div></div></div></div></section>
 <section class="alt"><div class="wrap"><h2>Pick your plan</h2><p class="lead">Start free. Upgrade when you want the Health Score, reliability checks and reports.</p>
 <div class="grid g3" style="margin-top:22px">
-<div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li></ul><p style="margin-top:16px"><a class="btn ghost" href="{APP}" target="_blank" rel="noopener">Start free</a></p></div>
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul class="tick"><li>Pine code audit</li><li>Integrity and strategy checks</li><li>Performance metrics</li></ul><p style="margin-top:16px"><a class="btn ghost" href="/audit.html">Start free</a></p></div>
 <div class="card" style="border-color:var(--gold)"><h3>Plus</h3><div class="price">$19<small> / month</small></div><ul class="tick"><li>Everything in Free</li><li>Strategy Health Score</li><li>Reliability checks and PDF/Excel reports</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=plus" target="_blank" rel="noopener">Subscribe to Plus</a></p></div>
 <div class="card"><h3>Premium</h3><div class="price">$49<small> / month</small></div><ul class="tick"><li>Everything in Plus</li><li>Version comparison</li><li>Score-history dashboard</li></ul><p style="margin-top:16px"><a class="btn" href="{APP}/?buy=premium" target="_blank" rel="noopener">Subscribe to Premium</a></p></div></div>
 <p style="margin-top:18px;color:var(--mute)">PayPal, Visa, Mastercard, Binance Pay and GCash are accepted. Results are historical statistics and static analysis, not financial advice. See the <a href="disclaimer.html">risk disclaimer</a>.</p></div></section>''')
@@ -468,7 +468,7 @@ page("gold-calculators.html","Gold Lot Size Calculator (XAUUSD), Compound Intere
   '<div class="card" id="compound"><h2 style="font-size:24px">Compound interest calculator</h2><div class="calc" data-k="compound"></div></div>'
   '</div>'
   '<div class="banner" style="margin-top:26px"><b>How the lot size is worked out.</b> Amount at risk = balance &times; risk %. Lots = amount at risk &divide; (stop distance in USD per ounce &times; ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.</div>'
-  '<p style="margin-top:22px"><a class="btn" href="inspector.html">Audit your strategy</a></p></div></section>')
+  '<p style="margin-top:22px"><a class="btn" href="/audit.html">Audit your strategy</a></p></div></section>')
 
 
 # ---------------- Market news live (Trader tools) ----------------
@@ -576,7 +576,7 @@ page("account.html","Your account | Gold Strategy Lab","Sign in to your Gold Str
 <small>We only receive your name and email from Google. No password is stored.</small></div>
 <div id="acc-in" hidden><dl class="acc-dl"><dt>Signed in as</dt><dd id="acc-email"></dd><dt>Plan</dt><dd><b id="acc-plan"></b></dd></dl>
 <p id="acc-admin" class="acc-admin" hidden>🔒 Owner account: GSL NEXUS access</p>
-<div class="acc-act"><a class="btn" href="{APP}">Open the inspector</a><a class="btn ghost" href="pricing.html">Plans</a><button class="btn ghost" id="acc-logout" type="button">Sign out</button></div></div>
+<div class="acc-act"><a class="btn" href="/audit.html">Open the inspector</a><a class="btn ghost" href="pricing.html">Plans</a><button class="btn ghost" id="acc-logout" type="button">Sign out</button></div></div>
 </div><p class="acc-note">New, faster account page (preview). Your audits and plan still open in the inspector app while we move it here.</p>
 </div></section><script src="assets/account.js" defer></script>''')
 PAGES.remove("account.html")  # preview: not in the sitemap or translations yet
@@ -633,11 +633,9 @@ page("audit.html","Strategy Inspector | Gold Strategy Lab","Inspect your Trading
 <div id="ia-res" hidden><div class="ia-tabs" id="ia-tabs" role="tablist">
 <button type="button" role="tab" data-t="ov" class="on">Overview</button><button type="button" role="tab" data-t="fi">Findings <small></small></button><button type="button" role="tab" data-t="rp">Repainting</button><button type="button" role="tab" data-t="sl">Strategy logic</button><button type="button" role="tab" data-t="pf">Performance</button><button type="button" role="tab" data-t="re">Report &amp; download</button></div>
 <div class="ia-card ia-panel" id="ia-panel" role="tabpanel"></div></div>
-<p class="ia-note">New, faster inspector (preview). The <a href="{APP}" target="_blank" rel="noopener">previous inspector app</a> still works while we move everything here.</p>
+<p class="ia-note">Version comparison, the Gold (XAUUSD) module, Ask the Inspector and checkout are still in the <a href="{APP}" target="_blank" rel="noopener">previous inspector app</a> while we move them here.</p>
 </div></section><script src="assets/audit.js" defer></script>''')
-PAGES.remove("audit.html")  # preview: not in the sitemap or translations yet
-_a=open("audit.html",encoding="utf8").read().replace('<meta name="viewport"','<meta name="robots" content="noindex"><meta name="viewport"',1)
-open("audit.html","w",encoding="utf8").write(_a)
+PAGES.remove("audit.html")  # English only for now: kept out of the translations (it is still indexed)
 
 # ---------------- LIVE page: live gold chart + market open/closed countdown ----------------
 _LV_CFG=_json.dumps({"autosize":True,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":True,"calendar":False,"hide_volume":True,"support_host":"https://www.tradingview.com"})
@@ -669,6 +667,7 @@ import i18n as _i18n
 _LANG_URLS=_i18n.build(SITE, PAGES)  # every page in fr, tl, ar, ur, hi, bn under /<code>/; strings in i18n/*.json
 _urls="".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, "" if p=="index.html" else p, __import__("datetime").date.today().isoformat()) for p in PAGES)
 _urls+="".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, __import__("datetime").date.today().isoformat()) for u in _LANG_URLS)
+_urls+="<url><loc>%s/audit.html</loc><lastmod>%s</lastmod></url>" % (SITE, __import__("datetime").date.today().isoformat())  # the inspector tool (English only)
 open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
 
 # ---- Signature background: dotted world map + dense gold/cream chart with smart-money annotations, on black ----
