@@ -345,7 +345,7 @@
   function ak() {
     var st = S.askst;
     if (!st) { fetch(API + "/ask/status").then(function (r) { return r.json(); }).then(function (j) { S.askst = j; if (S.tab === "ak") render(); }, function () { S.askst = { enabled: false }; }); return '<p class="ia-meta"><span class="ia-spin"></span> Loading…</p>'; }
-    if (!st.enabled) return '<div class="ia-empty"><p><b>Ask the Inspector is switched off right now.</b></p><p>The plain-language explanations in the <a href="#" data-go="re">Report</a> tab cover every finding: what it means, why it matters and how to fix it.</p></div>';
+    if (!st.enabled) return '<div class="ia-empty"><p><b>Ask the Inspector is switched off right now.</b></p><p>Every finding in the <a href="#" data-go="fi">Findings</a> tab already shows its line number, the code and how to fix it.</p></div>';
     S.chat = S.chat || [];
     var h = '<p class="ia-lead">Ask about this audit in plain words. Answers come only from the findings and statistics above, never from your code: code lines are not sent. The findings and numbers are sent to an AI service to write the answer. Not trading advice.</p>' +
       '<div class="ia-row"><label>Explain it for a <select id="ia-lv">' + st.levels.map(function (l) { return "<option" + (l === (S.lv || "Trader") ? " selected" : "") + ">" + esc(l) + "</option>"; }).join("") + "</select></label>" +
