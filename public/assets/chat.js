@@ -106,12 +106,14 @@
   var send = el("button", "cb-send"); send.type = "submit"; send.setAttribute("aria-label", "Send");
   send.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'; form.appendChild(inp); form.appendChild(send);
   var note = el("div", "cb-note");
-  note.innerHTML = '<span>Automatic answers from our website. Not an AI, no trading advice. Nothing you type is sent anywhere.</span>' +
-    '<span class="cb-human">Need a person? <a href="mailto:support@goldstrategyinspector.com">support@goldstrategyinspector.com</a> \u00b7 ' +
+  note.innerHTML = '<span>Automatic answers from our website. Not an AI, no trading advice. Nothing you type leaves this page unless you press \u201cSend to our team\u201d.</span>' +
+    '<span class="cb-human">Need a person? <button type="button" class="cb-ask-team">Ask our team</button> \u00b7 ' +
+    '<a href="mailto:support@goldstrategyinspector.com">E-mail</a> \u00b7 ' +
     '<a href="https://wa.me/639205464715" target="_blank" rel="noopener noreferrer">WhatsApp</a></span>';
   [head, log, sug, form, note].forEach(function (n) { box.appendChild(n); });
   function add(role, text, links) {
-    var row = el("div", "cb-row " + role), m = el("div", "cb-m " + role, text);
+    var cls = role.replace(/\bbot\b/, "is-bot").replace(/\bme\b/, "is-me");
+    var row = el("div", "cb-row " + cls), m = el("div", "cb-m " + cls, text);
     if (/bot/.test(role)) { var av = el("span", "cb-av"); av.innerHTML = MARK.replace('22" height="19"', '16" height="14"'); row.appendChild(av); }
     if (/typing/.test(role)) m.innerHTML = '<i></i><i></i><i></i>';
     row.appendChild(m);
@@ -131,10 +133,49 @@
     var wait = add("bot typing", "");
     setTimeout(function () {
       var e = best(q); wait.remove();
-      if (e) add("bot", e.a, e.l); else { add("bot", NO, [["Contact page", "contact.html"]]); chips(CHIPS); }
+      if (e) add("bot", e.a, e.l); else { var r = add("bot", NO_TEAM); handBtn(r, q); chips(CHIPS); }
       busy = false; send.disabled = false; inp.focus();
     }, 350);
   }
   form.onsubmit = function (e) { e.preventDefault(); ask(inp.value); };
+
+  /* ---- handoff: a question the bot can't answer goes to the team (GSL NEXUS inbox, reply from support@) ---- */
+  var API = "https://api.goldstrategyinspector.com", NO_TEAM = "I don\u2019t have a ready answer for that one. Our team can answer it personally: send it to us and we\u2019ll reply by e-mail.";
+  function handBtn(row, q) {
+    var b = el("button", "cb-hand", "Send this question to our team \u2192"); b.type = "button";
+    b.onclick = function () { b.remove(); teamForm(q); };
+    row.querySelector(".cb-m").appendChild(b);
+  }
+  function teamForm(q) {
+    if (log.querySelector(".cb-team")) { log.querySelector(".cb-team textarea").focus(); return; }
+    sug.style.display = "none";
+    var card = el("form", "cb-team");
+    card.innerHTML = '<div class="cb-team-h">Ask our team</div>' +
+      '<label>Your question<textarea maxlength="2000" rows="3" required></textarea></label>' +
+      '<label>Your e-mail <em>(we reply here)</em><input type="email" maxlength="254" required placeholder="you@example.com" autocomplete="email"></label>' +
+      '<label>Name <em>(optional)</em><input type="text" maxlength="80" autocomplete="name"></label>' +
+      '<input class="cb-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<div class="cb-team-row"><button type="submit" class="cb-team-go">Send to our team</button><button type="button" class="cb-team-no">Cancel</button></div>' +
+      '<div class="cb-team-msg" aria-live="polite"></div>';
+    var ta = card.querySelector("textarea"), f = card.querySelectorAll("input"), go = card.querySelector(".cb-team-go"), msg = card.querySelector(".cb-team-msg");
+    ta.value = q || "";
+    card.querySelector(".cb-team-no").onclick = function () { card.remove(); chips(CHIPS); };
+    card.onsubmit = function (ev) {
+      ev.preventDefault(); if (go.disabled) return;
+      go.disabled = true; go.textContent = "Sending\u2026"; msg.textContent = "";
+      fetch(API + "/help/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: ta.value, email: f[0].value, name: f[1].value, website: f[2].value, page: location.pathname }) })
+        .then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
+        .then(function (x) {
+          if (!x[0]) throw new Error((x[1] && x[1].detail) || "Something went wrong.");
+          var mail = f[0].value; card.remove();
+          add("bot", "Thank you! Your question is with our team. We\u2019ll reply to " + mail + " from support@goldstrategyinspector.com, usually within 24 hours.");
+          chips(CHIPS);
+        })
+        .catch(function (err) { go.disabled = false; go.textContent = "Send to our team"; msg.textContent = (err && err.message) || "Could not send. Please e-mail support@goldstrategyinspector.com."; });
+    };
+    log.appendChild(card); log.scrollTop = log.scrollHeight; (ta.value ? f[0] : ta).focus();
+  }
+  note.querySelector(".cb-ask-team").onclick = function () { teamForm(""); };
   document.body.appendChild(btn); document.body.appendChild(box);
 })();
