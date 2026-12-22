@@ -1,0 +1,54 @@
+<p class="lead" style="margin-top:6px">Profit factor is the first number most traders look at in the Strategy Tester, and it is useful. But a high profit factor on its own says very little about whether a strategy will hold up. Here is what profit factor measures, the five ways it misleads, and the numbers to read next to it.</p>
+
+<nav class="toc" aria-label="On this page"><b>On this page</b>
+<a href="#what">What profit factor measures</a>
+<a href="#sample">1. Small samples</a>
+<a href="#outliers">2. A few lucky trades</a>
+<a href="#dd">3. It ignores drawdown and the order of trades</a>
+<a href="#costs">4. It is measured before real costs</a>
+<a href="#fit">5. It rewards over-fitting</a>
+<a href="#read">What to read next to it</a>
+<a href="#inspector">Check it automatically</a></nav>
+
+<h2 id="what">What profit factor measures</h2>
+<p>Profit factor is gross profit divided by gross loss. A strategy that won $15,000 on its winning trades and lost $10,000 on its losing trades has a profit factor of 1.5. Above 1 the strategy made money over the test; below 1 it lost.</p>
+<p>That is all it is: a ratio of two totals. It does not know how many trades produced them, in what order they came, how deep the account fell on the way, or whether one trade did all the work.</p>
+
+<h2 id="sample">1. Small samples</h2>
+<p>Compare two results:</p>
+<ul>
+<li><b>Strategy A:</b> profit factor 3.2 on 18 trades.</li>
+<li><b>Strategy B:</b> profit factor 1.45 on 640 trades.</li>
+</ul>
+<p>A looks better, but 18 trades can easily produce a profit factor of 3 by chance. Two or three more losers would change the picture completely. B's result is far more informative because it has survived many more market situations. As a rough guide, treat anything under 30 trades as anecdotal, and look for 100 or more before trusting the statistics.</p>
+
+<h2 id="outliers">2. A few lucky trades</h2>
+<p>Gold and indices produce occasional huge moves. A strategy that happened to be long into one of them can carry a mediocre system to a high profit factor. A simple test: remove the three best trades and recalculate.</p>
+<p>Example: a strategy with 120 trades, gross profit $24,000 and gross loss $12,000 has a profit factor of 2.0. If its three best trades made $9,000 together, without them the profit factor is $15,000 / $12,000 = 1.25. Still positive, but a very different strategy. If removing a handful of trades turns the result negative, the "edge" was a few events.</p>
+<p>A related check: what share of the gross profit comes from the best 10% of trades? If it is well over half, the strategy depends on rare outliers repeating.</p>
+
+<h2 id="dd">3. It ignores drawdown and the order of trades</h2>
+<p>Two strategies can have the same profit factor, and one of them can lose 15% of the account at its worst point while the other loses 60%. Profit factor does not see that, because it only adds up wins and losses, regardless of when they happened. Ten losses in a row and ten losses spread across a year count the same.</p>
+<p>Always read the <b>maximum drawdown</b> next to the profit factor, and the <b>recovery factor</b> (net profit divided by maximum drawdown). A strategy you abandon in its worst month never gets to deliver its average.</p>
+
+<h2 id="costs">4. It is measured before real costs</h2>
+<p>If the backtest has no commission, slippage or spread, every trade is a little better than reality. For strategies with many small wins, real costs can take a profit factor of 1.4 down to 1.0 or below. Check the <b>average trade</b>: if it is only slightly larger than one round trip of costs, the profit factor is not robust. See <a href="tradingview-backtest-misleading.html">eight reasons a TradingView backtest misleads</a> for the settings to fix.</p>
+
+<h2 id="fit">5. It rewards over-fitting</h2>
+<p>Optimise enough inputs and almost any strategy reaches a high profit factor on the data it was tuned on. The test is what happens on data it has not seen, and when inputs change slightly. A strategy whose profit factor drops from 2.5 to 0.9 when the moving-average length changes from 20 to 22 has been fitted to noise.</p>
+
+<h2 id="read">What to read next to it</h2>
+<ul>
+<li><b>Number of trades</b>: 100 or more for meaningful statistics.</li>
+<li><b>Expectancy</b> (average result per trade): win rate &times; average win &minus; loss rate &times; average loss. Compare it with your costs per trade.</li>
+<li><b>Maximum drawdown</b> and <b>recovery factor</b>: can you live through the worst period?</li>
+<li><b>Dependence on the best trades</b>: the result without the top three trades, and the best 10% share of gross profit.</li>
+<li><b>Consistency</b>: profit factor per year or per market regime, not just for the whole test.</li>
+<li><b>Out-of-sample result</b>: a period that was not used to choose the inputs.</li>
+</ul>
+<p>No single number makes a strategy reliable. A moderate profit factor that survives all of these checks is worth more than a spectacular one that survives none.</p>
+
+<h2 id="inspector">Check it automatically</h2>
+<p>Upload a TradingView trade export to the Gold Strategy Lab inspector and it calculates these numbers for you: sample size, expectancy, drawdown and recovery, net result without the three best trades, the best 10% share of gross profit, and results by period. With a Plus plan they feed into the Strategy Health Score. Upload the Pine Script too, and it checks the code for lookahead bias and missing costs.</p>
+<p style="margin-top:22px"><a class="btn" href="/audit.html">Check your strategy's numbers</a></p>
+<p class="draft" style="color:var(--mute);margin-top:30px">Educational content, not financial advice. Backtest results are historical and do not show that a strategy is or will be profitable. TradingView and Pine Script are trademarks of their owner; Gold Strategy Lab is not affiliated with TradingView, Inc.</p>

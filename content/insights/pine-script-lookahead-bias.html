@@ -1,0 +1,77 @@
+<p class="lead" style="margin-top:6px">Lookahead bias is when a script uses information on a historical bar that it could not have known at that moment. The backtest quietly trades with tomorrow's newspaper. Here is how lookahead bias gets into Pine Script, how to spot it in code and on the chart, and the fixes that remove it.</p>
+
+<nav class="toc" aria-label="On this page"><b>On this page</b>
+<a href="#what">What lookahead bias is</a>
+<a href="#htf">Cause 1: higher-timeframe data with lookahead_on</a>
+<a href="#pivots">Cause 2: back-dated pivots and swing points</a>
+<a href="#sameBar">Cause 3: deciding and filling on the same bar</a>
+<a href="#offset">Cause 4: negative plot offsets</a>
+<a href="#spot">How to spot it in five minutes</a>
+<a href="#inspector">Check it automatically</a>
+<a href="#faq">FAQ</a></nav>
+
+<h2 id="what">What lookahead bias is</h2>
+<p>On every historical bar the Strategy Tester knows the full bar: its open, high, low and close. A live trader does not. They see the open, then the price moves, and the close is only known when the bar ends. A script has lookahead bias when its decision on a historical bar depends on something that, in real time, would only have been known later: the bar's own close before it closed, a daily candle before the day ended, or a swing high before the market had confirmed it.</p>
+<p>The result is always the same. The backtest looks excellent, because the strategy keeps "knowing" where price is going. Live, the edge disappears. Lookahead bias is closely related to <a href="pine-script-repainting.html">repainting</a>: repainting is what you see on the chart, lookahead bias is what it does to the numbers.</p>
+
+<h2 id="htf">Cause 1: higher-timeframe data with lookahead_on</h2>
+<p>This is the most common and most damaging cause. A strategy on the 1-hour chart reads the daily close:</p>
+<pre>// Leaks the future on historical bars
+dailyClose = request.security(syminfo.tickerid, "D", close, lookahead = barmerge.lookahead_on)
+longOK = close &gt; dailyClose</pre>
+<p>With <code>lookahead_on</code> and no offset, every hourly bar of the day sees that day's final daily close, including the 01:00 bar, which in reality was 23 hours too early. The strategy is filtering trades with information from the end of the day.</p>
+<p><b>The fix</b> is to ask for the previous, completed higher-timeframe bar:</p>
+<pre>// Safe: only the last completed daily bar
+dailyClose = request.security(syminfo.tickerid, "D", close[1], lookahead = barmerge.lookahead_on)</pre>
+<p>The <code>[1]</code> together with <code>lookahead_on</code> is the standard non-repainting pattern. It gives the same value on historical and live bars: yesterday's close, which is known all day.</p>
+<p>Using <code>lookahead_off</code> without an offset is not a leak on historical bars, but on the live bar the value changes as the daily candle forms, so signals can appear and disappear in real time. If you need the current daily value, accept that it is unconfirmed until the day closes.</p>
+
+<h2 id="pivots">Cause 2: back-dated pivots and swing points</h2>
+<p><code>ta.pivothigh(high, 5, 5)</code> can only confirm a pivot five bars after it happened, because it needs five lower highs to the right. That part is honest. The problem starts when code treats the pivot as if it was known at the pivot bar:</p>
+<pre>ph = ta.pivothigh(high, 5, 5)
+// Plotting or trading at the pivot bar itself
+plotshape(ph, offset = -5)      // draws the signal 5 bars earlier than it was known
+if not na(ph)
+    strategy.entry("Short", strategy.short, limit = ph)  // sells at the exact top</pre>
+<p>A strategy that sells at the exact swing high it could only confirm five bars later is trading on hindsight. Zigzag and swing-structure scripts often do this without the author noticing.</p>
+<p><b>The fix:</b> act on the bar where the pivot is confirmed, at the price available then, and draw markers there too. Expect fewer "perfect" entries; that is the realistic picture.</p>
+
+<h2 id="sameBar">Cause 3: deciding and filling on the same bar</h2>
+<p>By default a strategy evaluates its conditions at the close of a bar and fills market orders at the open of the next bar. That is realistic. Two settings change it:</p>
+<ul>
+<li><code>process_orders_on_close = true</code> fills at the close of the same bar that produced the signal. That is only realistic if you could really place the order in the last moment of the bar, which on fast charts you usually cannot.</li>
+<li>Limit or stop prices calculated from the current bar's <code>high</code> or <code>low</code> and filled on that same bar. The script used the bar's extreme to decide, then got filled inside that bar.</li>
+</ul>
+<p><b>The fix:</b> keep the default next-bar fill unless you have a specific reason, and base order prices on values from completed bars (<code>high[1]</code>, <code>low[1]</code>).</p>
+
+<h2 id="offset">Cause 4: negative plot offsets</h2>
+<p><code>plot(x, offset = -3)</code> shifts a line three bars into the past. It does not change the strategy's trades, but it makes a lagging indicator look like it turned exactly at the top or bottom. Anyone judging a script by its chart is being shown a picture that could never have existed live. Centred moving averages and "no-lag" indicators often rely on this.</p>
+<p><b>The fix:</b> remove negative offsets from anything used to make decisions, or label the plot clearly as a hindsight view.</p>
+
+<h2 id="spot">How to spot it in five minutes</h2>
+<ol>
+<li><b>Search the code</b> for <code>lookahead_on</code>, <code>ta.pivothigh</code>, <code>ta.pivotlow</code>, <code>offset = -</code> and <code>process_orders_on_close</code>. Each one is not automatically wrong, but each one needs a second look.</li>
+<li><b>Bar Replay.</b> Start replay a few weeks back and step forward. Note where signals and trades appear. Compare with the normal chart. Any trade that exists on the normal chart but not in replay, or at a better price, points to lookahead.</li>
+<li><b>Compare the first bar of each day</b> on an intraday chart that uses daily data. If the strategy already "knows" the day's close at the open, the higher-timeframe call leaks.</li>
+<li><b>Check the equity curve.</b> A curve that rises almost without drawdowns on a liquid market is a warning sign by itself.</li>
+</ol>
+
+<h2 id="inspector">Check it automatically</h2>
+<p>The Gold Strategy Lab inspector reads your Pine Script and flags these patterns with the exact line:</p>
+<ul>
+<li><b>INT002</b>: <code>request.security</code> with <code>lookahead_on</code> and no offset (possible look-ahead). <b>INT001</b> marks the safe <code>[1]</code> pattern as information, not a problem.</li>
+<li><b>INT003</b>: higher-timeframe values that can still change on the live bar.</li>
+<li><b>INT030</b>: pivot signals used at the pivot bar. <b>INT022</b>: negative plot offsets.</li>
+<li><b>INT011</b>: orders that fill at the close of the signal bar.</li>
+</ul>
+<p>The inspector reads code. It does not replace a Bar Replay or a forward test, and it never claims a strategy is profitable.</p>
+<p style="margin-top:22px"><a class="btn" href="/audit.html">Check your script for lookahead bias</a></p>
+
+<h2 id="faq">FAQ</h2>
+<h3>Is lookahead bias the same as repainting?</h3>
+<p>They overlap. Lookahead bias is using future information on historical bars; repainting is the visible effect when history and live results disagree. Most lookahead bias causes repainting, but a script can also repaint only on the live bar without any lookahead in its history.</p>
+<h3>Is <code>lookahead_on</code> always wrong?</h3>
+<p>No. With a <code>[1]</code> offset it is the recommended way to read completed higher-timeframe bars. It is only a leak without the offset.</p>
+<h3>Will fixing lookahead bias make my backtest worse?</h3>
+<p>Usually, yes. The old result included information nobody could have had. The fixed backtest is the one you can compare with live trading.</p>
+<p class="draft" style="color:var(--mute);margin-top:30px">Educational content, not financial advice. Backtest results are historical and do not show that a strategy is or will be profitable. TradingView and Pine Script are trademarks of their owner; Gold Strategy Lab is not affiliated with TradingView, Inc.</p>

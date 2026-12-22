@@ -1,0 +1,67 @@
+<p class="lead" style="margin-top:6px">A TradingView backtest is a simulation, and every simulation rests on assumptions. Most of the time the code is fine and the assumptions are what make the numbers look better than live trading. Here are the eight assumptions that most often mislead, and what to change in your <code>strategy()</code> settings to get a more honest result.</p>
+
+<nav class="toc" aria-label="On this page"><b>On this page</b>
+<a href="#costs">1. No commission and no slippage</a>
+<a href="#spread">2. No spread</a>
+<a href="#intrabar">3. Guessing what happened inside the bar</a>
+<a href="#limits">4. Limit orders that fill on a touch</a>
+<a href="#close">5. Filling at the signal bar's close</a>
+<a href="#charts">6. Heikin Ashi and other synthetic charts</a>
+<a href="#sizing">7. Position sizing that compounds unrealistically</a>
+<a href="#sample">8. Too few trades, too much optimisation</a>
+<a href="#checklist">Checklist</a>
+<a href="#inspector">Check it automatically</a></nav>
+
+<h2 id="costs">1. No commission and no slippage</h2>
+<p>A new strategy starts with zero commission and zero slippage unless you set them. For a strategy that trades often with a small average profit per trade, costs are frequently the difference between a rising and a falling equity curve.</p>
+<pre>strategy("My strategy", overlay = true,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 3.5,
+     slippage = 2)   // in ticks</pre>
+<p>Use your broker's real commission. For slippage, one to three ticks on liquid markets is a reasonable starting point; more on news-driven instruments. Then compare the average trade with the cost of one round trip. If the average trade is only slightly larger than the costs, the edge is fragile.</p>
+
+<h2 id="spread">2. No spread</h2>
+<p>Most chart data, especially for forex and CFDs like gold, is a single price series without a spread. In the backtest you buy and sell at the same price; at your broker you buy at the ask and sell at the bid. On XAUUSD a spread of 20 to 40 cents per ounce is common, more around news and at the daily rollover. Model it as extra slippage or extra commission per trade.</p>
+<p>Not sure what your costs add up to? The <a href="gold-calculators.html#cost">trading cost calculator</a> works it out for forex, metals, indices, crypto and stocks, including the break-even move.</p>
+
+<h2 id="intrabar">3. Guessing what happened inside the bar</h2>
+<p>On historical bars the Strategy Tester only has open, high, low and close. If a bar touched both your stop-loss and your take-profit, it cannot know which came first. It assumes a path: if the high is closer to the open than the low, it assumes price went up first, otherwise down first. That guess can turn real losses into simulated wins.</p>
+<p>Two settings help:</p>
+<ul>
+<li><code>use_bar_magnifier = true</code> uses lower-timeframe data to see the order of prices inside the bar (available on paid TradingView plans).</li>
+<li>A larger chart timeframe makes the problem worse. If many trades have stop and target inside the same bar, test on a lower timeframe or widen the distance.</li>
+</ul>
+
+<h2 id="limits">4. Limit orders that fill on a touch</h2>
+<p>A limit order in the backtest fills when price reaches the limit. In a real market, a touch does not guarantee a fill; you might be at the back of the queue. Strategies that buy the exact low with limit orders are especially exposed. The <code>backtest_fill_limits_assumption</code> setting requires price to move a number of ticks through the limit before it counts as filled:</p>
+<pre>strategy("My strategy", backtest_fill_limits_assumption = 2)</pre>
+
+<h2 id="close">5. Filling at the signal bar's close</h2>
+<p>With <code>process_orders_on_close = true</code>, orders fill at the close of the bar whose close produced the signal. Live, by the time the bar has closed and your signal has fired, the next price is already the next bar's open. On fast timeframes, the difference adds up. Keep the default next-bar fill unless you can really act in the final seconds of every bar. Related settings, <code>calc_on_every_tick</code> and <code>calc_on_order_fills</code>, make the script behave differently live than in history, so treat them with care.</p>
+
+<h2 id="charts">6. Heikin Ashi and other synthetic charts</h2>
+<p>Heikin Ashi, Renko, Kagi, Line Break and Point &amp; Figure charts do not show real traded prices. A strategy run on them fills at those synthetic prices, which can make results look far better than reality. Either run the strategy on standard candles, or set:</p>
+<pre>strategy("My strategy", fill_orders_on_standard_ohlc = true)</pre>
+<p>This works for Heikin Ashi charts; for the other chart types, test on standard candles.</p>
+
+<h2 id="sizing">7. Position sizing that compounds unrealistically</h2>
+<p>Sizing as a percentage of equity makes the net profit grow exponentially in a good run. A strategy that started with $10,000 can show millions of dollars in profit, with position sizes no broker would let you open on the instrument's real liquidity. Check the largest position size in the list of trades, and compare results with a fixed size to see how much of the profit comes from compounding rather than from the edge.</p>
+
+<h2 id="sample">8. Too few trades, too much optimisation</h2>
+<p>Thirty trades are not enough to tell skill from luck. And if you have tried hundreds of input combinations and picked the best, the result is the best fit to the past, not a forecast. Look for at least 100 trades, results that hold up when you change inputs a little, and a period you did not optimise on. Read <a href="profit-factor-strategy-quality.html">why profit factor alone cannot judge a strategy</a> for the numbers to check next.</p>
+
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li>Real commission and slippage set, plus the spread for forex, metals and CFDs.</li>
+<li>Bar magnifier on, or few trades with stop and target inside one bar.</li>
+<li>Limit orders need price to move through the limit.</li>
+<li>Next-bar fills unless there is a clear reason for <code>process_orders_on_close</code>.</li>
+<li>Standard candles, not Heikin Ashi or Renko prices.</li>
+<li>Position sizes that the market could really absorb.</li>
+<li>At least 100 trades, and a stable result outside the optimised period.</li>
+<li>No lookahead bias: see <a href="pine-script-lookahead-bias.html">how to spot it</a>.</li>
+</ul>
+
+<h2 id="inspector">Check it automatically</h2>
+<p>The Gold Strategy Lab inspector reads the <code>strategy()</code> declaration and the order logic, and flags: no trading costs (<b>STR030</b>), no slippage (<b>STR031</b>), fills at the signal bar's close (<b>INT011</b>), intrabar calculation settings (<b>INT010</b>, <b>INT012</b>), bar magnifier status (<b>INT013</b>), non-standard chart data (<b>INT004</b>) and very large position sizes (<b>STR021</b>). Add your trade export and it also checks the sample size and how much of the profit depends on a few best trades.</p>
+<p style="margin-top:22px"><a class="btn" href="/audit.html">Check your backtest settings</a></p>
+<p class="draft" style="color:var(--mute);margin-top:30px">Educational content, not financial advice. Backtest results are historical and do not show that a strategy is or will be profitable. TradingView and Pine Script are trademarks of their owner; Gold Strategy Lab is not affiliated with TradingView, Inc.</p>

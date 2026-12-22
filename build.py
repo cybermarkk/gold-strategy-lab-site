@@ -196,7 +196,7 @@ def page(fn,title,desc,body,on=None):
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
-<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a></div>
+<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="/insights.html">Insights (articles)</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a><a href="news-impact.html">News Impact Radar</a>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
@@ -454,6 +454,40 @@ page("pine-script-repainting.html",_G_TITLE+" | Gold Strategy Lab",_G_DESC,
   +open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"content","pine-script-repainting.html"),encoding="utf8").read()
   +'</div></section>'+_G_LD)
 
+# ---------------- Insights (articles) ----------------
+# English only for now: kept out of the translations, added to the sitemap below.
+_INSIGHTS=[
+  ("pine-script-lookahead-bias.html","Lookahead bias in Pine Script: how to spot it and fix it",
+   "How lookahead bias gets into TradingView Pine Script strategies (request.security, pivots, same-bar fills, plot offsets), how to spot it in five minutes and the code fixes.","2026-12-22","9 min read","Pine Script"),
+  ("tradingview-backtest-misleading.html","Why your TradingView backtest may be misleading: 8 assumptions to check",
+   "Commission, slippage, spread, intrabar fills, limit orders, Heikin Ashi prices, compounding and over-fitting: the eight backtest assumptions that make TradingView results look better than live trading.","2026-12-22","9 min read","Backtesting"),
+  ("profit-factor-strategy-quality.html","Why profit factor alone cannot judge a trading strategy",
+   "Profit factor is gross profit divided by gross loss. Here are five ways it misleads (sample size, outliers, drawdown, costs, over-fitting) and the numbers to read next to it.","2026-12-22","7 min read","Strategy metrics"),
+]
+_ALL_ART=[("pine-script-repainting.html",_G_TITLE,_G_DESC,"2026-12-21","8 min read","Pine Script")]+_INSIGHTS
+def _more(cur):
+    return ('<div class="ins-more"><b>More from Insights</b>'+"".join(f'<a href="{f}">{t}</a>' for f,t,*_ in _ALL_ART if f!=cur)
+            +'<a href="insights.html">All articles &rarr;</a></div>')
+for _f,_t,_d,_dt,_rt,_cat in _INSIGHTS:
+    _ld='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@type":"Article","headline":_t,"description":_d,
+      "datePublished":_dt,"dateModified":_dt,"author":{"@type":"Organization","name":"Gold Strategy Lab","url":SITE+"/"},
+      "publisher":{"@id":SITE+"/#org"},"image":SITE+"/assets/og.png","mainEntityOfPage":SITE+"/"+_f})+'</script>'
+    _dd=__import__("datetime").date.fromisoformat(_dt).strftime("%d %B %Y").lstrip("0")
+    page(_f,_t+" | Gold Strategy Lab",_d,
+      '<section style="padding-top:56px"><div class="wrap doc guide"><div class="eyebrow"><a href="insights.html" style="color:inherit">Insights</a> &middot; '+_cat+'</div><h1 style="font-size:38px">'+_t+'</h1>'
+      +'<p class="draft" style="color:var(--mute)">Gold Strategy Lab &middot; '+_dd+' &middot; '+_rt+'</p>'
+      +open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"content","insights",_f),encoding="utf8").read()
+      +_more(_f)+'</div></section>'+_ld)
+    PAGES.remove(_f)
+page("insights.html","Insights: Pine Script, backtesting and strategy auditing | Gold Strategy Lab",
+  "Practical guides on TradingView Pine Script, repainting, lookahead bias, backtest reliability and strategy metrics from the Gold Strategy Lab inspector team.",
+  '<section style="padding-top:56px"><div class="wrap"><div class="eyebrow">Insights</div><h1 style="font-size:38px">Pine Script, backtesting and strategy auditing</h1>'
+  '<p class="lead" style="max-width:720px">Practical, code-level guides for TradingView traders and developers: what makes a backtest unreliable, how to find it, and how to fix it.</p>'
+  '<div class="ins-grid">'+"".join(
+    f'<a class="card ins-card" href="{f}"><span class="ins-cat">{c}</span><h2>{t}</h2><p>{d}</p><small>{__import__("datetime").date.fromisoformat(dt).strftime("%d %b %Y").lstrip("0")} &middot; {rt}</small></a>'
+    for f,t,d,dt,rt,c in sorted(_ALL_ART,key=lambda x:x[3],reverse=True))+'</div></div></section>')
+PAGES.remove("insights.html")
+
 # ---------------- Trust & transparency ----------------
 page("trust.html","Trust and transparency | Gold Strategy Lab","What the Gold Strategy Lab inspector does with your Pine Script files, what it checks and cannot check, how findings are labelled and how reports can be verified.",
   '<section style="padding-top:56px"><div class="wrap doc guide"><div class="eyebrow">Trust</div><h1 style="font-size:38px">Trust and transparency</h1>'
@@ -656,6 +690,7 @@ import i18n as _i18n
 _LANG_URLS=_i18n.build(SITE, PAGES)  # every page in fr, tl, ar, ur, hi, bn under /<code>/; strings in i18n/*.json
 _urls="".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, "" if p=="index.html" else p, __import__("datetime").date.today().isoformat()) for p in PAGES)
 _urls+="".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, __import__("datetime").date.today().isoformat()) for u in _LANG_URLS)
+_urls+="".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, f, __import__("datetime").date.today().isoformat()) for f in ["insights.html"]+[x[0] for x in _INSIGHTS])  # Insights (English only)
 _urls+="<url><loc>%s/audit.html</loc><lastmod>%s</lastmod></url>" % (SITE, __import__("datetime").date.today().isoformat())  # the inspector tool (English only)
 open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
 
