@@ -568,8 +568,9 @@ button.nx-t{cursor:pointer}button.nx-t.on{border-color:#4c8dff;box-shadow:inset 
 .share-l{font:700 11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-right:4px}
 .sh{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:transparent;color:var(--ink,#eee);cursor:pointer;padding:0;transition:background .15s,border-color .15s,transform .15s}
 .sh svg{width:17px;height:17px;fill:currentColor}.sh:hover{transform:translateY(-1px);color:#fff}
-.sh-fb:hover{background:#1877f2;border-color:#1877f2}.sh-x:hover{background:#000;border-color:#555}.sh-in:hover{background:#0a66c2;border-color:#0a66c2}
-.sh-wa:hover{background:#25d366;border-color:#25d366}.sh-tg:hover{background:#229ed9;border-color:#229ed9}.sh-rd:hover{background:#ff4500;border-color:#ff4500}.sh-ln:hover{background:var(--gold,#d4af37);border-color:var(--gold,#d4af37);color:#000}
+.sh{color:#fff;border-color:transparent}.sh:hover{filter:brightness(1.15);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sh-fb{background:#1877f2}.sh-x{background:#000;border-color:#444}.sh-in{background:#0a66c2}
+.sh-wa{background:#25d366}.sh-tg{background:#229ed9}.sh-rd{background:#ff4500}.sh-ln{background:var(--gold,#d4af37);color:#000}
 .share-ok{font-size:13px;color:#2bd4a8}
 @media(max-width:560px){.guide p > .btn{white-space:normal;text-align:center;max-width:100%}}
 
