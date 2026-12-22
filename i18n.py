@@ -157,9 +157,11 @@ def _undecorate(s: str) -> str:
 
 def _decorate(s: str, site: str, code: str, direction: str, fn: str) -> str:
     s = _undecorate(s)
-    s = re.sub(r'<html lang="[^"]*"( dir="[^"]*")?>', f'<html lang="{code}" dir="{direction}">', s, count=1)
+    # Translated pages are already in the visitor's chosen language: stop Chrome/Google auto-translating them back.
+    nt = '' if code == "en" else ' translate="no"'
+    s = re.sub(r'<html lang="[^"]*"( dir="[^"]*")?( translate="no")?>', f'<html lang="{code}" dir="{direction}"{nt}>', s, count=1)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url(site, code, fn)}">', s, count=1)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url(site, code, fn)}">', s, count=1)
-    s = s.replace("</head>", f'<!--i18n-->{alternates(site, fn)}<script src="/assets/theme.js"></script><!--/i18n--></head>', 1)
+    s = s.replace("</head>", f'<!--i18n-->{alternates(site, fn)}{"" if code == "en" else '<meta name="google" content="notranslate">'}<script src="/assets/theme.js"></script><!--/i18n--></head>', 1)
     s = s.replace('</nav></div>', f'</nav><!--i18n-->{switcher(code, fn)}<!--/i18n--></div>', 1)
     return s
