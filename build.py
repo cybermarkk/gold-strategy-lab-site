@@ -681,8 +681,8 @@ open("nexus.html","w",encoding="utf8").write(_a)
 _IA_OPT=lambda xs,d:"".join(f'<option{" selected" if x==d else ""}>{x}</option>' for x in xs)
 _IA_AC=["Forex","Precious metals","Stock indices","Stocks / ETFs","Cryptocurrency","Futures","Commodities"]
 _IA_TF=["1M","5M","15M","30M","1H","2H","4H","1D","1W"]
-page("audit.html","Inspector Studio | Gold Strategy Lab","Inspect your TradingView Pine Script: confirmed errors, repainting and look-ahead checks, strategy logic, performance statistics and reports.",f'''<section class="ia" id="ia" data-api="{API}" data-site="{SITE}"><div class="wrap">
-<div class="ia-top"><div><div class="app-name g-ins"><span class="st-ic" aria-hidden="true"></span><div><b>Inspector Studio</b><small>Inspect. Diagnose.</small></div></div><h1>Inspect your <em>Pine Script</em></h1>
+page("audit.html","AI Inspector Studio | Gold Strategy Lab","Inspect your TradingView Pine Script: confirmed errors, repainting and look-ahead checks, strategy logic, performance statistics and reports.",f'''<section class="ia" id="ia" data-api="{API}" data-site="{SITE}"><div class="wrap">
+<div class="ia-top"><div><div class="app-name g-ins"><span class="st-ic" aria-hidden="true"></span><div><b>AI Inspector Studio</b><small>Inspect. Diagnose.</small></div></div><h1>Inspect your <em>Pine Script</em></h1>
 <p class="lead">Add your script and, if you have it, the TradingView trade export. You get every confirmed error and potential problem with its line number, repainting checks, strategy logic and performance statistics. Your code is never changed.</p></div><div id="ia-who" class="ia-who"></div></div>
 <div class="ia-card">
 <div class="ia-steps">
@@ -701,9 +701,9 @@ page("audit.html","Inspector Studio | Gold Strategy Lab","Inspect your TradingVi
 PAGES.remove("audit.html")  # English only for now: kept out of the translations (it is still indexed)
 
 # ---------------- Launch page: every studio with its name, tagline and its own Launch button ----------------
-_STUDIOS=[("Inspector Studio","Inspect. Diagnose.","Find every error, risk and repainting trap in your Pine Script before you trade it.",
+_STUDIOS=[("AI Inspector Studio","Inspect. Diagnose.","Find every error, risk and repainting trap in your Pine Script before you trade it.",
            ["Confirmed errors with line numbers","Repainting and look-ahead checks","Strategy logic and risk review","Backtest statistics and PDF reports"],
-           "Pine Script (TradingView)","/audit.html","Launch Inspector Studio","g-ins"),
+           "Pine Script (TradingView)","/audit.html","Launch AI Inspector Studio","g-ins"),
           ("AI Repair Studio","Repair. Improve.","Preview, apply and verify fixes for your trading code, one fix at a time.",
            ["Every fix previewed before it is made","You choose which fixes to apply","Repaired code checked again","Trading logic never changed without your choice"],
            "Pine Script, Python, Java, MQL5/MQL4, JavaScript","/repair.html","Launch AI Repair Studio","g-rep")]
@@ -711,9 +711,9 @@ def _studio(n,tag,lead,pts,langs,href,btn,cls):
     return (f'<article class="st-card {cls}"><div class="st-head"><span class="st-ic" aria-hidden="true"></span><div><h2>{n}</h2><p class="st-tag">{tag}</p></div></div>'
             f'<p class="st-lead">{lead}</p><ul class="tick">'+"".join(f"<li>{x}</li>" for x in pts)+'</ul>'
             f'<p class="st-langs"><b>Languages</b> {langs}</p><a class="btn" href="{href}">{btn} &rarr;</a></article>')
-page("launch.html","Launch: Inspector Studio and AI Repair Studio | Gold Strategy Lab","Choose your studio: Inspector Studio finds errors and risks in Pine Script; AI Repair Studio previews, applies and verifies fixes.",
+page("launch.html","Launch: AI Inspector Studio and AI Repair Studio | Gold Strategy Lab","Choose your studio: AI Inspector Studio finds errors and risks in Pine Script; AI Repair Studio previews, applies and verifies fixes.",
   '<section class="st"><div class="wrap"><div class="eyebrow">Gold Strategy Lab studios</div><h1>Inspect. Diagnose. Repair. Improve.</h1>'
-  '<p class="lead">Two studios that work together. Start with Inspector Studio to find the problems, then fix them in AI Repair Studio.</p>'
+  '<p class="lead">Two studios that work together. Start with AI Inspector Studio to find the problems, then fix them in AI Repair Studio.</p>'
   '<div class="st-grid">'+"".join(_studio(*x) for x in _STUDIOS)+'</div>'
   '<p class="st-note">Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now. <a href="pricing.html">See plans</a></p>'
   '</div></section>')
