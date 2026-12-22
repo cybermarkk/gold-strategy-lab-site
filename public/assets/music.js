@@ -53,7 +53,9 @@
   var box = document.createElement("div");
   box.className = "mp"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Music player");
   box.innerHTML =
-    '<div class="mp-hd"><canvas class="mp-cv" width="240" height="96" aria-hidden="true"></canvas><div class="mp-now"><b class="mp-ti2">Play music</b><span class="mp-ar">Built-in, online radio or your own</span></div></div>' +
+    '<div class="mp-top"><span class="mp-brand">GSL Sound</span><span class="mp-sub">Studio player</span></div>' +
+    '<div class="mp-hd"><span class="mp-ic" aria-hidden="true"></span><div class="mp-now"><b class="mp-ti2">Play music</b><span class="mp-ar">Built-in, online radio or your own</span></div></div>' +
+    '<canvas class="mp-cv" width="560" height="96" aria-hidden="true"></canvas>' +
     '<div class="mp-pr"><span class="mp-c">0:00</span><input class="mp-seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="mp-d">0:00</span></div>' +
     '<div class="mp-live" hidden><i></i> LIVE radio</div>' +
     '<div class="mp-ctl"><button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev", 16) + '</button><button type="button" class="mp-b mp-play2" data-a="play" aria-label="Play">' + sv("play", 18) + '</button><button type="button" class="mp-b" data-a="next" aria-label="Next">' + sv("next", 16) + '</button></div>' +
