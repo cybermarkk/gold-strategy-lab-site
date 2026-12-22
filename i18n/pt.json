@@ -892,5 +892,11 @@
 "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Gold Strategy Lab é um software, não aconselhamento financeiro. Um backtest não prova que uma estratégia será lucrativa, e operar envolve alto risco de perda.",
 "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "Os termos de uso do inspetor Gold Strategy Lab: o serviço, seus arquivos, uso aceitável, sem aconselhamento ou garantia, planos, pagamentos e propriedade intelectual.",
 "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "O que a Gold Strategy Lab faz com seus arquivos enviados, conta de membro, pagamentos e mensagens do chat, o que nunca fazemos e como coletamos estatísticas de visitas.",
-"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Cada botão abre a página da sua conta com as opções de pagamento desse plano. Entre com o Google primeiro para que o pagamento fique ligado à sua conta."
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Cada botão abre a página da sua conta com as opções de pagamento desse plano. Entre com o Google primeiro para que o pagamento fique ligado à sua conta.",
+"Repair Studio scan and fix preview": "Análise e prévia de correções do Repair Studio",
+"Apply Repair Studio fixes and download": "Aplicar correções do Repair Studio e baixar",
+"8. Repair Studio": "8. Repair Studio",
+"Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix.": "Analisa código Pine Script, Python, Java, MQL5/MQL4 e JavaScript, mostra a prévia de cada correção, aplica só as que você escolher e verifica de novo o código reparado. A lógica de trading nunca muda sem você marcar essa correção.",
+"Open Repair Studio": "Abrir o Repair Studio",
+"Repair Studio": "Repair Studio"
 }

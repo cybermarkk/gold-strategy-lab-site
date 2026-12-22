@@ -893,5 +893,11 @@
 "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Gold Strategy Lab एक सॉफ़्टवेयर है, वित्तीय सलाह नहीं। बैकटेस्ट यह साबित नहीं करता कि स्ट्रैटेजी मुनाफ़ा देगी, और ट्रेडिंग में नुकसान का बड़ा जोखिम है।",
 "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "Gold Strategy Lab इंस्पेक्टर के उपयोग की शर्तें: सेवा, आपकी फ़ाइलें, स्वीकार्य उपयोग, कोई सलाह या वारंटी नहीं, प्लान व भुगतान और बौद्धिक संपदा।",
 "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "Gold Strategy Lab आपकी अपलोड की गई फ़ाइलों, मेंबर अकाउंट, भुगतान और चैट संदेशों के साथ क्या करता है, हम क्या कभी नहीं करते, और विज़िटर आँकड़े कैसे जुटाए जाते हैं।",
-"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "हर बटन आपके अकाउंट पेज पर उस प्लान के भुगतान विकल्प खोलता है। पहले Google से साइन इन करें ताकि भुगतान आपके अकाउंट से जुड़ जाए।"
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "हर बटन आपके अकाउंट पेज पर उस प्लान के भुगतान विकल्प खोलता है। पहले Google से साइन इन करें ताकि भुगतान आपके अकाउंट से जुड़ जाए।",
+"Repair Studio scan and fix preview": "Repair Studio स्कैन और सुधार का पूर्वावलोकन",
+"Apply Repair Studio fixes and download": "Repair Studio सुधार लागू करें और डाउनलोड करें",
+"8. Repair Studio": "8. Repair Studio",
+"Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix.": "Pine Script, Python, Java, MQL5/MQL4 और JavaScript कोड स्कैन करता है, हर सुधार का पूर्वावलोकन दिखाता है, केवल आपके चुने सुधार लागू करता है और ठीक किए गए कोड को दोबारा जाँचता है। जब तक आप वह सुधार न चुनें, ट्रेडिंग लॉजिक कभी नहीं बदलता।",
+"Open Repair Studio": "Repair Studio खोलें",
+"Repair Studio": "Repair Studio"
 }

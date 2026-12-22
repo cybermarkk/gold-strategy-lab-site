@@ -4,6 +4,9 @@
   var APP = "https://app.goldstrategyinspector.com", TV = "https://www.tradingview.com/u/markdemillionairex/";
   // Each entry: k = keyword phrases, a = answer, l = optional links [label, href]
   var KB = [
+    {k: ["repair", "fix my code", "fix my script", "fix code", "repair studio", "python", "java", "mql", "mql4", "mql5", "metatrader", "javascript", "expert advisor", "correct my code"],
+     a: "Repair Studio scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code. Every problem is shown with its line number and a preview of the fix. Free: scan and preview. Plus and Premium: apply the fixes you choose, see a line-by-line comparison, get the repaired code checked again and download it. Your trading logic (entries, exits, stops, sizing) is never changed unless you tick that fix.",
+     l: [["Open Repair Studio", "/repair.html"], ["See plans", "pricing.html"]]},
     {k: ["what does the inspector", "what does it check", "what do you check", "what is the inspector", "what is this", "what is gold strategy lab", "what do you do", "what is it", "inspector", "tools", "features", "audit lab", "what can it do"],
      a: "The inspector audits TradingView Pine Script (v5 and v6) and trade exports. It checks the code for look-ahead and repainting risks, reviews strategy logic (orders, exits, sizing, alerts), analyses your trade statistics, compares two versions and produces a PDF or Excel report. Every finding is tied to a line and a rule, and your code is never modified.",
      l: [["All features", "features.html"], ["Open the inspector", "/audit.html"]]},

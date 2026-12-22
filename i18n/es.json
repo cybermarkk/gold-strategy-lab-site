@@ -892,5 +892,11 @@
 "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Gold Strategy Lab es software, no asesoramiento financiero. Un backtest no prueba que una estrategia vaya a ser rentable y operar conlleva un alto riesgo de pérdida.",
 "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "Las condiciones de uso del inspector de Gold Strategy Lab: el servicio, tus archivos, uso aceptable, sin asesoramiento ni garantía, planes, pagos y propiedad intelectual.",
 "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "Qué hace Gold Strategy Lab con tus archivos subidos, tu cuenta de miembro, pagos y mensajes del chat, lo que nunca hacemos y cómo se recogen las estadísticas de visitas.",
-"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Cada botón abre la página de tu cuenta con las opciones de pago de ese plan. Inicia sesión con Google primero para que el pago quede vinculado a tu cuenta."
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Cada botón abre la página de tu cuenta con las opciones de pago de ese plan. Inicia sesión con Google primero para que el pago quede vinculado a tu cuenta.",
+"Repair Studio scan and fix preview": "Análisis y vista previa de correcciones de Repair Studio",
+"Apply Repair Studio fixes and download": "Aplicar correcciones de Repair Studio y descargar",
+"8. Repair Studio": "8. Repair Studio",
+"Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix.": "Analiza código Pine Script, Python, Java, MQL5/MQL4 y JavaScript, muestra una vista previa de cada corrección, aplica solo las que elija y vuelve a comprobar el código reparado. La lógica de trading nunca cambia salvo que marque esa corrección.",
+"Open Repair Studio": "Abrir Repair Studio",
+"Repair Studio": "Repair Studio"
 }

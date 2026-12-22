@@ -892,5 +892,11 @@
 "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Gold Strategy Lab bir yazılımdır, yatırım tavsiyesi değildir. Backtestler bir stratejinin kâr edeceğini kanıtlamaz ve alım satım yüksek kayıp riski taşır.",
 "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "Gold Strategy Lab denetleyicisinin kullanım koşulları: hizmet, dosyalarınız, kabul edilebilir kullanım, tavsiye ve garanti yok, planlar, ödemeler ve fikri mülkiyet.",
 "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "Gold Strategy Lab'in yüklediğiniz dosyalar, üye hesabınız, ödemeler ve sohbet mesajlarıyla ne yaptığı, asla yapmadıklarımız ve ziyaretçi istatistiklerinin nasıl toplandığı.",
-"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Her düğme, o planın ödeme seçenekleriyle hesap sayfanızı açar. Ödemenin hesabınıza bağlanması için önce Google ile giriş yapın."
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Her düğme, o planın ödeme seçenekleriyle hesap sayfanızı açar. Ödemenin hesabınıza bağlanması için önce Google ile giriş yapın.",
+"Repair Studio scan and fix preview": "Repair Studio tarama ve düzeltme önizlemesi",
+"Apply Repair Studio fixes and download": "Repair Studio düzeltmelerini uygula ve indir",
+"8. Repair Studio": "8. Repair Studio",
+"Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix.": "Pine Script, Python, Java, MQL5/MQL4 ve JavaScript kodunu tarar, her düzeltmenin önizlemesini gösterir, yalnızca seçtiğiniz düzeltmeleri uygular ve onarılan kodu yeniden kontrol eder. O düzeltmeyi işaretlemedikçe işlem mantığı asla değişmez.",
+"Open Repair Studio": "Repair Studio'yu aç",
+"Repair Studio": "Repair Studio"
 }

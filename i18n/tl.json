@@ -893,5 +893,11 @@
 "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Ang Gold Strategy Lab ay software, hindi payong pinansyal. Hindi pinapatunayan ng backtest na kikita ang isang strategy, at mataas ang panganib ng pagkalugi sa trading.",
 "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "Ang mga tuntunin sa paggamit ng Gold Strategy Lab inspector: ang serbisyo, iyong mga file, tamang paggamit, walang payo o warranty, mga plano at bayad, at intellectual property.",
 "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "Ano ang ginagawa ng Gold Strategy Lab sa iyong mga in-upload na file, member account, bayad at chat message, ang hindi namin kailanman ginagawa, at paano kinokolekta ang visitor stats.",
-"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Bawat button ay nagbubukas ng iyong account page na may mga paraan ng pagbayad para sa planong iyon. Mag-sign in muna gamit ang Google para maiugnay ang bayad sa iyong account."
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Bawat button ay nagbubukas ng iyong account page na may mga paraan ng pagbayad para sa planong iyon. Mag-sign in muna gamit ang Google para maiugnay ang bayad sa iyong account.",
+"Repair Studio scan and fix preview": "Repair Studio scan at preview ng mga ayos",
+"Apply Repair Studio fixes and download": "I-apply ang mga ayos ng Repair Studio at i-download",
+"8. Repair Studio": "8. Repair Studio",
+"Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix.": "Sinusuri ang Pine Script, Python, Java, MQL5/MQL4 at JavaScript na code, ipinapakita ang preview ng bawat ayos, ina-apply lang ang mga pinili mo at sinusuri muli ang naayos na code. Hindi binabago ang trading logic maliban kung i-tick mo ang ayos na iyon.",
+"Open Repair Studio": "Buksan ang Repair Studio",
+"Repair Studio": "Repair Studio"
 }

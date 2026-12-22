@@ -893,5 +893,11 @@
 "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Gold Strategy Lab একটি সফটওয়্যার, আর্থিক পরামর্শ নয়। ব্যাকটেস্ট প্রমাণ করে না যে কোনো স্ট্র্যাটেজি লাভজনক হবে, এবং ট্রেডিংয়ে ক্ষতির উচ্চ ঝুঁকি আছে।",
 "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "Gold Strategy Lab ইন্সপেক্টর ব্যবহারের শর্ত: সেবা, আপনার ফাইল, গ্রহণযোগ্য ব্যবহার, পরামর্শ বা ওয়ারেন্টি নয়, প্ল্যান ও পেমেন্ট এবং মেধাস্বত্ব।",
 "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "Gold Strategy Lab আপনার আপলোড করা ফাইল, সদস্য অ্যাকাউন্ট, পেমেন্ট ও চ্যাট বার্তা নিয়ে কী করে, আমরা কী কখনো করি না, এবং ভিজিটর পরিসংখ্যান কীভাবে সংগ্রহ হয়।",
-"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "প্রতিটি বোতাম আপনার অ্যাকাউন্ট পেজে সেই প্ল্যানের পেমেন্ট অপশন খোলে। আগে Google দিয়ে সাইন ইন করুন, যাতে পেমেন্ট আপনার অ্যাকাউন্টের সাথে যুক্ত হয়।"
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "প্রতিটি বোতাম আপনার অ্যাকাউন্ট পেজে সেই প্ল্যানের পেমেন্ট অপশন খোলে। আগে Google দিয়ে সাইন ইন করুন, যাতে পেমেন্ট আপনার অ্যাকাউন্টের সাথে যুক্ত হয়।",
+"Repair Studio scan and fix preview": "Repair Studio স্ক্যান ও সংশোধনের প্রিভিউ",
+"Apply Repair Studio fixes and download": "Repair Studio সংশোধন প্রয়োগ ও ডাউনলোড",
+"8. Repair Studio": "8. Repair Studio",
+"Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix.": "Pine Script, Python, Java, MQL5/MQL4 ও JavaScript কোড স্ক্যান করে, প্রতিটি সংশোধনের প্রিভিউ দেখায়, শুধু আপনার বেছে নেওয়া সংশোধন প্রয়োগ করে এবং মেরামত করা কোড আবার পরীক্ষা করে। আপনি টিক না দিলে ট্রেডিং লজিক কখনো বদলায় না।",
+"Open Repair Studio": "Repair Studio খুলুন",
+"Repair Studio": "Repair Studio"
 }

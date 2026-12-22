@@ -893,5 +893,11 @@
 "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Gold Strategy Lab ایک سافٹ ویئر ہے، مالی مشورہ نہیں۔ بیک ٹیسٹ یہ ثابت نہیں کرتا کہ اسٹریٹجی منافع دے گی، اور ٹریڈنگ میں نقصان کا زیادہ خطرہ ہے۔",
 "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "Gold Strategy Lab انسپکٹر کے استعمال کی شرائط: سروس، آپ کی فائلیں، قابلِ قبول استعمال، کوئی مشورہ یا وارنٹی نہیں، پلان اور ادائیگیاں، اور دانشورانہ ملکیت۔",
 "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "Gold Strategy Lab آپ کی اپ لوڈ کی گئی فائلوں، ممبر اکاؤنٹ، ادائیگیوں اور چیٹ پیغامات کے ساتھ کیا کرتا ہے، ہم کیا کبھی نہیں کرتے، اور وزیٹر اعداد و شمار کیسے جمع ہوتے ہیں۔",
-"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "ہر بٹن آپ کے اکاؤنٹ پیج پر اس پلان کے ادائیگی کے طریقے کھولتا ہے۔ پہلے Google سے سائن ان کریں تاکہ ادائیگی آپ کے اکاؤنٹ سے منسلک ہو جائے۔"
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "ہر بٹن آپ کے اکاؤنٹ پیج پر اس پلان کے ادائیگی کے طریقے کھولتا ہے۔ پہلے Google سے سائن ان کریں تاکہ ادائیگی آپ کے اکاؤنٹ سے منسلک ہو جائے۔",
+"Repair Studio scan and fix preview": "Repair Studio اسکین اور اصلاحات کا پیش منظر",
+"Apply Repair Studio fixes and download": "Repair Studio کی اصلاحات لگائیں اور ڈاؤن لوڈ کریں",
+"8. Repair Studio": "8. Repair Studio",
+"Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix.": "Pine Script، Python، Java، MQL5/MQL4 اور JavaScript کوڈ اسکین کرتا ہے، ہر اصلاح کا پیش منظر دکھاتا ہے، صرف آپ کی منتخب اصلاحات لگاتا ہے اور درست کیا گیا کوڈ دوبارہ جانچتا ہے۔ جب تک آپ وہ اصلاح منتخب نہ کریں، ٹریڈنگ لاجک کبھی نہیں بدلتی۔",
+"Open Repair Studio": "Repair Studio کھولیں",
+"Repair Studio": "Repair Studio"
 }

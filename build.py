@@ -196,7 +196,7 @@ def page(fn,title,desc,body,on=None):
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
-<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="insights.html">Insights (articles)</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a></div>
+<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="insights.html">Insights (articles)</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a><a href="/repair.html">Repair Studio</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a><a href="news-impact.html">News Impact Radar</a>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
@@ -248,6 +248,7 @@ page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity a
 <div class="card"><h3>5. XAUUSD advanced analysis</h3><p>For gold only: results by session (Asia, London, New York), timeframe and entry engine, plus market exposure. Other markets get no gold assumptions.</p></div>
 <div class="card"><h3>6. Version comparison</h3><p>Compare two script versions or two result sets and see what changed in findings and in statistics.</p></div>
 <div class="card"><h3>7. Audit reports</h3><p>Download a PDF or Excel report with the file hash, ruleset version, every finding with its line, certainty and recommendation, and a manifest for reproducibility.</p></div>
+<div class="card"><h3>8. Repair Studio</h3><p>Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix. <a href="/repair.html">Open Repair Studio</a></p></div>
 <div class="card"><h3>Market profile</h3><p>Set asset class, symbol, exchange, timeframe, sessions, tick size, point value, commission and slippage. Costs default to zero so nothing is hidden.</p></div></div></div></section>
 <section class="alt"><div class="wrap"><h2>How findings are labelled</h2><div class="grid g2" style="margin-top:20px">
 <div class="card"><p><span class="tag t-conf">Confirmed</span> A defect the code itself proves, such as a look-ahead call with no offset.</p></div>
@@ -284,7 +285,7 @@ _Y='<span class="pr-y" role="img" aria-label="Included"></span>'
 _N='<span class="pr-n" role="img" aria-label="Not included"></span>'
 _CMP=[("Pine code audit",1,1,1),("Integrity and strategy checks",1,1,1),("Performance metrics",1,1,1),("Calculators and watchlist",1,1,1),
       ("Strategy Health Score",0,1,1),("Backtest reliability checks",0,1,1),("Plain-language explanations",0,1,1),("PDF and Excel reports",0,1,1),
-      ("Version comparison",0,0,1),("Score-history dashboard",0,0,1)]
+      ("Repair Studio scan and fix preview",1,1,1),("Apply Repair Studio fixes and download",0,1,1),("Version comparison",0,0,1),("Score-history dashboard",0,0,1)]
 _CMP_ROWS="".join(f'<tr><th scope="row">{f}</th><td>{_Y if a else _N}</td><td>{_Y if b else _N}</td><td>{_Y if c else _N}</td></tr>' for f,a,b,c in _CMP)
 
 page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off inspection reports and expert Pine Script services from Gold Strategy Lab.",f'''
@@ -293,8 +294,8 @@ page("pricing.html","Pricing | Gold Strategy Lab","Inspector plans, one-off insp
 
 <section id="plans" class="pr-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">01</span><h2>Inspector plans</h2></div><p>Billed monthly. Cancel any time.</p></div>
 <div class="pr-grid">
-{_tier("Free","Audit your code at no cost","$0","","Open the inspector","/audit.html",["Pine code audit","Integrity and strategy checks","Performance metrics","Calculators and watchlist"],ghost=True)}
-{_tier("Plus","Reports and deeper checks","$19","/ month","Subscribe to Plus","/account.html?buy=plus",["Strategy Health Score","Backtest reliability checks","Plain-language explanations","PDF and Excel reports"],hot="Recommended",lead_in="Everything in Free, plus")}
+{_tier("Free","Audit your code at no cost","$0","","Open the inspector","/audit.html",["Pine code audit","Integrity and strategy checks","Performance metrics","Repair Studio scan and fix preview","Calculators and watchlist"],ghost=True)}
+{_tier("Plus","Reports and deeper checks","$19","/ month","Subscribe to Plus","/account.html?buy=plus",["Strategy Health Score","Backtest reliability checks","Plain-language explanations","PDF and Excel reports","Apply Repair Studio fixes and download"],hot="Recommended",lead_in="Everything in Free, plus")}
 {_tier("Premium","Track every version","$49","/ month","Subscribe to Premium","/account.html?buy=premium",["Version comparison","Score-history dashboard"],lead_in="Everything in Plus, plus")}
 </div>
 <p class="pr-note">Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.</p>
@@ -699,6 +700,25 @@ page("audit.html","Strategy Inspector | Gold Strategy Lab","Inspect your Trading
 </div></section><script src="assets/audit.js" defer></script>''')
 PAGES.remove("audit.html")  # English only for now: kept out of the translations (it is still indexed)
 
+# ---------------- Repair Studio: rule-based scan + repair for Pine, Python, Java, MQL5/MQL4, JavaScript ----------------
+page("repair.html","Repair Studio: fix Pine Script, Python, Java, MQL5 and JavaScript code | Gold Strategy Lab","Scan trading code, preview each fix, apply the ones you choose and re-check the result. Pine Script, Python, Java, MQL5/MQL4 and JavaScript.",f'''<section class="ia rs" id="rs" data-api="{API}" data-site="{SITE}"><div class="wrap">
+<div class="ia-top"><div><span class="eyebrow">Repair Studio</span><h1>Repair your <em>trading code</em></h1>
+<p class="lead">Pine Script, Python, Java, MQL5/MQL4 and JavaScript. Find the problems, preview every fix, apply only the ones you choose, then see the repaired code checked again. Your entries, exits, stops and position sizing are never changed unless you tick that fix.</p></div><div id="rs-who" class="ia-who"></div></div>
+<div class="ia-card">
+<div class="rs-in"><div><h3 class="rs-h"><span>1</span> Your code</h3><label class="ia-drop" id="rs-drop"><input type="file" accept=".pine,.txt,.py,.java,.mq5,.mq4,.mqh,.js,.mjs,.cjs"><b>Drop one file here</b><small>or click to choose · .pine .py .java .mq5 .mq4 .js · up to 1 MB</small></label>
+<details class="ia-paste"><summary>…or paste your code</summary><textarea id="rs-paste-txt" rows="9" spellcheck="false" placeholder="Paste Pine Script, Python, Java, MQL or JavaScript code"></textarea></details>
+<div class="ia-files" id="rs-list"></div></div>
+<div><h3 class="rs-h"><span>2</span> Language</h3><select id="rs-lang" class="rs-sel"><option value="auto">Detect automatically</option><option value="pine">Pine Script (TradingView)</option><option value="python">Python</option><option value="java">Java</option><option value="mql">MQL5 / MQL4 (MetaTrader)</option><option value="javascript">JavaScript / Node.js</option></select>
+<ul class="rs-how"><li><b>Scan</b>: every problem with its line number</li><li><b>Preview</b>: see each fix before it is made</li><li><b>Apply</b>: only the fixes you tick</li><li><b>Verify</b>: the repaired code is checked again</li></ul></div></div>
+<div class="ia-go"><button class="btn" id="rs-run" type="button" disabled>Scan code</button><span>Code is checked in memory, never run and never stored. <a href="trust.html">How your files are handled</a></span></div>
+<p class="ia-msg" id="rs-msg" hidden></p></div>
+<div id="rs-res" hidden><div class="ia-tabs" id="rs-tabs" role="tablist">
+<button type="button" role="tab" data-t="fx" class="on">Fixes <small></small></button><button type="button" role="tab" data-t="nd">Needs your decision <small></small></button><button type="button" role="tab" data-t="al">All findings</button><button type="button" role="tab" data-t="df">Code comparison</button><button type="button" role="tab" data-t="vf">Verification</button><button type="button" role="tab" data-t="hs">Repair history</button></div>
+<div class="ia-card ia-panel" id="rs-panel" role="tabpanel"></div></div>
+<p class="ia-meta rs-foot">Rule-based repairs: the same code always gets the same fixes. Static checks cannot replace compiling and testing: compile the repaired script in TradingView, MetaEditor or your IDE before trading with it.</p>
+</div></section><script src="assets/repair.js" defer></script>''')
+PAGES.remove("repair.html")  # English only for now (like the inspector); added to the sitemap below
+
 # ---------------- LIVE page: live gold chart + market open/closed countdown ----------------
 _LV_CFG=_json.dumps({"autosize":True,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":True,"calendar":False,"hide_volume":True,"support_host":"https://www.tradingview.com"})
 _LV_STRATS=[("Aurum Matrix 20 Vol2.0","https://www.tradingview.com/script/QaJ7finy-Aurum-Matrix-20-XAUUSD-20-Engine-Strategy-Vol2-0/"),
@@ -730,6 +750,7 @@ _LANG_URLS=_i18n.build(SITE, PAGES)  # every page in fr, tl, ar, ur, hi, bn unde
 _urls="".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, "" if p=="index.html" else p, __import__("datetime").date.today().isoformat()) for p in PAGES)
 _urls+="".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, __import__("datetime").date.today().isoformat()) for u in _LANG_URLS)
 _urls+="<url><loc>%s/audit.html</loc><lastmod>%s</lastmod></url>" % (SITE, __import__("datetime").date.today().isoformat())  # the inspector tool (English only)
+_urls+="<url><loc>%s/repair.html</loc><lastmod>%s</lastmod></url>" % (SITE, __import__("datetime").date.today().isoformat())  # Repair Studio (English only)
 open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
 
 # ---- Signature background: dotted world map + dense gold/cream chart with smart-money annotations, on black ----

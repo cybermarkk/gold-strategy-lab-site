@@ -892,5 +892,11 @@
 "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Gold Strategy Lab — это программа, а не финансовый совет. Бэктест не доказывает, что стратегия будет прибыльной, а торговля несёт высокий риск потерь.",
 "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "Условия использования инспектора Gold Strategy Lab: сервис, ваши файлы, допустимое использование, отсутствие советов и гарантий, тарифы, оплата и интеллектуальная собственность.",
 "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "Что Gold Strategy Lab делает с вашими загруженными файлами, аккаунтом, платежами и сообщениями в чате, чего мы никогда не делаем и как собирается статистика посещений.",
-"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Каждая кнопка открывает страницу вашего аккаунта со способами оплаты этого тарифа. Сначала войдите через Google, чтобы платёж привязался к вашему аккаунту."
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "Каждая кнопка открывает страницу вашего аккаунта со способами оплаты этого тарифа. Сначала войдите через Google, чтобы платёж привязался к вашему аккаунту.",
+"Repair Studio scan and fix preview": "Сканирование и предпросмотр исправлений Repair Studio",
+"Apply Repair Studio fixes and download": "Применение исправлений Repair Studio и загрузка",
+"8. Repair Studio": "8. Repair Studio",
+"Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix.": "Проверяет код Pine Script, Python, Java, MQL5/MQL4 и JavaScript, показывает предпросмотр каждого исправления, применяет только выбранные и заново проверяет исправленный код. Торговая логика не меняется, пока вы не отметите это исправление.",
+"Open Repair Studio": "Открыть Repair Studio",
+"Repair Studio": "Repair Studio"
 }

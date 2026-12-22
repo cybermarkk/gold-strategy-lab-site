@@ -893,5 +893,11 @@
 "Gold Strategy Lab is software, not financial advice. Backtests and statistics do not prove a strategy will be profitable, and trading carries a high risk of loss.": "Gold Strategy Lab برنامج وليس نصيحة مالية. الاختبارات التاريخية لا تثبت أن الاستراتيجية ستكون مربحة، والتداول ينطوي على مخاطر خسارة عالية.",
 "The terms for using the Gold Strategy Lab inspector: the service, your files, acceptable use, no advice or warranty, plans and payments, and intellectual property.": "شروط استخدام مفتش Gold Strategy Lab: الخدمة، ملفاتك، الاستخدام المقبول، لا نصيحة ولا ضمان، الخطط والمدفوعات، والملكية الفكرية.",
 "What Gold Strategy Lab does with your uploaded files, member account, payments and chat messages, what we never do, and how visitor statistics are collected.": "ماذا يفعل Gold Strategy Lab بملفاتك المرفوعة وحساب العضوية والمدفوعات ورسائل الدردشة، وما لا نفعله أبدًا، وكيف تُجمع إحصاءات الزوار.",
-"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "كل زر يفتح صفحة حسابك مع خيارات الدفع لتلك الخطة. سجّل الدخول بحساب Google أولًا حتى يُربط الدفع بحسابك."
+"Each button opens your account page with the payment options for that plan. Sign in with Google first so the payment is linked to your account.": "كل زر يفتح صفحة حسابك مع خيارات الدفع لتلك الخطة. سجّل الدخول بحساب Google أولًا حتى يُربط الدفع بحسابك.",
+"Repair Studio scan and fix preview": "فحص Repair Studio ومعاينة الإصلاحات",
+"Apply Repair Studio fixes and download": "تطبيق إصلاحات Repair Studio والتنزيل",
+"8. Repair Studio": "8. Repair Studio",
+"Scans Pine Script, Python, Java, MQL5/MQL4 and JavaScript code, previews every fix, applies only the fixes you choose and checks the repaired code again. Trading logic is never changed unless you tick that fix.": "يفحص كود Pine Script وPython وJava وMQL5/MQL4 وJavaScript، ويعرض معاينة لكل إصلاح، ويطبق فقط الإصلاحات التي تختارها، ثم يعيد فحص الكود المُصلح. لا يتغير منطق التداول أبداً ما لم تحدد ذلك الإصلاح.",
+"Open Repair Studio": "افتح Repair Studio",
+"Repair Studio": "Repair Studio"
 }
