@@ -703,8 +703,7 @@ page("audit.html","AI Inspector Studio | Gold Strategy Lab","Inspect your Tradin
 <div id="ia-res" hidden><div class="ia-tabs" id="ia-tabs" role="tablist">
 <button type="button" role="tab" data-t="ov" class="on">Overview</button><button type="button" role="tab" data-t="fi">Findings <small></small></button><button type="button" role="tab" data-t="rp">Repainting</button><button type="button" role="tab" data-t="sl">Strategy logic</button><button type="button" role="tab" data-t="pf">Performance</button><button type="button" role="tab" data-t="cm">Compare</button><button type="button" role="tab" data-t="gd">Gold (XAUUSD)</button><button type="button" role="tab" data-t="ak">Ask</button><button type="button" role="tab" data-t="re">Report &amp; download</button></div>
 <div class="ia-card ia-panel" id="ia-panel" role="tabpanel"></div></div>
-</div></section><script src="assets/audit.js" defer></script>''')
-PAGES.remove("audit.html")  # English only for now: kept out of the translations (it is still indexed)
+</div></section><script src="assets/ui-i18n.js"></script><script src="assets/audit.js" defer></script>''')
 
 # ---------------- Launch page: every studio with its name, tagline and its own Launch button ----------------
 _STUDIOS=[("AI Inspector Studio","Inspect. Diagnose. Understand.","Comprehensive Pine Script analysis to identify coding errors, repainting risks, logic weaknesses and potential performance issues before you trade it.",
@@ -765,8 +764,7 @@ page("repair.html","AI Repair Studio: fix Pine Script, Python, Java, MQL5 and Ja
 <button type="button" role="tab" data-t="fx" class="on">Fixes <small></small></button><button type="button" role="tab" data-t="nd">Needs your decision <small></small></button><button type="button" role="tab" data-t="al">All findings</button><button type="button" role="tab" data-t="df">Code comparison</button><button type="button" role="tab" data-t="vf">Verification</button><button type="button" role="tab" data-t="hs">Repair history</button></div>
 <div class="ia-card ia-panel" id="rs-panel" role="tabpanel"></div></div>
 <p class="ia-meta rs-foot">Rule-based repairs: the same code always gets the same fixes. Static checks cannot replace compiling and testing: compile the repaired script in TradingView, MetaEditor or your IDE before trading with it.</p>
-</div></section><script src="assets/repair.js" defer></script>''')
-PAGES.remove("repair.html")  # English only for now (like the inspector); added to the sitemap below
+</div></section><script src="assets/ui-i18n.js"></script><script src="assets/repair.js" defer></script>''')
 
 # ---------------- LIVE page: live gold chart + market open/closed countdown ----------------
 _LV_CFG=_json.dumps({"autosize":True,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":True,"calendar":False,"hide_volume":True,"support_host":"https://www.tradingview.com"})
@@ -798,8 +796,6 @@ import i18n as _i18n
 _LANG_URLS=_i18n.build(SITE, PAGES)  # every page in fr, tl, ar, ur, hi, bn under /<code>/; strings in i18n/*.json
 _urls="".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, "" if p=="index.html" else p, __import__("datetime").date.today().isoformat()) for p in PAGES)
 _urls+="".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, __import__("datetime").date.today().isoformat()) for u in _LANG_URLS)
-_urls+="<url><loc>%s/audit.html</loc><lastmod>%s</lastmod></url>" % (SITE, __import__("datetime").date.today().isoformat())  # the inspector tool (English only)
-_urls+="<url><loc>%s/repair.html</loc><lastmod>%s</lastmod></url>" % (SITE, __import__("datetime").date.today().isoformat())  # Repair Studio (English only)
 open("sitemap.xml","w",encoding="utf8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+_urls+'</urlset>\n')
 
 # ---- Signature background: dotted world map + dense gold/cream chart with smart-money annotations, on black ----

@@ -113,6 +113,14 @@ def load(code: str) -> dict:
         return {_norm(k): v for k, v in json.load(f).items() if v is not None}  # "" = drop the word in this language
 
 
+def load_ui(code: str) -> dict:
+    p = os.path.join(I18N_DIR, f"ui-{code}.json")
+    if not os.path.isfile(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return {k: v for k, v in json.load(f).items() if v}
+
+
 def build(site: str, pages: list[str]) -> list[str]:
     """Run from public/ after the English pages exist. Adds the switcher and hreflang links to the English pages and
     writes every translated page. Returns the extra URLs for the sitemap."""
@@ -139,6 +147,11 @@ def build(site: str, pages: list[str]) -> list[str]:
             out = translate(_undecorate(en), d)
             out = out.replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/').replace('data-src="../assets/', 'data-src="/assets/')
             out = re.sub(r'href="/"', f'href="/{code}/"', out)
+            # the two studios exist in every language: keep the visitor in theirs
+            out = re.sub(r'href="/(audit|repair)\.html', lambda m: f'href="/{code}/{m.group(1)}.html', out)
+            # word list for the text that the studio scripts write into the page (assets/ui-i18n.js)
+            if 'src="../assets/ui-i18n.js"' in out:
+                out = out.replace('<script src="../assets/ui-i18n.js">', '<script>window.GSL_UI=' + json.dumps({**{k: _h.unescape(d[k]) for k in strings(en) if d.get(k)}, **load_ui(code)}, ensure_ascii=False).replace("</", "<\\/") + ';</script><script src="../assets/ui-i18n.js">', 1)
             # article share buttons share this language's page
             out = out.replace("%2Fwww.goldstrategyinspector.com%2F", f"%2Fwww.goldstrategyinspector.com%2F{code}%2F").replace(f'data-copy="{site}/', f'data-copy="{site}/{code}/')
             # links into the inspector app carry the page language (the app uses it for the PDF report language)

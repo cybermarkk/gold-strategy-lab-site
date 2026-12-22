@@ -10,7 +10,8 @@
   var EXTS = [".pine", ".txt", ".py", ".java", ".mq5", ".mq4", ".mqh", ".js", ".mjs", ".cjs"];
   var S = { file: null, code: "", name: "", scan: null, rep: null, pick: {}, tab: "fx", me: null, hist: [] };
 
-  function loginUrl() { return API + "/auth/login?next=" + encodeURIComponent(SITE + "/repair.html"); }
+  var PL = (document.documentElement.lang || "en").slice(0, 2), PRE = PL === "en" ? "" : "/" + PL;
+  function loginUrl() { return API + "/auth/login?next=" + encodeURIComponent(SITE + PRE + "/repair.html"); }
   function msg(text, kind) {
     var m = $("rs-msg");
     if (!text) { m.hidden = true; return; }

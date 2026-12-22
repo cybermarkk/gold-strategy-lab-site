@@ -35,7 +35,8 @@
       (S.me && S.me.signed_in ? "Your plan: " + esc(S.me.plan_label) + ". " : "Already a member? <a href=\"" + loginUrl() + "\">Sign in</a>. ") +
       '<a href="pricing.html">See plans</a></p></div>';
   }
-  function loginUrl() { return API + "/auth/login?next=" + encodeURIComponent(SITE + "/audit.html"); }
+  var PL = (document.documentElement.lang || "en").slice(0, 2), PRE = PL === "en" ? "" : "/" + PL; /* page language and its folder */
+  function loginUrl() { return API + "/auth/login?next=" + encodeURIComponent(SITE + PRE + "/audit.html"); }
 
   /* ---------- account chip ---------- */
   function who() {
@@ -271,6 +272,7 @@
     var m = (document.referrer || "").match(/goldstrategyinspector\.com\/([a-z]{2})\//), codes = LANGS.map(function (l) { return l[0]; });
     var q = new URLSearchParams(location.search).get("lang");
     if (q && codes.indexOf(q) >= 0) return q;
+    if (PL !== "en" && codes.indexOf(PL) >= 0) return PL;
     if (m && codes.indexOf(m[1]) >= 0) return m[1];
     return "en";
   }
@@ -380,9 +382,9 @@
   /* hand the script to AI Repair Studio: kept in this tab only (sessionStorage), never uploaded twice or stored on a server */
   function handoff(name) {
     var L = S.src[name];
-    if (!L) { location.href = "/repair.html"; return; }
+    if (!L) { location.href = PRE + "/repair.html"; return; }
     try { sessionStorage.setItem("gsl_handoff", JSON.stringify({ name: name, code: L.join("\n"), t: Date.now() })); } catch (e) {}
-    location.href = "/repair.html?from=inspector";
+    location.href = PRE + "/repair.html?from=inspector";
   }
   function render() {
     var j = S.res, n = 0;
@@ -409,7 +411,7 @@
         var name = (o.cd.match(/filename="([^"]+)"/) || [])[1] || ("strategy_inspector_report." + fmt), a = document.createElement("a");
         a.href = URL.createObjectURL(o.blob); a.download = name; document.body.appendChild(a); a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-      }).catch(function (e) { alert(e.message); }).then(function () { t.disabled = false; t.textContent = old; });
+      }).catch(function (e) { alert((window.GSL_T || String)(e.message)); }).then(function () { t.disabled = false; t.textContent = old; });
       return;
     }
     if (t.id === "ia-cmp-go") { doCompare(t); return; }
@@ -419,7 +421,7 @@
       t.disabled = true; t.textContent = "Saving…";
       var fd = new FormData(); S.pine.forEach(function (f) { fd.append("pine", f, f.name); }); fd.append("profile", profile());
       post("/inspect/save", fd).then(function (j) { t.textContent = "✓ Saved " + j.saved.length + " audit" + (j.saved.length > 1 ? "s" : ""); })
-        .catch(function (e) { t.disabled = false; t.textContent = "Save this audit to my history"; alert(e.message); });
+        .catch(function (e) { t.disabled = false; t.textContent = "Save this audit to my history"; alert((window.GSL_T || String)(e.message)); });
     }
   });
   $("ia-paste").addEventListener("toggle", function () { if ($("ia-paste").open) $("ia-paste-txt").focus(); chips(); });
