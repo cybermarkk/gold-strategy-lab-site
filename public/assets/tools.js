@@ -229,3 +229,9 @@
     if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({block: "start", behavior: "smooth"}); }, 240); }
   }); });
 })();
+
+/* article share: copy link (uses the phone's share sheet when there is one) */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".sh[data-copy]");if(!b)return;var u=b.getAttribute("data-copy"),box=b.parentNode,ok=box.querySelector(".share-ok");
+function done(){if(ok){ok.hidden=false;setTimeout(function(){ok.hidden=true},2000)}}
+if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:document.title,url:u}).catch(function(){});return}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){prompt("Copy this link:",u)})}else{prompt("Copy this link:",u)}});

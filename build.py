@@ -443,6 +443,27 @@ page("contact.html","Contact | Gold Strategy Lab","How to reach Gold Strategy La
 
 
 # ---------------- Guides ----------------
+from urllib.parse import quote as _q
+_SH_ICO={"fb":'<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/>',
+ "x":'<path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/>',
+ "in":'<path d="M4.9 8.5h3.6V20H4.9zM6.7 3a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10.6 8.5h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5V20h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3.6z"/>',
+ "wa":'<path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/>',
+ "tg":'<path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM8.7 13.4l9.7-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.4-1.9-4.8z"/>',
+ "rd":'<path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.5 10.7 10.7 0 0 0-5.7-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.8 1.8 2.2 2.2 0 1 0-2.4 3.6 4.3 4.3 0 0 0 0 .7c0 3.4 4 6.2 8.9 6.2s8.9-2.8 8.9-6.2a4.3 4.3 0 0 0 0-.7 2.2 2.2 0 0 0 1.2-2zM7.3 13.7a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6zm8.9 4.2a5.8 5.8 0 0 1-4.2 1.3 5.8 5.8 0 0 1-4.2-1.3.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.6 1 4.9 4.9 0 0 0 3.6-1 .4.4 0 1 1 .6.6zm-.3-2.6a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6z"/>',
+ "ln":'<path d="M10.6 13.4a1 1 0 0 0 1.4 0l4-4a3 3 0 0 0-4.2-4.2L10.4 6.6a1 1 0 0 0 1.4 1.4l1.4-1.4a1 1 0 0 1 1.4 1.4l-4 4a1 1 0 0 0 0 1.4zm2.8-2.8a1 1 0 0 0-1.4 0l-4 4a3 3 0 0 0 4.2 4.2l1.4-1.4a1 1 0 0 0-1.4-1.4l-1.4 1.4a1 1 0 0 1-1.4-1.4l4-4a1 1 0 0 0 0-1.4z"/>'}
+def _share(fn,title):
+    u=_q(SITE+"/"+fn,safe=""); t=_q(title,safe="")
+    L=[("fb","Facebook","https://www.facebook.com/sharer/sharer.php?u="+u),
+       ("x","X","https://twitter.com/intent/tweet?url="+u+"&amp;text="+t),
+       ("in","LinkedIn","https://www.linkedin.com/sharing/share-offsite/?url="+u),
+       ("wa","WhatsApp","https://wa.me/?text="+t+"%20"+u),
+       ("tg","Telegram","https://t.me/share/url?url="+u+"&amp;text="+t),
+       ("rd","Reddit","https://www.reddit.com/submit?url="+u+"&amp;title="+t)]
+    ico=lambda k:'<svg viewBox="0 0 24 24" aria-hidden="true">'+_SH_ICO[k]+'</svg>'
+    return ('<div class="share" role="group" aria-label="Share this article"><span class="share-l">Share</span>'
+      +"".join(f'<a class="sh sh-{k}" href="{h}" target="_blank" rel="noopener nofollow" title="Share on {n}" aria-label="Share on {n}">{ico(k)}</a>' for k,n,h in L)
+      +f'<button type="button" class="sh sh-ln" data-copy="{SITE}/{fn}" title="Copy link" aria-label="Copy link">{ico("ln")}</button>'
+      +'<span class="share-ok" hidden>Link copied</span></div>')
 _G_TITLE="How to check if a Pine Script repaints (and fix it)"
 _G_DESC="Find out if a TradingView indicator or strategy repaints: 4 quick tests, the 7 most common causes in Pine Script v5/v6 and the code fixes for each."
 _G_LD='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@type":"Article","headline":_G_TITLE,"description":_G_DESC,
@@ -451,8 +472,9 @@ _G_LD='<script type="application/ld+json">'+_json.dumps({"@context":"https://sch
 page("pine-script-repainting.html",_G_TITLE+" | Gold Strategy Lab",_G_DESC,
   '<section style="padding-top:56px"><div class="wrap doc guide"><div class="eyebrow">Guide</div><h1 style="font-size:38px">'+_G_TITLE+'</h1>'
   +'<p class="draft" style="color:var(--mute)">Gold Strategy Lab &middot; 21 December 2026 &middot; 8 min read</p>'
+  +_share("pine-script-repainting.html",_G_TITLE)
   +open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"content","pine-script-repainting.html"),encoding="utf8").read()
-  +'</div></section>'+_G_LD)
+  +_share("pine-script-repainting.html",_G_TITLE)+'</div></section>'+_G_LD)
 
 # ---------------- Insights (articles) ----------------
 # English only for now: kept out of the translations, added to the sitemap below.
@@ -475,9 +497,9 @@ for _f,_t,_d,_dt,_rt,_cat in _INSIGHTS:
     _dd=__import__("datetime").date.fromisoformat(_dt).strftime("%d %B %Y").lstrip("0")
     page(_f,_t+" | Gold Strategy Lab",_d,
       '<section style="padding-top:56px"><div class="wrap doc guide"><div class="eyebrow"><a href="insights.html" style="color:inherit">Insights</a> &middot; '+_cat+'</div><h1 style="font-size:38px">'+_t+'</h1>'
-      +'<p class="draft" style="color:var(--mute)">Gold Strategy Lab &middot; '+_dd+' &middot; '+_rt+'</p>'
+      +'<p class="draft" style="color:var(--mute)">Gold Strategy Lab &middot; '+_dd+' &middot; '+_rt+'</p>'+_share(_f,_t)
       +open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"content","insights",_f),encoding="utf8").read()
-      +_more(_f)+'</div></section>'+_ld)
+      +_share(_f,_t)+_more(_f)+'</div></section>'+_ld)
     PAGES.remove(_f)
 page("insights.html","Insights: Pine Script, backtesting and strategy auditing | Gold Strategy Lab",
   "Practical guides on TradingView Pine Script, repainting, lookahead bias, backtest reliability and strategy metrics from the Gold Strategy Lab inspector team.",
