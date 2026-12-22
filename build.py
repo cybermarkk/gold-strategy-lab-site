@@ -583,6 +583,23 @@ PAGES.remove("account.html")  # preview: not in the sitemap or translations yet
 _a=open("account.html",encoding="utf8").read().replace('<meta name="viewport"','<meta name="robots" content="noindex"><meta name="viewport"',1)
 open("account.html","w",encoding="utf8").write(_a)
 
+# ---------------- GSL NEXUS page (owner only; data comes from the API after it checks the owner's sign-in) ----------------
+_NX_PER=lambda k,d:'<div class="nx-per" data-k="'+k+'">'+"".join(f'<button type="button" data-d="{x}"{" class=on" if x==d else ""}>Last {x} days</button>' for x in (7,28,90))+'</div>'
+page("nexus.html","GSL NEXUS - Admin Portal | Gold Strategy Lab","Private owner dashboard.",f'''<section class="nx" id="nx" data-api="{API}"><div class="wrap">
+<div class="nx-top"><div><span class="eyebrow">Private</span><h1>{_LOCK.replace('width="13" height="13"','width="30" height="30"')} GSL NEXUS <em>Admin Portal</em></h1><p class="nx-who" id="nx-who"></p></div>
+<button class="btn ghost" id="nx-refresh" type="button" hidden>Refresh now</button></div>
+<div class="nx-gate" id="nx-gate"><div class="acc-wait"><i></i><span>Checking your sign-in…</span></div></div>
+<div id="nx-body" hidden>
+<div class="nx-sec"><h2>Critical issues</h2><div id="nx-checks" class="nx-checks"><p class="nx-load">Loading…</p></div></div>
+<div class="nx-sec"><h2>Business</h2><div id="nx-biz"><p class="nx-load">Loading…</p></div></div>
+<div class="nx-sec"><h2>Google connection</h2><div id="nx-google"><p class="nx-load">Loading…</p></div></div>
+<div class="nx-sec"><div class="nx-h"><h2>Traffic <small>Google Analytics</small></h2>{_NX_PER("ga",7)}</div><div id="nx-ga"><p class="nx-load">Loading…</p></div></div>
+<div class="nx-sec"><div class="nx-h"><h2>Google search <small>Search Console</small></h2>{_NX_PER("sc",28)}</div><div id="nx-sc"><p class="nx-load">Loading…</p></div></div>
+</div></div></section><script src="assets/nexus.js" defer></script>''')
+PAGES.remove("nexus.html")  # private: never in the sitemap or translations
+_a=open("nexus.html",encoding="utf8").read().replace('<meta name="viewport"','<meta name="robots" content="noindex,nofollow"><meta name="viewport"',1)
+open("nexus.html","w",encoding="utf8").write(_a)
+
 # ---------------- LIVE page: live gold chart + market open/closed countdown ----------------
 _LV_CFG=_json.dumps({"autosize":True,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":True,"calendar":False,"hide_volume":True,"support_host":"https://www.tradingview.com"})
 _LV_STRATS=[("Aurum Matrix 20 Vol2.0","https://www.tradingview.com/script/QaJ7finy-Aurum-Matrix-20-XAUUSD-20-Engine-Strategy-Vol2-0/"),

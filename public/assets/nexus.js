@@ -1,0 +1,209 @@
+/* GSL NEXUS - Admin Portal. All data comes from api.goldstrategyinspector.com, which checks the owner's sign-in.
+   Nothing private is stored in this file or on the static site. */
+(function () {
+  var root = document.getElementById("nx");
+  if (!root) return;
+  var API = root.getAttribute("data-api");
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  var num = function (v) { return Math.round(Number(v) || 0).toLocaleString("en-US"); };
+  var state = { ga: 7, sc: 28, trend: "activeUsers", fresh: 0 };
+
+  function get(path) {
+    var ctl = new AbortController();
+    var t = setTimeout(function () { ctl.abort(); }, 30000);
+    return fetch(API + path, { credentials: "include", signal: ctl.signal }).then(function (r) {
+      clearTimeout(t);
+      return r.json().then(function (j) { j._status = r.status; return j; }, function () { return { _status: r.status }; });
+    });
+  }
+
+  function delta(now, before) {
+    now = Number(now) || 0; before = Number(before) || 0;
+    if (!before) return now ? '<span class="nx-up">+' + num(now) + " (new)</span>" : '<span class="nx-flat">no change</span>';
+    var p = Math.round((now - before) / before * 100);
+    return '<span class="' + (p > 0 ? "nx-up" : p < 0 ? "nx-down" : "nx-flat") + '">' + (p > 0 ? "↑ +" : p < 0 ? "↓ " : "") + p + "%</span>";
+  }
+  function tile(label, value, sub) {
+    return '<div class="nx-t"><span>' + esc(label) + "</span><b>" + value + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>";
+  }
+  function table(head, rows, opts) {
+    opts = opts || {};
+    if (!rows || !rows.length) return '<p class="nx-empty">' + esc(opts.empty || "Nothing yet.") + "</p>";
+    var h = "<tr>" + head.map(function (c, i) { return "<th" + (i ? ' class="r"' : "") + ">" + esc(c) + "</th>"; }).join("") + "</tr>";
+    var b = rows.map(function (r) {
+      return "<tr>" + r.map(function (c, i) { return "<td" + (i ? ' class="r"' : "") + ">" + (i && typeof c !== "string" ? num(c) : esc(c)) + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    return (opts.title ? '<h3 class="nx-cap">' + esc(opts.title) + "</h3>" : "") + '<div class="nx-tw"><table class="nx-tb">' + h + b + "</table></div>";
+  }
+  function md(d) { var x = new Date(d + "T00:00:00Z"); return x.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
+  function addDays(d, n) { var x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+
+  /* simple SVG line chart: series = [{name, color, dash, values}] */
+  function lineChart(labels, series) {
+    var W = 720, H = 220, L = 8, R = 44, T = 12, B = 26, n = labels.length;
+    var max = 0;
+    series.forEach(function (s) { s.values.forEach(function (v) { if (v > max) max = v; }); });
+    var step = max <= 4 ? 1 : Math.ceil(max / 4 / Math.pow(10, Math.floor(Math.log10(max / 4)))) * Math.pow(10, Math.floor(Math.log10(max / 4)));
+    var top = Math.max(step * 4, 4);
+    var x = function (i) { return L + (n < 2 ? 0 : i * (W - L - R) / (n - 1)); };
+    var y = function (v) { return T + (H - T - B) * (1 - v / top); };
+    var g = "";
+    for (var k = 0; k <= 4; k++) {
+      var v = top / 4 * k, yy = y(v);
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" class="nx-grid"/><text x="' + (W - R + 6) + '" y="' + (yy + 4) + '" class="nx-ax">' + num(v) + "</text>";
+    }
+    var every = Math.max(1, Math.ceil(n / 7));
+    labels.forEach(function (lb, i) { if (i % every === 0 || i === n - 1) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" class="nx-ax" text-anchor="' + (i === 0 ? "start" : i === n - 1 ? "end" : "middle") + '">' + esc(lb) + "</text>"; });
+    series.forEach(function (s) {
+      var d = s.values.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" ");
+      g += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="2.4"' + (s.dash ? ' stroke-dasharray="5 5"' : "") + ' stroke-linejoin="round"/>';
+    });
+    var leg = series.map(function (s) { return '<span><i style="background:' + s.color + (s.dash ? ";opacity:.6" : "") + '"></i>' + esc(s.name) + "</span>"; }).join("");
+    return '<svg class="nx-svg" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="Trend chart">' + g + '</svg><div class="nx-leg">' + leg + "</div>";
+  }
+  function barChart(pairs) {
+    if (!pairs.length) return "";
+    var max = Math.max.apply(null, pairs.map(function (p) { return p[1]; }).concat([1]));
+    return '<div class="nx-bars">' + pairs.map(function (p) {
+      return '<div title="' + esc(p[0]) + ": " + p[1] + '"><i style="height:' + Math.max(3, p[1] / max * 100) + '%"></i><span>' + esc(md(p[0])) + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  /* ---------------- sections ---------------- */
+  function loadSummary() {
+    return get("/nexus/summary?fresh=" + state.fresh).then(function (j) {
+      var icon = { red: "🔴", amber: "🟠", ok: "🟢" };
+      var reds = j.checks.filter(function (c) { return c.level === "red"; }).length;
+      var ambers = j.checks.filter(function (c) { return c.level === "amber"; }).length;
+      $("nx-checks").innerHTML = '<p class="nx-banner ' + (reds ? "bad" : ambers ? "warn" : "ok") + '">' +
+        (reds || ambers ? reds + " critical and " + ambers + " to fix soon." : "All checks pass. Nothing needs fixing right now.") + "</p>" +
+        "<ul>" + j.checks.map(function (c) { return "<li>" + icon[c.level] + " <b>" + esc(c.area) + ":</b> " + esc(c.msg) + "</li>"; }).join("") + "</ul>";
+      var s = j.stats || {};
+      $("nx-biz").innerHTML = s.members == null ? '<p class="nx-empty">Business numbers are unavailable while the database is unreachable.</p>' :
+        '<div class="nx-tiles">' + tile("Members", num(s.members), "+" + num(s.members_7d) + " this week") + tile("Plus subscribers", num(s.plus)) +
+        tile("Premium subscribers", num(s.premium)) + tile("Paid orders (30 days)", num(s.payments_30d)) + tile("New members (30 days)", num(s.members_30d)) +
+        tile("Saved audits", num(s.audits), "+" + num(s.audits_7d) + " this week") + tile("Plans ending in 3 days", num(s.expiring_3d)) + "</div>" +
+        (j.signups.length ? '<h3 class="nx-cap">New members per day (last 30 days)</h3>' + barChart(j.signups) : "") +
+        table(["Order", "Email", "Item", "Paid with", "Amount", "Status", "Date"], j.orders.map(function (o) {
+          return [o.ref, o.email, o.plan, o.provider, o.amount, o.status, (o.created_at || "").slice(0, 16)];
+        }), { title: "Latest orders", empty: "No orders yet." });
+      var g = j.google;
+      var box = $("nx-google");
+      if (!g.configured) box.innerHTML = '<p class="nx-empty">Google sign-in is not set up on the API server.</p>';
+      else if (g.connected) {
+        box.innerHTML = '<p>🟢 Connected with your Google account (read-only) since ' + esc(new Date(g.since * 1000).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })) +
+          ". Analytics: <b>" + (g.analytics ? "yes" : "NOT allowed") + "</b>, Search Console: <b>" + (g.search ? "yes" : "NOT allowed") + "</b>.</p>" +
+          '<button class="btn ghost" type="button" id="nx-disc">Disconnect Google</button>';
+        $("nx-disc").onclick = function () {
+          if (!confirm("Disconnect Google Analytics and Search Console from GSL NEXUS?")) return;
+          fetch(API + "/nexus/google/disconnect", { method: "POST", credentials: "include" }).then(function () { location.reload(); });
+        };
+      } else {
+        box.innerHTML = "<p>Connect once with the owner Google account to read Google Analytics and Search Console. Google asks for <b>read-only</b> access.</p>" +
+          '<a class="btn" href="' + API + '/nexus/google/connect">Connect Google Analytics &amp; Search Console</a>';
+      }
+    });
+  }
+
+  function renderGa(g) {
+    var el = $("nx-ga");
+    if (!g.ready) { el.innerHTML = '<p class="nx-empty">Google Analytics is not connected yet: ' + esc(g.why) + ".</p>"; return; }
+    if (g.error) { el.innerHTML = '<p class="nx-banner bad">Could not read Google Analytics: ' + esc(g.error) + "</p>"; return; }
+    var n = g.totals.now, b = g.totals.before, d = g.days;
+    var labels = g.trend.activeUsers.now.map(function (_, i) { return md(addDays(g.from, i)); });
+    var names = { activeUsers: "Active users", screenPageViews: "Views", eventCount: "Event count" };
+    var srcTot = g.sources_named.reduce(function (a, r) { return a + r[2]; }, 0) || 1;
+    el.innerHTML =
+      '<p class="nx-dates">' + md(g.from) + " – " + md(g.to) + " &nbsp;vs.&nbsp; " + md(addDays(g.from, -d)) + " – " + md(addDays(g.to, -d)) + " <small>(full days, same as the Google Analytics app)</small></p>" +
+      '<div class="nx-tiles nx-3">' + ["activeUsers", "screenPageViews", "eventCount"].map(function (k) {
+        return '<button type="button" class="nx-t nx-tb-k' + (state.trend === k ? " on" : "") + '" data-k="' + k + '"><span>' + names[k] + "</span><b>" + num(n[k]) + "</b><small>" + delta(n[k], b[k]) + "</small></button>";
+      }).join("") + "</div>" +
+      '<h3 class="nx-cap">Trend of ' + names[state.trend] + "</h3>" +
+      lineChart(labels, [{ name: "Current period", color: "#4c8dff", values: g.trend[state.trend].now },
+                         { name: "Previous period", color: "#8a94a6", dash: true, values: g.trend[state.trend].before }]) +
+      '<div class="nx-rt"><b><i class="nx-dot"></i>Realtime</b><span>Active users in the last 30 minutes</span><strong>' + (g.live == null ? "–" : num(g.live)) + "</strong>" +
+      (g.live_countries.length ? "<ul>" + g.live_countries.map(function (c) { return "<li>" + esc(c[0]) + "<b>" + num(c[1]) + "</b></li>"; }).join("") + "</ul>" : "") + "</div>" +
+      '<h3 class="nx-cap">Where visitors come from</h3>' + (g.sources_named.length ? '<div class="nx-tw"><table class="nx-tb nx-src"><tr><th>Source</th><th class="r">Visitors</th><th class="r">Visits</th><th>Share of visits</th></tr>' +
+        g.sources_named.map(function (r) { var p = Math.round(r[2] / srcTot * 100); return "<tr><td>" + esc(r[0]) + '</td><td class="r">' + num(r[1]) + '</td><td class="r">' + num(r[2]) + '</td><td><span class="nx-share"><i style="width:' + p + '%"></i></span>' + p + "%</td></tr>"; }).join("") +
+        "</table></div>" : '<p class="nx-empty">No visits in this period yet.</p>') +
+      '<div class="nx-2">' + table(["Page", "Views", "Visitors"], g.pages.map(function (r) { return [r[0], +r[1], +r[2]]; }), { title: "Most viewed pages" }) +
+      table(["Country", "Visitors"], g.countries.map(function (r) { return [r[0], +r[1]]; }), { title: "Countries" }) + "</div>" +
+      "<details class=nx-more><summary>More: visits, new users, engagement, devices, channels, events</summary>" +
+      '<div class="nx-tiles">' + tile("Visits (sessions)", num(n.sessions), delta(n.sessions, b.sessions)) + tile("New users", num(n.newUsers), delta(n.newUsers, b.newUsers)) +
+      tile("Engaged visits", Math.round(n.engagementRate * 100) + "%") + tile("Avg. visit length", Math.round(n.averageSessionDuration) + " s") + "</div>" +
+      '<div class="nx-3c">' + table(["Device", "Visitors"], g.devices.map(function (r) { return [r[0], +r[1]]; })) +
+      table(["Channel", "Visitors", "Visits"], g.channels.map(function (r) { return [r[0], +r[1], +r[2]]; })) +
+      table(["Event", "Count"], g.events.map(function (r) { return [r[0], +r[1]]; })) + "</div></details>";
+    [].forEach.call(el.querySelectorAll(".nx-tb-k"), function (bt) {
+      bt.onclick = function () { state.trend = bt.getAttribute("data-k"); renderGa(g); };
+    });
+  }
+  function loadGa() {
+    $("nx-ga").classList.add("nx-busy");
+    return get("/nexus/traffic?days=" + state.ga + "&fresh=" + state.fresh).then(function (g) { $("nx-ga").classList.remove("nx-busy"); renderGa(g); });
+  }
+
+  function loadSc() {
+    var el = $("nx-sc");
+    el.classList.add("nx-busy");
+    return get("/nexus/search?days=" + state.sc + "&fresh=" + state.fresh).then(function (sc) {
+      el.classList.remove("nx-busy");
+      if (!sc.ready) { el.innerHTML = '<p class="nx-empty">Search Console is not connected yet: ' + esc(sc.why) + ".</p>"; return; }
+      if (sc.error) { el.innerHTML = '<p class="nx-banner bad">Could not read Search Console: ' + esc(sc.error) + "</p>"; return; }
+      var n = sc.now, b = sc.before;
+      var cols = ["Clicks", "Times shown", "Click rate %", "Position"];
+      var rows = function (a) { return a.map(function (r) { return [r[0], +r[1], +r[2], String(r[3]), String(r[4])]; }); };
+      el.innerHTML = '<p class="nx-dates">' + md(sc.from) + " – " + md(sc.to) + " <small>(Google shows search data about 3 days late)</small></p>" +
+        '<div class="nx-tiles">' + tile("Clicks from Google", num(n.clicks), delta(n.clicks, b.clicks)) + tile("Times shown in results", num(n.impressions), delta(n.impressions, b.impressions)) +
+        tile("Click rate", (n.ctr * 100).toFixed(1) + "%") + tile("Average position", n.position ? n.position.toFixed(1) : "–") + "</div>" +
+        (sc.daily.length ? '<h3 class="nx-cap">Clicks and times shown per day</h3>' + lineChart(sc.daily.map(function (r) { return md(r[0]); }),
+          [{ name: "Clicks", color: "#e3bb55", values: sc.daily.map(function (r) { return +r[1]; }) },
+           { name: "Times shown", color: "#4c8dff", values: sc.daily.map(function (r) { return +r[2]; }) }]) : "") +
+        table(["Search term"].concat(cols), rows(sc.queries), { title: "What people searched on Google", empty: "No search terms yet. New sites usually need a few weeks before Google shows them in results." }) +
+        '<div class="nx-2">' + table(["Page"].concat(cols), rows(sc.pages), { title: "Pages" }) + table(["Country"].concat(cols), rows(sc.countries), { title: "Countries" }) + "</div>";
+    });
+  }
+
+  function fail(id) { return function () { $(id).innerHTML = '<p class="nx-banner bad">Could not load this section. Try Refresh.</p>'; }; }
+  function loadAll() {
+    loadSummary().catch(fail("nx-checks"));
+    loadGa().catch(fail("nx-ga"));
+    loadSc().catch(fail("nx-sc"));
+  }
+
+  [].forEach.call(document.querySelectorAll(".nx-per"), function (box) {
+    box.addEventListener("click", function (e) {
+      var bt = e.target.closest("button"); if (!bt) return;
+      [].forEach.call(box.children, function (c) { c.classList.toggle("on", c === bt); });
+      state[box.getAttribute("data-k")] = +bt.getAttribute("data-d");
+      state.fresh = 0;
+      (box.getAttribute("data-k") === "ga" ? loadGa() : loadSc()).catch(fail(box.getAttribute("data-k") === "ga" ? "nx-ga" : "nx-sc"));
+    });
+  });
+  $("nx-refresh").onclick = function () { state.fresh = 1; loadAll(); state.fresh = 0; };
+
+  var gq = new URLSearchParams(location.search).get("google");
+  var gmsg = { connected: "Google connected. Traffic and Google search now read with your own read-only access.",
+               cancelled: "Google connection was cancelled. Nothing was changed.", expired: "That connection link expired. Click Connect again.",
+               failed: "Google did not accept the connection. Click Connect again.", signin: "Sign in first, then click Connect." };
+  if (gq) history.replaceState(null, "", location.pathname);
+
+  get("/me").then(function (me) {
+    var gate = $("nx-gate");
+    if (!me.signed_in) {
+      gate.innerHTML = '<div class="acc-card"><p>Private. Only the site owner can open this page. Sign in with the owner Google account.</p>' +
+        '<a class="btn acc-g" href="' + API + "/auth/login?next=" + encodeURIComponent(location.origin + location.pathname) + '">Sign in with Google</a></div>';
+      return;
+    }
+    if (!me.admin) { gate.innerHTML = '<div class="acc-card"><p class="acc-msg">No access. This page is for the site owner only.</p></div>'; return; }
+    gate.hidden = true;
+    $("nx-who").textContent = "Signed in as " + me.email + ". Visible only to the owner. Numbers refresh every 5 minutes.";
+    $("nx-refresh").hidden = false;
+    $("nx-body").hidden = false;
+    if (gq && gmsg[gq]) $("nx-checks").insertAdjacentHTML("beforebegin", '<p class="nx-banner ' + (gq === "connected" ? "ok" : "warn") + '">' + gmsg[gq] + "</p>");
+    loadAll();
+  }).catch(function () {
+    $("nx-gate").innerHTML = '<div class="acc-card"><p class="acc-msg">The NEXUS service is not reachable right now. Please try again in a minute.</p></div>';
+  });
+})();
