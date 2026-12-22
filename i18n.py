@@ -137,6 +137,7 @@ def build(site: str, pages: list[str]) -> list[str]:
     with open(os.path.join(I18N_DIR, "en.json"), "w", encoding="utf-8") as f:
         json.dump({s: s for s in seen}, f, ensure_ascii=False, indent=0)
     extra = []
+    ui_words: dict = {}
     for code, _, direction in LANGS[1:]:
         d = load(code)
         os.makedirs(code, exist_ok=True)
@@ -149,9 +150,12 @@ def build(site: str, pages: list[str]) -> list[str]:
             out = re.sub(r'href="/"', f'href="/{code}/"', out)
             # the two studios exist in every language: keep the visitor in theirs
             out = re.sub(r'href="/(audit|repair)\.html', lambda m: f'href="/{code}/{m.group(1)}.html', out)
-            # word list for the text that the studio scripts write into the page (assets/ui-i18n.js)
+            # word list for the text that the studio scripts write into the page (assets/ui-i18n.js). It is a file of its
+            # own, not an inline script: the site's Content-Security-Policy only runs scripts from our own domain.
             if 'src="../assets/ui-i18n.js"' in out:
-                out = out.replace('<script src="../assets/ui-i18n.js">', '<script>window.GSL_UI=' + json.dumps({**{k: _h.unescape(d[k]) for k in strings(en) if d.get(k)}, **load_ui(code)}, ensure_ascii=False).replace("</", "<\\/") + ';</script><script src="../assets/ui-i18n.js">', 1)
+                words = {**{k: _h.unescape(d[k]) for k in strings(en) if d.get(k)}, **load_ui(code)}
+                ui_words.setdefault(code, {}).update(words)
+                out = out.replace('<script src="../assets/ui-i18n.js">', f'<script src="../assets/ui-{code}.js"></script><script src="../assets/ui-i18n.js">', 1)
             # article share buttons share this language's page
             out = out.replace("%2Fwww.goldstrategyinspector.com%2F", f"%2Fwww.goldstrategyinspector.com%2F{code}%2F").replace(f'data-copy="{site}/', f'data-copy="{site}/{code}/')
             # links into the inspector app carry the page language (the app uses it for the PDF report language)
@@ -160,6 +164,9 @@ def build(site: str, pages: list[str]) -> list[str]:
             with open(os.path.join(code, fn), "w", encoding="utf-8") as f:
                 f.write(_decorate(out, site, code, direction, fn))
             extra.append(url(site, code, fn))
+        if code in ui_words:
+            with open(os.path.join("assets", f"ui-{code}.js"), "w", encoding="utf-8") as f:
+                f.write("window.GSL_UI=" + json.dumps(ui_words[code], ensure_ascii=False) + ";\n")
         missing = sum(1 for s in seen if s not in d)
         print(f"i18n {code}: {len(seen) - missing}/{len(seen)} strings translated")
     return extra
