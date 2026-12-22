@@ -713,7 +713,7 @@ nav.main .btn.ins-b{direction:ltr;display:inline-flex;align-items:center;gap:6px
 .ins-b:hover .ins-ic{transform:rotate(-12deg) scale(1.08)}
 @media(max-width:480px){.ins-b .ins-ic{width:14px;height:14px;flex-basis:14px;margin-left:-2px}nav.main .btn.ins-b{gap:4px}}
 /* Launch page: one card per studio */
-.st{padding:64px 0 70px}.st h1{font-size:40px;margin:10px 0 12px}.st .lead{max-width:720px}
+.studios{padding:64px 0 70px}.studios h1{font-size:40px;margin:10px 0 12px}.studios .lead{max-width:720px}
 .st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
 .st-card{display:flex;flex-direction:column;background:linear-gradient(180deg,#1b2330,#161d28);border:1px solid var(--line);border-top-color:var(--gold3);border-radius:18px;padding:28px}
 .st-head{display:flex;align-items:center;gap:16px}.st-head h2{margin:0;font-size:26px}
@@ -736,8 +736,8 @@ nav.main .btn.ins-b{direction:ltr;display:inline-flex;align-items:center;gap:6px
 .st-priv{margin-top:22px;padding:18px 22px 18px 58px;border-radius:14px;background:#141b26 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3bb55' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z'/%3E%3Cpath d='m8.5 12 2.5 2.5 4.5-5' stroke-linecap='round'/%3E%3C/svg%3E") 20px 20px/24px no-repeat;border:1px solid var(--line)}
 .st-priv b{color:var(--gold2);letter-spacing:.12em;text-transform:uppercase;font-size:13px}.st-priv p{margin:6px 0 0;color:var(--mute);font-size:14.5px}
 [dir=rtl] .st-priv{padding:18px 58px 18px 22px;background-position:right 20px top 20px}[dir=rtl] .st-badge{padding:5px 26px 5px 11px;background-position:right 9px center}
-[dir=rtl] .st h1,[dir=rtl] .st-tag,[dir=rtl] .app-name small{direction:ltr;text-align:right}
-@media(max-width:820px){.st-grid{grid-template-columns:1fr}.st h1{font-size:30px}}
+[dir=rtl] .studios h1,[dir=rtl] .st-tag,[dir=rtl] .app-name small{direction:ltr;text-align:right}
+@media(max-width:820px){.st-grid{grid-template-columns:1fr}.studios h1{font-size:30px}}
 .rs-tag{margin:6px 0 0;color:var(--gold2);font-weight:600;letter-spacing:.06em;font-size:14px}
 
 /* flags */

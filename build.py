@@ -713,7 +713,7 @@ def _studio(n,tag,lead,pts,langs,href,btn,cls,badge):
             f'<p class="st-lead">{lead}</p><ul class="tick">'+"".join(f"<li>{x}</li>" for x in pts)+'</ul>'
             f'<p class="st-langs"><b>Languages</b> {langs}</p><a class="btn" href="{href}">{btn} &rarr;</a></article>')
 page("launch.html","Launch: AI Inspector Studio and AI Repair Studio | Gold Strategy Lab","Choose your studio: AI Inspector Studio finds errors and risks in Pine Script; AI Repair Studio previews, applies and verifies fixes.",
-  '<section class="st"><div class="wrap"><div class="eyebrow">Gold Strategy Lab studios</div><h1>Inspect. Diagnose. Repair. Improve.</h1>'
+  '<section class="studios"><div class="wrap"><div class="eyebrow">Gold Strategy Lab studios</div><h1>Inspect. Diagnose. Repair. Improve.</h1>'
   '<p class="lead">Two studios that work together. Start with AI Inspector Studio to find the problems, then fix them in AI Repair Studio.</p>'
   '<div class="st-grid">'+"".join(_studio(*x) for x in _STUDIOS)+'</div>'
   '<div class="st-flow"><b>One workflow. Two powerful studios.</b><p class="st-steps"><span>Inspect</span><i>&rarr;</i><span>Diagnose</span><i>&rarr;</i><span>Repair</span><i>&rarr;</i><span>Verify</span></p></div>'
