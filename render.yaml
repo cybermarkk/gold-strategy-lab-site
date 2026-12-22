@@ -10,6 +10,12 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      - path: /assets/yt/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /assets/*.png
+        name: Cache-Control
+        value: public, max-age=604800
     routes:
       - type: redirect
         source: /index.html
