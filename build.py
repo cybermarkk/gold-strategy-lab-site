@@ -103,6 +103,7 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<aside id="tt" class="tt" hidden aria-label="Trader tools"><div class="tt-h"><b>Trader tools</b><button class="tt-x" type="button" aria-label="Close trader tools">&times;</button></div>'
  '<p class="tt-sub">Quick tools for gold traders. They run in your browser and send nothing anywhere. Not advice.</p>'
  '<details open data-sec="calendar"><summary>Red-news calendar</summary><div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></details>'
+ '<details data-sec="news"><summary>Market news live</summary><div class="tt-news"><p>Live economic calendar with actual results, and the latest gold and forex headlines.</p><a class="btn" href="market-news.html">Open market news live</a></div></details>'
  '<details data-sec="lot"><summary>Gold lot calculator (USD)</summary><div class="calc" data-k="lot"></div></details>'
  '<details data-sec="compound"><summary>Compound interest calculator</summary><div class="calc" data-k="compound"></div></details>'
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
@@ -191,7 +192,7 @@ def page(fn,title,desc,body,on=None):
 <div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
 <div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="inspector.html">Open the inspector</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
-<div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b>{MARKET_LINKS}</div>
+<div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="bot">
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab&trade;. All rights reserved. The Gold Strategy Lab name, logo, design, text and graphics may not be copied or imitated.</div></div></div></footer>
@@ -465,6 +466,42 @@ page("gold-calculators.html","Gold Lot Size Calculator (XAUUSD), Compound Intere
   '<div class="banner" style="margin-top:26px"><b>How the lot size is worked out.</b> Amount at risk = balance &times; risk %. Lots = amount at risk &divide; (stop distance in USD per ounce &times; ounces per lot). Contract sizes, minimum lots and margin differ between brokers, so check yours before you trade. These are calculators, not advice or signals.</div>'
   '<p style="margin-top:22px"><a class="btn" href="inspector.html">Audit your strategy</a></p></div></section>')
 
+
+# ---------------- Market news live (Trader tools) ----------------
+# Live economic calendar and gold headlines come from TradingView widgets (allowed by the site CSP: s3.tradingview.com
+# scripts, tradingview-widget.com frames). The "next high-impact US news" card reuses assets/rednews.json (official dates).
+_NW_CAL=_json.dumps({"colorTheme":"dark","isTransparent":True,"width":"100%","height":"100%","locale":"en","importanceFilter":"0,1",
+                     "countryFilter":"us,eu,gb,jp,ch,au,ca,nz,cn"})
+_NW_GOLD=_json.dumps({"feedMode":"symbol","symbol":"OANDA:XAUUSD","isTransparent":True,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"})
+_NW_FX=_json.dumps({"feedMode":"market","market":"forex","isTransparent":True,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"})
+def _tvw(js,cfg,label):
+    return ('<div class="tradingview-widget-container nw-w" aria-label="'+label+'"><div class="tradingview-widget-container__widget"></div>'
+            '<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/'+js+'" async>'+cfg+'</script></div>')
+page("market-news.html","Market news live: economic calendar and gold headlines | Gold Strategy Lab",
+  "Live economic calendar with forecast, previous and actual results, the latest gold (XAUUSD) and forex headlines, and the next high-impact US news for gold traders.",
+  '<section class="hero pr-hero"><div class="wrap"><div class="eyebrow">Trader tools</div><h1>Market news live</h1>'
+  '<p class="lead">The economic calendar with actual results as they are released, the latest gold and forex headlines, and the next high-impact US news. All in one place.</p>'
+  '<nav class="pr-jump" aria-label="Market news sections"><a href="#calendar">Economic calendar</a><a href="#headlines">Headlines</a><a href="#rules">Trading around news</a></nav></div></section>'
+  '<section id="calendar" class="pr-sec nw-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">01</span><h2>Economic calendar</h2></div>'
+  '<p>High and medium impact releases for the major currencies, with forecast, previous and actual values. Actual figures appear as soon as they are published.</p></div>'
+  '<div class="nw-grid"><div class="nw-card nw-cal">'+_tvw("embed-widget-events.js",_NW_CAL,"Economic calendar")+'</div>'
+  '<aside class="nw-side"><div class="pr-tier nw-next"><span class="ct-use">Next high-impact US news</span><h3>Red-news days for gold</h3>'
+  '<div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div>'
+  '<p class="nw-src">Dates from the official BLS, Federal Reserve and BEA schedules.</p></div>'
+  '<div class="pr-tier"><span class="ct-use">For gold traders</span><h3>Which news moves gold</h3>'
+  '<p class="pr-desc">US data moves gold the most: NFP, CPI, FOMC decisions, PCE and GDP. A result stronger than the forecast usually lifts the US dollar and weighs on gold, and a weaker one tends to do the opposite. Not always, so wait for the market to show its hand.</p></div></aside></div></div></section>'
+  '<section id="headlines" class="pr-sec alt nw-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">02</span><h2>Headlines</h2></div>'
+  '<p>The latest news stories, updated live. Headlines are in English.</p></div>'
+  '<div class="nw-hl"><div class="nw-card"><h3 class="nw-t">Gold (XAUUSD)</h3>'+_tvw("embed-widget-timeline.js",_NW_GOLD,"Gold headlines")+'</div>'
+  '<div class="nw-card"><h3 class="nw-t">Forex</h3>'+_tvw("embed-widget-timeline.js",_NW_FX,"Forex headlines")+'</div></div></div></section>'
+  '<section id="rules" class="pr-sec nw-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">03</span><h2>Trading around news</h2></div>'
+  '<p>Simple habits that protect your account when high-impact news is due.</p></div>'
+  '<div class="pr-grid">'
+  '<article class="pr-tier"><h3>Stay out of the first minutes</h3><p class="pr-desc">Avoid opening new trades in the 15 minutes before and after a high-impact release. Prices can jump several dollars in seconds.</p></article>'
+  '<article class="pr-tier"><h3>Check your stops</h3><p class="pr-desc">Spreads widen around the release and can trigger a stop before price really gets there. Make sure each open trade has a stop you can live with.</p></article>'
+  '<article class="pr-tier"><h3>Do not chase the spike</h3><p class="pr-desc">The first move after news often reverses as liquidity is taken. Let the candle close and look for a clear structure before you act.</p></article>'
+  '</div></div></section>'
+  '<section class="pr-sec pr-end"><div class="wrap"><div class="ct-warn"><b>About this data.</b> The calendar and headlines come from TradingView, and red-news dates from official US schedules. They can be late or wrong. This page is for information only and is not trading or investment advice. Trading carries a high risk of loss.</div></div></section>')
 
 # ---------------- LIVE page: live gold chart + market open/closed countdown ----------------
 _LV_CFG=_json.dumps({"autosize":True,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":True,"calendar":False,"hide_volume":True,"support_host":"https://www.tradingview.com"})
