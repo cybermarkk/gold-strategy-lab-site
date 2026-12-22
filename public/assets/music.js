@@ -120,6 +120,7 @@
   }
   function setTrack(src, i, t, go) { rc.pause(); rp.pause(); S.src = src; load_src(i, t, go); }
   function analyser() {
+    if (!ctx && !gest()) return;
     try {
       if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
         ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0.72; an.minDecibels = -95; an.maxDecibels = -22;
@@ -129,7 +130,11 @@
       if (ctx && ctx.state === "suspended") ctx.resume();
     } catch (e) {}
   }
+  var gest = function () { var u = navigator.userActivation; return !u || u.isActive; };
+  /* the browser keeps the sound engine asleep until the visitor taps; never start (or resume after a page change) into a sleeping engine, or the song would play silently */
+  ["pointerdown", "keydown", "touchend"].forEach(function (k) { document.addEventListener(k, function () { if (ctx && ctx.state === "suspended") ctx.resume(); else if (!ctx && !au.paused) analyser(); }, { capture: true, passive: true }); });
   function play() {
+    if (ctx && ctx.state !== "running" && !gest()) { paint(); return; }
     if (S.src === "r") { if (S.st) radio(S.st); else { S.tab = "r"; open(true); paint(); } return; }
     if (S.src === "m" && !S.list.length) S.src = "b";
     if (!au.getAttribute("src")) load_src(idx());
