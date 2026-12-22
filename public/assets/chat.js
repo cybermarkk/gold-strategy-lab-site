@@ -90,24 +90,36 @@
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   var busy = false;
   var btn = el("button", "cb-fab"); btn.type = "button"; btn.setAttribute("aria-label", "Open quick answers");
-  btn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.3A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg><span>Ask us</span>';
+  var MARK = '<img src="/assets/mark.svg" alt="" width="22" height="19">';
+  btn.innerHTML = '<i class="cb-fab-mk">' + MARK + '</i><span>Ask us</span>' +
+    '<svg class="cb-fab-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var box = el("div", "cb-box"); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Gold Strategy Lab quick answers"); box.hidden = true;
-  var head = el("div", "cb-head"), ttl = el("div", "cb-ttl"); ttl.innerHTML = "<b>Gold Strategy Lab</b><small>Quick answers</small>";
-  var x = el("button", "cb-x", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Close chat");
+  var head = el("div", "cb-head"), ttl = el("div", "cb-ttl");
+  ttl.innerHTML = '<span class="cb-logo">' + MARK.replace('22" height="19"', '30" height="25"') + '</span>' +
+    '<span class="cb-brand"><b>GOLD STRATEGY LAB<sup>\u2122</sup></b><small><i class="cb-dot"></i>Quick answers \u00b7 instant replies</small></span>';
+  var x = el("button", "cb-x"); x.type = "button"; x.setAttribute("aria-label", "Close chat");
+  x.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   head.appendChild(ttl); head.appendChild(x);
   var log = el("div", "cb-log"); log.setAttribute("aria-live", "polite");
   var sug = el("div", "cb-sug");
   var form = el("form", "cb-form"), inp = el("input"); inp.type = "text"; inp.maxLength = 300; inp.placeholder = "Ask about the inspector, scripts, pricing..."; inp.setAttribute("aria-label", "Your question");
-  var send = el("button", "cb-send", "Send"); send.type = "submit"; form.appendChild(inp); form.appendChild(send);
-  var note = el("div", "cb-note", "Automatic answers from our website. Not an AI, and no trading advice. Nothing you type is sent anywhere.");
+  var send = el("button", "cb-send"); send.type = "submit"; send.setAttribute("aria-label", "Send");
+  send.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'; form.appendChild(inp); form.appendChild(send);
+  var note = el("div", "cb-note");
+  note.innerHTML = '<span>Automatic answers from our website. Not an AI, no trading advice. Nothing you type is sent anywhere.</span>' +
+    '<span class="cb-human">Need a person? <a href="mailto:support@goldstrategyinspector.com">support@goldstrategyinspector.com</a> \u00b7 ' +
+    '<a href="https://wa.me/639205464715" target="_blank" rel="noopener noreferrer">WhatsApp</a></span>';
   [head, log, sug, form, note].forEach(function (n) { box.appendChild(n); });
   function add(role, text, links) {
-    var m = el("div", "cb-m " + role, text);
+    var row = el("div", "cb-row " + role), m = el("div", "cb-m " + role, text);
+    if (/bot/.test(role)) { var av = el("span", "cb-av"); av.innerHTML = MARK.replace('22" height="19"', '16" height="14"'); row.appendChild(av); }
+    if (/typing/.test(role)) m.innerHTML = '<i></i><i></i><i></i>';
+    row.appendChild(m);
     if (links && links.length) { var r = el("div", "cb-links"); links.forEach(function (l) { var a = el("a", "cb-l", l[0] + " \u2192"); a.href = l[1]; if (/^https?:/.test(l[1])) { a.target = "_blank"; a.rel = "noopener noreferrer"; } r.appendChild(a); }); m.appendChild(r); }
-    log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
+    log.appendChild(row); log.scrollTop = log.scrollHeight; return row;
   }
   var CHIPS = ["What does the inspector check?", "Is it free?", "How do I audit my script?", "Which scripts do you have?"];
-  function chips(list) { sug.innerHTML = ""; sug.style.display = ""; list.forEach(function (q) { var c = el("button", "cb-chip", q); c.type = "button"; c.onclick = function () { ask(q); }; sug.appendChild(c); }); }
+  function chips(list) { sug.innerHTML = '<div class="cb-sug-h">Popular questions</div>'; sug.style.display = ""; list.forEach(function (q) { var c = el("button", "cb-chip", q); c.type = "button"; c.onclick = function () { ask(q); }; sug.appendChild(c); }); }
   function open() { box.hidden = false; btn.classList.add("on"); if (!log.children.length) { add("bot", "Hi! I can answer questions about the Gold Strategy Lab inspector, our TradingView scripts, pricing and how the audit works."); chips(CHIPS); } inp.focus(); }
   function close() { box.hidden = true; btn.classList.remove("on"); btn.focus(); }
   btn.onclick = function () { box.hidden ? open() : close(); }; x.onclick = close;
@@ -116,7 +128,7 @@
     q = (q || "").trim(); if (!q || busy) return;
     busy = true; send.disabled = true; sug.style.display = "none"; inp.value = "";
     add("me", q);
-    var wait = add("bot typing", "...");
+    var wait = add("bot typing", "");
     setTimeout(function () {
       var e = best(q); wait.remove();
       if (e) add("bot", e.a, e.l); else { add("bot", NO, [["Contact page", "contact.html"]]); chips(CHIPS); }
