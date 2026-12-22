@@ -46,7 +46,7 @@
   strip.innerHTML = '<button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev") + '</button>' +
     '<button type="button" class="mp-b mp-play" data-a="play" aria-label="Play">' + sv("play") + '</button>' +
     '<button type="button" class="mp-b" data-a="next" aria-label="Next">' + sv("next") + '</button>' +
-    '<button type="button" class="mp-info" data-a="menu" aria-label="Open music player" aria-expanded="false"><span class="mp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+    '<button type="button" class="mp-info" data-a="menu" aria-label="Open music player" aria-expanded="false"><span class="mp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
     '<span class="mp-txt"><b class="mp-ti">Play music</b><i class="mp-bar"><b></b></i></span></button>';
   var box = document.createElement("div");
   box.className = "mp"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Music player");
@@ -251,7 +251,7 @@
     seek.style.setProperty("--p", (seek.value / 10) + "%");
     vol.style.setProperty("--p", vol.value + "%");
   }
-  var tick = 0, sm = [];
+  var tick = 0, sm = [], dir = [];
   function draw() {
     requestAnimationFrame(draw);
     if (box.hidden) return;
@@ -259,19 +259,24 @@
     g.clearRect(0, 0, W, H);
     if (real) an.getByteFrequencyData(data);
     tick += 0.03;
-    var gr = g.createLinearGradient(0, H, 0, 0); gr.addColorStop(0, "#5c0b10"); gr.addColorStop(0.55, "#e5484d"); gr.addColorStop(1, "#ffb3b5");
-    g.fillStyle = gr;
-    var base = H * 0.78;
+    var UP = ["#0e5c44", "#26a69a", "#7fe0c4"], DN = ["#6b1518", "#ef5350", "#ffb1ae"], base = H * 0.78;
     for (var k = 0; k < n; k++) {
       var v = real ? data[Math.min(data.length - 1, Math.floor(k * data.length / n))] / 255
         : fake ? 0.25 + 0.3 * Math.abs(Math.sin(tick * 3.1 + k * 0.7) * Math.cos(tick * 1.7 + k * 0.33)) * (1 - k / n * 0.6)
         : 0.07 + 0.05 * Math.sin(tick + k * 0.6);
-      sm[k] = sm[k] == null ? v : sm[k] + (v - sm[k]) * 0.35; v = sm[k];
-      var h = Math.max(5, v * base * 0.95), x = k * bw + 2, w = bw - 4, r = Math.min(w / 2, 4);
-      g.globalAlpha = 0.45 + 0.55 * v;
-      g.beginPath(); g.moveTo(x, base); g.lineTo(x, base - h + r); g.quadraticCurveTo(x, base - h, x + r, base - h); g.lineTo(x + w - r, base - h);
-      g.quadraticCurveTo(x + w, base - h, x + w, base - h + r); g.lineTo(x + w, base); g.closePath(); g.fill();
-      g.globalAlpha = 0.16 * (0.4 + v); g.fillRect(x, base + 3, w, Math.min(H - base - 3, h * 0.35));
+      var old = sm[k] == null ? v : sm[k];
+      sm[k] = old + (v - old) * 0.35; v = sm[k];
+      /* candle colours: a bar that is rising is green, falling is red (held for a few frames so it doesn't flicker) */
+      if (Math.abs(v - old) > 0.004) dir[k] = v >= old ? 1 : -1; else if (dir[k] == null) dir[k] = k % 3 ? 1 : -1;
+      var c = dir[k] > 0 ? UP : DN;
+      var h = Math.max(5, v * base * 0.9), x = k * bw + 2, w = bw - 4, r = Math.min(w / 2, 2.5), top = base - h;
+      var gr = g.createLinearGradient(0, base, 0, top); gr.addColorStop(0, c[0]); gr.addColorStop(0.6, c[1]); gr.addColorStop(1, c[2]);
+      g.globalAlpha = 0.5 + 0.5 * v;
+      g.fillStyle = c[1]; g.fillRect(x + w / 2 - 0.75, Math.max(1, top - 4 - v * 8), 1.5, 5 + v * 8); // wick
+      g.fillStyle = gr;
+      g.beginPath(); g.moveTo(x, base); g.lineTo(x, top + r); g.quadraticCurveTo(x, top, x + r, top); g.lineTo(x + w - r, top);
+      g.quadraticCurveTo(x + w, top, x + w, top + r); g.lineTo(x + w, base); g.closePath(); g.fill();
+      g.globalAlpha = 0.14 * (0.4 + v); g.fillStyle = c[1]; g.fillRect(x, base + 3, w, Math.min(H - base - 3, h * 0.35));
     }
     g.globalAlpha = 1;
   }
