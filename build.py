@@ -398,16 +398,42 @@ _body=('<section class="hero" style="padding-bottom:30px"><div class="wrap"><div
  '<section><div class="wrap"><div class="banner"><b>Read this first.</b> These scripts are analysis tools, not advice or signals. Backtest results are historical and do not show that a strategy is or will be profitable. Trading carries a high risk of loss. Scripts run on TradingView and are not affiliated with or endorsed by it. See the <a href="disclaimer.html">risk disclaimer</a>.</div></div></section>')
 page("scripts.html","Scripts | Gold Strategy Lab","TradingView strategies and indicators by Gold Strategy Lab: Aurum Matrix 20, k-NN 5 Day, Smart Entry Zones, Karat Liquidity Map and Gold Heat Clock.",_body)
 
+_CI={"mail":'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',
+     "chat":'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
+     "send":'<path d="M21 3 10 14"/><path d="M21 3 14 21l-4-7-7-4z"/>',
+     "chart":'<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>'}
+def _cicon(k): return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+_CI[k]+'</svg>'
+_MAIL="&#109;&#97;&#114;&#107;&#100;&#101;&#109;&#105;&#108;&#108;&#105;&#111;&#110;&#97;&#105;&#114;&#101;&#120;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"
+_WA="&#104;&#116;&#116;&#112;&#115;&#58;&#47;&#47;&#119;&#97;&#46;&#109;&#101;&#47;&#54;&#51;&#57;&#50;&#48;&#53;&#52;&#54;&#52;&#55;&#49;&#53;"
+def _ch(icon,name,use,text,href,cta,ext=True):
+    t=' target="_blank" rel="noopener noreferrer"' if ext else ""
+    return (f'<a class="ct-ch" href="{href}"{t}><span class="ct-ic">{_cicon(icon)}</span><span class="ct-tx"><span class="ct-use">{use}</span>'
+            f'<b>{name}</b><span class="ct-d">{text}</span></span><span class="ct-go">{cta}</span></a>')
+
 page("contact.html","Contact | Gold Strategy Lab","How to reach Gold Strategy Lab with questions, bug reports or feedback about the Pine Script inspector.",f'''
-<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Contact</div><h1>Get in touch</h1>
-<p class="lead">Questions about the inspector, a bug in a report, or an idea for a feature? Message us on any of the channels below.</p></div></section>
-<section><div class="wrap"><div class="grid g2">
-<div class="card"><h3>TradingView</h3><p>Our scripts and profile live here. Comment on a script page or message the profile.</p><p style="margin-top:14px"><a class="btn ghost" href="'''+SOCIALS[0][1]+'''" target="_blank" rel="noopener noreferrer">Open TradingView profile</a></p></div>
-<div class="card"><h3>Email</h3><p>For questions, bug reports or feedback.</p><p style="margin-top:14px"><a class="btn ghost" href="mailto:&#109;&#97;&#114;&#107;&#100;&#101;&#109;&#105;&#108;&#108;&#105;&#111;&#110;&#97;&#105;&#114;&#101;&#120;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#109;&#97;&#114;&#107;&#100;&#101;&#109;&#105;&#108;&#108;&#105;&#111;&#110;&#97;&#105;&#114;&#101;&#120;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></p></div>
-<div class="card"><h3>WhatsApp</h3><p>Message us on WhatsApp for questions or feedback. Please never send passwords or private account details.</p><p style="margin-top:14px"><a class="btn ghost" href="&#104;&#116;&#116;&#112;&#115;&#58;&#47;&#47;&#119;&#97;&#46;&#109;&#101;&#47;&#54;&#51;&#57;&#50;&#48;&#53;&#52;&#54;&#52;&#55;&#49;&#53;" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p></div>
-<div class="card"><h3>Orders and payments</h3><p>Paid for a report or service? Email us the Pine file or trade export and your notes from your login email. Paid with GCash? Send the receipt screenshot, saying what you bought and the email you log in with. Telegram is usually fastest.</p><p style="margin-top:14px"><a class="btn ghost" href="'''+SOCIALS[1][1]+'''" target="_blank" rel="noopener noreferrer">Message on Telegram</a></p></div>
-<div class="card"><h3>Social channels</h3><p>Send a direct message or leave a comment. We read all of them, but we cannot promise a reply time.</p><div class="fl" style="margin-top:14px">'''+SOCIAL_HTML+'''</div></div></div></div></section>
-<section class="alt"><div class="wrap"><div class="banner"><b>Before you write.</b> Never post passwords, API keys or private account details in a public comment. If you need help with an audit, describe the problem and the rule id (for example INT003); you do not need to share your full source code. We do not give trading or investment advice.</div></div></section>''')
+<section class="hero pr-hero"><div class="wrap"><div class="eyebrow">Contact</div><h1>Get in touch</h1>
+<p class="lead">Questions about the inspector, a bug in a report, or an idea for a feature? Pick the channel that fits your question.</p></div></section>
+<section class="pr-sec ct-sec"><div class="wrap"><div class="ct-grid">
+<div><div class="pr-head ct-head"><div><span class="pr-step">01</span><h2>Choose a channel</h2></div></div>
+<div class="ct-list">
+{_ch("mail","Email","Questions and orders","For questions, bug reports or feedback.","mailto:"+_MAIL,"Send an email",ext=False)}
+{_ch("send","Telegram","Usually fastest","Orders, payment receipts and quick questions.",SOCIALS[1][1],"Message on Telegram")}
+{_ch("chat","WhatsApp","Questions and feedback","Message us on WhatsApp for questions or feedback. Please never send passwords or private account details.",_WA,"Chat on WhatsApp")}
+{_ch("chart","TradingView","Scripts","Our scripts and profile live here. Comment on a script page or message the profile.",SOCIALS[0][1],"Open TradingView profile")}
+</div>
+<p class="ct-mail">Email: <a href="mailto:{_MAIL}">{_MAIL}</a></p></div>
+<aside class="ct-side">
+<div class="pr-tier ct-card"><h3>Orders and payments</h3><p class="pr-tag">Paid for a report, a service or a plan? Here is what to send.</p>
+<ol class="ct-steps"><li><b>Use your login email</b><span>Write from the email you log in with, so we can find your account.</span></li>
+<li><b>Say what you bought</b><span>The plan, report or service, and your notes.</span></li>
+<li><b>Attach your files</b><span>The Pine file or trade export. Paid with GCash? Add the receipt screenshot.</span></li></ol>
+<a class="btn pr-cta" href="{SOCIALS[1][1]}" target="_blank" rel="noopener noreferrer">Message on Telegram</a></div>
+<div class="pr-tier ct-card"><h3>Need help with an audit?</h3><p class="pr-tag">Describe the problem and the rule id (for example INT003). You do not need to share your full source code.</p></div>
+</aside></div></div></section>
+<section class="pr-sec alt"><div class="wrap"><div class="pr-head"><div><span class="pr-step">02</span><h2>Follow us</h2></div><p>Send a direct message or leave a comment. We read all of them, but we cannot promise a reply time.</p></div>
+<div class="ct-soc">{SOCIAL_HTML}</div></div></section>
+<section class="pr-sec pr-end"><div class="wrap"><div class="ct-warn"><b>Before you write.</b> Never post passwords, API keys or private account details in a public comment. We do not give trading or investment advice.</div></div></section>''')
+
 
 # ---------------- Guides ----------------
 _G_TITLE="How to check if a Pine Script repaints (and fix it)"
