@@ -88,7 +88,8 @@ def switcher(code: str, fn: str) -> str:
         f'<a href="/{"" if c == "en" else c + "/"}{"" if fn == "index.html" else fn}" hreflang="{c}" lang="{c}"'
         f'{" aria-current=page class=on" if c == code else ""}>{n}</a>' for c, n, _ in LANGS)
     tl = THEME_LABEL.get(code, THEME_LABEL["en"])
-    return (f'<div class="hdr-x"><button type="button" class="theme-t" aria-label="{tl}" title="{tl}" aria-pressed="false"></button>'
+    return (f'<div class="hdr-x"><div class="mp-s" role="group" aria-label="Music player"></div>'
+            f'<button type="button" class="theme-t" aria-label="{tl}" title="{tl}" aria-pressed="false"></button>'
             f'<details class="lang"><summary aria-label="Language: {cur}"><span class="lang-g" aria-hidden="true"></span>'
             f'{code.upper()}</summary><div class="lang-list">{items}</div></details></div>')
 
