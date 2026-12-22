@@ -102,9 +102,9 @@ TOOLS_PANEL=('<button id="tt-open" class="tt-tab" type="button" aria-controls="t
  '<div id="tt-shade" class="tt-shade" hidden></div>'
  '<aside id="tt" class="tt" hidden aria-label="Trader tools"><div class="tt-h"><b>Trader tools</b><button class="tt-x" type="button" aria-label="Close trader tools">&times;</button></div>'
  '<p class="tt-sub">Quick tools for gold traders. They run in your browser and send nothing anywhere. Not advice.</p>'
- '<details open data-sec="calendar"><summary>Red-news calendar</summary><div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></details>'
  '<details data-sec="news"><summary>Market news live</summary><div class="tt-news"><p>Live economic calendar with actual results, and the latest gold and forex headlines.</p><a class="btn" href="market-news.html">Open market news live</a></div></details>'
  '<details data-sec="radar"><summary>News Impact Radar</summary><div class="tt-news"><p>How gold, forex, Bitcoin and the indices moved in the hour before and after past high-impact US news.</p><a class="btn" href="news-impact.html">Open News Impact Radar</a></div></details>'
+ '<details open data-sec="calendar"><summary>Red-news calendar</summary><div class="rc" data-src="assets/rednews.json" aria-label="High-impact US news calendar for gold">Loading calendar...</div></details>'
  '<details data-sec="lot"><summary>Gold lot calculator (USD)</summary><div class="calc" data-k="lot"></div></details>'
  '<details data-sec="compound"><summary>Compound interest calculator</summary><div class="calc" data-k="compound"></div></details>'
  '<a class="tt-full" href="gold-calculators.html">Open the full page &rarr;</a></aside>')
