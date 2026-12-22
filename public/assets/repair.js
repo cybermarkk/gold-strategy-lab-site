@@ -92,7 +92,7 @@
     if (!ids.length) { msg("Tick at least one fix to apply.", "bad"); return; }
     var b = $("rs-apply"); if (b) { b.disabled = true; b.textContent = "Applying…"; }
     post("/repair/apply", form({ fixes: JSON.stringify(ids) })).then(function (j) {
-      S.rep = j;
+      S.rep = j; S.repIds = ids;
       S.hist.unshift({ t: new Date(), name: j.repaired_name, code: j.code, fixes: j.applied.map(function (a) { return a.title; }), state: j.verification.state });
       S.tab = "vf"; msg(""); render();
       $("rs-res").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -102,6 +102,26 @@
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([code], { type: "text/plain" })); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  /* branded PDF of the current repair: the server runs the same repair again and builds the report, nothing is stored */
+  function report(b) {
+    if (!S.rep || !S.repIds) return;
+    var label = b.textContent; b.disabled = true; b.textContent = "Building the PDF…";
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 90000);
+    fetch(API + "/repair/report", { method: "POST", body: form({ fixes: JSON.stringify(S.repIds) }), credentials: "include", signal: ctl.signal })
+      .then(function (r) {
+        clearTimeout(t);
+        if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || ("Error " + r.status)); }, function () { throw new Error("The report could not be built (error " + r.status + "). Please try again."); });
+        var cd = r.headers.get("Content-Disposition") || "", m = /filename="([^"]+)"/.exec(cd);
+        return r.blob().then(function (bl) {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = m ? m[1] : "GSL_Repair_Report.pdf";
+          document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+          msg("Repair report downloaded.");
+        });
+      })
+      .catch(function (e) { msg(esc(e.name === "AbortError" ? "It took too long. Please try again." : e.message), "bad"); })
+      .then(function () { b.disabled = false; b.textContent = label; });
   }
 
   /* ---------- render ---------- */
@@ -168,7 +188,7 @@
         var lab = { fixed: "Fixed", reduced: "Fewer", "new": "New", note: "New note (safe pattern)", same: "Unchanged" }[r.status];
         return "<tr><td>" + esc(r.rule_id) + (r.targeted ? " <small>(targeted)</small>" : "") + '</td><td class="r">' + r.before + '</td><td class="r">' + r.after + '</td><td class="rs-r-' + r.status + '">' + lab + "</td></tr>";
       }).join("") + "</table></div>";
-    h += '<div class="ia-go"><button class="btn" type="button" data-dl="cur">Download ' + esc(S.rep.repaired_name) + '</button><button class="btn ghost" type="button" id="rs-again">Scan the repaired code again</button></div>';
+    h += '<div class="ia-go"><button class="btn" type="button" data-dl="cur">Download ' + esc(S.rep.repaired_name) + '</button><button class="btn ghost" type="button" id="rs-pdf">Download repair report (PDF)</button><button class="btn ghost" type="button" id="rs-again">Scan the repaired code again</button></div>';
     return h;
   }
   function tabHist() {
@@ -204,6 +224,7 @@
     if (t.hasAttribute("data-go")) { ev.preventDefault(); S.tab = t.getAttribute("data-go"); render(); return; }
     if (t.hasAttribute("data-fix")) { S.pick[t.getAttribute("data-fix")] = t.checked; return; }
     if (t.id === "rs-apply") { apply(); return; }
+    if (t.id === "rs-pdf") { report(t); return; }
     if (t.id === "rs-again" && S.rep) { S.name = S.rep.repaired_name; scan(S.rep.code, "Scanned the repaired version."); return; }
     if (t.hasAttribute("data-dl")) {
       var k = t.getAttribute("data-dl");
