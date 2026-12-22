@@ -24,7 +24,7 @@ KEEP = {"GOLD STRATEGY LAB", "Gold Strategy Lab", "Inspector", "GSL Spotlight", 
         "XAUUSD", "TradingView", "Pine Script", "Telegram", "YouTube", "Instagram", "Facebook", "X", "TikTok",
         "Forex Factory", "Binance", "PayPal", "GCash", "Exness", "Quotex"}
 
-_SKIP_BLOCKS = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<!--.*?-->)", re.S | re.I)
+_SKIP_BLOCKS = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<pre\b.*?</pre>|<code\b.*?</code>|<!--.*?-->)", re.S | re.I)
 _TEXT = re.compile(r">([^<]+)<")
 _ATTR = re.compile(r'\b(title|alt|aria-label|placeholder)="([^"]*)"')
 _META = re.compile(r'(<meta (?:name="description"|property="og:title"|property="og:description"|property="og:image:alt") content=")([^"]*)(")')
@@ -49,6 +49,7 @@ def strings(page_html: str) -> list[str]:
     for i, part in enumerate(_SKIP_BLOCKS.split(page_html)):
         if i % 2:
             continue
+        part = ">" + part + "<"  # text that touches a skipped block (e.g. inline <code>) is still found
         out += [_key(m) for m in _TEXT.findall(part) if _wanted(m)]
         out += [_key(v) for _, v in _ATTR.findall(part) if _wanted(v)]
         out += [_key(m.group(2)) for m in _META.finditer(part) if _wanted(m.group(2))]
@@ -69,12 +70,12 @@ def _sub_text(raw: str, d: dict) -> str:
 def translate(page_html: str, d: dict) -> str:
     parts = _SKIP_BLOCKS.split(page_html)
     for i in range(0, len(parts), 2):
-        p = parts[i]
+        p = ">" + parts[i] + "<"
         p = _TEXT.sub(lambda m: ">" + _sub_text(m.group(1), d) + "<", p)
         p = _ATTR.sub(lambda m: f'{m.group(1)}="{_h.escape(d.get(_key(m.group(2)), _h.unescape(m.group(2))))}"'
                       if _wanted(m.group(2)) and d.get(_key(m.group(2))) else m.group(0), p)
         p = _META.sub(lambda m: m.group(1) + (_h.escape(d[_key(m.group(2))]) if _wanted(m.group(2)) and d.get(_key(m.group(2))) else m.group(2)) + m.group(3), p)
-        parts[i] = p
+        parts[i] = p[1:-1]
     return "".join(parts)
 
 
@@ -138,6 +139,8 @@ def build(site: str, pages: list[str]) -> list[str]:
             out = translate(_undecorate(en), d)
             out = out.replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/').replace('data-src="../assets/', 'data-src="/assets/')
             out = re.sub(r'href="/"', f'href="/{code}/"', out)
+            # article share buttons share this language's page
+            out = out.replace("%2Fwww.goldstrategyinspector.com%2F", f"%2Fwww.goldstrategyinspector.com%2F{code}%2F").replace(f'data-copy="{site}/', f'data-copy="{site}/{code}/')
             # links into the inspector app carry the page language (the app uses it for the PDF report language)
             out = re.sub(r'href="(https://app\.goldstrategyinspector\.com[^"#]*)"',
                          lambda m: f'href="{m.group(1)}{"&amp;" if "?" in m.group(1) else "?"}lang={code}"', out)
