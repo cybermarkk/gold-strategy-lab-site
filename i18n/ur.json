@@ -919,6 +919,6 @@
 "Languages": "زبانیں",
 "Launch AI Inspector Studio →": "AI Inspector Studio لانچ کریں ←",
 "Launch AI Repair Studio →": "AI Repair Studio لانچ کریں ←",
-"Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now.": "دونوں اسٹوڈیو آپ کا کوڈ میموری میں پڑھتے ہیں اور کبھی محفوظ نہیں کرتے۔ فی الحال AI Repair Studio کی اصلاحات اصولوں پر مبنی ہیں۔",
+"Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "دونوں اسٹوڈیو آپ کا کوڈ میموری میں پڑھتے ہیں اور کبھی محفوظ نہیں کرتے۔ فی الحال دونوں اصولوں پر مبنی ہیں: ایک ہی کوڈ کو ہمیشہ ایک جیسی جانچ اور اصلاحات ملتی ہیں۔",
 "See plans": "پلان دیکھیں"
 }

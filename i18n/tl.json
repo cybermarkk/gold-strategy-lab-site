@@ -919,6 +919,6 @@
 "Languages": "Mga wika",
 "Launch AI Inspector Studio →": "Ilunsad ang AI Inspector Studio →",
 "Launch AI Repair Studio →": "Ilunsad ang AI Repair Studio →",
-"Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now.": "Binabasa ng dalawang studio ang code mo sa memory at hindi ito iniimbak. Sa ngayon, nakabatay sa mga patakaran ang mga ayos ng AI Repair Studio.",
+"Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Binabasa ng dalawang studio ang code mo sa memory at hindi ito iniimbak. Sa ngayon, parehong nakabatay sa mga patakaran: pareho lagi ang tsek at ayos para sa parehong code.",
 "See plans": "Tingnan ang mga plano"
 }

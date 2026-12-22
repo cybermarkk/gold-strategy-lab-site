@@ -683,7 +683,7 @@ _IA_AC=["Forex","Precious metals","Stock indices","Stocks / ETFs","Cryptocurrenc
 _IA_TF=["1M","5M","15M","30M","1H","2H","4H","1D","1W"]
 page("audit.html","AI Inspector Studio | Gold Strategy Lab","Inspect your TradingView Pine Script: confirmed errors, repainting and look-ahead checks, strategy logic, performance statistics and reports.",f'''<section class="ia" id="ia" data-api="{API}" data-site="{SITE}"><div class="wrap">
 <div class="ia-top"><div><div class="app-name g-ins"><span class="st-ic" aria-hidden="true"></span><div><b>AI Inspector Studio</b><small>Inspect. Diagnose.</small></div></div><h1>Inspect your <em>Pine Script</em></h1>
-<p class="lead">Add your script and, if you have it, the TradingView trade export. You get every confirmed error and potential problem with its line number, repainting checks, strategy logic and performance statistics. Your code is never changed.</p></div><div id="ia-who" class="ia-who"></div></div>
+<p class="lead">Add your script and, if you have it, the TradingView trade export. You get every confirmed error and potential problem with its line number, repainting checks, strategy logic and performance statistics. Your code is never changed. Checks are rule-based for now: the same script always gets the same result.</p></div><div id="ia-who" class="ia-who"></div></div>
 <div class="ia-card">
 <div class="ia-steps">
 <div><h3><span>1</span> Pine Script</h3><label class="ia-drop" id="ia-pine-drop"><input type="file" accept=".pine,.txt" multiple><b>Drop .pine or .txt files here</b><small>or click to choose · up to 5 files</small></label>
@@ -715,7 +715,7 @@ page("launch.html","Launch: AI Inspector Studio and AI Repair Studio | Gold Stra
   '<section class="st"><div class="wrap"><div class="eyebrow">Gold Strategy Lab studios</div><h1>Inspect. Diagnose. Repair. Improve.</h1>'
   '<p class="lead">Two studios that work together. Start with AI Inspector Studio to find the problems, then fix them in AI Repair Studio.</p>'
   '<div class="st-grid">'+"".join(_studio(*x) for x in _STUDIOS)+'</div>'
-  '<p class="st-note">Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now. <a href="pricing.html">See plans</a></p>'
+  '<p class="st-note">Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes. <a href="pricing.html">See plans</a></p>'
   '</div></section>')
 
 # ---------------- Repair Studio: rule-based scan + repair for Pine, Python, Java, MQL5/MQL4, JavaScript ----------------

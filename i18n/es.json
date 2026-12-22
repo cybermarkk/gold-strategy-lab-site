@@ -918,6 +918,6 @@
 "Languages": "Lenguajes",
 "Launch AI Inspector Studio →": "Iniciar AI Inspector Studio →",
 "Launch AI Repair Studio →": "Iniciar AI Repair Studio →",
-"Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now.": "Ambos estudios leen su código en memoria y nunca lo guardan. Por ahora las correcciones de AI Repair Studio se basan en reglas.",
+"Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Ambos estudios leen su código en memoria y nunca lo guardan. Por ahora ambos se basan en reglas: el mismo código siempre recibe las mismas comprobaciones y correcciones.",
 "See plans": "Ver planes"
 }

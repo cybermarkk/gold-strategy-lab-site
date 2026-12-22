@@ -918,6 +918,6 @@
 "Languages": "Языки",
 "Launch AI Inspector Studio →": "Запустить AI Inspector Studio →",
 "Launch AI Repair Studio →": "Запустить AI Repair Studio →",
-"Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now.": "Обе студии читают код в памяти и никогда его не хранят. Пока исправления в AI Repair Studio основаны на правилах.",
+"Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Обе студии читают код в памяти и никогда его не хранят. Пока обе основаны на правилах: один и тот же код всегда получает одинаковые проверки и исправления.",
 "See plans": "Смотреть тарифы"
 }

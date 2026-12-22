@@ -918,6 +918,6 @@
 "Languages": "Diller",
 "Launch AI Inspector Studio →": "AI Inspector Studio'yu başlat →",
 "Launch AI Repair Studio →": "AI Repair Studio'yu başlat →",
-"Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now.": "İki stüdyo da kodunuzu bellekte okur ve asla saklamaz. AI Repair Studio düzeltmeleri şimdilik kurallara dayalıdır.",
+"Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "İki stüdyo da kodunuzu bellekte okur ve asla saklamaz. Şimdilik ikisi de kurallara dayalıdır: aynı kod her zaman aynı kontrolleri ve düzeltmeleri alır.",
 "See plans": "Planları gör"
 }

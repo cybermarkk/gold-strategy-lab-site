@@ -919,6 +919,6 @@
 "Languages": "Langages",
 "Launch AI Inspector Studio →": "Lancer AI Inspector Studio →",
 "Launch AI Repair Studio →": "Lancer AI Repair Studio →",
-"Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now.": "Les deux studios lisent votre code en mémoire et ne le stockent jamais. Les corrections d'AI Repair Studio sont basées sur des règles pour l'instant.",
+"Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Les deux studios lisent votre code en mémoire et ne le stockent jamais. Les deux sont basés sur des règles pour l'instant : le même code reçoit toujours les mêmes contrôles et corrections.",
 "See plans": "Voir les offres"
 }

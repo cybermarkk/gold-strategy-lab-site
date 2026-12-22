@@ -928,7 +928,7 @@
 "Trading logic never changed without your choice": "Trading logic never changed without your choice",
 "Pine Script, Python, Java, MQL5/MQL4, JavaScript": "Pine Script, Python, Java, MQL5/MQL4, JavaScript",
 "Launch AI Repair Studio →": "Launch AI Repair Studio →",
-"Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now.": "Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now.",
+"Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.",
 "See plans": "See plans",
 "LIVE gold chart (XAUUSD) | Gold Strategy Lab": "LIVE gold chart (XAUUSD) | Gold Strategy Lab",
 "Live XAUUSD gold chart with market open or closed status and a countdown, plus quick links to the Exness terminal and our TradingView strategies.": "Live XAUUSD gold chart with market open or closed status and a countdown, plus quick links to the Exness terminal and our TradingView strategies.",

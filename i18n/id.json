@@ -918,6 +918,6 @@
 "Languages": "Bahasa",
 "Launch AI Inspector Studio →": "Buka AI Inspector Studio →",
 "Launch AI Repair Studio →": "Buka AI Repair Studio →",
-"Both studios read your code in memory and never store it. Fixes in AI Repair Studio are rule-based for now.": "Kedua studio membaca kode Anda di memori dan tidak pernah menyimpannya. Untuk saat ini perbaikan AI Repair Studio berbasis aturan.",
+"Both studios read your code in memory and never store it. Both are rule-based for now: the same code always gets the same checks and fixes.": "Kedua studio membaca kode Anda di memori dan tidak pernah menyimpannya. Untuk saat ini keduanya berbasis aturan: kode yang sama selalu mendapat pemeriksaan dan perbaikan yang sama.",
 "See plans": "Lihat paket"
 }
