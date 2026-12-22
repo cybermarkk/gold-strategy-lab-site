@@ -39,7 +39,7 @@
     var o = S.opt; if (!o) return null;
     var p = o.plans.filter(function (x) { return x.key === key && key !== "free"; })[0];
     if (p) return { kind: "plan", key: key, name: p.label + " plan", price: p.price };
-    var it = o.inspections.concat(o.services).filter(function (x) { return x.key === key; })[0];
+    var it = o.inspections.concat(o.services, o.test || []).filter(function (x) { return x.key === key; })[0];
     return it ? { kind: "item", key: key, name: it.name, price: it.price } : null;
   }
   function plansHtml() {
