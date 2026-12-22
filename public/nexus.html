@@ -20,6 +20,15 @@
 <label>Member's sign-in email<input name="email" type="email" required placeholder="member@gmail.com"></label><div class="nx-row"><label>Plan<select name="plan"><option value="plus">Plus</option><option value="premium">Premium</option></select></label><label>Months<input name="months" type="number" min="1" max="12" value="1"></label></div>
 <button class="btn" type="submit">Activate plan</button><p class="nx-out" id="nx-grant-out" hidden></p></form>
 <div class="nx-grant"><b>Telegram order alerts</b><small>Sends a test message to your order-alert bot.</small><button class="btn ghost" type="button" id="nx-tg">Send test alert</button><p class="nx-out" id="nx-tg-out" hidden></p></div></div></div>
+<div class="nx-sec"><h2>Custom offers <small>like a Fiverr custom offer</small></h2><div class="nx-tools"><form id="nx-offer" class="nx-grant" autocomplete="off"><b>Make a custom offer</b><small>Set your own price for this job. The client opens a private link, signs in with this email, can add your extras and a tip, and pays by PayPal, card or Binance.</small>
+<label>Client's sign-in email<input name="email" type="email" required placeholder="client@gmail.com"></label>
+<label>What you will deliver (title)<input name="title" required minlength="3" maxlength="120" placeholder="Custom gold strategy with alerts"></label>
+<label>Details <textarea name="details" rows="4" maxlength="2000" placeholder="Scope, what is included, revisions…"></textarea></label>
+<div class="nx-row"><label>Price (USD)<input name="price" type="number" min="1" step="0.01" required></label><label>Delivery (days)<input name="days" type="number" min="0" max="365" value="3"></label></div>
+<div id="nx-ex"></div><button class="btn ghost" type="button" id="nx-ex-add">+ Add an optional extra</button>
+<label class="nx-chk"><input type="checkbox" name="tips" checked> Let the client add a tip</label><label class="nx-chk"><input type="checkbox" name="send" checked> E-mail the offer link to the client (when e-mail is set up)</label>
+<button class="btn" type="submit">Create offer</button><div class="nx-out" id="nx-offer-out" hidden></div></form>
+<div class="nx-grant"><b>Your offers</b><small>Newest first. Copy a link to send it by chat, or cancel an unpaid offer.</small><div id="nx-offers"><p class="nx-load">Loading…</p></div></div></div></div>
 <div class="nx-sec"><h2>Google connection</h2><div id="nx-google"><p class="nx-load">Loading…</p></div></div>
 <div class="nx-sec"><div class="nx-h"><h2>Traffic <small>Google Analytics</small></h2><div class="nx-per" data-k="ga"><button type="button" data-d="7" class=on>Last 7 days</button><button type="button" data-d="28">Last 28 days</button><button type="button" data-d="90">Last 90 days</button></div></div><div id="nx-ga"><p class="nx-load">Loading…</p></div></div>
 <div class="nx-sec"><div class="nx-h"><h2>Google search <small>Search Console</small></h2><div class="nx-per" data-k="sc"><button type="button" data-d="7">Last 7 days</button><button type="button" data-d="28" class=on>Last 28 days</button><button type="button" data-d="90">Last 90 days</button></div></div><div id="nx-sc"><p class="nx-load">Loading…</p></div></div>

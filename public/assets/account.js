@@ -10,10 +10,11 @@
   var S = { me: null, opt: null, buy: null };
   var qs = new URLSearchParams(location.search);
   S.buy = qs.get("buy");
+  S.offer = (qs.get("offer") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 40) || null;
 
   function show(id) { ["acc-wait", "acc-out", "acc-in"].forEach(function (k) { $(k).hidden = k !== id; }); }
   function msg(t, kind) { var m = $("acc-msg"); m.textContent = t || ""; m.className = "acc-msg" + (kind ? " " + kind : ""); m.hidden = !t; }
-  function back() { return location.origin + location.pathname + (S.buy ? "?buy=" + encodeURIComponent(S.buy) : ""); }
+  function back() { return location.origin + location.pathname + (S.offer ? "?offer=" + S.offer : S.buy ? "?buy=" + encodeURIComponent(S.buy) : ""); }
   function loginHref() { return API + "/auth/login?next=" + encodeURIComponent(back()); }
   function call(path, opts) {
     opts = opts || {};
@@ -31,7 +32,7 @@
   if (sig === "cancelled") msg("Sign-in was cancelled.");
   var note = qs.get("note");
   if (note) call("/account/note?n=" + encodeURIComponent(note)).then(function (j) { if (j.text) msg(j.text, j.kind); });
-  if (sig || note) history.replaceState(null, "", location.pathname + (S.buy ? "?buy=" + encodeURIComponent(S.buy) : ""));
+  if (sig || note) history.replaceState(null, "", location.pathname + (S.offer ? "?offer=" + S.offer : S.buy ? "?buy=" + encodeURIComponent(S.buy) : ""));
   $("acc-login").href = loginHref();
 
   /* ---------- what can be bought ---------- */
@@ -112,6 +113,55 @@
     });
   }
 
+  /* ---------- custom offer (private link: account.html?offer=ID) ---------- */
+  var money = function (v) { return "$" + (+v).toFixed(2); };
+  function offerBox(html) { var d = $("acc-buy"); d.innerHTML = '<div class="acc-buy-in acc-offer"><button class="acc-x" type="button" aria-label="Close">×</button><span class="eyebrow">Custom offer</span>' + html + "</div>"; d.hidden = false; d.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  function offer() {
+    if (!S.me) { offerBox('<h3>You have a custom offer</h3><p>Sign in with Google using the e-mail address the offer was sent to.</p><a class="btn" href="' + loginHref() + '">Sign in with Google</a>'); return; }
+    call("/offer/" + S.offer).then(function (o) {
+      if (o._s !== 200) { offerBox('<h3>Offer not found</h3><p class="acc-err">' + esc(o.detail || "This offer could not be loaded just now.") + "</p>"); return; }
+      S.of = o;
+      var h = "<h3>" + esc(o.title) + "</h3>" + '<p class="acc-of-meta"><b>' + money(o.price) + "</b>" + (o.days ? " · delivery in " + o.days + " day" + (o.days > 1 ? "s" : "") : "") + "</p>" +
+        (o.details ? '<p class="acc-of-det">' + esc(o.details) + "</p>" : "");
+      if (o.status === "paid") { offerBox(h + '<p class="acc-msg ok">This offer is paid. Thank you! Your receipt is in "Payments &amp; receipts" below.</p>'); return; }
+      if (o.status !== "open") { offerBox(h + '<p class="acc-msg">This offer is no longer available. Please message us for a new one.</p>'); return; }
+      if (!o.for_me) h += '<p class="acc-msg">Owner preview: only ' + "the client it was made for can pay it.</p>";
+      if (o.extras.length) h += '<div class="acc-of-x"><b>Add extras</b>' + o.extras.map(function (x, i) {
+        return '<label><input type="checkbox" data-ox="' + i + '"><span>' + esc(x.name) + (x.days ? ' <small>+' + x.days + " day" + (x.days > 1 ? "s" : "") + "</small>" : "") + "</span><b>+" + money(x.usd) + "</b></label>"; }).join("") + "</div>";
+      if (o.tips) h += '<div class="acc-of-tip"><b>Add a tip <small>optional</small></b><div>' + [0, 10, 15, 20].map(function (p) {
+        return '<button type="button" class="acc-chip' + (p ? "" : " on") + '" data-otip="' + p + '">' + (p ? p + "%" : "No tip") + "</button>"; }).join("") +
+        '<label class="acc-of-own">Other $<input type="number" min="1" step="1" id="acc-of-tip" inputmode="decimal"></label></div></div>';
+      var m = o.methods || {};
+      h += '<div class="acc-of-tot"><span>Total</span><b id="acc-of-total"></b></div><div class="acc-pay">' +
+        (m.paypal_items ? '<button class="btn" type="button" data-opay="paypal">Pay with PayPal or card</button>' : "") +
+        (m.binance ? '<button class="btn ghost" type="button" data-opay="binance">Pay with Binance Pay (USDT)</button>' : "") +
+        (!m.paypal_items && !m.binance ? '<p>Online payment is not available right now. Please <a href="contact.html">contact us</a>.</p>' : "") +
+        '</div><p class="acc-small">One payment, no subscription. Card and wallet details are entered on the provider\'s own page, never here. You get a branded receipt as soon as the payment is confirmed.</p><p class="acc-err" id="acc-err" hidden></p>';
+      S.tipPct = 0; offerBox(h); total();
+    });
+  }
+  function picked() { return Array.prototype.map.call(box.querySelectorAll("[data-ox]:checked"), function (c) { return +c.getAttribute("data-ox"); }); }
+  function tipNow(base) { var own = $("acc-of-tip"); if (own && +own.value > 0) return Math.round(+own.value * 100) / 100; return Math.round(base * (S.tipPct || 0)) / 100; }
+  function total() {
+    var o = S.of; if (!o || !$("acc-of-total")) return;
+    var base = +o.price; picked().forEach(function (i) { base += +o.extras[i].usd; });
+    var t = o.tips ? tipNow(base) : 0; S.tip = t;
+    $("acc-of-total").textContent = money(base + t) + (t ? " (incl. " + money(t) + " tip)" : "");
+  }
+  function payOffer(method, btn) {
+    var e = $("acc-err"); btn.disabled = true; var old = btn.textContent; btn.textContent = "Opening checkout…"; e.hidden = true;
+    call("/pay/offer", { method: "POST", body: { id: S.offer, extras: picked(), tip: S.tip || 0, method: method } }).then(function (j) {
+      if (j.url && /^https:\/\//.test(j.url)) { location.href = j.url; return; }
+      e.textContent = j.detail || "Could not start the checkout. Please try again."; e.hidden = false; btn.disabled = false; btn.textContent = old;
+    });
+  }
+  box.addEventListener("change", function (ev) { if (ev.target.hasAttribute("data-ox")) total(); });
+  box.addEventListener("input", function (ev) {
+    if (ev.target.id !== "acc-of-tip") return;
+    box.querySelectorAll("[data-otip]").forEach(function (b) { b.classList.toggle("on", !ev.target.value && b.getAttribute("data-otip") === "0"); });
+    total();
+  });
+
   /* ---------- the member's account ---------- */
   function sub(j) {
     var s = j.subscription;
@@ -168,10 +218,10 @@
       var me = r[0], opt = r[1];
       S.opt = opt._s === 200 ? opt : null;
       if (me._s === 0) { show("acc-out"); msg("The sign-in service is not reachable right now. Please try again in a minute.", "bad"); renderShop(); return; }
-      if (!me.signed_in) { S.me = null; show("acc-out"); renderShop(); if (S.buy) checkout(S.buy); return; }
+      if (!me.signed_in) { S.me = null; show("acc-out"); renderShop(); if (S.offer) offer(); else if (S.buy) checkout(S.buy); return; }
       S.me = me;
       $("acc-email").textContent = me.email; $("acc-plan").textContent = me.plan_label; show("acc-in"); renderShop();
-      if (S.buy) checkout(S.buy);
+      if (S.offer) offer(); else if (S.buy) checkout(S.buy);
       call("/account").then(function (j) {
         if (j._s !== 200) { $("acc-mine").innerHTML = '<p class="acc-err">' + esc(j.detail || "Your saved audits could not be loaded just now.") + "</p>"; return; }
         S.me.plan = j.plan; renderMe(j); renderShop();
@@ -182,7 +232,12 @@
   box.addEventListener("click", function (ev) {
     var t = ev.target.closest("button"); if (!t) return;
     if (t.hasAttribute("data-buy")) return checkout(t.getAttribute("data-buy"));
-    if (t.classList.contains("acc-x")) { $("acc-buy").hidden = true; S.buy = null; history.replaceState(null, "", location.pathname); return; }
+    if (t.classList.contains("acc-x")) { $("acc-buy").hidden = true; S.buy = null; S.offer = null; S.of = null; history.replaceState(null, "", location.pathname); return; }
+    if (t.hasAttribute("data-opay")) return payOffer(t.getAttribute("data-opay"), t);
+    if (t.hasAttribute("data-otip")) {
+      S.tipPct = +t.getAttribute("data-otip"); if ($("acc-of-tip")) $("acc-of-tip").value = "";
+      box.querySelectorAll("[data-otip]").forEach(function (b) { b.classList.toggle("on", b === t); }); total(); return;
+    }
     if (t.hasAttribute("data-pay")) return pay(t.getAttribute("data-pay"), t);
     if (t.hasAttribute("data-gcash")) return gcash();
     if (t.hasAttribute("data-del")) {

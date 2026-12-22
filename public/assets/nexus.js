@@ -234,3 +234,66 @@
     post("/nexus/telegram-test").then(function (j) { b.disabled = false; out("nx-tg-out", j.text || j.detail || "No answer.", !!j.ok); });
   });
 })();
+
+/* GSL NEXUS custom offers: owner sets the price, extras and tip option; the API stores the offer and works out every total. */
+(function () {
+  var root = document.getElementById("nx"), f = document.getElementById("nx-offer");
+  if (!root || !f) return;
+  var API = root.getAttribute("data-api");
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  function req(path, body) {
+    var o = { method: body ? "POST" : "GET", credentials: "include" };
+    if (body) { o.headers = { "Content-Type": "application/json" }; o.body = JSON.stringify(body); }
+    return fetch(API + path, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; return j; }); }, function () { return { _s: 0 }; });
+  }
+  var exBox = document.getElementById("nx-ex");
+  function addExtra() {
+    if (exBox.children.length >= 8) return;
+    var d = document.createElement("div"); d.className = "nx-row nx-exr";
+    d.innerHTML = '<label>Extra<input data-k="name" maxlength="100" placeholder="Source code / Express delivery"></label><label>Price (USD)<input data-k="usd" type="number" min="1" step="0.01"></label>' +
+      '<label>+ days<input data-k="days" type="number" min="0" max="365" value="0"></label><button type="button" class="nx-exdel" aria-label="Remove extra">×</button>';
+    exBox.appendChild(d);
+  }
+  document.getElementById("nx-ex-add").addEventListener("click", addExtra);
+  exBox.addEventListener("click", function (ev) { if (ev.target.classList.contains("nx-exdel")) ev.target.parentNode.remove(); });
+  function copy(t, b) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy link"; }, 1500); }, function () { prompt("Copy this link:", t); }); }
+  function list() {
+    req("/nexus/offers").then(function (j) {
+      var box = document.getElementById("nx-offers");
+      if (j._s !== 200) { box.innerHTML = '<p class="nx-down">' + esc(j.detail || "Could not load offers.") + "</p>"; return; }
+      if (!j.offers.length) { box.innerHTML = "<p>No offers yet.</p>"; return; }
+      box.innerHTML = '<ul class="nx-ofl">' + j.offers.map(function (o) {
+        var st = { open: "Waiting for payment", paid: "Paid", cancelled: "Cancelled" }[o.status] || o.status;
+        return '<li><div><b>' + esc(o.title) + '</b><span>' + esc(o.email) + " · $" + (+o.price).toFixed(2) + (o.extras.length ? " · " + o.extras.length + " extra" + (o.extras.length > 1 ? "s" : "") : "") +
+          " · " + esc(String(o.created_at).slice(0, 10)) + '</span></div><em class="nx-st-' + esc(o.status) + '">' + esc(st) + "</em>" +
+          (o.status === "open" ? '<button class="btn ghost" type="button" data-copy="' + esc(o.link) + '">Copy link</button><button class="btn ghost" type="button" data-cancel="' + esc(o.id) + '">Cancel</button>' : "") + "</li>";
+      }).join("") + "</ul>";
+    });
+  }
+  document.getElementById("nx-offers").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-copy")) return copy(b.getAttribute("data-copy"), b);
+    if (b.hasAttribute("data-cancel") && confirm("Cancel this offer? The client will no longer be able to pay it.")) {
+      b.disabled = true; req("/nexus/offers/" + b.getAttribute("data-cancel") + "/cancel", {}).then(function (j) { if (!j.ok) alert(j.detail || "Could not cancel."); list(); });
+    }
+  });
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var extras = Array.prototype.map.call(exBox.querySelectorAll(".nx-exr"), function (r) {
+      return { name: r.querySelector('[data-k="name"]').value.trim(), usd: +r.querySelector('[data-k="usd"]').value, days: +r.querySelector('[data-k="days"]').value || 0 };
+    }).filter(function (x) { return x.name; });
+    var body = { email: f.email.value.trim(), title: f.title.value.trim(), details: f.details.value.trim(), price: +f.price.value, days: +f.days.value || 0,
+      extras: extras, tips: f.tips.checked, send: f.send.checked };
+    if (!confirm("Create an offer of $" + body.price.toFixed(2) + " for " + body.email + "?")) return;
+    var b = f.querySelector('button[type="submit"]'), out = document.getElementById("nx-offer-out"); b.disabled = true;
+    req("/nexus/offers", body).then(function (j) {
+      b.disabled = false; out.hidden = false; out.className = "nx-out " + (j.ok ? "nx-up" : "nx-down");
+      if (!j.ok) { out.textContent = j.detail || "Could not create the offer."; return; }
+      out.innerHTML = "Offer created" + (j.emailed ? " and e-mailed to the client." : ". Send the client this link:") +
+        '<input readonly class="nx-link" value="' + esc(j.link) + '"><button class="btn ghost" type="button" id="nx-cp">Copy link</button>';
+      document.getElementById("nx-cp").addEventListener("click", function (e) { copy(j.link, e.currentTarget); });
+      f.reset(); exBox.innerHTML = ""; list();
+    });
+  });
+  var tries = 0, t = setInterval(function () { if (!document.getElementById("nx-body").hidden || ++tries > 40) { clearInterval(t); if (tries <= 40) list(); } }, 500);
+})();
