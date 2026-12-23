@@ -10,5 +10,17 @@
         "25:89:D2:97:7E:22:44:10:A5:4B:6A:2F:86:AE:CD:A1:C9:09:AA:63:5B:85:7C:9B:6F:45:DA:7D:C5:C3:28:93"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.goldstrategyinspector.repair",
+      "sha256_cert_fingerprints": [
+        "41:53:F2:3D:C4:38:E3:BE:C6:B5:44:C8:5A:22:8D:D5:A9:68:85:18:EE:ED:B4:AF:8D:D1:3F:0A:C5:DB:B5:27"
+      ]
+    }
   }
 ]
