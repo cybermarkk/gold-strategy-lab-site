@@ -83,9 +83,10 @@ def add_card_icons(html):
 
 # Public (non-secret) site settings. Fill these in after creating the accounts; while empty NOTHING is added to the pages.
 CF_ANALYTICS_TOKEN="05d2106a775f4c1fb5f5c6c7dc54931b"   # Cloudflare Web Analytics site token: visitor counts, countries, pages, referrers. No cookies.
+CLARITY_ID="zxm7x55xy0"   # Microsoft Clarity project ID (session replays + heatmaps). Empty = Clarity is off everywhere.
 GSC_VERIFY=""           # Google Search Console "HTML tag" verification code (the content="..." value only).
 import re as _re
-assert _re.fullmatch(r"[A-Za-z0-9_-]*",CF_ANALYTICS_TOKEN) and _re.fullmatch(r"[A-Za-z0-9_-]*",GSC_VERIFY)
+assert _re.fullmatch(r"[a-z0-9]*",CLARITY_ID) and _re.fullmatch(r"[A-Za-z0-9_-]*",CF_ANALYTICS_TOKEN) and _re.fullmatch(r"[A-Za-z0-9_-]*",GSC_VERIFY)
 _GSC_META=f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GSC_VERIFY else ''
 # Android tester offer. ONE switch: set TESTER_PROMO = False (then build) to remove it from the sign-up box and the pop-up.
 TESTER_PROMO = True
@@ -93,12 +94,15 @@ TESTER_PROMO_TEXT = "Launch offer: the first 12 testers get 1 month of Plus free
 TESTER_PROMO_TERMS = ("Open to anyone with a Google account and an Android phone. Your personal code arrives by e-mail as soon as "
                       "you sign up. Redeem it on your account page: Plus runs for 30 days from that day, then your account returns "
                       "to Free by itself. One code per person, nothing to pay. It is a thank-you for testing, never for ratings or reviews.")
+_GSC_META += (f'<meta name="gsl-clarity" content="{CLARITY_ID}">' if CLARITY_ID else '')
 _GSC_META += (f'<meta name="gsl-tester-promo" content="{TESTER_PROMO_TEXT}">' if TESTER_PROMO else '')
+_CLARITY=('<script src="assets/clarity.js" defer></script>' if CLARITY_ID else '')
 _CF_BEACON=(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>'
             if CF_ANALYTICS_TOKEN else '')
 ANALYTICS_NOTE=('<h2>Visitor statistics</h2><p>We use Cloudflare Web Analytics to count visits, pages, countries and referring sites. '
                 'It sets no cookies and does not track you across other websites or build advertising profiles.</p>'
-                '<p>We also use Google Analytics (through Google Tag Manager) to understand which pages and tools are used. It may set cookies and sends anonymised usage data to Google. We do not use it for advertising and we do not send it your uploaded files. To opt out, block the script in your browser or install the Google Analytics opt-out add-on.</p>') if CF_ANALYTICS_TOKEN else ''
+                '<p>We also use Google Analytics (through Google Tag Manager) to understand which pages and tools are used. It may set cookies and sends anonymised usage data to Google. We do not use it for advertising and we do not send it your uploaded files. To opt out, block the script in your browser or install the Google Analytics opt-out add-on.</p>'
+                + ('<p>We also use Microsoft Clarity to see, without knowing who you are, how visitors move through the site: clicks, scrolling and the order of pages, shown as heatmaps and replays. Everything you type, and all text on the inspector, repair and account pages, is hidden from these recordings, and your code and files are never recorded. Clarity may set cookies. See Microsoft&rsquo;s privacy statement at privacy.microsoft.com.</p>' if CLARITY_ID else '')) if CF_ANALYTICS_TOKEN else ''
 
 import json as _json
 _JSONLD='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@graph":[
@@ -209,7 +213,7 @@ def page(fn,title,desc,body,on=None):
 <div class="bot">
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab&trade;. All rights reserved. The Gold Strategy Lab name, logo, design, text and graphics may not be copied or imitated.</div></div></div></footer>
 <div class="pwa-tip" id="pwa-tip" role="dialog" aria-modal="true" aria-label="Install app" hidden><div class="pwa-card"><img src="/icon-192.png" alt="" width="64" height="64"><b>Install Gold Strategy Lab</b><p data-os="ios">On iPhone or iPad: in Safari, tap the Share button, then choose Add to Home Screen.</p><p data-os="android" hidden>On Android: open the site in Chrome, tap the ⋮ menu, then choose Install app or Add to Home screen.</p><p data-os="web" hidden>On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.</p><p data-os="done" hidden>The app is already installed on this device.</p><button type="button" class="btn" data-pwa-close>OK</button></div></div>
-{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{OWNER_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}{'<script src="assets/live.js" defer></script>' if fn=="live.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/music.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/tester-invite.js" defer></script><script src="assets/sparkle.js" defer></script><script src="assets/gtm.js" defer></script><script src="assets/pwa.js" defer></script>{_CF_BEACON}</body></html>'''
+{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{OWNER_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}{'<script src="assets/live.js" defer></script>' if fn=="live.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/music.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/tester-invite.js" defer></script><script src="assets/sparkle.js" defer></script><script src="assets/gtm.js" defer></script>{_CLARITY}<script src="assets/pwa.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
