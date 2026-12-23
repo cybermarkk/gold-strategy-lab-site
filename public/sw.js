@@ -2,7 +2,7 @@
    Pages, styles and scripts: always from the network first, so updates show at once; the saved copy is used only
    when the visitor is offline. Images: saved copy first, refreshed in the background. Music, the inspector API and
    every other site are never touched (only same-site GET requests are handled). */
-var V = "gsl-v1", CORE = ["/offline.html", "/icon-192.png", "/assets/mark.svg"];
+var V = "gsl-v2", CORE = ["/offline.html", "/icon-192.png", "/assets/mark.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });
