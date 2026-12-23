@@ -1,7 +1,7 @@
 /* Website quick-answers widget. Free FAQ bot: runs entirely in the browser, no server, no AI, no keys.
    Answers are written from our own pages. Nothing the visitor types leaves the page. */
 (function () {
-  var APP = "https://app.goldstrategyinspector.com", TV = "https://www.tradingview.com/u/markdemillionairex/";
+  var TV = "https://www.tradingview.com/u/markdemillionairex/";
   // Each entry: k = keyword phrases, a = answer, l = optional links [label, href]
   var KB = [
     {k: ["repair", "fix my code", "fix my script", "fix code", "repair studio", "python", "java", "mql", "mql4", "mql5", "metatrader", "javascript", "expert advisor", "correct my code"],
