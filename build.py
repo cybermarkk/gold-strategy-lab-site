@@ -201,7 +201,7 @@ def page(fn,title,desc,body,on=None):
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
 <div class="bot">
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab&trade;. All rights reserved. The Gold Strategy Lab name, logo, design, text and graphics may not be copied or imitated.</div></div></div></footer>
-<div class="pwa-tip" id="pwa-tip" role="dialog" aria-modal="true" aria-label="Install app" hidden><div class="pwa-card"><img src="/icon-192.png" alt="" width="64" height="64"><b>Install Gold Strategy Lab</b><p data-os="ios">On iPhone or iPad: in Safari, tap the Share button, then choose Add to Home Screen.</p><p data-os="android" hidden>On Android: open the site in Chrome, tap the ⋮ menu, then choose Install app or Add to Home screen.</p><p data-os="done" hidden>The app is already installed on this device.</p><button type="button" class="btn" data-pwa-close>OK</button></div></div>
+<div class="pwa-tip" id="pwa-tip" role="dialog" aria-modal="true" aria-label="Install app" hidden><div class="pwa-card"><img src="/icon-192.png" alt="" width="64" height="64"><b>Install Gold Strategy Lab</b><p data-os="ios">On iPhone or iPad: in Safari, tap the Share button, then choose Add to Home Screen.</p><p data-os="android" hidden>On Android: open the site in Chrome, tap the ⋮ menu, then choose Install app or Add to Home screen.</p><p data-os="web" hidden>On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.</p><p data-os="done" hidden>The app is already installed on this device.</p><button type="button" class="btn" data-pwa-close>OK</button></div></div>
 {"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{OWNER_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}{'<script src="assets/live.js" defer></script>' if fn=="live.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/music.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/sparkle.js" defer></script><script src="assets/gtm.js" defer></script><script src="assets/pwa.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
@@ -242,19 +242,30 @@ page("index.html","Gold Strategy Lab | Independent Pine Script auditing and stra
 <div class="as-list">
 <a class="as-i app-get" href="#" data-os="ios"><img class="as-qr" src="assets/qr-iphone.svg" width="96" height="96" alt="QR code: open Gold Strategy Lab on iPhone" loading="lazy"><span>iPhone &amp; iPad</span></a>
 <a class="as-i app-get" href="#" data-os="android"><img class="as-qr" src="assets/qr-android.svg" width="96" height="96" alt="QR code: open Gold Strategy Lab on Android" loading="lazy"><span>Android</span></a>
-<a class="as-i" href="app.html"><img class="as-qr" src="assets/qr-web.svg" width="96" height="96" alt="QR code: open the Gold Strategy Lab website" loading="lazy"><span>Web version</span></a>
+<a class="as-i app-get" href="#" data-os="web"><img class="as-qr" src="assets/qr-web.svg" width="96" height="96" alt="QR code: open the Gold Strategy Lab website" loading="lazy"><span>Our website</span></a>
 </div></div></div></section>''')
 
 page("app.html","Get the free app | Gold Strategy Lab","Install Gold Strategy Lab on iPhone, iPad, Android, Windows or Mac. Free, straight from our website: no store and no account needed.",f'''
-<section class="app-sec app-page" id="app"><div class="wrap"><div class="app-grid">
-<div class="app-phone" aria-hidden="true"><div class="app-screen"><span class="app-notch"></span><img src="/icon-192.png" width="96" height="96" alt=""><b>Gold Strategy Lab</b><small>Audit · Repair · Live gold</small><span class="app-dots"><i></i><i></i><i></i></span></div></div>
-<div class="app-copy"><div class="eyebrow">Free app</div><h1>Take Gold Strategy Lab with you</h1>
-<p class="lead">Scan a code with your phone camera, or tap a button on your phone. It installs straight from our website, so there is nothing to pay and no account needed.</p>
-<div class="app-list">
-<div class="app-row"><a class="app-badge app-get" href="#" data-os="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 4.6h4"/></svg><span><small>Add to Home Screen on</small><b>iPhone &amp; iPad</b></span></a><figure class="app-qr"><img src="assets/qr-iphone.svg" width="150" height="150" alt="QR code: open Gold Strategy Lab on iPhone" loading="lazy"><figcaption>goldstrategyinspector.com</figcaption></figure></div>
-<div class="app-row"><a class="app-badge app-get" href="#" data-os="android"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><circle cx="12" cy="4.8" r=".9"/><path d="M9.5 19h5"/></svg><span><small>Install the app on</small><b>Android</b></span></a><figure class="app-qr"><img src="assets/qr-android.svg" width="150" height="150" alt="QR code: open Gold Strategy Lab on Android" loading="lazy"><figcaption>goldstrategyinspector.com</figcaption></figure></div>
-<div class="app-row"><a class="app-badge app-web" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span><small>For all other devices</small><b>Web version</b></span></a><figure class="app-qr"><img src="assets/qr-web.svg" width="150" height="150" alt="QR code: open the Gold Strategy Lab website" loading="lazy"><figcaption>goldstrategyinspector.com</figcaption></figure></div>
-</div><p class="app-note">Coming later to the App Store and Google Play.</p></div></div></div></section>
+<section class="app-page ac-sec" id="app"><div class="wrap" style="text-align:center">
+<div class="eyebrow">Free app</div><h1>Take Gold Strategy Lab with you</h1>
+<p class="lead" style="margin:0 auto 26px;max-width:620px">Scan a code with your phone camera, or tap a button on your phone. It installs straight from our website, so there is nothing to pay and no account needed.</p>
+<div class="ac-tabs" role="tablist"><button type="button" class="on" role="tab" aria-selected="true" data-actab="pv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button><button type="button" role="tab" aria-selected="false" data-actab="qr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM19 19h2v2h-2zM15 19h2M19 15h2"/></svg>QR code</button></div>
+<div class="ac-pane" data-acpane="pv"><div class="ac-phone"><div class="ac-screen">
+<div class="ac-status"><span>9:41</span><span class="ac-island"></span><span class="ac-sig"><i></i><i></i><i></i></span></div>
+<div class="ac-band"></div><img class="ac-icon" src="/icon-192.png" width="104" height="104" alt="">
+<b class="ac-name">Gold Strategy Lab</b><span class="ac-by">Gold Strategy Lab&trade;</span>
+<p class="ac-desc">Audit and repair your trading scripts, test strategies and follow gold live, all in one app.</p>
+<a class="ac-more" href="features.html">Learn more</a>
+<a class="ac-btn app-get" href="#" data-os="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 4.6h4"/></svg><span><small>Add to Home Screen on</small><b>iPhone &amp; iPad</b></span></a>
+<a class="ac-btn app-get" href="#" data-os="android"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><circle cx="12" cy="4.8" r=".9"/><path d="M9.5 19h5"/></svg><span><small>Install the app on</small><b>Android</b></span></a>
+<a class="ac-btn app-get" href="#" data-os="web"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span><small>Install straight from</small><b>Our website</b></span></a>
+</div></div></div>
+<div class="ac-pane" data-acpane="qr" hidden><div class="ac-qrs">
+<figure class="ac-qr"><img src="assets/qr-iphone.svg" width="150" height="150" alt="QR code: open Gold Strategy Lab on iPhone" loading="lazy"><figcaption>iPhone &amp; iPad</figcaption></figure>
+<figure class="ac-qr"><img src="assets/qr-android.svg" width="150" height="150" alt="QR code: open Gold Strategy Lab on Android" loading="lazy"><figcaption>Android</figcaption></figure>
+<figure class="ac-qr"><img src="assets/qr-web.svg" width="150" height="150" alt="QR code: open the Gold Strategy Lab website" loading="lazy"><figcaption>Our website</figcaption></figure>
+</div><p class="app-note">Point your phone camera at a code, then tap the link that appears.</p></div>
+<p class="app-note">Coming later to the App Store and Google Play.</p></div></section>
 <section class="alt"><div class="wrap"><h2>How to install</h2><div class="grid g3" style="margin-top:20px">
 <div class="card"><h3>iPhone &amp; iPad</h3><p>Open the site in Safari, tap the Share button, then choose Add to Home Screen.</p></div>
 <div class="card"><h3>Android</h3><p>Open the site in Chrome, tap the &#8942; menu, then choose Install app or Add to Home screen.</p></div>

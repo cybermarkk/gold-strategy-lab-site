@@ -20,8 +20,18 @@
     e.preventDefault();
     var os = g.getAttribute("data-os");
     if (app) { tipFor("done"); return; }
-    if (os === "android" && ev) { ev.prompt(); ev.userChoice.then(function () { ev = null; show(false); }); return; }
+    if (os === "web") os = ios ? "ios" : (/android/i.test(navigator.userAgent) ? "android" : "web");
+    if (os !== "ios" && ev) { ev.prompt(); ev.userChoice.then(function () { ev = null; show(false); }); return; }
     tipFor(os);
+  });
+  // "Get the app" page: Preview / QR code switch
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-actab]");
+    if (!t) return;
+    var k = t.getAttribute("data-actab");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-actab]"), function (b) {
+      var on = b === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-acpane]"), function (p) { p.hidden = p.getAttribute("data-acpane") !== k; });
   });
   if (app) return;
   addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; show(true); });
