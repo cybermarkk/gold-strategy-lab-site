@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "Gold Strategy Lab",
-  "short_name": "Gold Lab",
+  "short_name": "GS Lab",
   "description": "AI Inspector Studio and AI Repair Studio for TradingView Pine Script, plus gold market tools.",
   "start_url": "/?source=app",
   "scope": "/",
