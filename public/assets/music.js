@@ -1,6 +1,6 @@
 /* Music player (header, top right).
    Three sources:
-   - Built-in: 6 original instrumentals made for this site (assets/music/).
+   - Built-in: 7 original songs made for this site (assets/music/).
    - Online: live internet radio from the public radio-browser.info directory, audio only, in the page's language.
    - My music: the visitor's OWN files, kept in this browser (IndexedDB), never uploaded or sent anywhere. */
 (function () {
@@ -9,12 +9,13 @@
   var K = "gsl-music", st = {};
   try { st = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
   var BUILT = [
-    { f: "01-golden-hour.mp3", t: "Golden Hour", a: "Piano + electric guitar" },
-    { f: "02-aurum-trance.mp3", t: "Aurum", a: "Trance" },
-    { f: "03-late-session.mp3", t: "Late Session", a: "Lo-fi" },
-    { f: "04-night-drive.mp3", t: "Night Drive", a: "Synthwave" },
-    { f: "05-deep-focus.mp3", t: "Deep Focus", a: "Ambient piano" },
-    { f: "06-slow-ascent.mp3", t: "Slow Ascent", a: "Chill, slow build" }
+    { f: "01-gody-letyat.mp3", t: "Годы летят", a: "Russian" },
+    { f: "02-minuit-a-paris.mp3", t: "Minuit à Paris", a: "French" },
+    { f: "03-a-fathers-dream.mp3", t: "A Father's Dream", a: "English" },
+    { f: "04-amar-bangladesh.mp3", t: "আমার বাংলাদেশ", a: "Bengali" },
+    { f: "05-amar-bangladesh-vol-1-2.mp3", t: "আমার বাংলাদেশ vol 1.2", a: "Bengali" },
+    { f: "06-toote-hue-khwaab.mp3", t: "टूटे हुए ख़्वाब", a: "Hindi" },
+    { f: "07-leh-sebtni.mp3", t: "ليه سبتني؟", a: "Arabic" }
   ];
   var S = { src: st.src || "b", tab: st.tab || st.src || "b", i: st.i || 0, bi: st.bi || 0, rep: st.rep == null ? 1 : st.rep, shuf: !!st.shuf,
     vol: st.vol == null ? 0.8 : st.vol, list: [], st: st.st || null, rl: [], ri: -1, lang: null, tag: st.tag || "" };
@@ -62,7 +63,7 @@
     '<div class="mp-row"><button type="button" class="mp-b" data-a="rep" aria-label="Repeat">' + sv("rep", 15) + '<i class="mp-one">1</i></button><button type="button" class="mp-b" data-a="shuf" aria-label="Shuffle">' + sv("shuf", 15) + '</button>' +
     '<button type="button" class="mp-b" data-a="mute" aria-label="Mute">' + sv("vol", 15) + '</button><input class="mp-v" type="range" min="0" max="100" aria-label="Volume"></div>' +
     '<div class="mp-tabs" role="tablist"><button type="button" data-t="b" role="tab">Built-in</button><button type="button" data-t="r" role="tab">Online</button><button type="button" data-t="m" role="tab">My music</button></div>' +
-    '<div class="mp-pn" data-p="b"><ol class="mp-list mp-bl"></ol><small class="mp-note">Original instrumentals made for Gold Strategy Lab.</small></div>' +
+    '<div class="mp-pn" data-p="b"><ol class="mp-list mp-bl"></ol><small class="mp-note">Original songs made for Gold Strategy Lab.</small></div>' +
     '<div class="mp-pn" data-p="r"><select class="mp-lang" aria-label="Radio language">' + LANGS.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + "</option>"; }).join("") + '</select>' +
     '<div class="mp-tags">' + TAGS.map(function (g) { return '<button type="button" data-g="' + g[0] + '">' + g[1] + "</button>"; }).join("") + '</div>' +
     '<ol class="mp-list mp-rl"></ol><small class="mp-note">Live public radio stations, sound only (directory: radio-browser.info).</small></div>' +
@@ -251,7 +252,7 @@
     Q('[data-a="rep"]').disabled = Q('[data-a="shuf"]').disabled = live;
     Q('[data-a="mute"]').innerHTML = sv(au.muted || !S.vol ? "mute" : "vol", 15);
     Q(".mp-bl").innerHTML = BUILT.map(function (t, k) {
-      return '<li class="' + (S.src === "b" && k === S.bi ? "on" : "") + '"><button type="button" data-b="' + k + '">' + esc(t.t) + " <small>" + esc(t.a) + "</small></button></li>";
+      return '<li class="' + (S.src === "b" && k === S.bi ? "on" : "") + '"><button type="button" data-b="' + k + '"><bdi>' + esc(t.t) + "</bdi> <small>" + esc(t.a) + "</small></button></li>";
     }).join("");
     Q(".mp-ml").innerHTML = S.list.length ? S.list.map(function (t, k) {
       var mm = meta(t.name);
