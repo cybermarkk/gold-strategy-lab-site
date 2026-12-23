@@ -20,7 +20,8 @@
       "namespace": "android_app",
       "package_name": "com.goldstrategyinspector.repair",
       "sha256_cert_fingerprints": [
-        "41:53:F2:3D:C4:38:E3:BE:C6:B5:44:C8:5A:22:8D:D5:A9:68:85:18:EE:ED:B4:AF:8D:D1:3F:0A:C5:DB:B5:27"
+        "41:53:F2:3D:C4:38:E3:BE:C6:B5:44:C8:5A:22:8D:D5:A9:68:85:18:EE:ED:B4:AF:8D:D1:3F:0A:C5:DB:B5:27",
+        "04:E5:EB:85:49:32:31:92:90:5F:0D:4F:9F:A5:A3:AC:43:6B:1D:42:39:26:DB:20:FD:97:19:E2:4E:CC:98:20"
       ]
     }
   }
