@@ -10,6 +10,9 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      - path: /site.webmanifest
+        name: Content-Type
+        value: application/manifest+json
       - path: /assets/yt/*
         name: Cache-Control
         value: public, max-age=604800
