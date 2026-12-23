@@ -464,7 +464,7 @@ button.nx-t{cursor:pointer}button.nx-t.on{border-color:#4c8dff;box-shadow:inset 
 .nx-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.nx-grant{display:flex;flex-direction:column;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
 .nx-grant small{color:var(--mute);font-size:13px;margin-top:-6px}.nx-grant label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);flex:1}
 .nx-grant input,.nx-grant select{background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:9px 10px;font:inherit;font-size:14px}
-.nx-row{display:flex;gap:10px}.nx-grant .btn{align-self:flex-start}.nx-out{margin:0;font-size:14px}
+.nx-row{display:flex;gap:10px}.nx-free{display:flex;gap:8px;align-items:flex-start;font-size:14px}.nx-free input{width:auto;margin-top:3px}.nx-grant .btn{align-self:flex-start}.nx-out{margin:0;font-size:14px}
 @media(max-width:760px){.nx-tools{grid-template-columns:1fr}}
 /* inspector app page */
 .ia{padding:44px 0 80px}.ia [hidden]{display:none!important}

@@ -221,12 +221,13 @@
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var b = f.querySelector("button"), email = f.email.value.trim();
-    if (!confirm("Activate " + f.plan.options[f.plan.selectedIndex].text + " for " + email + " for " + f.months.value + " month(s)?")) return;
+    var free = f.free && f.free.checked;
+    if (!confirm((free ? "Give FREE " : "Activate ") + f.plan.options[f.plan.selectedIndex].text + " for " + email + " for " + f.months.value + " month(s)?" + (free ? " No payment is recorded and no receipt is sent." : ""))) return;
     b.disabled = true;
-    post("/nexus/grant", { email: email, plan: f.plan.value, months: +f.months.value || 1 }).then(function (j) {
+    post("/nexus/grant", { email: email, plan: f.plan.value, months: +f.months.value || 1, free: !!free }).then(function (j) {
       b.disabled = false;
       out("nx-grant-out", j.ok ? j.text : (j.detail || "Could not activate just now."), j.ok);
-      if (j.ok) f.email.value = "";
+      if (j.ok) { f.email.value = ""; if (f.free) f.free.checked = false; }
     });
   });
   document.getElementById("nx-tg").addEventListener("click", function (ev) {
