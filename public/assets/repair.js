@@ -54,6 +54,7 @@
     if (S.blob) fd.append("file", S.blob, S.name); /* the original bytes: keeps any file encoding readable */
     else { fd.append("code", S.code); fd.append("name", S.name); }
     fd.append("lang", $("rs-lang").value);
+    fd.append("ui", PL);   /* server text (fixes, findings) in the page language */
     Object.keys(extra || {}).forEach(function (k) { fd.append(k, extra[k]); });
     return fd;
   }

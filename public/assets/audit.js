@@ -84,6 +84,7 @@
     S.pine.forEach(function (f) { fd.append("pine", f, f.name); });
     S.trades.forEach(function (f) { fd.append("trades", f, f.name); });
     fd.append("profile", profile());
+    fd.append("ui", PL);   /* server text (findings, explanations) in the page language */
     var cn = $("ia-cn-txt").value.trim();
     if (cn) fd.append("notes", JSON.stringify({ "TradingView compiler output": cn }));
     Object.keys(extra || {}).forEach(function (k) { fd.append(k, extra[k]); });
