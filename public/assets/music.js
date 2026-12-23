@@ -1,6 +1,6 @@
 /* Music player (header, top right).
    Three sources:
-   - Built-in: 7 original songs made for this site (assets/music/).
+   - Built-in: 8 original songs made for this site (assets/music/).
    - Online: live internet radio from the public radio-browser.info directory, audio only, in the page's language.
    - My music: the visitor's OWN files, kept in this browser (IndexedDB), never uploaded or sent anywhere. */
 (function () {
@@ -15,7 +15,8 @@
     { f: "04-amar-bangladesh.mp3", t: "আমার বাংলাদেশ", a: "Bengali" },
     { f: "05-amar-bangladesh-vol-1-2.mp3", t: "আমার বাংলাদেশ vol 1.2", a: "Bengali" },
     { f: "06-toote-hue-khwaab.mp3", t: "टूटे हुए ख़्वाब", a: "Hindi" },
-    { f: "07-leh-sebtni.mp3", t: "ليه سبتني؟", a: "Arabic" }
+    { f: "07-leh-sebtni.mp3", t: "ليه سبتني؟", a: "Arabic" },
+    { f: "08-brishtir-ronge-prithibi.mp3", t: "বৃষ্টির রঙে পৃথিবী", a: "Bengali" }
   ];
   var S = { src: st.src || "b", tab: st.tab || st.src || "b", i: st.i || 0, bi: st.bi || 0, rep: st.rep == null ? 1 : st.rep, shuf: !!st.shuf,
     vol: st.vol == null ? 0.8 : st.vol, list: [], st: st.st || null, rl: [], ri: -1, lang: null, tag: st.tag || "" };
