@@ -274,5 +274,6 @@
 "Nothing changed: tick or untick a change first.": "Ничего не изменилось: сначала отметьте или снимите отметку с изменения.",
 "Keep at least one change.": "Оставьте хотя бы одно изменение.",
 "{n} change": "Изменений: {n}",
-"{n} changes": "Изменений: {n}"
+"{n} changes": "Изменений: {n}",
+"🔒 Available to members:": "🔒 Доступно участникам:"
 }

@@ -22,7 +22,8 @@
   function lvl(l) { return '<span class="rs-lv rs-' + esc(l) + '">' + (l === "quick" ? "Quick fix" : "Advanced") + "</span>"; }
   function lockCard(what) {
     var plan = (S.scan && S.scan.apply_plan) || "Plus";
-    return '<div class="ia-lock"><b>🔒 Included in the ' + esc(plan) + " plan:</b> " + esc(what) + ".<p>" +
+    var play = document.documentElement.classList.contains("gsl-play"); /* Google Play app: no plan names (Play payments policy) */
+    return '<div class="ia-lock"><b>' + (play ? "🔒 Available to members:" : "🔒 Included in the " + esc(plan) + " plan:") + "</b> " + esc(what) + ".<p>" +
       (S.me && S.me.signed_in ? "Your plan: " + esc(S.me.plan_label) + ". " : "Already a member? <a href=\"" + loginUrl() + "\">Sign in</a>. ") +
       '<a href="pricing.html">See plans</a></p></div>';
   }

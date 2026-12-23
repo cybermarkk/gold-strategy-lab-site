@@ -274,5 +274,6 @@
 "Nothing changed: tick or untick a change first.": "Hiçbir şey değişmedi: önce bir değişikliği işaretleyin veya işaretini kaldırın.",
 "Keep at least one change.": "En az bir değişikliği tutun.",
 "{n} change": "{n} değişiklik",
-"{n} changes": "{n} değişiklik"
+"{n} changes": "{n} değişiklik",
+"🔒 Available to members:": "🔒 Üyelere özel:"
 }

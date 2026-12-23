@@ -274,5 +274,6 @@
 "Nothing changed: tick or untick a change first.": "Rien n'a changé : cochez ou décochez d'abord une modification.",
 "Keep at least one change.": "Gardez au moins une modification.",
 "{n} change": "{n} modification",
-"{n} changes": "{n} modifications"
+"{n} changes": "{n} modifications",
+"🔒 Available to members:": "🔒 Réservé aux membres :"
 }
