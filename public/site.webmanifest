@@ -1,1 +1,24 @@
-{"name":"Gold Strategy Lab","short_name":"Gold Lab","start_url":"/","display":"browser","background_color":"#0f141c","theme_color":"#0f141c","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{
+  "id": "/",
+  "name": "Gold Strategy Lab",
+  "short_name": "Gold Lab",
+  "description": "AI Inspector Studio and AI Repair Studio for TradingView Pine Script, plus gold market tools.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0f141c",
+  "theme_color": "#0f141c",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "AI Inspector Studio", "short_name": "Inspector", "url": "/audit.html?source=app", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]},
+    {"name": "AI Repair Studio", "short_name": "Repair", "url": "/repair.html?source=app", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Live gold chart", "short_name": "Live chart", "url": "/live.html?source=app", "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

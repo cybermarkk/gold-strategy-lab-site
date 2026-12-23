@@ -1174,5 +1174,9 @@
 "Verification": "Pagtiyak",
 "Repair history": "Kasaysayan ng pag-aayos",
 "Rule-based repairs: the same code always gets the same fixes. Static checks cannot replace compiling and testing: compile the repaired script in TradingView, MetaEditor or your IDE before trading with it.": "Mga pag-aayos na nakabatay sa patakaran: pareho palagi ang ayos ng parehong code. Hindi napapalitan ng static na pagsusuri ang pag-compile at pagsubok: i-compile ang naayos na script sa TradingView, MetaEditor o sa iyong IDE bago mag-trade gamit ito.",
-"Paste Pine Script, Python, Java, MQL or JavaScript code": "I-paste ang code na Pine Script, Python, Java, MQL o JavaScript"
+"Paste Pine Script, Python, Java, MQL or JavaScript code": "I-paste ang code na Pine Script, Python, Java, MQL o JavaScript",
+"Install app": "I-install ang app",
+"Install Gold Strategy Lab": "I-install ang Gold Strategy Lab",
+"On iPhone or iPad: in Safari, tap the Share button, then choose Add to Home Screen.": "Sa iPhone o iPad: sa Safari, i-tap ang Share button, saka piliin ang Add to Home Screen.",
+"OK": "OK"
 }

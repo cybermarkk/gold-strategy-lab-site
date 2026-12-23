@@ -1173,5 +1173,9 @@
 "Verification": "Verificación",
 "Repair history": "Historial de reparaciones",
 "Rule-based repairs: the same code always gets the same fixes. Static checks cannot replace compiling and testing: compile the repaired script in TradingView, MetaEditor or your IDE before trading with it.": "Reparaciones basadas en reglas: el mismo código siempre recibe las mismas correcciones. Las comprobaciones estáticas no sustituyen la compilación ni las pruebas: compila el script reparado en TradingView, MetaEditor o tu IDE antes de operar con él.",
-"Paste Pine Script, Python, Java, MQL or JavaScript code": "Pega código Pine Script, Python, Java, MQL o JavaScript"
+"Paste Pine Script, Python, Java, MQL or JavaScript code": "Pega código Pine Script, Python, Java, MQL o JavaScript",
+"Install app": "Instalar app",
+"Install Gold Strategy Lab": "Instalar Gold Strategy Lab",
+"On iPhone or iPad: in Safari, tap the Share button, then choose Add to Home Screen.": "En iPhone o iPad: en Safari, toca el botón Compartir y elige Añadir a pantalla de inicio.",
+"OK": "OK"
 }
