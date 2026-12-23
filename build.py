@@ -189,13 +189,13 @@ def page(fn,title,desc,body,on=None):
 {_GSC_META}{_JSONLD if fn=="index.html" else ""}<link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="wrap"><a class="live-tab{" on" if fn=="live.html" else ""}" href="live.html" aria-label="LIVE gold chart"><i aria-hidden="true"></i><span class="lt-t">LIVE CHART</span><span class="lt-s" aria-hidden="true">LIVE</span><span class="mp-eq lt-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
 <nav class="main">{nav}<a class="btn ghost login-b" href="/account.html">Log in</a><a class="btn ins-b" href="launch.html"><svg class="ins-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="6"/><path d="M14.5 15.5 20 21"/><path d="M7.4 11.6 9.2 9.6l1.6 2.2 1.8-2.6" stroke-width="1.8"/><path d="M19 2.2v3.6M17.2 4h3.6" stroke-width="1.9"/></svg>Inspector</a></nav></div>
-<details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}<a class="mnav-login" href="/account.html">Log in</a><a class="mnav-app pwa-btn" href="#" hidden>Install app</a></div></details>
+<details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}<a class="mnav-login" href="/account.html">Log in</a><a class="mnav-app" href="app.html">Get the app</a></div></details>
 {RIBBON}</header>
 {SESSIONS_CARD if fn=='index.html' else ''}
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
-<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="insights.html">Insights (articles)</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a><a href="/repair.html">AI Repair Studio</a><a class="pwa-btn" href="#" hidden>Install app</a></div>
+<div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="insights.html">Insights (articles)</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a><a href="/repair.html">AI Repair Studio</a><a href="app.html">Get the app</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a><a href="news-impact.html">News Impact Radar</a>{MARKET_LINKS}</div>
 <div class="fl"><b style="color:#e8ecf4">Legal</b><a href="trust.html">Trust &amp; transparency</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Risk disclaimer</a><a href="contact.html">Contact</a></div></div>
@@ -236,15 +236,30 @@ page("index.html","Gold Strategy Lab | Independent Pine Script auditing and stra
 <p style="margin-top:28px"><a class="btn ghost" href="features.html">All features</a></p></div></section>
 <section class="alt"><div class="wrap"><div class="banner"><b>Backtests are not proof.</b> The inspector reports what happened in historical data and what your code does. It never claims a strategy is or will be profitable, and it is not a replacement for the TradingView compiler or for forward testing.</div></div></section>
 <section><div class="wrap" style="text-align:center"><h2>Audit your first script in a few minutes</h2><p class="lead" style="margin:0 auto 26px">No account, no installation. Open it in your browser.</p><a class="btn" href="/audit.html">Open the inspector</a></div></section>
-<section class="alt app-sec" id="app"><div class="wrap"><div class="app-grid">
+<section class="alt app-strip" id="app"><div class="wrap"><div class="as-in">
+<img class="as-ic" src="/icon-192.png" width="64" height="64" alt="">
+<div class="as-t"><b>Get the free app</b><span>Install Gold Strategy Lab on your phone or computer. No store, no account, nothing to pay.</span><a class="as-more" href="app.html">How to install</a></div>
+<div class="as-list">
+<a class="as-i app-get" href="#" data-os="ios"><img class="as-qr" src="assets/qr-iphone.svg" width="96" height="96" alt="QR code: open Gold Strategy Lab on iPhone" loading="lazy"><span>iPhone &amp; iPad</span></a>
+<a class="as-i app-get" href="#" data-os="android"><img class="as-qr" src="assets/qr-android.svg" width="96" height="96" alt="QR code: open Gold Strategy Lab on Android" loading="lazy"><span>Android</span></a>
+<a class="as-i" href="app.html"><img class="as-qr" src="assets/qr-web.svg" width="96" height="96" alt="QR code: open the Gold Strategy Lab website" loading="lazy"><span>Web version</span></a>
+</div></div></div></section>''')
+
+page("app.html","Get the free app | Gold Strategy Lab","Install Gold Strategy Lab on iPhone, iPad, Android, Windows or Mac. Free, straight from our website: no store and no account needed.",f'''
+<section class="app-sec app-page" id="app"><div class="wrap"><div class="app-grid">
 <div class="app-phone" aria-hidden="true"><div class="app-screen"><span class="app-notch"></span><img src="/icon-192.png" width="96" height="96" alt=""><b>Gold Strategy Lab</b><small>Audit · Repair · Live gold</small><span class="app-dots"><i></i><i></i><i></i></span></div></div>
-<div class="app-copy"><div class="eyebrow">Free app</div><h2>Take Gold Strategy Lab with you</h2>
+<div class="app-copy"><div class="eyebrow">Free app</div><h1>Take Gold Strategy Lab with you</h1>
 <p class="lead">Scan a code with your phone camera, or tap a button on your phone. It installs straight from our website, so there is nothing to pay and no account needed.</p>
 <div class="app-list">
 <div class="app-row"><a class="app-badge app-get" href="#" data-os="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 4.6h4"/></svg><span><small>Add to Home Screen on</small><b>iPhone &amp; iPad</b></span></a><figure class="app-qr"><img src="assets/qr-iphone.svg" width="150" height="150" alt="QR code: open Gold Strategy Lab on iPhone" loading="lazy"><figcaption>goldstrategyinspector.com</figcaption></figure></div>
 <div class="app-row"><a class="app-badge app-get" href="#" data-os="android"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><circle cx="12" cy="4.8" r=".9"/><path d="M9.5 19h5"/></svg><span><small>Install the app on</small><b>Android</b></span></a><figure class="app-qr"><img src="assets/qr-android.svg" width="150" height="150" alt="QR code: open Gold Strategy Lab on Android" loading="lazy"><figcaption>goldstrategyinspector.com</figcaption></figure></div>
 <div class="app-row"><a class="app-badge app-web" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span><small>For all other devices</small><b>Web version</b></span></a><figure class="app-qr"><img src="assets/qr-web.svg" width="150" height="150" alt="QR code: open the Gold Strategy Lab website" loading="lazy"><figcaption>goldstrategyinspector.com</figcaption></figure></div>
-</div><p class="app-note">Coming later to the App Store and Google Play.</p></div></div></div></section>''')
+</div><p class="app-note">Coming later to the App Store and Google Play.</p></div></div></div></section>
+<section class="alt"><div class="wrap"><h2>How to install</h2><div class="grid g3" style="margin-top:20px">
+<div class="card"><h3>iPhone &amp; iPad</h3><p>Open the site in Safari, tap the Share button, then choose Add to Home Screen.</p></div>
+<div class="card"><h3>Android</h3><p>Open the site in Chrome, tap the &#8942; menu, then choose Install app or Add to Home screen.</p></div>
+<div class="card"><h3>Windows and Mac</h3><p>In Chrome or Edge, click the install icon at the right of the address bar. On Windows, open the app, right-click its taskbar icon and choose Pin to taskbar.</p></div>
+</div><p class="app-note" style="margin-top:18px">The app is the full website in its own window, with your gold icon. It updates itself, so you always have the latest version.</p></div></section>''')
 
 page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity analyzer, strategy audit, performance analyzer, XAUUSD module, comparison and PDF/Excel reports.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Features</div><h1>Everything needed to audit a Pine strategy</h1>
