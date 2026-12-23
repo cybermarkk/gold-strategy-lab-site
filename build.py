@@ -89,8 +89,8 @@ assert _re.fullmatch(r"[A-Za-z0-9_-]*",CF_ANALYTICS_TOKEN) and _re.fullmatch(r"[
 _GSC_META=f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GSC_VERIFY else ''
 # Android tester offer. ONE switch: set TESTER_PROMO = False (then build) to remove it from the sign-up box and the pop-up.
 TESTER_PROMO = True
-TESTER_PROMO_TEXT = "Launch offer: the first 12 testers get 1 month of Plus free."
-TESTER_PROMO_TERMS = ("Given once you have joined the Google Play test and stayed in it for 14 days. "
+TESTER_PROMO_TEXT = "Launch offer: the first 12 testers get 1 month of Plus free (Google account and Android phone needed)."
+TESTER_PROMO_TERMS = ("Open to anyone with a Google account and an Android phone. Given once you have joined the Google Play test and stayed in it for 14 days. "
                       "One free month per person. It is a thank-you for testing, never for ratings or reviews.")
 _GSC_META += (f'<meta name="gsl-tester-promo" content="{TESTER_PROMO_TEXT}">' if TESTER_PROMO else '')
 _CF_BEACON=(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>'
