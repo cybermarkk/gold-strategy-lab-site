@@ -264,5 +264,15 @@
 "{n} findings": "{n} temuan",
 "{n} change · {x}": "{n} perubahan · {x}",
 "{n} changes · {x}": "{n} perubahan · {x}",
-"whole script · {x}": "seluruh skrip · {x}"
+"whole script · {x}": "seluruh skrip · {x}",
+"Review each change": "Tinjau setiap perubahan",
+"Untick any change you don't want, then press Update repaired file. Changes that only work together are kept or undone as one.": "Hapus centang perubahan yang tidak Anda inginkan, lalu tekan Perbarui file yang diperbaiki. Perubahan yang hanya berfungsi bersama dipertahankan atau dibatalkan sekaligus.",
+"Undone": "Dibatalkan",
+"Update repaired file": "Perbarui file yang diperbaiki",
+"Updating…": "Memperbarui…",
+"Repaired file updated.": "File yang diperbaiki sudah diperbarui.",
+"Nothing changed: tick or untick a change first.": "Tidak ada yang berubah: centang atau hapus centang perubahan dulu.",
+"Keep at least one change.": "Pertahankan setidaknya satu perubahan.",
+"{n} change": "{n} perubahan",
+"{n} changes": "{n} perubahan"
 }

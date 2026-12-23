@@ -264,5 +264,15 @@
 "{n} findings": "{n}টি ফলাফল",
 "{n} change · {x}": "{n}টি পরিবর্তন · {x}",
 "{n} changes · {x}": "{n}টি পরিবর্তন · {x}",
-"whole script · {x}": "পুরো স্ক্রিপ্ট · {x}"
+"whole script · {x}": "পুরো স্ক্রিপ্ট · {x}",
+"Review each change": "প্রতিটি পরিবর্তন দেখুন",
+"Untick any change you don't want, then press Update repaired file. Changes that only work together are kept or undone as one.": "যে পরিবর্তন চান না তার টিক তুলে দিন, তারপর মেরামত করা ফাইল আপডেট করুন চাপুন। যে পরিবর্তনগুলো শুধু একসঙ্গে কাজ করে সেগুলো একসঙ্গে রাখা বা বাতিল হয়।",
+"Undone": "বাতিল",
+"Update repaired file": "মেরামত করা ফাইল আপডেট করুন",
+"Updating…": "আপডেট হচ্ছে…",
+"Repaired file updated.": "মেরামত করা ফাইল আপডেট হয়েছে।",
+"Nothing changed: tick or untick a change first.": "কিছুই বদলায়নি: আগে কোনো পরিবর্তনে টিক দিন বা তুলে দিন।",
+"Keep at least one change.": "অন্তত একটি পরিবর্তন রাখুন।",
+"{n} change": "{n}টি পরিবর্তন",
+"{n} changes": "{n}টি পরিবর্তন"
 }

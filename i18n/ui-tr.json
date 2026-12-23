@@ -264,5 +264,15 @@
 "{n} findings": "{n} bulgu",
 "{n} change · {x}": "{n} değişiklik · {x}",
 "{n} changes · {x}": "{n} değişiklik · {x}",
-"whole script · {x}": "tüm script · {x}"
+"whole script · {x}": "tüm script · {x}",
+"Review each change": "Her değişikliği gözden geçirin",
+"Untick any change you don't want, then press Update repaired file. Changes that only work together are kept or undone as one.": "İstemediğiniz değişikliklerin işaretini kaldırın, ardından Onarılan dosyayı güncelle'ye basın. Yalnızca birlikte çalışan değişiklikler birlikte tutulur veya geri alınır.",
+"Undone": "Geri alındı",
+"Update repaired file": "Onarılan dosyayı güncelle",
+"Updating…": "Güncelleniyor…",
+"Repaired file updated.": "Onarılan dosya güncellendi.",
+"Nothing changed: tick or untick a change first.": "Hiçbir şey değişmedi: önce bir değişikliği işaretleyin veya işaretini kaldırın.",
+"Keep at least one change.": "En az bir değişikliği tutun.",
+"{n} change": "{n} değişiklik",
+"{n} changes": "{n} değişiklik"
 }

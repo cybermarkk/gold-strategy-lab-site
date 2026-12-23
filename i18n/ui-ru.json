@@ -264,5 +264,15 @@
 "{n} findings": "Находок: {n}",
 "{n} change · {x}": "{n} изменение · {x}",
 "{n} changes · {x}": "Изменений: {n} · {x}",
-"whole script · {x}": "весь скрипт · {x}"
+"whole script · {x}": "весь скрипт · {x}",
+"Review each change": "Проверьте каждое изменение",
+"Untick any change you don't want, then press Update repaired file. Changes that only work together are kept or undone as one.": "Снимите отметку с ненужных изменений и нажмите «Обновить исправленный файл». Изменения, которые работают только вместе, сохраняются или отменяются вместе.",
+"Undone": "Отменено",
+"Update repaired file": "Обновить исправленный файл",
+"Updating…": "Обновление…",
+"Repaired file updated.": "Исправленный файл обновлён.",
+"Nothing changed: tick or untick a change first.": "Ничего не изменилось: сначала отметьте или снимите отметку с изменения.",
+"Keep at least one change.": "Оставьте хотя бы одно изменение.",
+"{n} change": "Изменений: {n}",
+"{n} changes": "Изменений: {n}"
 }

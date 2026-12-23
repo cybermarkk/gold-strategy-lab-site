@@ -8,7 +8,7 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
   var CERT = { confirmed: "Confirmed", potential: "Potential", unsupported: "Not analysed", info: "Info" };
   var EXTS = [".pine", ".txt", ".py", ".java", ".mq5", ".mq4", ".mqh", ".js", ".mjs", ".cjs"];
-  var S = { file: null, code: "", name: "", scan: null, rep: null, pick: {}, tab: "fx", me: null, hist: [] };
+  var S = { file: null, code: "", name: "", scan: null, rep: null, pick: {}, skip: {}, tab: "fx", me: null, hist: [] };
 
   var PL = (document.documentElement.lang || "en").slice(0, 2), PRE = PL === "en" ? "" : "/" + PL;
   function loginUrl() { return API + "/auth/login?next=" + encodeURIComponent(SITE + PRE + "/repair.html"); }
@@ -89,16 +89,24 @@
   }
 
   /* ---------- apply ---------- */
-  function apply() {
-    var ids = Object.keys(S.pick).filter(function (k) { return S.pick[k]; });
-    if (!ids.length) { msg("Tick at least one fix to apply.", "bad"); return; }
-    var b = $("rs-apply"); if (b) { b.disabled = true; b.textContent = "Applying…"; }
-    post("/repair/apply", form({ fixes: JSON.stringify(ids) })).then(function (j) {
-      S.rep = j; S.repIds = ids;
+  /* update = true: same fixes again, with the single changes the customer unticked in "Review each change" left out */
+  function skipList() { return Object.keys(S.skip).filter(function (k) { return S.skip[k]; }); }
+  function apply(update) {
+    var ids = update ? S.repIds : Object.keys(S.pick).filter(function (k) { return S.pick[k]; });
+    if (!ids || !ids.length) { msg("Tick at least one fix to apply.", "bad"); return; }
+    if (!update) S.skip = {};
+    var b = $(update ? "rs-upd" : "rs-apply"); if (b) { b.disabled = true; b.textContent = update ? "Updating…" : "Applying…"; }
+    post("/repair/apply", form({ fixes: JSON.stringify(ids), skip: JSON.stringify(skipList()) })).then(function (j) {
+      S.rep = j; S.repIds = ids; S.skip = {};
+      (j.skipped_changes || []).forEach(function (k) { S.skip[k] = true; });
       S.hist.unshift({ t: new Date(), name: j.repaired_name, code: j.code, fixes: j.applied.map(function (a) { return a.title; }), state: j.verification.state });
-      S.tab = "vf"; msg(""); render();
+      S.tab = "vf"; msg(update ? "Repaired file updated." : ""); render();
       $("rs-res").scrollIntoView({ behavior: "smooth", block: "start" });
     }).catch(function (e) { msg(esc(e.message), "bad"); render(); });
+  }
+  function changed() {   /* do the ticks differ from the repair shown? */
+    var now = {}; (S.rep.skipped_changes || []).forEach(function (k) { now[k] = true; });
+    return skipList().sort().join() !== Object.keys(now).sort().join();
   }
   function download(name, code) {
     var a = document.createElement("a");
@@ -111,7 +119,7 @@
     if (!S.rep || !S.repIds) return;
     var label = b.textContent; b.disabled = true; b.textContent = "Building the PDF…";
     var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 90000);
-    fetch(API + "/repair/report", { method: "POST", body: form({ fixes: JSON.stringify(S.repIds) }), credentials: "include", signal: ctl.signal })
+    fetch(API + "/repair/report", { method: "POST", body: form({ fixes: JSON.stringify(S.repIds), skip: JSON.stringify(S.rep.skipped_changes || []) }), credentials: "include", signal: ctl.signal })
       .then(function (r) {
         clearTimeout(t);
         if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || ("Error " + r.status)); }, function () { throw new Error("The report could not be built (error " + r.status + "). Please try again."); });
@@ -183,7 +191,18 @@
     if (!S.rep) return S.scan.can_apply ? '<p class="ia-empty">Apply fixes in the <a href="#" data-go="fx">Fixes</a> tab, then the repaired code is checked again here.</p>' : lockCard("the re-check of the repaired code");
     var v = S.rep.verification, st = STATE[v.state];
     var h = '<div class="rs-state ' + st[0] + '"><b>' + st[1] + "</b><p>" + esc(v.text) + '</p><p class="ia-meta">' + esc(v.note) + "</p></div>";
-    h += "<h4>Applied</h4><ul>" + S.rep.applied.map(function (a) { return "<li>" + tx(a.title) + " (" + a.changes + ")</li>"; }).join("") + "</ul>";
+    h += "<h4>Review each change</h4><p>Untick any change you don't want, then press Update repaired file. Changes that only work together are kept or undone as one.</p>";
+    h += S.rep.applied.concat(S.rep.undone || []).map(function (a) {
+      var items = a.items || [], off = items.filter(function (i) { return S.skip[i.id]; }).length;
+      return '<div class="rs-fix rs-rev"><b>' + tx(a.title) + "</b> " + lvl(a.level) + ' <small class="ia-meta">' + (items.length - off) + " / " + items.length + "</small>" +
+        (off === items.length ? ' <span class="rs-undone">Undone</span>' : "") +
+        '<details class="ia-more"' + (items.length <= 4 ? " open" : "") + "><summary>" + items.length + " change" + (items.length === 1 ? "" : "s") + "</summary>" +
+        items.map(function (i) {
+          return '<label class="rs-keep' + (S.skip[i.id] ? " off" : "") + '"><input type="checkbox" data-chg="' + esc(i.id) + '"' + (S.skip[i.id] ? "" : " checked") + ">" +
+            exampleBox(i) + "</label>";
+        }).join("") + "</details></div>";
+    }).join("");
+    h += '<div class="ia-go"><button class="btn" type="button" id="rs-upd">Update repaired file</button></div>';
     if (S.rep.skipped.length) h += '<p class="ia-warn">Skipped because they overlap another fix: ' + esc(S.rep.skipped.join(", ")) + ". Scan the repaired code again to apply them.</p>";
     h += "<h4>Before and after</h4>" + '<div class="ia-tw"><table class="ia-tb"><tr><th>Rule</th><th class="r">Before</th><th class="r">After</th><th>Result</th></tr>' +
       v.rows.map(function (r) {
@@ -226,6 +245,8 @@
     if (t.hasAttribute("data-go")) { ev.preventDefault(); S.tab = t.getAttribute("data-go"); render(); return; }
     if (t.hasAttribute("data-fix")) { S.pick[t.getAttribute("data-fix")] = t.checked; return; }
     if (t.id === "rs-apply") { apply(); return; }
+    if (t.hasAttribute("data-chg")) { S.skip[t.getAttribute("data-chg")] = !t.checked; var lb = t.closest(".rs-keep"); if (lb) lb.classList.toggle("off", !t.checked); return; }
+    if (t.id === "rs-upd") { if (!S.rep || !changed()) { msg("Nothing changed: tick or untick a change first."); return; } apply(true); return; }
     if (t.id === "rs-pdf") { report(t); return; }
     if (t.id === "rs-again" && S.rep) { S.name = S.rep.repaired_name; scan(S.rep.code, "Scanned the repaired version."); return; }
     if (t.hasAttribute("data-dl")) {

@@ -264,5 +264,15 @@
 "{n} findings": "{n} natuklasan",
 "{n} change · {x}": "{n} pagbabago · {x}",
 "{n} changes · {x}": "{n} pagbabago · {x}",
-"whole script · {x}": "buong script · {x}"
+"whole script · {x}": "buong script · {x}",
+"Review each change": "Suriin ang bawat pagbabago",
+"Untick any change you don't want, then press Update repaired file. Changes that only work together are kept or undone as one.": "Alisin ang tsek sa anumang pagbabagong ayaw mo, saka pindutin ang I-update ang naayos na file. Ang mga pagbabagong gumagana lang nang magkasama ay sabay na itinatago o inaalis.",
+"Undone": "Inalis",
+"Update repaired file": "I-update ang naayos na file",
+"Updating…": "Ina-update…",
+"Repaired file updated.": "Na-update ang naayos na file.",
+"Nothing changed: tick or untick a change first.": "Walang nagbago: mag-tsek o mag-alis muna ng tsek sa isang pagbabago.",
+"Keep at least one change.": "Magtira ng kahit isang pagbabago.",
+"{n} change": "{n} pagbabago",
+"{n} changes": "{n} pagbabago"
 }

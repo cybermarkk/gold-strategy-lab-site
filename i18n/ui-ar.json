@@ -264,5 +264,15 @@
 "{n} findings": "{n} نتيجة",
 "{n} change · {x}": "{n} تغيير · {x}",
 "{n} changes · {x}": "{n} تغييرات · {x}",
-"whole script · {x}": "السكربت كله · {x}"
+"whole script · {x}": "السكربت كله · {x}",
+"Review each change": "راجع كل تغيير",
+"Untick any change you don't want, then press Update repaired file. Changes that only work together are kept or undone as one.": "ألغِ تحديد أي تغيير لا تريده، ثم اضغط تحديث الملف المُصلَح. التغييرات التي لا تعمل إلا معًا تُحفظ أو تُلغى معًا.",
+"Undone": "أُلغي",
+"Update repaired file": "تحديث الملف المُصلَح",
+"Updating…": "جارٍ التحديث…",
+"Repaired file updated.": "تم تحديث الملف المُصلَح.",
+"Nothing changed: tick or untick a change first.": "لم يتغيّر شيء: حدّد تغييرًا أو ألغِ تحديده أولًا.",
+"Keep at least one change.": "أبقِ على تغيير واحد على الأقل.",
+"{n} change": "{n} تغيير",
+"{n} changes": "{n} تغييرات"
 }

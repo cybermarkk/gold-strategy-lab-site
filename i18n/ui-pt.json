@@ -264,5 +264,15 @@
 "{n} findings": "{n} achados",
 "{n} change · {x}": "{n} mudança · {x}",
 "{n} changes · {x}": "{n} mudanças · {x}",
-"whole script · {x}": "script inteiro · {x}"
+"whole script · {x}": "script inteiro · {x}",
+"Review each change": "Revise cada alteração",
+"Untick any change you don't want, then press Update repaired file. Changes that only work together are kept or undone as one.": "Desmarque qualquer alteração que você não queira e toque em Atualizar arquivo reparado. Alterações que só funcionam juntas são mantidas ou desfeitas em conjunto.",
+"Undone": "Desfeita",
+"Update repaired file": "Atualizar arquivo reparado",
+"Updating…": "Atualizando…",
+"Repaired file updated.": "Arquivo reparado atualizado.",
+"Nothing changed: tick or untick a change first.": "Nada mudou: marque ou desmarque uma alteração primeiro.",
+"Keep at least one change.": "Mantenha pelo menos uma alteração.",
+"{n} change": "{n} alteração",
+"{n} changes": "{n} alterações"
 }
