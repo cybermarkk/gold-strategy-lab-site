@@ -76,6 +76,11 @@
     {k: ["hello", "hi", "hey", "good morning", "good evening", "thanks", "thank you", "ok", "okay", "great", "cool"],
      a: "Hi! Ask me about the inspector, our TradingView scripts, pricing or how the audit works.", l: []}
   ];
+  // Google Play app: no prices or buy links in answers (Play payments policy), see assets/play.js
+  if (document.documentElement.classList.contains("gsl-play")) KB.forEach(function (e) {
+    if (e.k.indexOf("pricing") >= 0) { e.a = "Plans cannot be bought in this app. If you already have a plan, sign in with the same Google account to use it."; e.l = [["My account", "account.html"]]; }
+    e.l = (e.l || []).filter(function (x) { return x[1].indexOf("pricing") < 0; });
+  });
   function norm(t) { return (" " + t.toLowerCase().replace(/[^a-z0-9.+\-\s]/g, " ").replace(/\s+/g, " ") + " "); }
   function best(q) {
     var t = norm(q), words = t.trim().split(" "), top = null, ts = 0;
