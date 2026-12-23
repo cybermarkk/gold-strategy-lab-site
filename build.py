@@ -87,6 +87,12 @@ GSC_VERIFY=""           # Google Search Console "HTML tag" verification code (th
 import re as _re
 assert _re.fullmatch(r"[A-Za-z0-9_-]*",CF_ANALYTICS_TOKEN) and _re.fullmatch(r"[A-Za-z0-9_-]*",GSC_VERIFY)
 _GSC_META=f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GSC_VERIFY else ''
+# Android tester offer. ONE switch: set TESTER_PROMO = False (then build) to remove it from the sign-up box and the pop-up.
+TESTER_PROMO = True
+TESTER_PROMO_TEXT = "Launch offer: the first 12 testers get 1 month of Plus free."
+TESTER_PROMO_TERMS = ("Given once you have joined the Google Play test and stayed in it for 14 days. "
+                      "One free month per person. It is a thank-you for testing, never for ratings or reviews.")
+_GSC_META += (f'<meta name="gsl-tester-promo" content="{TESTER_PROMO_TEXT}">' if TESTER_PROMO else '')
 _CF_BEACON=(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>'
             if CF_ANALYTICS_TOKEN else '')
 ANALYTICS_NOTE=('<h2>Visitor statistics</h2><p>We use Cloudflare Web Analytics to count visits, pages, countries and referring sites. '
@@ -274,7 +280,7 @@ page("app.html","Get the free app | Gold Strategy Lab","Install Gold Strategy La
 <section id="testers"><div class="wrap"><div class="card tst-card">
 <div class="eyebrow">Android testers wanted</div><h2>Help us launch on Google Play</h2>
 <p class="tst-lead">AI Inspector Studio and AI Repair Studio are coming to Google Play. Before launch, Google asks for a group of real testers. Join with the Google account on your Android phone, keep the app installed for 14 days and tell us what you think.</p>
-<ul class="tst-list"><li>Early access to both apps on Google Play</li><li>We e-mail you the join link once the test is open</li><li>Free: no payment and no subscription</li></ul>
+{f'<p class="tst-promo"><b>{TESTER_PROMO_TEXT}</b> <span>{TESTER_PROMO_TERMS}</span></p>' if TESTER_PROMO else ''}<ul class="tst-list"><li>Early access to both apps on Google Play</li><li>We e-mail you the join link once the test is open</li><li>Free: no payment and no subscription</li></ul>
 <form class="tst-form" novalidate>
 <label><span>Google account e-mail (the one on your Android phone)</span><input type="email" name="email" required autocomplete="email" placeholder="you@gmail.com"></label>
 <label><span>Name (optional)</span><input type="text" name="name" autocomplete="name" maxlength="80"></label>
