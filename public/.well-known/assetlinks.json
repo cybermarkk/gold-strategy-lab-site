@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "com.goldstrategyinspector.app",
       "sha256_cert_fingerprints": [
-        "25:89:D2:97:7E:22:44:10:A5:4B:6A:2F:86:AE:CD:A1:C9:09:AA:63:5B:85:7C:9B:6F:45:DA:7D:C5:C3:28:93"
+        "25:89:D2:97:7E:22:44:10:A5:4B:6A:2F:86:AE:CD:A1:C9:09:AA:63:5B:85:7C:9B:6F:45:DA:7D:C5:C3:28:93",
+        "AA:77:9A:32:06:07:D8:0A:8C:97:E2:10:A2:47:B3:9C:70:E8:7F:31:68:B8:42:5E:A4:D9:C0:29:C5:91:73:5B"
       ]
     }
   },
