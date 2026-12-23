@@ -270,7 +270,20 @@ page("app.html","Get the free app | Gold Strategy Lab","Install Gold Strategy La
 <div class="card"><h3>iPhone &amp; iPad</h3><p>Open the site in Safari, tap the Share button, then choose Add to Home Screen.</p></div>
 <div class="card"><h3>Android</h3><p>Open the site in Chrome, tap the &#8942; menu, then choose Install app or Add to Home screen.</p></div>
 <div class="card"><h3>Windows and Mac</h3><p>In Chrome or Edge, click the install icon at the right of the address bar. On Windows, open the app, right-click its taskbar icon and choose Pin to taskbar.</p></div>
-</div><p class="app-note" style="margin-top:18px">The app is the full website in its own window, with your gold icon. It updates itself, so you always have the latest version.</p></div></section>''')
+</div><p class="app-note" style="margin-top:18px">The app is the full website in its own window, with your gold icon. It updates itself, so you always have the latest version.</p></div></section>
+<section id="testers"><div class="wrap"><div class="card tst-card">
+<div class="eyebrow">Android testers wanted</div><h2>Help us launch on Google Play</h2>
+<p class="tst-lead">AI Inspector Studio and AI Repair Studio are coming to Google Play. Before launch, Google asks for a group of real testers. Join with the Google account on your Android phone, keep the app installed for 14 days and tell us what you think.</p>
+<ul class="tst-list"><li>Early access to both apps on Google Play</li><li>We e-mail you the join link once the test is open</li><li>Your e-mail is only used for this test, never shared or sold</li></ul>
+<form class="tst-form" novalidate>
+<label><span>Google account e-mail (the one on your Android phone)</span><input type="email" name="email" required autocomplete="email" placeholder="you@gmail.com"></label>
+<label><span>Name (optional)</span><input type="text" name="name" autocomplete="name" maxlength="80"></label>
+<label><span>Which app?</span><select name="app"><option value="both">Both apps</option><option value="inspector">AI Inspector Studio</option><option value="repair">AI Repair Studio</option></select></label>
+<input class="tst-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn">Become a tester</button>
+<p class="tst-msg" aria-live="polite"></p>
+</form></div></div></section>
+<script src="assets/testers.js" defer></script>''')
 
 page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity analyzer, strategy audit, performance analyzer, XAUUSD module, comparison and PDF/Excel reports.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Features</div><h1>Everything needed to audit a Pine strategy</h1>
