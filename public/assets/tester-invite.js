@@ -30,5 +30,9 @@
     box.querySelector(".tsi-go").onclick = done;
     document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", k); } });
   }
-  setTimeout(show, 7000);
+  var meta = document.querySelector('meta[name="gsl-tester-promo"]');
+  function later() { setTimeout(show, 7000); }
+  if (meta) fetch("https://api.goldstrategyinspector.com/testers/promo").then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.open === false) meta.remove(); }).catch(function () {}).then(later);
+  else later();
 })();

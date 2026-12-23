@@ -90,8 +90,9 @@ _GSC_META=f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GS
 # Android tester offer. ONE switch: set TESTER_PROMO = False (then build) to remove it from the sign-up box and the pop-up.
 TESTER_PROMO = True
 TESTER_PROMO_TEXT = "Launch offer: the first 12 testers get 1 month of Plus free (Google account and Android phone needed)."
-TESTER_PROMO_TERMS = ("Open to anyone with a Google account and an Android phone. Given once you have joined the Google Play test and stayed in it for 14 days. "
-                      "One free month per person. It is a thank-you for testing, never for ratings or reviews.")
+TESTER_PROMO_TERMS = ("Open to anyone with a Google account and an Android phone. Your personal code arrives by e-mail as soon as "
+                      "you sign up. Redeem it on your account page: Plus runs for 30 days from that day, then your account returns "
+                      "to Free by itself. One code per person, nothing to pay. It is a thank-you for testing, never for ratings or reviews.")
 _GSC_META += (f'<meta name="gsl-tester-promo" content="{TESTER_PROMO_TEXT}">' if TESTER_PROMO else '')
 _CF_BEACON=(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>'
             if CF_ANALYTICS_TOKEN else '')
@@ -709,12 +710,12 @@ page("account.html","Your account | Gold Strategy Lab","Sign in to your Gold Str
 <small>We only receive your name and email from Google. No password is stored.</small></div>
 <div id="acc-in" hidden><dl class="acc-dl"><dt>Signed in as</dt><dd id="acc-email"></dd><dt>Plan</dt><dd><b id="acc-plan"></b></dd><dt>Billing</dt><dd id="acc-sub">…</dd></dl>
 <p id="acc-admin" class="acc-admin" hidden>🔒 Owner account · <a href="/nexus.html">Open GSL NEXUS</a> · <a href="/account.html?buy=test-5">$5 PayPal test</a></p>
-<div class="acc-act"><a class="btn" href="/audit.html">Open the inspector</a><button class="btn ghost" id="acc-logout" type="button">Sign out</button></div></div>
+<div class="acc-act"><a class="btn" href="/audit.html">Open the inspector</a><button class="btn ghost" id="acc-logout" type="button">Sign out</button></div><form class="acc-promo" id="acc-promo" novalidate><label for="acc-promo-in">Have a promo code?</label><div class="acc-promo-row"><input id="acc-promo-in" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="GSL-XXXXXXXX"><button class="btn ghost" type="submit">Redeem</button></div><p class="acc-promo-msg" aria-live="polite"></p></form></div>
 </div>
 <div class="acc-buy" id="acc-buy" hidden></div>
 <div class="acc-sec" id="acc-shop"></div>
 <div class="acc-sec" id="acc-mine"></div>
-</div></section><script src="assets/account.js" defer></script>''')
+</div></section><script src="assets/account.js" defer></script><script src="assets/promo.js" defer></script>''')
 PAGES.remove("account.html")  # English only for now: kept out of the sitemap and translations
 _a=open("account.html",encoding="utf8").read().replace('<meta name="viewport"','<meta name="robots" content="noindex"><meta name="viewport"',1)
 open("account.html","w",encoding="utf8").write(_a)

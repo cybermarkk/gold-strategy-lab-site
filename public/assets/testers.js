@@ -3,6 +3,8 @@
   var API = "https://api.goldstrategyinspector.com";
   var f = document.querySelector(".tst-form");
   if (!f) return;
+  var pr = document.querySelector(".tst-promo");
+  if (pr) fetch(API + "/testers/promo").then(function (r) { return r.json(); }).then(function (j) { if (j && j.open === false) pr.hidden = true; }).catch(function () {});
   var btn = f.querySelector("button"), msg = f.querySelector(".tst-msg"), em = f.elements.email;
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -17,7 +19,7 @@
         if (!x[0]) throw new Error((x[1] && x[1].detail) || "Something went wrong.");
         f.reset();
         msg.className = "tst-msg ok";
-        msg.textContent = "Thank you! You're on the list. We'll e-mail the Google Play join link to " + mail + " from support@goldstrategyinspector.com.";
+        msg.textContent = "Thank you! You're on the list. Check your inbox: we've e-mailed " + mail + " from support@goldstrategyinspector.com" + (pr && !pr.hidden ? ", with your free-month code" : "") + ". The Google Play join link follows once the test opens.";
         btn.textContent = "Signed up";
       })
       .catch(function (e) {
