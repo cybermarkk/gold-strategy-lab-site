@@ -1178,5 +1178,18 @@
 "Install app": "I-install ang app",
 "Install Gold Strategy Lab": "I-install ang Gold Strategy Lab",
 "On iPhone or iPad: in Safari, tap the Share button, then choose Add to Home Screen.": "Sa iPhone o iPad: sa Safari, i-tap ang Share button, saka piliin ang Add to Home Screen.",
-"OK": "OK"
+"OK": "OK",
+"Free app": "Libreng app",
+"Take Gold Strategy Lab with you": "Dalhin ang Gold Strategy Lab kahit saan",
+"Scan a code with your phone camera, or tap a button on your phone. It installs straight from our website, so there is nothing to pay and no account needed.": "I-scan ang code gamit ang camera ng iyong phone, o i-tap ang button sa iyong phone. Direkta itong nag-i-install mula sa aming website, kaya walang babayaran at hindi kailangan ng account.",
+"Add to Home Screen on": "Idagdag sa Home Screen sa",
+"Install the app on": "I-install ang app sa",
+"For all other devices": "Para sa lahat ng ibang device",
+"Web version": "Web version",
+"Coming later to the App Store and Google Play.": "Darating din sa App Store at Google Play.",
+"On Android: open the site in Chrome, tap the ⋮ menu, then choose Install app or Add to Home screen.": "Sa Android: buksan ang site sa Chrome, i-tap ang ⋮ menu, saka piliin ang Install app o Add to Home screen.",
+"The app is already installed on this device.": "Naka-install na ang app sa device na ito.",
+"QR code: open Gold Strategy Lab on iPhone": "QR code: buksan ang Gold Strategy Lab sa iPhone",
+"QR code: open Gold Strategy Lab on Android": "QR code: buksan ang Gold Strategy Lab sa Android",
+"QR code: open the Gold Strategy Lab website": "QR code: buksan ang website ng Gold Strategy Lab"
 }

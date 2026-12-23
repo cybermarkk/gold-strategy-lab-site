@@ -5,10 +5,25 @@
   if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
   var app = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
   var btns = document.querySelectorAll(".pwa-btn"), tip = document.getElementById("pwa-tip"), ev = null;
+  function tipFor(os) {   // show the install steps for one platform
+    if (!tip) return;
+    Array.prototype.forEach.call(tip.querySelectorAll("[data-os]"), function (p) { p.hidden = p.getAttribute("data-os") !== os; });
+    tip.hidden = false;
+  }
   function show(on) { Array.prototype.forEach.call(btns, function (b) { b.hidden = !on; }); }
-  if (app) return;
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (ios) show(true);
+  // "Get the app" section: the iPhone and Android buttons work everywhere, also inside the installed app
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest && e.target.closest(".app-get");
+    if (!g) return;
+    e.preventDefault();
+    var os = g.getAttribute("data-os");
+    if (app) { tipFor("done"); return; }
+    if (os === "android" && ev) { ev.prompt(); ev.userChoice.then(function () { ev = null; show(false); }); return; }
+    tipFor(os);
+  });
+  if (app) return;
   addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; show(true); });
   addEventListener("appinstalled", function () { ev = null; show(false); if (tip) tip.hidden = true; });
   document.addEventListener("click", function (e) {
@@ -18,7 +33,7 @@
     if (b.hasAttribute("data-pwa-close")) { tip.hidden = true; return; }
     var m = b.closest("details"); if (m) m.open = false;
     if (ev) { ev.prompt(); ev.userChoice.then(function () { ev = null; show(false); }); }
-    else if (tip) tip.hidden = false;
+    else tipFor(ios ? "ios" : "android");
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && tip) tip.hidden = true; });
 })();

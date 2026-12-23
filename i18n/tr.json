@@ -1177,5 +1177,18 @@
 "Install app": "Uygulamayı yükle",
 "Install Gold Strategy Lab": "Gold Strategy Lab'ı yükle",
 "On iPhone or iPad: in Safari, tap the Share button, then choose Add to Home Screen.": "iPhone veya iPad'de: Safari'de Paylaş düğmesine dokunun, ardından Ana Ekrana Ekle'yi seçin.",
-"OK": "Tamam"
+"OK": "Tamam",
+"Free app": "Ücretsiz uygulama",
+"Take Gold Strategy Lab with you": "Gold Strategy Lab yanınızda",
+"Scan a code with your phone camera, or tap a button on your phone. It installs straight from our website, so there is nothing to pay and no account needed.": "Telefon kameranızla bir kodu tarayın veya telefonunuzda bir düğmeye dokunun. Doğrudan web sitemizden yüklenir; ödeme yok, hesap gerekmez.",
+"Add to Home Screen on": "Ana Ekrana ekle:",
+"Install the app on": "Uygulamayı yükle:",
+"For all other devices": "Diğer tüm cihazlar için",
+"Web version": "Web sürümü",
+"Coming later to the App Store and Google Play.": "Yakında App Store ve Google Play'de.",
+"On Android: open the site in Chrome, tap the ⋮ menu, then choose Install app or Add to Home screen.": "Android'de: siteyi Chrome'da açın, ⋮ menüsüne dokunun, ardından Uygulamayı yükle veya Ana ekrana ekle'yi seçin.",
+"The app is already installed on this device.": "Uygulama bu cihazda zaten yüklü.",
+"QR code: open Gold Strategy Lab on iPhone": "QR kod: Gold Strategy Lab'i iPhone'da aç",
+"QR code: open Gold Strategy Lab on Android": "QR kod: Gold Strategy Lab'i Android'de aç",
+"QR code: open the Gold Strategy Lab website": "QR kod: Gold Strategy Lab web sitesini aç"
 }
