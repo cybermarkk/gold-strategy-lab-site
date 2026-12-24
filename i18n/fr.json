@@ -1209,5 +1209,11 @@
 "Our website": "Notre site",
 "Audit and repair your trading scripts, test strategies and follow gold live, all in one app.": "Auditez et réparez vos scripts de trading, testez vos stratégies et suivez l'or en direct, dans une seule appli.",
 "Point your phone camera at a code, then tap the link that appears.": "Pointez l'appareil photo de votre téléphone vers un code, puis touchez le lien qui apparaît.",
-"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "Sur ordinateur : ouvrez le site dans Chrome ou Edge et cliquez sur l'icône d'installation à droite de la barre d'adresse."
+"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "Sur ordinateur : ouvrez le site dans Chrome ou Edge et cliquez sur l'icône d'installation à droite de la barre d'adresse.",
+"Upload your strategy code": "Importez le code de votre stratégie",
+"1. Upload your strategy code": "1. Importez le code de votre stratégie",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are and never edited.": "Ajoutez un ou plusieurs fichiers Pine Script, MQL5/MQL4 ou Python (.pine, .mq5, .mq4, .py, .txt). Ils sont analysés tels quels et jamais modifiés.",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are.": "Ajoutez un ou plusieurs fichiers Pine Script, MQL5/MQL4 ou Python (.pine, .mq5, .mq4, .py, .txt). Ils sont analysés tels quels.",
+"Strategy code": "Code de la stratégie",
+"Drop .pine, .mq5, .mq4 or .py files here": "Déposez ici vos fichiers .pine, .mq5, .mq4 ou .py"
 }

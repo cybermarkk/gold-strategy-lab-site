@@ -275,5 +275,10 @@
 "Keep at least one change.": "Pertahankan setidaknya satu perubahan.",
 "{n} change": "{n} perubahan",
 "{n} changes": "{n} perubahan",
-"🔒 Available to members:": "🔒 Tersedia untuk anggota:"
+"🔒 Available to members:": "🔒 Tersedia untuk anggota:",
+"Add a strategy file (or paste code) or a trade export first.": "Tambahkan dulu file strategi (atau tempel kode) atau ekspor transaksi.",
+"No strategy code added: only the trade statistics were checked.": "Tidak ada kode strategi: hanya statistik transaksi yang diperiksa.",
+"Add a strategy code file to see code findings.": "Tambahkan file kode strategi untuk melihat temuan kode.",
+"Add a strategy code file to check repainting.": "Tambahkan file kode strategi untuk memeriksa repainting.",
+"Add a strategy code file to review its strategy logic.": "Tambahkan file kode strategi untuk meninjau logikanya."
 }

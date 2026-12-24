@@ -52,7 +52,7 @@
   /* ---------- files ---------- */
   function okType(f, kinds) { var n = f.name.toLowerCase(); return kinds.some(function (k) { return n.slice(-k.length) === k; }); }
   function addFiles(list, kind) {
-    var kinds = kind === "pine" ? [".pine", ".txt"] : [".csv", ".xlsx", ".xls"], max = 5, bad = [];
+    var kinds = kind === "pine" ? [".pine", ".txt", ".mq5", ".mq4", ".mqh", ".py"] : [".csv", ".xlsx", ".xls"], max = 5, bad = [];
     Array.prototype.forEach.call(list, function (f) {
       if (!okType(f, kinds)) { bad.push(f.name); return; }
       var arr = S[kind];
@@ -105,11 +105,11 @@
   function run() {
     var paste = $("ia-paste-txt").value;
     if (paste.trim()) {
-      var pf = new File([paste], "pasted-script.pine", { type: "text/plain" });
+      var pf = new File([paste], "pasted-script.txt", { type: "text/plain" });
       S.pine = S.pine.filter(function (x) { return x.name !== pf.name; }); S.pine.push(pf); S.src[pf.name] = paste.split(/\r?\n/);
       $("ia-paste-txt").value = ""; $("ia-paste").open = false; chips();
     }
-    if (!S.pine.length && !S.trades.length) { msg("Add a Pine Script file (or paste code) or a trade export first.", "bad"); return; }
+    if (!S.pine.length && !S.trades.length) { msg("Add a strategy file (or paste code) or a trade export first.", "bad"); return; }
     var b = $("ia-run"); b.disabled = true; b.textContent = "Inspecting…";
     msg('<span class="ia-spin"></span> Checking your files. This usually takes a few seconds.');
     post("/inspect/run", form()).then(function (j) {
@@ -156,28 +156,28 @@
       var r = rp.ratings[k]; return tile(k.charAt(0).toUpperCase() + k.slice(1) + " rating", esc(r.grade) + (r.score != null ? " <small>" + r.score + "</small>" : ""), esc(r.note || ""), "g-" + String(r.grade).charAt(0));
     }).join("") + tile("Critical errors", rp.critical, "confirmed", rp.critical ? "bad" : "") + tile("Warnings", rp.warnings, "to review", rp.warnings ? "warn" : "") + "</div>";
     j.scripts.forEach(function (s) {
-      h += '<div class="ia-sc"><h3>' + esc(s.name) + '</h3><p class="ia-meta">Pine v' + esc(s.pine_version || "?") + " · " + esc(s.type || "no declaration") + " · " + s.lines + " lines</p>" +
+      h += '<div class="ia-sc"><h3>' + esc(s.name) + '</h3><p class="ia-meta">' + (s.language && s.language !== "pine" ? esc(s.type || s.language) : "Pine v" + esc(s.pine_version || "?") + " · " + esc(s.type || "no declaration")) + " · " + s.lines + " lines</p>" +
         '<div class="ia-tiles ia-4">' + tile("Confirmed", s.counts.confirmed, "errors found", s.counts.confirmed ? "bad" : "ok") + tile("Potential", s.counts.potential, "need review", s.counts.potential ? "warn" : "") +
         tile("Not analysed", s.counts.unsupported, "outside the rules") + tile("Info", s.counts.info, "notes") + "</div>" +
         (S.src[s.name] ? '<p class="ia-fixit"><button type="button" class="btn" data-fix="' + esc(s.name) + '">Fix ' + (j.scripts.length > 1 ? esc(s.name) : "this script") + ' in AI Repair Studio →</button> <span class="ia-meta">Opens AI Repair Studio with this script already loaded. No upload again.</span></p>' : "") + "</div>";
     });
     if (j.trade_errors.length) h += '<div class="ia-warn">' + j.trade_errors.map(esc).join("<br>") + "</div>";
-    if (!j.scripts.length) h += '<p class="ia-empty">No Pine Script added: only the trade statistics were checked.</p>';
+    if (!j.scripts.length) h += '<p class="ia-empty">No strategy code added: only the trade statistics were checked.</p>';
     h += '<p class="ia-next"><b>Next step →</b> ' + (j.scripts.length ? 'Open <a href="#" data-go="fi">Findings</a> to see each problem with its line number. Want them fixed? <a href="#" data-fix="' + esc(j.scripts[0].name) + '">Fix in AI Repair Studio</a>.' : 'Open <a href="#" data-go="pf">Performance</a>.') + "</p>";
     return h + '<p class="ia-disc">' + esc(rp.disclaimer) + "</p>";
   }
   function fi() {
     var all = [].concat.apply([], S.res.scripts.map(function (s) { return s.findings; }));
-    if (!S.res.scripts.length) return '<p class="ia-empty">Add a Pine Script file to see code findings.</p>';
+    if (!S.res.scripts.length) return '<p class="ia-empty">Add a strategy code file to see code findings.</p>';
     return "<p class=\"ia-lead\">Every finding has a certainty level. <b>Confirmed</b> is a definite rule match; <b>Potential</b> needs a human look. Click a finding to see the code and the fix.</p>" + filters(all) + findingList(all);
   }
   function rp() {
     var all = [].concat.apply([], S.res.scripts.map(function (s) { return s.findings.filter(function (f) { return f.category === "integrity"; }); }));
-    if (!S.res.scripts.length) return '<p class="ia-empty">Add a Pine Script file to check repainting.</p>';
+    if (!S.res.scripts.length) return '<p class="ia-empty">Add a strategy code file to check repainting.</p>';
     return '<p class="ia-lead">Look-ahead bias, <code>request.security()</code> use, future-data references and signals on unconfirmed bars: things that make history look better than live trading.</p>' + filters(all) + findingList(all, "No repainting or look-ahead findings for the selected filters.");
   }
   function sl() {
-    if (!S.res.scripts.length) return '<p class="ia-empty">Add a Pine Script file to review its strategy logic.</p>';
+    if (!S.res.scripts.length) return '<p class="ia-empty">Add a strategy code file to review its strategy logic.</p>';
     return S.res.scripts.map(function (s) {
       var st = s.strategy, h = '<div class="ia-sc"><h3>' + esc(s.name) + "</h3>";
       if (!st.is_strategy) h += '<p class="ia-meta">Indicator or library: strategy checks do not apply. Alert checks are shown below.</p>';

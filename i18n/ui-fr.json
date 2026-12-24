@@ -275,5 +275,10 @@
 "Keep at least one change.": "Gardez au moins une modification.",
 "{n} change": "{n} modification",
 "{n} changes": "{n} modifications",
-"🔒 Available to members:": "🔒 Réservé aux membres :"
+"🔒 Available to members:": "🔒 Réservé aux membres :",
+"Add a strategy file (or paste code) or a trade export first.": "Ajoutez d'abord un fichier de stratégie (ou collez le code) ou un export de trades.",
+"No strategy code added: only the trade statistics were checked.": "Aucun code de stratégie ajouté : seules les statistiques des trades ont été vérifiées.",
+"Add a strategy code file to see code findings.": "Ajoutez un fichier de code de stratégie pour voir les résultats du code.",
+"Add a strategy code file to check repainting.": "Ajoutez un fichier de code de stratégie pour vérifier le repainting.",
+"Add a strategy code file to review its strategy logic.": "Ajoutez un fichier de code de stratégie pour examiner sa logique."
 }

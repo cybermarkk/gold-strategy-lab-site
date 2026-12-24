@@ -1209,5 +1209,11 @@
 "Our website": "আমাদের ওয়েবসাইট",
 "Audit and repair your trading scripts, test strategies and follow gold live, all in one app.": "আপনার ট্রেডিং স্ক্রিপ্ট যাচাই ও মেরামত করুন, কৌশল পরীক্ষা করুন এবং সোনার দাম লাইভ দেখুন, সব এক অ্যাপে।",
 "Point your phone camera at a code, then tap the link that appears.": "ফোনের ক্যামেরা কোডের দিকে ধরুন, তারপর যে লিংক আসে তাতে চাপুন।",
-"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "কম্পিউটারে: Chrome বা Edge-এ সাইটটি খুলুন এবং ঠিকানা বারের ডানদিকের ইনস্টল আইকনে ক্লিক করুন।"
+"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "কম্পিউটারে: Chrome বা Edge-এ সাইটটি খুলুন এবং ঠিকানা বারের ডানদিকের ইনস্টল আইকনে ক্লিক করুন।",
+"Upload your strategy code": "আপনার স্ট্র্যাটেজি কোড আপলোড করুন",
+"1. Upload your strategy code": "1. আপনার স্ট্র্যাটেজি কোড আপলোড করুন",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are and never edited.": "এক বা একাধিক Pine Script, MQL5/MQL4 বা Python ফাইল যোগ করুন (.pine, .mq5, .mq4, .py, .txt)। এগুলো যেমন আছে তেমনই বিশ্লেষণ করা হয়, কখনও সম্পাদনা করা হয় না।",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are.": "এক বা একাধিক Pine Script, MQL5/MQL4 বা Python ফাইল যোগ করুন (.pine, .mq5, .mq4, .py, .txt)। এগুলো যেমন আছে তেমনই বিশ্লেষণ করা হয়।",
+"Strategy code": "স্ট্র্যাটেজি কোড",
+"Drop .pine, .mq5, .mq4 or .py files here": ".pine, .mq5, .mq4 বা .py ফাইল এখানে ছাড়ুন"
 }

@@ -275,5 +275,10 @@
 "Keep at least one change.": "Magtira ng kahit isang pagbabago.",
 "{n} change": "{n} pagbabago",
 "{n} changes": "{n} pagbabago",
-"🔒 Available to members:": "🔒 Para sa mga miyembro:"
+"🔒 Available to members:": "🔒 Para sa mga miyembro:",
+"Add a strategy file (or paste code) or a trade export first.": "Magdagdag muna ng strategy file (o i-paste ang code) o trade export.",
+"No strategy code added: only the trade statistics were checked.": "Walang idinagdag na strategy code: ang mga trade statistics lang ang sinuri.",
+"Add a strategy code file to see code findings.": "Magdagdag ng strategy code file para makita ang mga natuklasan sa code.",
+"Add a strategy code file to check repainting.": "Magdagdag ng strategy code file para suriin ang repainting.",
+"Add a strategy code file to review its strategy logic.": "Magdagdag ng strategy code file para suriin ang lohika nito."
 }

@@ -275,5 +275,10 @@
 "Keep at least one change.": "أبقِ على تغيير واحد على الأقل.",
 "{n} change": "{n} تغيير",
 "{n} changes": "{n} تغييرات",
-"🔒 Available to members:": "🔒 متاح للأعضاء:"
+"🔒 Available to members:": "🔒 متاح للأعضاء:",
+"Add a strategy file (or paste code) or a trade export first.": "أضف أولًا ملف استراتيجية (أو الصق الكود) أو ملف صفقات مُصدَّر.",
+"No strategy code added: only the trade statistics were checked.": "لم يُضف كود استراتيجية: تم فحص إحصاءات الصفقات فقط.",
+"Add a strategy code file to see code findings.": "أضف ملف كود استراتيجية لرؤية نتائج الكود.",
+"Add a strategy code file to check repainting.": "أضف ملف كود استراتيجية لفحص إعادة الرسم.",
+"Add a strategy code file to review its strategy logic.": "أضف ملف كود استراتيجية لمراجعة منطقها."
 }

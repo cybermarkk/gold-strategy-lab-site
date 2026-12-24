@@ -275,5 +275,10 @@
 "Keep at least one change.": "En az bir değişikliği tutun.",
 "{n} change": "{n} değişiklik",
 "{n} changes": "{n} değişiklik",
-"🔒 Available to members:": "🔒 Üyelere özel:"
+"🔒 Available to members:": "🔒 Üyelere özel:",
+"Add a strategy file (or paste code) or a trade export first.": "Önce bir strateji dosyası (veya kodu yapıştırın) ya da işlem dışa aktarımı ekleyin.",
+"No strategy code added: only the trade statistics were checked.": "Strateji kodu eklenmedi: yalnızca işlem istatistikleri kontrol edildi.",
+"Add a strategy code file to see code findings.": "Kod bulgularını görmek için bir strateji kodu dosyası ekleyin.",
+"Add a strategy code file to check repainting.": "Repaint kontrolü için bir strateji kodu dosyası ekleyin.",
+"Add a strategy code file to review its strategy logic.": "Mantığını incelemek için bir strateji kodu dosyası ekleyin."
 }

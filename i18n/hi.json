@@ -1209,5 +1209,11 @@
 "Our website": "हमारी वेबसाइट",
 "Audit and repair your trading scripts, test strategies and follow gold live, all in one app.": "अपनी ट्रेडिंग स्क्रिप्ट की जाँच और मरम्मत करें, रणनीतियाँ परखें और सोने को लाइव देखें, सब एक ऐप में।",
 "Point your phone camera at a code, then tap the link that appears.": "फ़ोन का कैमरा कोड की ओर करें, फिर दिखने वाले लिंक पर टैप करें।",
-"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "कंप्यूटर पर: साइट को Chrome या Edge में खोलें और एड्रेस बार के दाईं ओर इंस्टॉल आइकन पर क्लिक करें।"
+"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "कंप्यूटर पर: साइट को Chrome या Edge में खोलें और एड्रेस बार के दाईं ओर इंस्टॉल आइकन पर क्लिक करें।",
+"Upload your strategy code": "अपनी स्ट्रैटेजी का कोड अपलोड करें",
+"1. Upload your strategy code": "1. अपनी स्ट्रैटेजी का कोड अपलोड करें",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are and never edited.": "एक या अधिक Pine Script, MQL5/MQL4 या Python फ़ाइलें जोड़ें (.pine, .mq5, .mq4, .py, .txt)। इनका विश्लेषण जैसी हैं वैसे ही होता है, इन्हें कभी बदला नहीं जाता।",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are.": "एक या अधिक Pine Script, MQL5/MQL4 या Python फ़ाइलें जोड़ें (.pine, .mq5, .mq4, .py, .txt)। इनका विश्लेषण जैसी हैं वैसे ही होता है।",
+"Strategy code": "स्ट्रैटेजी कोड",
+"Drop .pine, .mq5, .mq4 or .py files here": ".pine, .mq5, .mq4 या .py फ़ाइलें यहाँ छोड़ें"
 }

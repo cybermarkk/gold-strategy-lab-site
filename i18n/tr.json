@@ -1208,5 +1208,11 @@
 "Our website": "Web sitemiz",
 "Audit and repair your trading scripts, test strategies and follow gold live, all in one app.": "Alım satım betiklerinizi denetleyin ve onarın, stratejileri test edin ve altını canlı izleyin; hepsi tek uygulamada.",
 "Point your phone camera at a code, then tap the link that appears.": "Telefon kameranızı bir koda tutun, ardından çıkan bağlantıya dokunun.",
-"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "Bilgisayarda: siteyi Chrome veya Edge'de açın ve adres çubuğunun sağındaki yükleme simgesine tıklayın."
+"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "Bilgisayarda: siteyi Chrome veya Edge'de açın ve adres çubuğunun sağındaki yükleme simgesine tıklayın.",
+"Upload your strategy code": "Strateji kodunuzu yükleyin",
+"1. Upload your strategy code": "1. Strateji kodunuzu yükleyin",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are and never edited.": "Bir veya daha fazla Pine Script, MQL5/MQL4 veya Python dosyası ekleyin (.pine, .mq5, .mq4, .py, .txt). Dosyalar olduğu gibi incelenir ve asla değiştirilmez.",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are.": "Bir veya daha fazla Pine Script, MQL5/MQL4 veya Python dosyası ekleyin (.pine, .mq5, .mq4, .py, .txt). Dosyalar olduğu gibi incelenir.",
+"Strategy code": "Strateji kodu",
+"Drop .pine, .mq5, .mq4 or .py files here": ".pine, .mq5, .mq4 veya .py dosyalarını buraya bırakın"
 }

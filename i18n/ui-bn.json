@@ -275,5 +275,10 @@
 "Keep at least one change.": "অন্তত একটি পরিবর্তন রাখুন।",
 "{n} change": "{n}টি পরিবর্তন",
 "{n} changes": "{n}টি পরিবর্তন",
-"🔒 Available to members:": "🔒 সদস্যদের জন্য উপলব্ধ:"
+"🔒 Available to members:": "🔒 সদস্যদের জন্য উপলব্ধ:",
+"Add a strategy file (or paste code) or a trade export first.": "প্রথমে একটি স্ট্র্যাটেজি ফাইল (বা কোড পেস্ট করুন) অথবা ট্রেড এক্সপোর্ট যোগ করুন।",
+"No strategy code added: only the trade statistics were checked.": "কোনো স্ট্র্যাটেজি কোড যোগ করা হয়নি: শুধু ট্রেডের পরিসংখ্যান যাচাই করা হয়েছে।",
+"Add a strategy code file to see code findings.": "কোডের ফলাফল দেখতে একটি স্ট্র্যাটেজি কোড ফাইল যোগ করুন।",
+"Add a strategy code file to check repainting.": "রিপেইন্টিং যাচাই করতে একটি স্ট্র্যাটেজি কোড ফাইল যোগ করুন।",
+"Add a strategy code file to review its strategy logic.": "লজিক পর্যালোচনা করতে একটি স্ট্র্যাটেজি কোড ফাইল যোগ করুন।"
 }

@@ -1209,5 +1209,11 @@
 "Our website": "Aming website",
 "Audit and repair your trading scripts, test strategies and follow gold live, all in one app.": "I-audit at ayusin ang iyong mga trading script, subukan ang mga strategy at sundan ang gold nang live, lahat sa iisang app.",
 "Point your phone camera at a code, then tap the link that appears.": "Itutok ang camera ng phone sa code, saka i-tap ang link na lalabas.",
-"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "Sa computer: buksan ang site sa Chrome o Edge at i-click ang install icon sa kanan ng address bar."
+"On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "Sa computer: buksan ang site sa Chrome o Edge at i-click ang install icon sa kanan ng address bar.",
+"Upload your strategy code": "I-upload ang code ng iyong strategy",
+"1. Upload your strategy code": "1. I-upload ang code ng iyong strategy",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are and never edited.": "Magdagdag ng isa o higit pang Pine Script, MQL5/MQL4 o Python na file (.pine, .mq5, .mq4, .py, .txt). Sinusuri ang mga ito kung ano sila at hindi kailanman binabago.",
+"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are.": "Magdagdag ng isa o higit pang Pine Script, MQL5/MQL4 o Python na file (.pine, .mq5, .mq4, .py, .txt). Sinusuri ang mga ito kung ano sila.",
+"Strategy code": "Code ng strategy",
+"Drop .pine, .mq5, .mq4 or .py files here": "I-drop dito ang mga .pine, .mq5, .mq4 o .py na file"
 }

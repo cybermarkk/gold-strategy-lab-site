@@ -275,5 +275,10 @@
 "Keep at least one change.": "Оставьте хотя бы одно изменение.",
 "{n} change": "Изменений: {n}",
 "{n} changes": "Изменений: {n}",
-"🔒 Available to members:": "🔒 Доступно участникам:"
+"🔒 Available to members:": "🔒 Доступно участникам:",
+"Add a strategy file (or paste code) or a trade export first.": "Сначала добавьте файл стратегии (или вставьте код) или выгрузку сделок.",
+"No strategy code added: only the trade statistics were checked.": "Код стратегии не добавлен: проверена только статистика сделок.",
+"Add a strategy code file to see code findings.": "Добавьте файл с кодом стратегии, чтобы увидеть замечания по коду.",
+"Add a strategy code file to check repainting.": "Добавьте файл с кодом стратегии, чтобы проверить перерисовку.",
+"Add a strategy code file to review its strategy logic.": "Добавьте файл с кодом стратегии, чтобы проверить его логику."
 }
