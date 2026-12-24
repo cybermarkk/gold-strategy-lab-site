@@ -8,6 +8,7 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
   var LANGS = [["en", "English"], ["fr", "Français"], ["es", "Español"], ["ar", "العربية"], ["pt", "Português"], ["bn", "বাংলা"],
     ["tl", "Tagalog"], ["hi", "हिन्दी"], ["ur", "اردو"], ["id", "Bahasa Indonesia"], ["tr", "Türkçe"], ["ru", "Русский"]];
+  var REPAIRABLE = { pine: 1, python: 1, java: 1, mql: 1, javascript: 1 };  /* languages AI Repair Studio can fix */
   var CERT = { confirmed: "Confirmed", potential: "Potential", unsupported: "Not analysed", info: "Info" };
   var S = { pine: [], trades: [], src: {}, res: null, me: null, filt: { confirmed: 1, potential: 1, unsupported: 1, info: 0 }, tab: "ov" };
 
@@ -52,7 +53,7 @@
   /* ---------- files ---------- */
   function okType(f, kinds) { var n = f.name.toLowerCase(); return kinds.some(function (k) { return n.slice(-k.length) === k; }); }
   function addFiles(list, kind) {
-    var kinds = kind === "pine" ? [".pine", ".txt", ".mq5", ".mq4", ".mqh", ".py", ".cs", ".js", ".mjs", ".cjs", ".ts", ".java"] : [".csv", ".xlsx", ".xls"], max = 5, bad = [];
+    var kinds = kind === "pine" ? [".pine", ".mq5", ".mq4", ".mqh", ".py", ".pyw", ".cs", ".js", ".mjs", ".cjs", ".ts", ".mts", ".java", ".el", ".tos", ".thinkscript", ".afl", ".c", ".h", ".cpp", ".cc", ".hpp", ".go", ".rs", ".kt", ".kts", ".swift", ".scala", ".dart", ".php", ".efs", ".sol", ".rb", ".r", ".jl", ".pl", ".sh", ".ps1", ".lua", ".sql", ".m", ".vb", ".bas", ".pas", ".f90", ".ex", ".exs", ".hs", ".clj", ".nim", ".txt"] : [".csv", ".xlsx", ".xls"], max = 5, bad = [];
     Array.prototype.forEach.call(list, function (f) {
       if (!okType(f, kinds)) { bad.push(f.name); return; }
       var arr = S[kind];
@@ -159,11 +160,11 @@
       h += '<div class="ia-sc"><h3>' + esc(s.name) + '</h3><p class="ia-meta">' + (s.language && s.language !== "pine" ? esc(s.type || s.language) : "Pine v" + esc(s.pine_version || "?") + " · " + esc(s.type || "no declaration")) + " · " + s.lines + " lines</p>" +
         '<div class="ia-tiles ia-4">' + tile("Confirmed", s.counts.confirmed, "errors found", s.counts.confirmed ? "bad" : "ok") + tile("Potential", s.counts.potential, "need review", s.counts.potential ? "warn" : "") +
         tile("Not analysed", s.counts.unsupported, "outside the rules") + tile("Info", s.counts.info, "notes") + "</div>" +
-        (S.src[s.name] && s.language !== "csharp" ? '<p class="ia-fixit"><button type="button" class="btn" data-fix="' + esc(s.name) + '">Fix ' + (j.scripts.length > 1 ? esc(s.name) : "this script") + ' in AI Repair Studio →</button> <span class="ia-meta">Opens AI Repair Studio with this script already loaded. No upload again.</span></p>' : "") + "</div>";
+        (S.src[s.name] && REPAIRABLE[s.language || "pine"] ? '<p class="ia-fixit"><button type="button" class="btn" data-fix="' + esc(s.name) + '">Fix ' + (j.scripts.length > 1 ? esc(s.name) : "this script") + ' in AI Repair Studio →</button> <span class="ia-meta">Opens AI Repair Studio with this script already loaded. No upload again.</span></p>' : "") + "</div>";
     });
     if (j.trade_errors.length) h += '<div class="ia-warn">' + j.trade_errors.map(esc).join("<br>") + "</div>";
     if (!j.scripts.length) h += '<p class="ia-empty">No strategy code added: only the trade statistics were checked.</p>';
-    h += '<p class="ia-next"><b>Next step →</b> ' + (j.scripts.length ? 'Open <a href="#" data-go="fi">Findings</a> to see each problem with its line number. ' + (j.scripts[0].language === "csharp" ? "" : 'Want them fixed? <a href="#" data-fix="' + esc(j.scripts[0].name) + '">Fix in AI Repair Studio</a>.') : 'Open <a href="#" data-go="pf">Performance</a>.') + "</p>";
+    h += '<p class="ia-next"><b>Next step →</b> ' + (j.scripts.length ? 'Open <a href="#" data-go="fi">Findings</a> to see each problem with its line number. ' + (!REPAIRABLE[j.scripts[0].language || "pine"] ? "" : 'Want them fixed? <a href="#" data-fix="' + esc(j.scripts[0].name) + '">Fix in AI Repair Studio</a>.') : 'Open <a href="#" data-go="pf">Performance</a>.') + "</p>";
     return h + '<p class="ia-disc">' + esc(rp.disclaimer) + "</p>";
   }
   function fi() {

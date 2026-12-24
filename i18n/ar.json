@@ -1213,7 +1213,7 @@
 "Upload your strategy code": "ارفع كود استراتيجيتك",
 "1. Upload your strategy code": "1. ارفع كود استراتيجيتك",
 "Strategy code": "كود الاستراتيجية",
-"Add one or more strategy files: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript or Java. They are analysed as they are and never edited.": "أضف ملف استراتيجية أو أكثر: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript أو Java. يتم تحليلها كما هي ولا تُعدَّل أبدًا.",
-"Add one or more strategy files: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript or Java. They are analysed as they are.": "أضف ملف استراتيجية أو أكثر: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript أو Java. يتم تحليلها كما هي.",
-"Drop strategy files here (.pine .mq5 .mq4 .py .cs .js .ts .java)": "أفلت ملفات الاستراتيجية هنا (.pine .mq5 .mq4 .py .cs .js .ts .java)"
+"Add one or more strategy files: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript, Java, EasyLanguage, thinkScript, AFL, or any other language for a basic check. They are analysed as they are and never edited.": "أضف ملف استراتيجية أو أكثر: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript, Java, EasyLanguage, thinkScript, AFL، أو أي لغة أخرى لفحص أساسي. يتم تحليلها كما هي ولا تُعدَّل أبدًا.",
+"Add one or more strategy files: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript, Java, EasyLanguage, thinkScript, AFL, or any other language for a basic check. They are analysed as they are.": "أضف ملف استراتيجية أو أكثر: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript, Java, EasyLanguage, thinkScript, AFL، أو أي لغة أخرى لفحص أساسي. يتم تحليلها كما هي.",
+"Drop strategy files here (Pine, MQL, Python, C#, JS/TS, Java, EasyLanguage, thinkScript, AFL and more)": "أفلت ملفات الاستراتيجية هنا (Pine, MQL, Python, C#, JS/TS, Java, EasyLanguage, thinkScript, AFL والمزيد)"
 }
