@@ -130,8 +130,19 @@ import html
 # The site's CSP header in Render allows frame-src https://www.youtube-nocookie.com for this.
 # Videos from the owner's channel (@MarkdeMillionaireX), newest first: (YouTube ID, label shown in the picker).
 # The first one loads when the panel opens. Labels for the dated videos are the channel's own titles.
-TOUR_VIDEOS=[("Gm-pme41ypc","Gold Strategy Lab in 60 seconds"),("U8eRIM1Lt0U","16 Dec 2026 (2)"),("vmTZ0wQEJvg","16 Dec 2026 (1)"),
- ("_CsGQFTEOUI","14 Dec 2026 (2)"),("gX6R_kF7x18","14 Dec 2026 (1)"),("LVDTEZhTshg","8 Dec 2026")]
+# The list lives in ../spotlight.txt ("ID | label" per line, top plays first); the Spotlight Manager app edits it.
+def _tour_list():
+    out = []
+    with open(os.path.join("..", "spotlight.txt"), encoding="utf-8-sig") as f:
+        for ln in f:
+            ln = ln.strip()
+            if not ln or ln.startswith("#"):
+                continue
+            v, _, t = ln.partition("|")
+            if v.strip():
+                out.append((v.strip(), t.strip() or v.strip()))
+    return out
+TOUR_VIDEOS=_tour_list()
 def _yt_title(vid, fallback):
     """The video's current YouTube title, exactly as YouTube shows it (a rename in YouTube Studio shows up on the next build).
     The label above is used only if YouTube cannot be reached."""
