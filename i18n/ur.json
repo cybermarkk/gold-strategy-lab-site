@@ -1212,8 +1212,8 @@
 "On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "کمپیوٹر پر: سائٹ Chrome یا Edge میں کھولیں اور ایڈریس بار کے دائیں طرف انسٹال آئیکن پر کلک کریں۔",
 "Upload your strategy code": "اپنی اسٹریٹیجی کا کوڈ اپ لوڈ کریں",
 "1. Upload your strategy code": "1. اپنی اسٹریٹیجی کا کوڈ اپ لوڈ کریں",
-"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are and never edited.": "ایک یا زیادہ Pine Script، MQL5/MQL4 یا Python فائلیں شامل کریں (.pine, .mq5, .mq4, .py, .txt)۔ ان کا تجزیہ جیسی ہیں ویسے ہی ہوتا ہے، انہیں کبھی بدلا نہیں جاتا۔",
-"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are.": "ایک یا زیادہ Pine Script، MQL5/MQL4 یا Python فائلیں شامل کریں (.pine, .mq5, .mq4, .py, .txt)۔ ان کا تجزیہ جیسی ہیں ویسے ہی ہوتا ہے۔",
 "Strategy code": "اسٹریٹیجی کوڈ",
-"Drop .pine, .mq5, .mq4 or .py files here": ".pine، .mq5، .mq4 یا .py فائلیں یہاں چھوڑیں"
+"Add one or more strategy files: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript or Java. They are analysed as they are and never edited.": "ایک یا زیادہ اسٹریٹیجی فائلیں شامل کریں: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript یا Java۔ ان کا تجزیہ جیسی ہیں ویسے ہی ہوتا ہے، انہیں کبھی بدلا نہیں جاتا۔",
+"Add one or more strategy files: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript or Java. They are analysed as they are.": "ایک یا زیادہ اسٹریٹیجی فائلیں شامل کریں: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript یا Java۔ ان کا تجزیہ جیسی ہیں ویسے ہی ہوتا ہے۔",
+"Drop strategy files here (.pine .mq5 .mq4 .py .cs .js .ts .java)": "اسٹریٹیجی فائلیں یہاں چھوڑیں (.pine .mq5 .mq4 .py .cs .js .ts .java)"
 }

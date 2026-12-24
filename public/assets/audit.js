@@ -52,7 +52,7 @@
   /* ---------- files ---------- */
   function okType(f, kinds) { var n = f.name.toLowerCase(); return kinds.some(function (k) { return n.slice(-k.length) === k; }); }
   function addFiles(list, kind) {
-    var kinds = kind === "pine" ? [".pine", ".txt", ".mq5", ".mq4", ".mqh", ".py"] : [".csv", ".xlsx", ".xls"], max = 5, bad = [];
+    var kinds = kind === "pine" ? [".pine", ".txt", ".mq5", ".mq4", ".mqh", ".py", ".cs", ".js", ".mjs", ".cjs", ".ts", ".java"] : [".csv", ".xlsx", ".xls"], max = 5, bad = [];
     Array.prototype.forEach.call(list, function (f) {
       if (!okType(f, kinds)) { bad.push(f.name); return; }
       var arr = S[kind];
@@ -159,11 +159,11 @@
       h += '<div class="ia-sc"><h3>' + esc(s.name) + '</h3><p class="ia-meta">' + (s.language && s.language !== "pine" ? esc(s.type || s.language) : "Pine v" + esc(s.pine_version || "?") + " · " + esc(s.type || "no declaration")) + " · " + s.lines + " lines</p>" +
         '<div class="ia-tiles ia-4">' + tile("Confirmed", s.counts.confirmed, "errors found", s.counts.confirmed ? "bad" : "ok") + tile("Potential", s.counts.potential, "need review", s.counts.potential ? "warn" : "") +
         tile("Not analysed", s.counts.unsupported, "outside the rules") + tile("Info", s.counts.info, "notes") + "</div>" +
-        (S.src[s.name] ? '<p class="ia-fixit"><button type="button" class="btn" data-fix="' + esc(s.name) + '">Fix ' + (j.scripts.length > 1 ? esc(s.name) : "this script") + ' in AI Repair Studio →</button> <span class="ia-meta">Opens AI Repair Studio with this script already loaded. No upload again.</span></p>' : "") + "</div>";
+        (S.src[s.name] && s.language !== "csharp" ? '<p class="ia-fixit"><button type="button" class="btn" data-fix="' + esc(s.name) + '">Fix ' + (j.scripts.length > 1 ? esc(s.name) : "this script") + ' in AI Repair Studio →</button> <span class="ia-meta">Opens AI Repair Studio with this script already loaded. No upload again.</span></p>' : "") + "</div>";
     });
     if (j.trade_errors.length) h += '<div class="ia-warn">' + j.trade_errors.map(esc).join("<br>") + "</div>";
     if (!j.scripts.length) h += '<p class="ia-empty">No strategy code added: only the trade statistics were checked.</p>';
-    h += '<p class="ia-next"><b>Next step →</b> ' + (j.scripts.length ? 'Open <a href="#" data-go="fi">Findings</a> to see each problem with its line number. Want them fixed? <a href="#" data-fix="' + esc(j.scripts[0].name) + '">Fix in AI Repair Studio</a>.' : 'Open <a href="#" data-go="pf">Performance</a>.') + "</p>";
+    h += '<p class="ia-next"><b>Next step →</b> ' + (j.scripts.length ? 'Open <a href="#" data-go="fi">Findings</a> to see each problem with its line number. ' + (j.scripts[0].language === "csharp" ? "" : 'Want them fixed? <a href="#" data-fix="' + esc(j.scripts[0].name) + '">Fix in AI Repair Studio</a>.') : 'Open <a href="#" data-go="pf">Performance</a>.') + "</p>";
     return h + '<p class="ia-disc">' + esc(rp.disclaimer) + "</p>";
   }
   function fi() {

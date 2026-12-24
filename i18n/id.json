@@ -1211,8 +1211,8 @@
 "On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.": "Di komputer: buka situs di Chrome atau Edge lalu klik ikon instal di kanan bilah alamat.",
 "Upload your strategy code": "Unggah kode strategi Anda",
 "1. Upload your strategy code": "1. Unggah kode strategi Anda",
-"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are and never edited.": "Tambahkan satu atau beberapa file Pine Script, MQL5/MQL4 atau Python (.pine, .mq5, .mq4, .py, .txt). File dianalisis apa adanya dan tidak pernah diubah.",
-"Add one or more Pine Script, MQL5/MQL4 or Python files (.pine, .mq5, .mq4, .py, .txt). They are analysed as they are.": "Tambahkan satu atau beberapa file Pine Script, MQL5/MQL4 atau Python (.pine, .mq5, .mq4, .py, .txt). File dianalisis apa adanya.",
 "Strategy code": "Kode strategi",
-"Drop .pine, .mq5, .mq4 or .py files here": "Letakkan file .pine, .mq5, .mq4 atau .py di sini"
+"Add one or more strategy files: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript or Java. They are analysed as they are and never edited.": "Tambahkan satu atau beberapa file strategi: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript atau Java. File dianalisis apa adanya dan tidak pernah diubah.",
+"Add one or more strategy files: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript or Java. They are analysed as they are.": "Tambahkan satu atau beberapa file strategi: Pine Script, MQL5/MQL4, Python, C# (cTrader, NinjaTrader), JavaScript/TypeScript atau Java. File dianalisis apa adanya.",
+"Drop strategy files here (.pine .mq5 .mq4 .py .cs .js .ts .java)": "Letakkan file strategi di sini (.pine .mq5 .mq4 .py .cs .js .ts .java)"
 }
