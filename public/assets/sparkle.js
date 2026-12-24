@@ -3,7 +3,7 @@
    light/dark button in the header, so there is no sound toggle. Set soundOn = true to turn it on for everyone.
    Respects "reduce motion". */
 (function () {
-  if (window.__gslSpark) return; window.__gslSpark = 1;
+  if (window.__gslSpark || document.documentElement.classList.contains("gsl-app")) return; window.__gslSpark = 1; /* no tap sparkle inside the phone apps */
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var soundOn = false;
 

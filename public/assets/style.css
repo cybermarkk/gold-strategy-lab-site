@@ -1223,3 +1223,19 @@ footer.site a.brand,footer.site a.brand span{color:var(--gold2)}
 #wt .wt-list{display:none}
 #wt .tt-sub{font-size:11px;margin:7px 0}
 @media(max-width:700px){#wt.tt{width:calc(100vw - 16px)}}
+
+/* App mode (only inside the AI Inspect / AI Repair Play apps, html.gsl-app set by play.js): phone-app look, no website extras */
+html.gsl-app header.site,html.gsl-app .ribbon,html.gsl-app footer,html.gsl-app .tt-tab,html.gsl-app .tt-shade,html.gsl-app aside.tt,html.gsl-app .mp,html.gsl-app .live-tab,html.gsl-app .pwa-tip,html.gsl-app [data-pwa],html.gsl-app .bg-fx,html.gsl-app .cookie{display:none!important}
+html.gsl-app body{padding-top:calc(56px + env(safe-area-inset-top));padding-bottom:calc(66px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+html.gsl-app,html.gsl-app body{cursor:auto}
+.app-bar{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;gap:10px;height:56px;padding:env(safe-area-inset-top) 14px 0;box-sizing:content-box;background:rgba(10,13,18,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,215,106,.22)}
+.app-bar img{width:28px;height:28px;border-radius:7px}
+.app-bar b{font:800 15px/1 system-ui,sans-serif;letter-spacing:.04em;color:#ffd76a}
+.app-bar span{margin-left:auto;font:600 12px system-ui,sans-serif;color:#9aa3b2}
+.app-back{width:34px;height:34px;margin-left:-6px;border:0;background:none;color:#ffd76a;font-size:30px;line-height:1;cursor:pointer;padding:0 0 3px}
+.app-nav{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(10,13,18,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(255,215,106,.22)}
+.app-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;border-radius:12px;color:#8b93a3;text-decoration:none;font:600 10.5px system-ui,sans-serif}
+.app-nav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app-nav a.on{color:#ffd76a;background:rgba(255,215,106,.1)}
+.app-nav a:active{transform:scale(.94)}
+html.gsl-app .cb-fab,html.gsl-app .tsi{bottom:calc(80px + env(safe-area-inset-bottom))!important}
