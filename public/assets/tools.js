@@ -208,6 +208,21 @@
     }); });
     wp.querySelector(".tt-x").addEventListener("click", wc);
     ws.addEventListener("click", wc);
+    // Centre pop-up player (16:9, over a dimmed page): a clip in the list plays here; Esc, the X or a click outside closes it.
+    var pop = document.getElementById("wt-pop"), rows = [].slice.call(wp.querySelectorAll("a.wt-card[data-yt]")), cur = -1, pl = null;
+    function pplay(i) { if (!pop || !rows.length) return; cur = (i + rows.length) % rows.length; var r = rows[cur];
+      pop.querySelector("iframe").src = "https://www.youtube-nocookie.com/embed/" + r.getAttribute("data-yt") + "?rel=0&playsinline=1&modestbranding=1&autoplay=1";
+      pop.querySelector(".wt-pt").textContent = r.querySelector(".wt-t").textContent; pop.querySelector(".wt-pn").textContent = (cur + 1) + " / " + rows.length;
+      rows.forEach(function (o, k) { o.classList.toggle("on", k === cur); }); }
+    function popen(i) { pl = document.activeElement; pop.hidden = false; requestAnimationFrame(function () { pop.classList.add("on"); }); pplay(i); pop.querySelector(".wt-px").focus(); }
+    function pclose() { pop.classList.remove("on"); pop.querySelector("iframe").removeAttribute("src"); rows.forEach(function (o) { o.classList.remove("on"); });
+      setTimeout(function () { pop.hidden = true; }, 200); if (pl && pl.focus) pl.focus(); }
+    if (pop) {
+      rows.forEach(function (r, k) { r.addEventListener("click", function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); popen(k); }); });
+      pop.querySelector(".wt-px").addEventListener("click", pclose);
+      pop.addEventListener("click", function (e) { if (e.target === pop) pclose(); var d = e.target.getAttribute && e.target.getAttribute("data-d"); if (d) pplay(cur + +d); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) { e.stopImmediatePropagation(); pclose(); } }, true);
+    }
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wp.hidden) wc(); });
   })();
 

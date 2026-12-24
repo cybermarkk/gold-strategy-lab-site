@@ -181,15 +181,19 @@ WATCH_PANEL=("" if not TOUR_YT else
  '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">GSL Spotlight</button>'
  '<div id="wt-shade" class="tt-shade" hidden></div>'
  '<aside id="wt" class="tt wt" hidden aria-label="GSL Spotlight"><div class="tt-h"><b>GSL Spotlight</b><button class="tt-x" type="button" aria-label="Close GSL Spotlight">&times;</button></div>'
- '<p class="tt-sub">Videos from Gold Strategy Lab. Tap one to play it right here.</p>'
- '<div class="wt-video" hidden><iframe data-src="" title="GSL Spotlight: Gold Strategy Lab video" '
- 'allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
- '<div class="wt-grid" role="list">' + ''.join(
-   f'<button type="button" role="listitem" class="wt-card" data-src="{_YT_EMBED.format(v)}" aria-pressed="false" aria-label="Play: {html.escape(t)}">'
+ '<p class="tt-sub">Videos from Gold Strategy Lab. Tap one to play it.</p>'
+ '<ol class="wt-grid wt-rows">' + ''.join(
+   f'<li><a class="wt-card" href="https://www.youtube.com/shorts/{v}" data-yt="{v}" target="_blank" rel="noopener" aria-label="Play: {html.escape(t)}">'
+   f'<span class="wt-no" aria-hidden="true">{i}</span>'
    f'<span class="wt-th"><img src="assets/yt/{v}.jpg" width="270" height="480" alt="" loading="lazy"><span class="wt-pl" aria-hidden="true"></span></span>'
-   f'<span class="wt-t">{html.escape(t)}</span></button>' for v, t in TOUR_VIDEOS) + '</div>'
+   f'<span class="wt-t">{html.escape(t)}</span><span class="wt-go" aria-hidden="true">&#9654;</span></a></li>' for i, (v, t) in enumerate(TOUR_VIDEOS, 1)) + '</ol>'
  + '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
- '<a class="wt-btn" href="/audit.html">Audit your strategy free &rarr;</a></aside>')
+ '<a class="wt-btn" href="/audit.html">Audit your strategy free &rarr;</a></aside>'
+ '<div class="wt-pop" id="wt-pop" role="dialog" aria-modal="true" aria-label="GSL Spotlight video" hidden><div class="wt-box">'
+ '<div class="wt-ph"><b>GSL Spotlight</b><span class="wt-pt"></span><button class="wt-px" type="button" aria-label="Close video">&times;</button></div>'
+ '<div class="wt-scr"><iframe title="GSL Spotlight: Gold Strategy Lab video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+ '<div class="wt-pf"><button type="button" class="wt-pb" data-d="-1" aria-label="Previous video">&#9198;</button><span class="wt-pn"></span><button type="button" class="wt-pb" data-d="1" aria-label="Next video">&#9197;</button></div>'
+ '</div></div>')
 
 # "Owner" tab (left edge, under GSL Spotlight). Visible to everyone, but it only links to the app's private page,
 # which checks the owner's Google sign-in. No private data is ever placed in this public website.

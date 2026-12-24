@@ -116,4 +116,5 @@ _css+=""".flag{display:inline-block;width:26px;height:17px;border-radius:3px;bac
 _base=open("assets/style.css",encoding="utf8").read()
 _i=_base.find("\n/* flags */")
 if _i>=0: _base=_base[:_i]
-open("assets/style.css","w",encoding="utf8").write(_base+_css)
+_extra=open("../style_extra.css",encoding="utf8").read() if os.path.isfile("../style_extra.css") else ""
+open("assets/style.css","w",encoding="utf8").write(_base+_css+("\n"+_extra if _extra else ""))
