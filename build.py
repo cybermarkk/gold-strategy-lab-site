@@ -138,10 +138,35 @@ def _tour_list():
             ln = ln.strip()
             if not ln or ln.startswith("#"):
                 continue
-            v, _, t = ln.partition("|")
+            v, _, t = ln.rpartition("|") if "|" in ln else (ln, "", "")
             if v.strip():
                 out.append((v.strip(), t.strip() or v.strip()))
     return out
+import re as _re_sp, urllib.parse as _up_sp
+def _clip(src):
+    """What a Spotlight line points at: (kind, play URL, page to open, site name, YouTube ID or "").
+    kind: yt (YouTube), file (a video copied into assets/clips), video (a direct .mp4/.webm link), embed (Vimeo, TikTok,
+    Facebook, Instagram, Dailymotion player page) or link (any other page, shown in a frame)."""
+    m = _re_sp.fullmatch(r"[\w-]{11}", src) or _re_sp.search(r"(?:youtube\.com/(?:shorts/|watch\?v=|embed/|live/)|youtu\.be/)([\w-]{11})", src)
+    if m:
+        v = m.group(1) if m.groups() else m.group(0)
+        return ("yt", "https://www.youtube-nocookie.com/embed/" + v + "?rel=0&playsinline=1&modestbranding=1", "https://www.youtube.com/shorts/" + v, "YouTube", v)
+    if src.startswith("clips/"):
+        return ("file", "/assets/" + src, "/assets/" + src, "Video", "")
+    if _re_sp.search(r"\.(mp4|webm|m4v|mov|ogv)(\?|#|$)", src, _re_sp.I):
+        return ("video", src, src, "Video", "")
+    m = _re_sp.search(r"vimeo\.com/(?:video/)?(\d+)", src)
+    if m: return ("embed", "https://player.vimeo.com/video/" + m.group(1), src, "Vimeo", "")
+    m = _re_sp.search(r"tiktok\.com/.*/video/(\d+)", src)
+    if m: return ("embed", "https://www.tiktok.com/embed/v2/" + m.group(1), src, "TikTok", "")
+    m = _re_sp.search(r"instagram\.com/(?:reel|p|tv)/([\w-]+)", src)
+    if m: return ("embed", "https://www.instagram.com/reel/" + m.group(1) + "/embed", src, "Instagram", "")
+    if _re_sp.search(r"(facebook\.com|fb\.watch)/", src):
+        return ("embed", "https://www.facebook.com/plugins/video.php?href=" + _up_sp.quote(src, safe="") + "&show_text=false", src, "Facebook", "")
+    m = _re_sp.search(r"dailymotion\.com/video/([\w]+)", src)
+    if m: return ("embed", "https://www.dailymotion.com/embed/video/" + m.group(1), src, "Dailymotion", "")
+    host = _up_sp.urlparse(src).netloc.replace("www.", "") or "Link"
+    return ("link", src, src, host, "")
 TOUR_VIDEOS=_tour_list()
 def _yt_title(vid, fallback):
     """The video's current YouTube title, exactly as YouTube shows it (a rename in YouTube Studio shows up on the next build).
@@ -156,7 +181,7 @@ def _yt_title(vid, fallback):
     if not t:
         return fallback
     return t[:100]
-TOUR_VIDEOS=[(v, _yt_title(v, t)) for v, t in TOUR_VIDEOS]
+TOUR_VIDEOS=[(v, _yt_title(_clip(v)[4], t) if _clip(v)[0] == "yt" else t) for v, t in TOUR_VIDEOS]
 def _yt_thumb(vid):
     """Save the Short's vertical (9:16) cover from YouTube as assets/yt/<id>.jpg, 270x480, so the panel shows
     thumbnails from our own site (no request to YouTube until a visitor presses play). Keeps the old file if YouTube is unreachable."""
@@ -174,8 +199,8 @@ def _yt_thumb(vid):
         im.resize((270, 480), _I.LANCZOS).save(out, quality=82, optimize=True)
         break
     return os.path.isfile(out)
-TOUR_VIDEOS=[(v, t) for v, t in TOUR_VIDEOS if _yt_thumb(v)]
-TOUR_YT=TOUR_VIDEOS[0][0] if TOUR_VIDEOS else ""
+TOUR_VIDEOS=[(v, t) for v, t in TOUR_VIDEOS if _clip(v)[0] != "yt" or _yt_thumb(_clip(v)[4])]
+TOUR_YT="on" if TOUR_VIDEOS else ""
 _YT_EMBED="https://www.youtube-nocookie.com/embed/{}?rel=0&amp;playsinline=1&amp;modestbranding=1"
 WATCH_PANEL=("" if not TOUR_YT else
  '<button id="wt-open" class="tt-tab wt-tab" type="button" aria-controls="wt" aria-expanded="false">GSL Spotlight</button>'
@@ -183,16 +208,17 @@ WATCH_PANEL=("" if not TOUR_YT else
  '<aside id="wt" class="tt wt" hidden aria-label="GSL Spotlight"><div class="tt-h"><b>GSL Spotlight</b><button class="tt-x" type="button" aria-label="Close GSL Spotlight">&times;</button></div>'
  '<p class="tt-sub">Videos from Gold Strategy Lab. Tap one to play it.</p>'
  '<ol class="wt-grid wt-rows">' + ''.join(
-   f'<li><a class="wt-card" href="https://www.youtube.com/shorts/{v}" data-yt="{v}" target="_blank" rel="noopener" aria-label="Play: {html.escape(t)}">'
+   (lambda c: f'<li><a class="wt-card" href="{html.escape(c[2])}" data-kind="{c[0]}" data-src="{html.escape(c[1])}" data-site="{html.escape(c[3])}" target="_blank" rel="noopener" aria-label="Play: {html.escape(t)}">'
    f'<span class="wt-no" aria-hidden="true">{i}</span>'
-   f'<span class="wt-th"><img src="assets/yt/{v}.jpg" width="270" height="480" alt="" loading="lazy"><span class="wt-pl" aria-hidden="true"></span></span>'
-   f'<span class="wt-t">{html.escape(t)}</span><span class="wt-go" aria-hidden="true">&#9654;</span></a></li>' for i, (v, t) in enumerate(TOUR_VIDEOS, 1)) + '</ol>'
+   + (f'<span class="wt-th"><img src="assets/yt/{c[4]}.jpg" width="270" height="480" alt="" loading="lazy"><span class="wt-pl" aria-hidden="true"></span></span>' if c[0] == "yt"
+      else f'<span class="wt-th wt-gen" aria-hidden="true"><i>{html.escape(c[3][:9])}</i><span class="wt-pl"></span></span>')
+   + f'<span class="wt-t">{html.escape(t)}</span><span class="wt-go" aria-hidden="true">&#9654;</span></a></li>')(_clip(v)) for i, (v, t) in enumerate(TOUR_VIDEOS, 1)) + '</ol>'
  + '<ul class="wt-list"><li>Repainting and look-ahead checks</li><li>Clearly labelled findings</li><li>Verifiable reports</li><li>Free trader tools</li></ul>'
  '<a class="wt-btn" href="/audit.html">Audit your strategy free &rarr;</a></aside>'
  '<div class="wt-pop" id="wt-pop" role="dialog" aria-modal="true" aria-label="GSL Spotlight video" hidden><div class="wt-box">'
  '<div class="wt-ph"><b>GSL Spotlight</b><span class="wt-pt"></span><button class="wt-px" type="button" aria-label="Close video">&times;</button></div>'
- '<div class="wt-scr"><iframe title="GSL Spotlight: Gold Strategy Lab video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
- '<div class="wt-pf"><button type="button" class="wt-pb" data-d="-1" aria-label="Previous video">&#9198;</button><span class="wt-pn"></span><button type="button" class="wt-pb" data-d="1" aria-label="Next video">&#9197;</button></div>'
+ '<div class="wt-scr"><iframe title="GSL Spotlight: Gold Strategy Lab video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><video controls playsinline preload="metadata" hidden></video></div>'
+ '<div class="wt-pf"><button type="button" class="wt-pb" data-d="-1" aria-label="Previous video">&#9198;</button><span class="wt-pn"></span><button type="button" class="wt-pb" data-d="1" aria-label="Next video">&#9197;</button><a class="wt-ext" href="#" target="_blank" rel="noopener" hidden></a></div>'
  '</div></div>')
 
 # "Owner" tab (left edge, under GSL Spotlight). Visible to everyone, but it only links to the app's private page,

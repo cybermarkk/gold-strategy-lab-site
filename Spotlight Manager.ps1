@@ -1,10 +1,12 @@
 # GSL Spotlight Manager: add, remove and reorder the website's Spotlight clips, then publish.
 # Double-click the "Spotlight Manager" shortcut on the desktop to open it.
-Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing, Microsoft.VisualBasic
 [System.Windows.Forms.Application]::EnableVisualStyles()
 $Site = Split-Path -Parent $MyInvocation.MyCommand.Path
 $List = Join-Path $Site 'spotlight.txt'
 $clips = New-Object System.Collections.ArrayList
+$ClipDir = Join-Path $Site 'public\assets\clips'
+$MaxMB = 50
 
 function Get-ClipId([string]$s) {
   $s = $s.Trim()
@@ -20,13 +22,30 @@ function Get-ClipTitle([string]$id) {
   } catch {}
   return $null
 }
+function Get-LinkTitle([string]$url) {
+  $api = $null
+  if ($url -match 'vimeo\.com') { $api = 'https://vimeo.com/api/oembed.json?url=' } elseif ($url -match 'tiktok\.com') { $api = 'https://www.tiktok.com/oembed?url=' }
+  if ($api) { try { $r = Invoke-RestMethod -TimeoutSec 10 -Uri ($api + [uri]::EscapeDataString($url)); if ($r.title) { return [string]$r.title } } catch {} }
+  return $null
+}
+function Get-Site([string]$src) {
+  if ($src -match '^[\w-]{11}$' -or $src -match 'youtu') { return 'YouTube' }
+  if ($src -like 'clips/*') { return 'your file' }
+  foreach ($n in 'Vimeo', 'TikTok', 'Instagram', 'Facebook', 'Dailymotion') { if ($src -match $n) { return $n } }
+  if ($src -match '\.(mp4|webm|m4v|mov|ogv)(\?|#|$)') { return 'video link' }
+  try { return ([uri]$src).Host -replace '^www\.', '' } catch { return 'link' }
+}
+function Ask-Title([string]$def) {
+  $t = [Microsoft.VisualBasic.Interaction]::InputBox('Name to show for this clip on the website:', 'Clip name', $def)
+  return $t.Trim()
+}
 function Load-Clips {
   $clips.Clear()
   foreach ($ln in [IO.File]::ReadAllLines($List, [Text.Encoding]::UTF8)) {
     $t = $ln.Trim().TrimStart([char]0xFEFF)
     if (-not $t -or $t.StartsWith('#')) { continue }
-    $parts = $t.Split('|', 2)
-    $id = $parts[0].Trim(); $lab = if ($parts.Count -gt 1) { $parts[1].Trim() } else { $id }
+    $k = $t.LastIndexOf('|')
+    if ($k -ge 0) { $id = $t.Substring(0, $k).Trim(); $lab = $t.Substring($k + 1).Trim() } else { $id = $t; $lab = $t }
     if ($id) { [void]$clips.Add([pscustomobject]@{ Id = $id; Label = $lab }) }
   }
 }
@@ -39,7 +58,7 @@ function Save-Clips {
 function Show-Clips([int]$sel = -1) {
   $lb.Items.Clear()
   $i = 0
-  foreach ($c in $clips) { $i++; [void]$lb.Items.Add(("{0}.  {1}" -f $i, $c.Label)) }
+  foreach ($c in $clips) { $i++; [void]$lb.Items.Add(("{0}.  {1}   ({2})" -f $i, $c.Label, (Get-Site $c.Id))) }
   if ($sel -ge 0 -and $sel -lt $lb.Items.Count) { $lb.SelectedIndex = $sel }
   $status.Text = "$($clips.Count) clips. Changes go live only when you press Publish."
 }
@@ -58,9 +77,10 @@ $lb = New-Object Windows.Forms.ListBox; $lb.Location = '20,72'; $lb.Size = New-O
 
 function New-Btn($text, $y) { $b = New-Object Windows.Forms.Button; $b.Text = $text; $b.Location = New-Object Drawing.Point(482, $y); $b.Size = New-Object Drawing.Size(110, 36); $b.FlatStyle = 'Flat'; $b.FlatAppearance.BorderColor = $gold; $b.BackColor = [Drawing.Color]::FromArgb(28, 33, 41); $b.ForeColor = $fg; $f.Controls.Add($b); $b }
 $up = New-Btn 'Move up' 72; $down = New-Btn 'Move down' 114; $rm = New-Btn 'Remove' 172
+$dev = New-Btn 'Add from computer' 300; $dev.Height = 72; $dev.FlatAppearance.BorderColor = [Drawing.Color]::FromArgb(52, 211, 153)
 $rm.FlatAppearance.BorderColor = [Drawing.Color]::FromArgb(239, 68, 68)
 
-$al = New-Object Windows.Forms.Label; $al.Text = 'Add a clip: paste its YouTube Shorts link'; $al.Location = '20,386'; $al.AutoSize = $true
+$al = New-Object Windows.Forms.Label; $al.Text = 'Add a clip: paste a link from any site (YouTube, TikTok, Vimeo, .mp4...)'; $al.Location = '20,386'; $al.AutoSize = $true
 $tb = New-Object Windows.Forms.TextBox; $tb.Location = '20,410'; $tb.Size = New-Object Drawing.Size(450, 28); $tb.BackColor = [Drawing.Color]::FromArgb(22, 27, 34); $tb.ForeColor = $fg; $tb.BorderStyle = 'FixedSingle'
 $add = New-Btn 'Add to top' 406; $add.FlatAppearance.BorderColor = [Drawing.Color]::FromArgb(52, 211, 153)
 
@@ -73,16 +93,41 @@ $up.Add_Click({ $i = $lb.SelectedIndex; if ($i -gt 0) { $c = $clips[$i]; $clips.
 $down.Add_Click({ $i = $lb.SelectedIndex; if ($i -ge 0 -and $i -lt $clips.Count - 1) { $c = $clips[$i]; $clips.RemoveAt($i); $clips.Insert($i + 1, $c); Show-Clips ($i + 1); Set-Dirty } })
 $rm.Add_Click({
   $i = $lb.SelectedIndex; if ($i -lt 0) { $status.Text = 'Click a clip in the list first.'; return }
-  if ([Windows.Forms.MessageBox]::Show("Remove this clip from the Spotlight?`n`n" + $clips[$i].Label, 'Remove clip', 'YesNo', 'Question') -eq 'Yes') { $clips.RemoveAt($i); Show-Clips ([Math]::Min($i, $clips.Count - 1)); Set-Dirty }
+  if ([Windows.Forms.MessageBox]::Show("Remove this clip from the Spotlight?`n`n" + $clips[$i].Label, 'Remove clip', 'YesNo', 'Question') -eq 'Yes') { $gone = $clips[$i].Id; $clips.RemoveAt($i)
+    if ($gone -like 'clips/*') { $fp = Join-Path $Site ('public\assets\' + $gone.Replace('/', '\')); if (Test-Path $fp) { Remove-Item $fp } }
+    Show-Clips ([Math]::Min($i, $clips.Count - 1)); Set-Dirty }
 })
 $add.Add_Click({
-  $id = Get-ClipId $tb.Text
-  if (-not $id) { $status.Text = 'That does not look like a YouTube link. Copy the Share link of the Short and paste it.'; return }
+  $raw = $tb.Text.Trim(); if (-not $raw) { $status.Text = 'Paste a link first.'; return }
+  $id = Get-ClipId $raw
+  if ($id) {
+    $status.Text = 'Checking the clip on YouTube...'; $f.Refresh()
+    $t = Get-ClipTitle $id
+    if (-not $t) { $status.Text = 'YouTube did not find that clip. Is it public (or unlisted) and the link right?'; return }
+  } else {
+    if ($raw -notmatch '^https?://') { $status.Text = 'That is not a web link. Copy the full link (starting with https://) and paste it.'; return }
+    $id = $raw -replace '\|', '%7C'
+    $status.Text = 'Checking the link...'; $f.Refresh()
+    $t = Get-LinkTitle $raw; if (-not $t) { $t = Ask-Title (Get-Site $raw) }
+    if (-not $t) { $status.Text = 'Not added (no name given).'; return }
+  }
   foreach ($c in $clips) { if ($c.Id -eq $id) { $status.Text = 'That clip is already in the list.'; return } }
-  $status.Text = 'Checking the clip on YouTube...'; $f.Refresh()
-  $t = Get-ClipTitle $id
-  if (-not $t) { $status.Text = 'YouTube did not find that clip. Is it public (or unlisted) and the link right?'; return }
   $clips.Insert(0, [pscustomobject]@{ Id = $id; Label = $t }); $tb.Text = ''; Show-Clips 0; Set-Dirty
+})
+$dev.Add_Click({
+  $d = New-Object Windows.Forms.OpenFileDialog
+  $d.Title = 'Choose a video from your computer'; $d.Filter = 'Videos (*.mp4;*.webm;*.m4v;*.mov)|*.mp4;*.webm;*.m4v;*.mov'
+  if ($d.ShowDialog() -ne 'OK') { return }
+  $fi = Get-Item $d.FileName; $mb = [Math]::Round($fi.Length / 1MB, 1)
+  if ($mb -gt $MaxMB) { $status.Text = "That video is $mb MB. The limit is $MaxMB MB, so the site stays fast. Make it shorter or smaller, or upload it to YouTube and paste the link."; return }
+  $base = ($fi.BaseName -replace '[^\w\-]+', '-').Trim('-').ToLower(); if (-not $base) { $base = 'clip' }
+  $name = $base + $fi.Extension.ToLower(); $n = 2
+  while (Test-Path (Join-Path $ClipDir $name)) { $name = "$base-$n" + $fi.Extension.ToLower(); $n++ }
+  $t = Ask-Title $fi.BaseName; if (-not $t) { $status.Text = 'Not added (no name given).'; return }
+  New-Item -ItemType Directory -Force $ClipDir | Out-Null
+  Copy-Item $fi.FullName (Join-Path $ClipDir $name)
+  $clips.Insert(0, [pscustomobject]@{ Id = "clips/$name"; Label = $t }); Show-Clips 0; Set-Dirty
+  $status.Text = "Added your video ($mb MB). Press Publish to put it on the website."
 })
 $tb.Add_KeyDown({ if ($_.KeyCode -eq 'Enter') { $add.PerformClick(); $_.SuppressKeyPress = $true } })
 $pub.Add_Click({

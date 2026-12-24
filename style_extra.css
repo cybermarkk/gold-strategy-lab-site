@@ -192,3 +192,8 @@ footer.site a.brand,footer.site a.brand span{color:var(--gold2)}
 .wt-pb{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font-size:13px;cursor:pointer}
 .wt-pb:hover{border-color:#34d399;color:#34d399}
 .wt-pn{font:700 11px ui-monospace,monospace;color:#34d399;min-width:44px;text-align:center}
+#wt .wt-rows .wt-gen{display:flex;align-items:flex-start;justify-content:center;background:linear-gradient(160deg,#2a2210,#0c0f14);border-color:rgba(255,215,106,.45)}
+#wt .wt-gen i{font:800 6.5px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd76a;margin-top:5px;font-style:normal}
+.wt-scr video{object-fit:contain}.wt-scr [hidden]{display:none}
+.wt-ext{margin-left:6px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,215,106,.55);color:#ffd76a;font:700 11px system-ui,sans-serif;text-decoration:none}
+.wt-ext:hover{background:rgba(255,215,106,.15)}.wt-ext[hidden]{display:none}

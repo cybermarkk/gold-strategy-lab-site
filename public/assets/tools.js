@@ -209,13 +209,17 @@
     wp.querySelector(".tt-x").addEventListener("click", wc);
     ws.addEventListener("click", wc);
     // Centre pop-up player (16:9, over a dimmed page): a clip in the list plays here; Esc, the X or a click outside closes it.
-    var pop = document.getElementById("wt-pop"), rows = [].slice.call(wp.querySelectorAll("a.wt-card[data-yt]")), cur = -1, pl = null;
-    function pplay(i) { if (!pop || !rows.length) return; cur = (i + rows.length) % rows.length; var r = rows[cur];
-      pop.querySelector("iframe").src = "https://www.youtube-nocookie.com/embed/" + r.getAttribute("data-yt") + "?rel=0&playsinline=1&modestbranding=1&autoplay=1";
+    var pop = document.getElementById("wt-pop"), rows = [].slice.call(wp.querySelectorAll("a.wt-card[data-src]")), cur = -1, pl = null;
+    function pstop() { var f = pop.querySelector("iframe"), v = pop.querySelector("video"); f.removeAttribute("src"); f.hidden = true; v.pause(); v.removeAttribute("src"); v.load(); v.hidden = true; }
+    function pplay(i) { if (!pop || !rows.length) return; cur = (i + rows.length) % rows.length; var r = rows[cur], k = r.getAttribute("data-kind"), src = r.getAttribute("data-src");
+      pstop();
+      if (k === "file" || k === "video") { var v = pop.querySelector("video"); v.hidden = false; v.src = src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else { var f = pop.querySelector("iframe"); f.hidden = false; f.src = src + (src.indexOf("?") < 0 ? "?" : "&") + "autoplay=1"; }
+      var ex = pop.querySelector(".wt-ext"); ex.hidden = k === "yt" || k === "file"; ex.href = r.getAttribute("href"); ex.textContent = "Watch on " + r.getAttribute("data-site") + " \u2197";
       pop.querySelector(".wt-pt").textContent = r.querySelector(".wt-t").textContent; pop.querySelector(".wt-pn").textContent = (cur + 1) + " / " + rows.length;
       rows.forEach(function (o, k) { o.classList.toggle("on", k === cur); }); }
     function popen(i) { pl = document.activeElement; pop.hidden = false; requestAnimationFrame(function () { pop.classList.add("on"); }); pplay(i); pop.querySelector(".wt-px").focus(); }
-    function pclose() { pop.classList.remove("on"); pop.querySelector("iframe").removeAttribute("src"); rows.forEach(function (o) { o.classList.remove("on"); });
+    function pclose() { pop.classList.remove("on"); pstop(); rows.forEach(function (o) { o.classList.remove("on"); });
       setTimeout(function () { pop.hidden = true; }, 200); if (pl && pl.focus) pl.focus(); }
     if (pop) {
       rows.forEach(function (r, k) { r.addEventListener("click", function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); popen(k); }); });
