@@ -205,7 +205,7 @@ def page(fn,title,desc,body,on=None):
 {SESSIONS_CARD if fn=='index.html' else ''}
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
-<div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
+<div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a><p style="max-width:340px">Independent auditing for TradingView Pine Script indicators and strategies.</p></div>
 <div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="insights.html">Insights (articles)</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a><a href="/repair.html">AI Repair Studio</a><a href="app.html">Get the app</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a><a href="news-impact.html">News Impact Radar</a>{MARKET_LINKS}</div>
