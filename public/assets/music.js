@@ -401,8 +401,10 @@
       var side = 64; // keep clear of the side tabs on the screen edge
       if (wr && innerWidth - side - wr >= box.offsetWidth + 24) {
         rt = Math.round(side + (innerWidth - side - wr - box.offsetWidth) / 2);
-        /* user's ask: open right under the header (over the price ribbon), not below it */
       }
+      /* user's ask (24 Dec): always open just below the header and price ribbon, never over them */
+      [].forEach.call(document.querySelectorAll("header.site, .ribbon"), function (el) { var b = el.getBoundingClientRect(); if (b.height) top = Math.round(Math.max(top, b.bottom + 12)); });
+      box.style.maxHeight = "calc(100vh - " + (top + 12) + "px)";
       box.style.top = top + "px";
       box.style.right = rt + "px";
       if (S.tab === "r" && !S.rl.length) fetchStations();
