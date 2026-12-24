@@ -1152,3 +1152,9 @@ footer.site a.brand,footer.site a.brand span{color:var(--gold2)}
 .mp .mp-eqs input[type=range]::-moz-range-track{width:4px;border-radius:4px;background:rgba(255,255,255,.14)}
 .mp .mp-eqs input[type=range]::-moz-range-progress{width:4px;background:#34d399}
 .mp .mp-tune .mp-tn{display:block;margin-top:6px;font:400 9.5px/1.3 system-ui,sans-serif;color:#b3ab92;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+/* tuner: Look picker (bar style) + Manual preset */
+.mp-vs{display:flex;align-items:center;gap:4px;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.12)}
+.mp-vs span{font:700 9px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd76a;margin-right:2px;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.mp-vs button{flex:1;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.25);color:#e9e4d4;font:600 10px system-ui,sans-serif;padding:4px 0;border-radius:999px;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.mp-vs button:hover{border-color:#ffd76a}.mp-vs button.on{background:linear-gradient(135deg,#fff0b3,#e8b93e 50%,#a8721a);border-color:#ffd76a;color:#1a1203;text-shadow:none}
+.mp-pre button[data-pre=Manual]{border-style:dashed}

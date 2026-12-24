@@ -61,7 +61,9 @@
   /* manual sound tuner: 8 real filters on the music (built-in, your own songs, and radio that allows it) */
   var FQ = [60, 150, 400, 1000, 2400, 6000, 10000, 15000];
   var PRE = [["Flat", [0, 0, 0, 0, 0, 0, 0, 0]], ["Bass", [7, 5, 2, 0, 0, 0, 0, 0]], ["Vocal", [-2, -1, 1, 4, 4, 2, 0, -1]], ["Treble", [0, 0, 0, 0, 2, 4, 6, 6]], ["Club", [6, 4, 0, -1, 1, 3, 4, 3]], ["Soft", [2, 1, 0, -1, -2, -3, -3, -4]]];
-  var EK = "gsl-music-eq", EQG = [0, 0, 0, 0, 0, 0, 0, 0], flt = [];
+  var EK = "gsl-music-eq", EQG = [0, 0, 0, 0, 0, 0, 0, 0], flt = [], MK = "gsl-music-eq-manual", MAN = null, VK = "gsl-music-look", VS = "smooth";
+  var LOOKS = [["smooth", "Smooth"], ["led", "LED"], ["mirror", "Mirror"], ["wave", "Wave"], ["dots", "Dots"]];
+  try { MAN = JSON.parse(localStorage.getItem(MK) || "null"); VS = localStorage.getItem(VK) || "smooth"; } catch (e) {}
   try { var eqs = JSON.parse(localStorage.getItem(EK) || "null"); if (eqs && eqs.length === 8) EQG = eqs.map(Number); } catch (e) {}
   strip.innerHTML = '<button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev") + '</button>' +
     '<button type="button" class="mp-b mp-play" data-a="play" aria-label="Play">' + sv("play") + '</button>' +
@@ -74,9 +76,10 @@
     '<div class="mp-top"><span class="mp-brand">GSL Sound</span><span class="mp-sub">Studio player</span></div>' +
     '<div class="mp-hd"><canvas class="mp-orb" width="160" height="160" aria-hidden="true"></canvas><div class="mp-now"><b class="mp-ti2">Play music</b><span class="mp-ar">Built-in, online radio or your own</span><span class="mp-rate"></span></div></div>' +
     '<div class="mp-eqw"><canvas class="mp-cv" width="600" height="150" aria-hidden="true"></canvas><div class="mp-hz" aria-hidden="true"><span>60</span><span>250</span><span>1k</span><span>4k</span><span>14k Hz</span></div><button type="button" class="mp-tb" data-a="tune" aria-expanded="false">Tune</button></div>' +
-    '<div class="mp-tune" hidden><div class="mp-pre">' + PRE.map(function (p) { return '<button type="button" data-pre="' + p[0] + '">' + p[0] + "</button>"; }).join("") + '</div>' +
+    '<div class="mp-tune" hidden><div class="mp-vs"><span>Look</span>' + LOOKS.map(function (l) { return '<button type="button" data-vs="' + l[0] + '">' + l[1] + "</button>"; }).join("") + '</div>' +
+    '<div class="mp-pre">' + PRE.map(function (p) { return '<button type="button" data-pre="' + p[0] + '">' + p[0] + "</button>"; }).join("") + '<button type="button" data-pre="Manual" title="Your own slider settings">Manual</button></div>' +
     '<div class="mp-eqs">' + FQ.map(function (f, k) { return '<label><output>0</output><input type="range" min="-12" max="12" step="1" value="0" data-eq="' + k + '" aria-label="' + (f < 1000 ? f : f / 1000 + "k") + ' Hz"><span>' + (f < 1000 ? f : f / 1000 + "k") + "</span></label>"; }).join("") + '</div>' +
-    '<small class="mp-tn">Your own sound settings, in dB. Saved on this device.</small></div>' +
+    '<small class="mp-tn">Move any slider to make your own Manual setting. Saved on this device.</small></div>' +
     '<div class="mp-pr"><span class="mp-c">0:00</span><input class="mp-seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="mp-d">0:00</span></div>' +
     '<div class="mp-live" hidden><i></i> LIVE radio</div>' +
     '<div class="mp-ctl"><button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev", 16) + '</button><button type="button" class="mp-b mp-play2" data-a="play" aria-label="Play">' + sv("play", 18) + '</button><button type="button" class="mp-b" data-a="next" aria-label="Next">' + sv("next", 16) + '</button></div>' +
@@ -339,17 +342,45 @@
     }
     og.lineWidth = OW / 90; og.strokeStyle = "rgba(255,215,106,.75)"; og.beginPath(); og.arc(oc, oc, r0 - OW * 0.03, 0, 6.2832); og.stroke();
     if (logo.complete && logo.naturalWidth) { var lw = r0 * 1.32, lh = lw * logo.naturalHeight / logo.naturalWidth, sc = 1 + 0.06 * avg; og.save(); og.translate(oc, oc); og.scale(sc, sc); og.drawImage(logo, -lw / 2, -lh / 2, lw, lh); og.restore(); }
-    /* smooth bars: rounded green bars that turn red at the top, soft reflection below */
-    var W = cv.width, H = cv.height, n = 32, bw = W / n, base = H * 0.8;
+    /* the visitor picks the look (Tune > Look): smooth bars, LED blocks, mirror bars, a sound wave or dot lights; all green with red peaks */
+    var W = cv.width, H = cv.height, n = 32, bw = W / n, vals = [];
     g.clearRect(0, 0, W, H);
     tick += 0.04;
-    var gr = g.createLinearGradient(0, 0, 0, base); gr.addColorStop(0, "#ff7a7a"); gr.addColorStop(0.22, "#ef4444"); gr.addColorStop(0.42, "#34d399"); gr.addColorStop(1, "#067a55");
     for (var k = 0; k < n; k++) {
       var v = real ? lv[k] : rest ? 0.05 : 0.05 + 0.04 * Math.max(0, Math.sin(tick - k * 0.35));
-      sm[k] = sm[k] == null ? v : sm[k] + (v - sm[k]) * (v > sm[k] ? 0.6 : 0.2); v = sm[k];
-      var w = bw * 0.62, x = k * bw + (bw - w) / 2, h = Math.max(w, v * base * 0.97), top = base - h;
-      g.fillStyle = gr; g.beginPath(); if (g.roundRect) g.roundRect(x, top, w, h, [w / 2, w / 2, 2, 2]); else g.rect(x, top, w, h); g.fill();
-      g.globalAlpha = 0.16; g.fillRect(x, base + 4, w, Math.min(H - base - 4, h * 0.28)); g.globalAlpha = 1;
+      sm[k] = sm[k] == null ? v : sm[k] + (v - sm[k]) * (v > sm[k] ? 0.6 : 0.2); vals.push(sm[k]);
+    }
+    var gr = g.createLinearGradient(0, 0, 0, H * 0.8); gr.addColorStop(0, "#ff7a7a"); gr.addColorStop(0.22, "#ef4444"); gr.addColorStop(0.42, "#34d399"); gr.addColorStop(1, "#067a55");
+    if (VS === "led") {
+      var SEG = 14, gap = 4, sh = (H - gap * (SEG - 1)) / SEG;
+      for (var k = 0; k < n; k++) {
+        var lit = Math.round(vals[k] * SEG); pk[k] = Math.max(lit, (pk[k] || 0) - 0.12); var tp = Math.min(SEG - 1, Math.round(pk[k]));
+        for (var q2 = 0; q2 < SEG; q2++) { var f = q2 / (SEG - 1); g.fillStyle = q2 < lit ? (f < 0.4 ? "#0f9f6e" : f < 0.68 ? "#34d399" : f < 0.84 ? "#ef4444" : "#ff6b6b") : real && q2 === tp && tp > 0 ? "#ffd1d1" : "rgba(52,211,153,.07)"; g.fillRect(k * bw + 3, H - (q2 + 1) * sh - q2 * gap, bw - 6, sh); }
+      }
+    } else if (VS === "mirror") {
+      var mid = H / 2, mg = g.createLinearGradient(0, 0, 0, H); mg.addColorStop(0, "#ef4444"); mg.addColorStop(0.3, "#34d399"); mg.addColorStop(0.5, "#10b981"); mg.addColorStop(0.7, "#34d399"); mg.addColorStop(1, "#ef4444");
+      g.fillStyle = mg;
+      for (var k = 0; k < n; k++) { var w = bw * 0.6, x = k * bw + (bw - w) / 2, h = Math.max(w / 2, vals[k] * mid * 0.94); g.beginPath(); if (g.roundRect) g.roundRect(x, mid - h, w, h * 2, w / 2); else g.rect(x, mid - h, w, h * 2); g.fill(); }
+    } else if (VS === "wave") {
+      var wg = g.createLinearGradient(0, 0, 0, H); wg.addColorStop(0, "#ef4444"); wg.addColorStop(0.35, "#34d399"); wg.addColorStop(0.65, "#34d399"); wg.addColorStop(1, "#ef4444");
+      g.lineWidth = 5; g.lineJoin = "round"; g.strokeStyle = wg; g.shadowColor = "#34d399"; g.shadowBlur = 12;
+      for (var ln = 0; ln < 2; ln++) {
+        g.globalAlpha = ln ? 0.35 : 1; g.beginPath();
+        for (var x = 0; x <= W; x += 4) { var kk = x / W * (n - 1), a0 = Math.floor(kk), fr = kk - a0, vv = vals[a0] * (1 - fr) + (vals[Math.min(n - 1, a0 + 1)] || 0) * fr, y = H / 2 + Math.sin(x / 9 + tick * (ln ? -3 : 4)) * vv * H * 0.44; if (x) g.lineTo(x, y); else g.moveTo(x, y); }
+        g.stroke();
+      }
+      g.shadowBlur = 0;
+    } else if (VS === "dots") {
+      var ROWS = 8, rr = Math.min(bw, H / ROWS) / 2 - 1.5;
+      for (var k = 0; k < n; k++) { var lit2 = Math.round(vals[k] * ROWS); for (var q3 = 0; q3 < ROWS; q3++) { var on2 = q3 < lit2; g.fillStyle = on2 ? (q3 / (ROWS - 1) < 0.62 ? "#34d399" : "#ef4444") : "rgba(52,211,153,.08)"; g.shadowColor = g.fillStyle; g.shadowBlur = on2 ? 6 : 0; g.beginPath(); g.arc(k * bw + bw / 2, H - (q3 + 0.5) * H / ROWS, rr, 0, 6.2832); g.fill(); } }
+      g.shadowBlur = 0;
+    } else {
+      var base = H * 0.8;
+      for (var k = 0; k < n; k++) {
+        var w = bw * 0.62, x = k * bw + (bw - w) / 2, h = Math.max(w, vals[k] * base * 0.97), top = base - h;
+        g.fillStyle = gr; g.beginPath(); if (g.roundRect) g.roundRect(x, top, w, h, [w / 2, w / 2, 2, 2]); else g.rect(x, top, w, h); g.fill();
+        g.globalAlpha = 0.16; g.fillRect(x, base + 4, w, Math.min(H - base - 4, h * 0.28)); g.globalAlpha = 1;
+      }
     }
     g.globalAlpha = 1;
   }
@@ -384,13 +415,14 @@
     EQG[k] = v; if (flt[k]) flt[k].gain.setTargetAtTime(v, ctx.currentTime, 0.03);
     var inp = box.querySelector('[data-eq="' + k + '"]'); if (inp) { inp.value = v; inp.previousSibling.textContent = (v > 0 ? "+" : "") + v; inp.style.setProperty("--p", ((v + 12) / 24 * 100) + "%"); }
     if (!quiet) { try { localStorage.setItem(EK, JSON.stringify(EQG)); } catch (e) {} }
-    var name = ""; PRE.forEach(function (p) { if (p[1].join() === EQG.join()) name = p[0]; });
+    var name = ""; PRE.forEach(function (p) { if (p[1].join() === EQG.join()) name = p[0]; }); if (!name && MAN && MAN.join() === EQG.join()) name = "Manual";
     [].forEach.call(box.querySelectorAll("[data-pre]"), function (b) { b.classList.toggle("on", b.getAttribute("data-pre") === name); });
   }
   function act(e) {
     var t = e.target.closest("button"); if (!t) return;
     var a = t.getAttribute("data-a");
-    if (t.hasAttribute("data-pre")) { var pz = PRE.filter(function (p) { return p[0] === t.getAttribute("data-pre"); })[0]; pz[1].forEach(function (v, k) { eqSet(k, v, k < 7); }); return; }
+    if (t.hasAttribute("data-pre")) { var pn = t.getAttribute("data-pre"), pz = pn === "Manual" ? MAN || EQG.slice() : PRE.filter(function (p) { return p[0] === pn; })[0][1]; if (pn === "Manual" && !MAN) { MAN = pz; try { localStorage.setItem(MK, JSON.stringify(MAN)); } catch (e) {} } pz.forEach(function (v, k) { eqSet(k, v, k < 7); }); return; }
+    if (t.hasAttribute("data-vs")) { VS = t.getAttribute("data-vs"); try { localStorage.setItem(VK, VS); } catch (e) {} looks(); return; }
     if (a === "tune") { var tp = Q(".mp-tune"); tp.hidden = !tp.hidden; t.setAttribute("aria-expanded", !tp.hidden); t.classList.toggle("on", !tp.hidden); return; }
     if (t.hasAttribute("data-star")) { e.stopPropagation(); rate(t.getAttribute("data-k"), +t.getAttribute("data-star")); return; }
     if (t.hasAttribute("data-t")) { S.tab = t.getAttribute("data-t"); paint(); save(); if (S.tab === "r" && !S.rl.length) fetchStations(); return; }
@@ -410,7 +442,9 @@
   }
   box.addEventListener("click", act); strip.addEventListener("click", act);
   Q(".mp-add input").addEventListener("change", function () { add(this.files); this.value = ""; });
-  box.addEventListener("input", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-eq"); if (k != null) eqSet(+k, +e.target.value); });
+  box.addEventListener("input", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-eq"); if (k != null) { EQG[+k] = +e.target.value; MAN = EQG.slice(); try { localStorage.setItem(MK, JSON.stringify(MAN)); } catch (x) {} eqSet(+k, +e.target.value); } });
+  function looks() { [].forEach.call(box.querySelectorAll("[data-vs]"), function (b) { b.classList.toggle("on", b.getAttribute("data-vs") === VS); }); sm = []; pk = []; }
+  looks();
   EQG.forEach(function (v, k) { eqSet(k, v, true); });
   lang.addEventListener("change", function () { S.lang = lang.value; save(); fetchStations(); });
   seek.addEventListener("input", function () { if (au.duration) au.currentTime = seek.value / 1000 * au.duration; time(); });
