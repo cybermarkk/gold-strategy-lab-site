@@ -58,6 +58,11 @@
   var TAGS = [["", "Top"], ["pop", "Pop"], ["dance", "Dance"], ["chillout", "Chill"], ["jazz", "Jazz"], ["rock", "Rock"], ["classical", "Classical"], ["news", "News"]];
   var API = ["https://fi1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://de1.api.radio-browser.info", "https://nl1.api.radio-browser.info", "https://at1.api.radio-browser.info"];
 
+  /* manual sound tuner: 8 real filters on the music (built-in, your own songs, and radio that allows it) */
+  var FQ = [60, 150, 400, 1000, 2400, 6000, 10000, 15000];
+  var PRE = [["Flat", [0, 0, 0, 0, 0, 0, 0, 0]], ["Bass", [7, 5, 2, 0, 0, 0, 0, 0]], ["Vocal", [-2, -1, 1, 4, 4, 2, 0, -1]], ["Treble", [0, 0, 0, 0, 2, 4, 6, 6]], ["Club", [6, 4, 0, -1, 1, 3, 4, 3]], ["Soft", [2, 1, 0, -1, -2, -3, -3, -4]]];
+  var EK = "gsl-music-eq", EQG = [0, 0, 0, 0, 0, 0, 0, 0], flt = [];
+  try { var eqs = JSON.parse(localStorage.getItem(EK) || "null"); if (eqs && eqs.length === 8) EQG = eqs.map(Number); } catch (e) {}
   strip.innerHTML = '<button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev") + '</button>' +
     '<button type="button" class="mp-b mp-play" data-a="play" aria-label="Play">' + sv("play") + '</button>' +
     '<button type="button" class="mp-b" data-a="next" aria-label="Next">' + sv("next") + '</button>' +
@@ -67,8 +72,11 @@
   box.className = "mp"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Music player");
   box.innerHTML =
     '<div class="mp-top"><span class="mp-brand">GSL Sound</span><span class="mp-sub">Studio player</span></div>' +
-    '<div class="mp-hd"><span class="mp-disc" aria-hidden="true"><i></i></span><div class="mp-now"><b class="mp-ti2">Play music</b><span class="mp-ar">Built-in, online radio or your own</span><span class="mp-rate"></span></div></div>' +
-    '<div class="mp-eqw"><canvas class="mp-cv" width="600" height="150" aria-hidden="true"></canvas><div class="mp-hz" aria-hidden="true"><span>60</span><span>250</span><span>1k</span><span>4k</span><span>14k Hz</span></div></div>' +
+    '<div class="mp-hd"><canvas class="mp-orb" width="160" height="160" aria-hidden="true"></canvas><div class="mp-now"><b class="mp-ti2">Play music</b><span class="mp-ar">Built-in, online radio or your own</span><span class="mp-rate"></span></div></div>' +
+    '<div class="mp-eqw"><canvas class="mp-cv" width="600" height="150" aria-hidden="true"></canvas><div class="mp-hz" aria-hidden="true"><span>60</span><span>250</span><span>1k</span><span>4k</span><span>14k Hz</span></div><button type="button" class="mp-tb" data-a="tune" aria-expanded="false">Tune</button></div>' +
+    '<div class="mp-tune" hidden><div class="mp-pre">' + PRE.map(function (p) { return '<button type="button" data-pre="' + p[0] + '">' + p[0] + "</button>"; }).join("") + '</div>' +
+    '<div class="mp-eqs">' + FQ.map(function (f, k) { return '<label><output>0</output><input type="range" min="-12" max="12" step="1" value="0" data-eq="' + k + '" aria-label="' + (f < 1000 ? f : f / 1000 + "k") + ' Hz"><span>' + (f < 1000 ? f : f / 1000 + "k") + "</span></label>"; }).join("") + '</div>' +
+    '<small class="mp-tn">Your own sound settings, in dB. Saved on this device.</small></div>' +
     '<div class="mp-pr"><span class="mp-c">0:00</span><input class="mp-seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="mp-d">0:00</span></div>' +
     '<div class="mp-live" hidden><i></i> LIVE radio</div>' +
     '<div class="mp-ctl"><button type="button" class="mp-b" data-a="prev" aria-label="Previous">' + sv("prev", 16) + '</button><button type="button" class="mp-b mp-play2" data-a="play" aria-label="Play">' + sv("play", 18) + '</button><button type="button" class="mp-b" data-a="next" aria-label="Next">' + sv("next", 16) + '</button></div>' +
@@ -88,6 +96,7 @@
   function place() { if (mq.matches && mlist) { if (strip.parentNode !== mlist) mlist.insertBefore(strip, mlist.firstChild); } else if (strip.parentNode !== home) home.insertBefore(strip, home.firstChild); }
   place(); if (mq.addEventListener) mq.addEventListener("change", place); else if (mq.addListener) mq.addListener(place);
   var Q = function (s) { return box.querySelector(s); };
+  var orb = Q(".mp-orb"), og = orb.getContext("2d"), logo = new Image(); logo.src = "/assets/brand-mark.png";
   var cv = Q(".mp-cv"), g = cv.getContext("2d"), seek = Q(".mp-seek"), vol = Q(".mp-v"), lang = Q(".mp-lang");
   vol.value = Math.round(S.vol * 100); lang.value = S.lang;
 
@@ -139,8 +148,11 @@
     try {
       if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
         ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0.72; an.minDecibels = -95; an.maxDecibels = -22;
-        ctx.createMediaElementSource(au).connect(an); an.connect(ctx.destination); data = new Uint8Array(an.frequencyBinCount);
-        rcSrc = ctx.createMediaElementSource(rc); rcSrc.connect(an);
+        flt = FQ.map(function (f, k) { var b = ctx.createBiquadFilter(); b.type = k === 0 ? "lowshelf" : k === FQ.length - 1 ? "highshelf" : "peaking"; b.frequency.value = f; b.Q.value = 1.1; b.gain.value = EQG[k]; return b; });
+        for (var fk = 0; fk < flt.length - 1; fk++) flt[fk].connect(flt[fk + 1]);
+        flt[flt.length - 1].connect(an); an.connect(ctx.destination); data = new Uint8Array(an.frequencyBinCount);
+        ctx.createMediaElementSource(au).connect(flt[0]);
+        rcSrc = ctx.createMediaElementSource(rc); rcSrc.connect(flt[0]);
       }
       if (ctx && ctx.state === "suspended") ctx.resume();
     } catch (e) {}
@@ -286,7 +298,7 @@
     seek.style.setProperty("--p", (seek.value / 10) + "%");
     vol.style.setProperty("--p", vol.value + "%");
   }
-  var tick = 0, sm = [], pk = [], bands = null, sbars = document.querySelectorAll(".mp-eq i");
+  var tick = 0, sm = [], pk = [], ob = [], bands = null, sbars = document.querySelectorAll(".mp-eq i");
   /* 32 log-spaced bands from 40 Hz to 14 kHz, so every bar follows its own part of the music (bass left, treble right) */
   function level(n) {
     if (!bands) { bands = []; var ny = ctx.sampleRate / 2, N = data.length; for (var k = 0; k <= n; k++) bands.push(Math.max(1, Math.round(40 * Math.pow(14000 / 40, k / n) / ny * N))); }
@@ -310,23 +322,34 @@
       sbars[q].style.height = Math.round(3 + 12 * z) + "px";
     }
     if (box.hidden) return;
-    /* studio LED spectrum: 32 bands, 14 lit segments each, falling peak caps; dim grid when nothing plays */
-    var W = cv.width, H = cv.height, n = 32, SEG = 14, gap = 4, bw = W / n, sh = (H - gap * (SEG - 1)) / SEG;
+    /* sound emblem: the GSL mark inside a gold ring of 64 rays that pulse with the music (bass at the top, mirrored) */
+    var OW = orb.width, oc = OW / 2, r0 = OW * 0.33;
+    og.clearRect(0, 0, OW, OW);
+    var glow = og.createRadialGradient(oc, oc, r0 * 0.5, oc, oc, oc);
+    var avg = 0; if (real) { for (var a1 = 0; a1 < 8; a1++) avg += lv[a1]; avg /= 8; }
+    glow.addColorStop(0, "rgba(255,215,106," + (0.10 + 0.25 * avg) + ")"); glow.addColorStop(1, "rgba(255,215,106,0)");
+    og.fillStyle = glow; og.beginPath(); og.arc(oc, oc, oc, 0, 6.2832); og.fill();
+    og.lineCap = "round"; og.lineWidth = OW / 70;
+    for (var a2 = 0; a2 < 64; a2++) {
+      var bi2 = a2 < 32 ? a2 : 63 - a2, vv = real ? lv[bi2] : 0.10 + 0.06 * Math.sin(tick * 1.5 + a2 * 0.4);
+      ob[a2] = ob[a2] == null ? vv : ob[a2] + (vv - ob[a2]) * (vv > ob[a2] ? 0.6 : 0.2); vv = ob[a2];
+      var an2 = a2 / 64 * 6.2832 - 1.5708, len2 = OW * (0.03 + 0.14 * vv);
+      og.strokeStyle = "rgba(255," + Math.round(200 + 40 * vv) + "," + Math.round(90 + 80 * vv) + "," + (0.45 + 0.55 * vv) + ")";
+      og.beginPath(); og.moveTo(oc + Math.cos(an2) * r0, oc + Math.sin(an2) * r0); og.lineTo(oc + Math.cos(an2) * (r0 + len2), oc + Math.sin(an2) * (r0 + len2)); og.stroke();
+    }
+    og.lineWidth = OW / 90; og.strokeStyle = "rgba(255,215,106,.75)"; og.beginPath(); og.arc(oc, oc, r0 - OW * 0.03, 0, 6.2832); og.stroke();
+    if (logo.complete && logo.naturalWidth) { var lw = r0 * 1.32, lh = lw * logo.naturalHeight / logo.naturalWidth, sc = 1 + 0.06 * avg; og.save(); og.translate(oc, oc); og.scale(sc, sc); og.drawImage(logo, -lw / 2, -lh / 2, lw, lh); og.restore(); }
+    /* smooth bars: rounded green bars that turn red at the top, soft reflection below */
+    var W = cv.width, H = cv.height, n = 32, bw = W / n, base = H * 0.8;
     g.clearRect(0, 0, W, H);
     tick += 0.04;
+    var gr = g.createLinearGradient(0, 0, 0, base); gr.addColorStop(0, "#ff7a7a"); gr.addColorStop(0.22, "#ef4444"); gr.addColorStop(0.42, "#34d399"); gr.addColorStop(1, "#067a55");
     for (var k = 0; k < n; k++) {
       var v = real ? lv[k] : rest ? 0.05 : 0.05 + 0.04 * Math.max(0, Math.sin(tick - k * 0.35));
-      sm[k] = sm[k] == null ? v : sm[k] + (v - sm[k]) * (v > sm[k] ? 0.65 : 0.22); v = sm[k];
-      var lit = Math.round(v * SEG);
-      pk[k] = Math.max(lit, (pk[k] || 0) - 0.12);
-      var x = k * bw + 3, w = bw - 6, top = Math.min(SEG - 1, Math.round(pk[k]));
-      for (var q2 = 0; q2 < SEG; q2++) {
-        var y = H - (q2 + 1) * sh - q2 * gap, f = q2 / (SEG - 1);
-        if (q2 < lit) g.fillStyle = f < 0.4 ? "#0f9f6e" : f < 0.68 ? "#34d399" : f < 0.84 ? "#ef4444" : "#ff6b6b";
-        else if (real && q2 === top && top > 0) g.fillStyle = "#ffd1d1";
-        else g.fillStyle = "rgba(52,211,153,.07)";
-        g.fillRect(x, y, w, sh);
-      }
+      sm[k] = sm[k] == null ? v : sm[k] + (v - sm[k]) * (v > sm[k] ? 0.6 : 0.2); v = sm[k];
+      var w = bw * 0.62, x = k * bw + (bw - w) / 2, h = Math.max(w, v * base * 0.97), top = base - h;
+      g.fillStyle = gr; g.beginPath(); if (g.roundRect) g.roundRect(x, top, w, h, [w / 2, w / 2, 2, 2]); else g.rect(x, top, w, h); g.fill();
+      g.globalAlpha = 0.16; g.fillRect(x, base + 4, w, Math.min(H - base - 4, h * 0.28)); g.globalAlpha = 1;
     }
     g.globalAlpha = 1;
   }
@@ -347,7 +370,7 @@
       var side = 64; // keep clear of the side tabs on the screen edge
       if (wr && innerWidth - side - wr >= box.offsetWidth + 24) {
         rt = Math.round(side + (innerWidth - side - wr - box.offsetWidth) / 2);
-        if (rb) top = Math.round(Math.max(top, rb.getBoundingClientRect().bottom + 14));
+        /* user's ask: open right under the header (over the price ribbon), not below it */
       }
       box.style.top = top + "px";
       box.style.right = rt + "px";
@@ -357,9 +380,18 @@
   document.addEventListener("click", function (e) { if (!box.hidden && !box.contains(e.target) && !strip.contains(e.target)) open(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) open(false); });
   window.addEventListener("resize", function () { if (!box.hidden) open(true); });
+  function eqSet(k, v, quiet) {
+    EQG[k] = v; if (flt[k]) flt[k].gain.setTargetAtTime(v, ctx.currentTime, 0.03);
+    var inp = box.querySelector('[data-eq="' + k + '"]'); if (inp) { inp.value = v; inp.previousSibling.textContent = (v > 0 ? "+" : "") + v; inp.style.setProperty("--p", ((v + 12) / 24 * 100) + "%"); }
+    if (!quiet) { try { localStorage.setItem(EK, JSON.stringify(EQG)); } catch (e) {} }
+    var name = ""; PRE.forEach(function (p) { if (p[1].join() === EQG.join()) name = p[0]; });
+    [].forEach.call(box.querySelectorAll("[data-pre]"), function (b) { b.classList.toggle("on", b.getAttribute("data-pre") === name); });
+  }
   function act(e) {
     var t = e.target.closest("button"); if (!t) return;
     var a = t.getAttribute("data-a");
+    if (t.hasAttribute("data-pre")) { var pz = PRE.filter(function (p) { return p[0] === t.getAttribute("data-pre"); })[0]; pz[1].forEach(function (v, k) { eqSet(k, v, k < 7); }); return; }
+    if (a === "tune") { var tp = Q(".mp-tune"); tp.hidden = !tp.hidden; t.setAttribute("aria-expanded", !tp.hidden); t.classList.toggle("on", !tp.hidden); return; }
     if (t.hasAttribute("data-star")) { e.stopPropagation(); rate(t.getAttribute("data-k"), +t.getAttribute("data-star")); return; }
     if (t.hasAttribute("data-t")) { S.tab = t.getAttribute("data-t"); paint(); save(); if (S.tab === "r" && !S.rl.length) fetchStations(); return; }
     if (t.hasAttribute("data-g")) { S.tag = t.getAttribute("data-g"); paint(); save(); fetchStations(); return; }
@@ -378,6 +410,8 @@
   }
   box.addEventListener("click", act); strip.addEventListener("click", act);
   Q(".mp-add input").addEventListener("change", function () { add(this.files); this.value = ""; });
+  box.addEventListener("input", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-eq"); if (k != null) eqSet(+k, +e.target.value); });
+  EQG.forEach(function (v, k) { eqSet(k, v, true); });
   lang.addEventListener("change", function () { S.lang = lang.value; save(); fetchStations(); });
   seek.addEventListener("input", function () { if (au.duration) au.currentTime = seek.value / 1000 * au.duration; time(); });
   vol.addEventListener("input", function () { S.vol = vol.value / 100; au.volume = rc.volume = rp.volume = S.vol; au.muted = rc.muted = rp.muted = false; paint(); save(); });
