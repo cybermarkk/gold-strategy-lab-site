@@ -361,7 +361,7 @@ _GA_APPS=[
   [_ga_btn("Open on the web","/audit.html"),_ga_btn("Join the Android test","app.html?a=i#testers",True)],"qr-inspector.svg","Scan to join the Android test"),
  ("ai-repair","assets/app-icon-repair.png","AI Repair Studio","Web: available now &middot; Android: in testing","on","Scans trading code, shows each fix before you apply it, then checks the result again.","Any browser. Android app coming to Google Play",
   [_ga_btn("Open on the web","/repair.html"),_ga_btn("Join the Android test","app.html?a=r#testers",True)],"qr-repair.svg","Scan to join the Android test"),
- ("trader-tools","assets/app-icon-trader-tools.png","Trader Tools","Coming soon","soon","Our next app for gold traders: strategy signals, calculators and market tools in one place.","Android first. In development",
+ ("trader-tools","assets/app-icon-trader-tools-v2.png","Trader Tools","Coming soon","soon","Our next app for gold traders: strategy signals, calculators and market tools in one place.","Android first. In development",
   [],None,"The QR code appears here when the app is ready"),
 ]
 _GA_TOOLS=[("live.html","LIVE gold chart","XAUUSD live, with market sessions."),("news-impact.html","News Impact Radar","How big news has moved gold and forex."),
