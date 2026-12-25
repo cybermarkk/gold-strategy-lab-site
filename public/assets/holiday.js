@@ -1,0 +1,90 @@
+/* Gold Strategy Lab holiday look. It switches itself on and off by the visitor's own calendar, every year:
+     Christmas  15 to 31 December      New Year  1 to 7 January
+   A page left open at midnight changes over by itself. Preview any day: ?holiday=christmas, ?holiday=newyear, ?holiday=off
+   It only adds a layer on top: the page background, price ribbon and side tabs are not changed.
+   Loaded right after the header so nothing on the page jumps. Styles: style_extra.css, artwork: tools/holiday_art.py */
+(function () {
+  var d = document.documentElement, header = document.querySelector("header.site");
+  if (!header || d.classList.contains("gsl-app") || window.__gslHoliday) return; window.__gslHoliday = 1;
+  var T = { /* [Merry Christmas, Happy New Year, from, Close] */
+    en: ["Merry Christmas", "Happy New Year", "from Gold Strategy Lab", "Close"],
+    fr: ["Joyeux Noël", "Bonne année", "de la part de Gold Strategy Lab", "Fermer"],
+    es: ["Feliz Navidad", "Feliz Año Nuevo", "de parte de Gold Strategy Lab", "Cerrar"],
+    ar: ["عيد ميلاد مجيد", "سنة جديدة سعيدة", "من Gold Strategy Lab", "إغلاق"],
+    pt: ["Feliz Natal", "Feliz Ano Novo", "da Gold Strategy Lab", "Fechar"],
+    bn: ["শুভ বড়দিন", "শুভ নববর্ষ", "Gold Strategy Lab-এর পক্ষ থেকে", "বন্ধ করুন"],
+    tl: ["Maligayang Pasko", "Manigong Bagong Taon", "mula sa Gold Strategy Lab", "Isara"],
+    hi: ["क्रिसमस की शुभकामनाएँ", "नव वर्ष की शुभकामनाएँ", "Gold Strategy Lab की ओर से", "बंद करें"],
+    ur: ["کرسمس مبارک", "نیا سال مبارک", "Gold Strategy Lab کی جانب سے", "بند کریں"],
+    id: ["Selamat Natal", "Selamat Tahun Baru", "dari Gold Strategy Lab", "Tutup"],
+    tr: ["Mutlu Noeller", "Mutlu Yıllar", "Gold Strategy Lab'dan", "Kapat"],
+    ru: ["С Рождеством", "С Новым годом", "от Gold Strategy Lab", "Закрыть"]
+  };
+  var t = T[(d.lang || "en").slice(0, 2)] || T.en;
+  var force = (/[?&]holiday=(christmas|newyear|off)\b/.exec(location.search) || [])[1];
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var now = "", strip, garland, cv, cx, raf = 0, bits = [], sparks = [], last = 0, shows = 0, nextShow = 0, W, H;
+
+  function season() {
+    if (force) return force === "off" ? "" : force;
+    var n = new Date(), m = n.getMonth(), day = n.getDate();
+    return m === 11 && day >= 15 ? "christmas" : m === 0 && day <= 7 ? "newyear" : "";
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; }
+  function stop() { cancelAnimationFrame(raf); raf = 0; if (cv) { cv.remove(); cv = null; } bits = []; sparks = []; }
+  function clear() { stop(); if (strip) strip.remove(); if (garland) garland.remove(); strip = garland = null; d.removeAttribute("data-holiday"); }
+
+  function show(s) {
+    clear(); now = s; if (!s) return;
+    d.setAttribute("data-holiday", s);
+    garland = el("div", "hol-g"); garland.setAttribute("aria-hidden", "true");
+    garland.appendChild(el("i", "hol-a")); garland.appendChild(el("i", "hol-b")); header.appendChild(garland);
+    var n = new Date(), y = n.getFullYear() + (n.getMonth() === 11 ? 1 : 0), key = "gsl-holiday-closed", id = s + y;
+    try { if (!force && localStorage.getItem(key) === id) return; } catch (e) {}   /* closed before: garland only */
+    strip = el("div", "hol-s"); var p = el("p", "");
+    var ic = el("span", "hol-i", s === "christmas" ? "🎄" : "🎆"); ic.setAttribute("aria-hidden", "true");
+    p.appendChild(ic); p.appendChild(el("b", "", s === "christmas" ? t[0] : t[1] + " " + y)); p.appendChild(el("span", "", t[2]));
+    var x = el("button", "", "×"); x.type = "button"; x.setAttribute("aria-label", t[3]);
+    x.addEventListener("click", function () { strip.remove(); strip = null; stop(); try { localStorage.setItem(key, id); } catch (e) {} });
+    strip.appendChild(p); strip.appendChild(x); header.insertAdjacentElement("afterend", strip);
+    if (!still) start();
+  }
+
+  /* falling snow (Christmas) or gold confetti with a few fireworks (New Year) */
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function size() { if (!cv) return; var r = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); }
+  function bit(top) { return { x: rnd(0, W), y: top ? -10 : rnd(-H, H), r: rnd(1, 3.2), v: rnd(16, 44), w: rnd(6, 22), p: rnd(0, 6.3), a: rnd(.35, .85), c: ["#ffe9ad", "#e9b949", "#ffffff"][Math.random() * 3 | 0] }; }
+  function start() {
+    cv = document.createElement("canvas"); cv.className = "hol-c"; cv.setAttribute("aria-hidden", "true"); cx = cv.getContext("2d");
+    (document.body || d).appendChild(cv); size();
+    var n = Math.round(Math.min(60, Math.max(18, W / 24)) * (now === "newyear" ? .6 : 1));
+    for (var i = 0; i < n; i++) bits.push(bit());
+    shows = 0; nextShow = 0; last = 0; raf = requestAnimationFrame(tick);
+  }
+  function burst() {
+    var x = rnd(W * .12, W * .88), y = rnd(H * .16, H * .42), c = ["#ffd76a", "#ffffff", "#ffb52e", "#8fd3ff"][Math.random() * 4 | 0], n = W < 700 ? 34 : 54;
+    for (var i = 0; i < n; i++) { var a = 6.283 * i / n, v = rnd(70, 190); sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: c }); }
+  }
+  function tick(ms) {
+    raf = requestAnimationFrame(tick);
+    if (ms - last < 30) return;                                   /* about 30 frames a second is plenty */
+    var dt = Math.min(.06, (ms - last) / 1000 || .03), light = d.getAttribute("data-theme") === "light"; last = ms;
+    cx.clearRect(0, 0, W, H);
+    bits.forEach(function (b, i) {
+      b.y += b.v * dt; b.p += dt; if (b.y > H + 12) { bits[i] = bit(true); return; }
+      var x = b.x + Math.sin(b.p) * b.w; cx.globalAlpha = b.a;
+      if (now === "christmas") { cx.fillStyle = light ? "#5f3f22" : "#ffffff"; cx.beginPath(); cx.arc(x, b.y, b.r, 0, 6.283); cx.fill(); }
+      else { cx.save(); cx.translate(x, b.y); cx.rotate(b.p * 1.6); cx.fillStyle = light && b.c === "#ffffff" ? "#5f3f22" : b.c; cx.fillRect(-b.r, -b.r * .5 * Math.abs(Math.cos(b.p * 2)) - .4, b.r * 2, b.r * Math.abs(Math.cos(b.p * 2)) + .8); cx.restore(); }
+    });
+    if (now === "newyear" && shows < 9 && ms > nextShow) { if (nextShow) { burst(); shows++; } nextShow = ms + rnd(450, 1100); }
+    sparks = sparks.filter(function (s) {
+      s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= .965; s.vy = s.vy * .965 + 42 * dt; s.l -= dt * .75; if (s.l <= 0) return false;
+      cx.globalAlpha = s.l; cx.fillStyle = light && s.c === "#ffffff" ? "#5f3f22" : s.c; cx.beginPath(); cx.arc(s.x, s.y, 1.7, 0, 6.283); cx.fill(); return true;
+    });
+    cx.globalAlpha = 1;
+  }
+  addEventListener("resize", size);
+  function check() { var s = season(); if (s !== now) show(s); }
+  check(); setInterval(check, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+})();

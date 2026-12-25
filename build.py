@@ -242,7 +242,7 @@ def page(fn,title,desc,body,on=None):
 <header class="site"><div class="wrap"><a class="live-tab{" on" if fn=="live.html" else ""}" href="live.html" aria-label="LIVE gold chart"><i aria-hidden="true"></i><span class="lt-t">LIVE CHART</span><span class="lt-s" aria-hidden="true">LIVE</span><span class="mp-eq lt-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Inspector</small></span></a>
 <nav class="main">{nav}<a class="btn ghost login-b" href="/account.html">Log in</a><a class="btn ins-b" href="launch.html"><svg class="ins-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="6"/><path d="M14.5 15.5 20 21"/><path d="M7.4 11.6 9.2 9.6l1.6 2.2 1.8-2.6" stroke-width="1.8"/><path d="M19 2.2v3.6M17.2 4h3.6" stroke-width="1.9"/></svg>Inspector</a></nav></div>
 <details class="mnav"><summary aria-label="Menu"><span></span></summary><div class="mnav-list">{nav}<a class="mnav-login" href="/account.html">Log in</a><a class="mnav-app" href="app.html">Get the app</a></div></details>
-{RIBBON}</header>
+{RIBBON}</header><script src="assets/holiday.js"></script>
 {SESSIONS_CARD if fn=='index.html' else ''}
 {body}
 <footer class="site"><div class="wrap"><div class="cols">

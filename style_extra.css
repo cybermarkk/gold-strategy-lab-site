@@ -232,3 +232,28 @@ html.gsl-app,html.gsl-app body{cursor:auto}
 .app-nav a.on{color:#ffd76a;background:rgba(255,215,106,.1)}
 .app-nav a:active{transform:scale(.94)}
 html.gsl-app .cb-fab,html.gsl-app .tsi{bottom:calc(80px + env(safe-area-inset-bottom))!important}
+
+/* Holiday look (assets/holiday.js switches it on): Christmas 15-31 December, New Year 1-7 January */
+.hol-g{position:absolute;left:0;right:0;top:100%;height:46px;z-index:-1;pointer-events:none;background:url(holiday/xmas.svg) 50% 0 repeat-x}
+.hol-g i{position:absolute;inset:0;background:url(holiday/xmas-a.svg) 50% 0 repeat-x;animation:hol-tw 2.4s ease-in-out infinite alternate}
+.hol-g .hol-b{background-image:url(holiday/xmas-b.svg);animation-direction:alternate-reverse}
+[data-holiday=newyear] .hol-g{background-image:url(holiday/newyear.svg)}
+[data-holiday=newyear] .hol-a{background-image:url(holiday/newyear-a.svg)}
+[data-holiday=newyear] .hol-b{background-image:url(holiday/newyear-b.svg)}
+@keyframes hol-tw{from{opacity:.35}to{opacity:1}}
+.hol-s{position:relative;padding:40px 48px 12px;text-align:center;background:linear-gradient(90deg,rgba(150,22,34,.55),rgba(12,84,48,.55) 50%,rgba(150,22,34,.55));border-bottom:1px solid rgba(227,187,85,.4)}
+[data-holiday=newyear] .hol-s{background:linear-gradient(90deg,rgba(20,28,58,.75),rgba(143,111,42,.6) 50%,rgba(20,28,58,.75))}
+.hol-s p{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 10px;color:#f4ead0;font-size:15px;line-height:1.35}
+.hol-s b{font:700 23px/1.25 Georgia,"Times New Roman",serif;color:#ffe3a0}
+.hol-s .hol-i{font-size:22px;line-height:1}
+.hol-s button{position:absolute;right:10px;bottom:8px;width:32px;height:32px;border:0;border-radius:8px;background:none;color:#f4ead0;font-size:22px;line-height:1;cursor:pointer}
+.hol-s button:hover{background:rgba(255,255,255,.12)}
+[dir=rtl] .hol-s button{right:auto;left:10px}
+.hol-c{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+/* phones: the greeting sits under the two side tabs and beside the GSL NEXUS tab, so nothing covers it */
+@media(max-width:700px){.hol-s,[dir=rtl] .hol-s{padding:50px 40px 10px 114px;min-height:100px;box-sizing:border-box}.hol-s b{font-size:18px}.hol-s p{font-size:13px}.hol-s .hol-i{display:none}[dir=rtl] .hol-s button{left:auto;right:6px}.hol-s button{right:6px}}
+/* light mode flips the whole page's colours; flip these back so red stays red and green stays green */
+[data-theme=light] .hol-g,[data-theme=light] .hol-s{filter:invert(1) hue-rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.hol-g i{animation:none}}
+@media print{.hol-g,.hol-s,.hol-c{display:none}}
+[data-theme=light] .hol-s{background-color:#141a26}
