@@ -2,7 +2,7 @@
      Christmas  15 to 31 December      New Year  1 to 7 January
    A page left open at midnight changes over by itself. Preview any day: ?holiday=christmas, ?holiday=newyear, ?holiday=off
    It only adds a layer on top: the page background, price ribbon and side tabs are not changed.
-   Loaded right after the header so nothing on the page jumps. Styles: style_extra.css, artwork: tools/holiday_art.py */
+   Loaded right after the header so nothing on the page jumps. Styles: style_extra.css, artwork: rendered in 3D by tools/holiday_art */
 (function () {
   var d = document.documentElement, header = document.querySelector("header.site");
   if (!header || d.classList.contains("gsl-app") || window.__gslHoliday) return; window.__gslHoliday = 1;
@@ -32,21 +32,22 @@
   }
   function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; }
   function stop() { cancelAnimationFrame(raf); raf = 0; if (cv) { cv.remove(); cv = null; } bits = []; sparks = []; }
-  function clear() { stop(); if (strip) strip.remove(); if (garland) garland.remove(); strip = garland = null; d.removeAttribute("data-holiday"); }
+  function clear() { stop(); if (strip) strip.remove(); strip = garland = null; d.removeAttribute("data-holiday"); }
 
   function show(s) {
     clear(); now = s; if (!s) return;
     d.setAttribute("data-holiday", s);
-    garland = el("div", "hol-g"); garland.setAttribute("aria-hidden", "true");
-    garland.appendChild(el("i", "hol-a")); garland.appendChild(el("i", "hol-b")); header.appendChild(garland);
     var n = new Date(), y = n.getFullYear() + (n.getMonth() === 11 ? 1 : 0), key = "gsl-holiday-closed", id = s + y;
-    try { if (!force && localStorage.getItem(key) === id) return; } catch (e) {}   /* closed before: garland only */
-    strip = el("div", "hol-s"); var p = el("p", "");
-    var ic = el("span", "hol-i", s === "christmas" ? "🎄" : "🎆"); ic.setAttribute("aria-hidden", "true");
-    p.appendChild(ic); p.appendChild(el("b", "", s === "christmas" ? t[0] : t[1] + " " + y)); p.appendChild(el("span", "", t[2]));
+    var small = false; try { small = !force && localStorage.getItem(key) === id; } catch (e) {}   /* closed before: garland only */
+    strip = el("div", "hol-s" + (small ? " hol-min" : "")); header.insertAdjacentElement("afterend", strip);
+    garland = el("div", "hol-g"); garland.setAttribute("aria-hidden", "true");
+    garland.appendChild(el("i", "hol-a")); garland.appendChild(el("i", "hol-b")); strip.appendChild(garland);
+    if (small) return;
+    ["hol-tree", "hol-gifts"].forEach(function (c) { var e = el("div", c); e.setAttribute("aria-hidden", "true"); if (c === "hol-tree") { e.appendChild(el("i", "hol-a")); e.appendChild(el("i", "hol-b")); } strip.appendChild(e); });
+    var p = el("p", ""); p.appendChild(el("b", "", s === "christmas" ? t[0] : t[1] + " " + y)); p.appendChild(el("span", "", t[2]));
     var x = el("button", "", "×"); x.type = "button"; x.setAttribute("aria-label", t[3]);
-    x.addEventListener("click", function () { strip.remove(); strip = null; stop(); try { localStorage.setItem(key, id); } catch (e) {} });
-    strip.appendChild(p); strip.appendChild(x); header.insertAdjacentElement("afterend", strip);
+    x.addEventListener("click", function () { strip.classList.add("hol-min"); strip.querySelectorAll("p,button,.hol-tree,.hol-gifts").forEach(function (e) { e.remove(); }); stop(); try { localStorage.setItem(key, id); } catch (e) {} });
+    strip.appendChild(p); strip.appendChild(x);
     if (!still) start();
   }
 
@@ -73,7 +74,7 @@
     bits.forEach(function (b, i) {
       b.y += b.v * dt; b.p += dt; if (b.y > H + 12) { bits[i] = bit(true); return; }
       var x = b.x + Math.sin(b.p) * b.w; cx.globalAlpha = b.a;
-      if (now === "christmas") { cx.fillStyle = light ? "#5f3f22" : "#ffffff"; cx.beginPath(); cx.arc(x, b.y, b.r, 0, 6.283); cx.fill(); }
+      if (now === "christmas") { cx.fillStyle = light ? "#5f3f22" : "#ffffff"; if (b.r > 2.5) { var q = b.r * 1.9, g = cx.createRadialGradient(x, b.y, 0, x, b.y, q); g.addColorStop(0, light ? "rgba(95,63,34,.9)" : "rgba(255,255,255,.9)"); g.addColorStop(1, light ? "rgba(95,63,34,0)" : "rgba(255,255,255,0)"); cx.fillStyle = g; cx.beginPath(); cx.arc(x, b.y, q, 0, 6.283); cx.fill(); } else { cx.beginPath(); cx.arc(x, b.y, b.r * .8, 0, 6.283); cx.fill(); } }
       else { cx.save(); cx.translate(x, b.y); cx.rotate(b.p * 1.6); cx.fillStyle = light && b.c === "#ffffff" ? "#5f3f22" : b.c; cx.fillRect(-b.r, -b.r * .5 * Math.abs(Math.cos(b.p * 2)) - .4, b.r * 2, b.r * Math.abs(Math.cos(b.p * 2)) + .8); cx.restore(); }
     });
     if (now === "newyear" && shows < 9 && ms > nextShow) { if (nextShow) { burst(); shows++; } nextShow = ms + rnd(450, 1100); }

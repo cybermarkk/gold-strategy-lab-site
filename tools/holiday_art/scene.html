@@ -1,0 +1,92 @@
+<!doctype html><body><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script><script type="module">
+import * as T from "three";
+const Q=new URLSearchParams(location.search),what=Q.get("s"),ny=Q.get("p")==="ny";
+let seed=+(Q.get("seed")||7);const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},rr=(a,b)=>a+R()*(b-a),pick=a=>a[R()*a.length|0];
+const SIZE={garland:[3200,560,16,2.8],tree:[1040,1240,5.2,6.2],gifts:[1200,760,6,3.8]}[what],[PW,PH,VW,VH]=SIZE;
+const g=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});g.setPixelRatio(1);const SS=2;g.setSize(PW,PH);g.setClearColor(0,0);
+g.shadowMap.enabled=true;g.shadowMap.type=T.PCFSoftShadowMap;g.toneMapping=T.ACESFilmicToneMapping;g.toneMappingExposure=1.12;document.body.append(g.domElement);
+const sc=new T.Scene();
+/* studio light for the reflections: warm softboxes in a dark room, plus a few tiny warm lamps */
+const env=new T.Scene();env.background=new T.Color(ny?0x0c0f1c:0x140a08);
+const box=(x,y,z,w,h,c,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)};
+box(-5,6,6,4,5,0xfff1dc,9);box(6,3,5,1.6,6,0xffd9a0,6);box(0,9,0,8,3,0xffffff,4);box(-7,-1,2,1.2,5,ny?0x9fb8ff:0x7fb0ff,2.500);box(0,-7,2,12,4,ny?0x3a2a10:0x3a1208,1.5);
+for(let i=0;i<46;i++){const a=rr(0,6.28),e=rr(-.6,.9);box(Math.cos(a)*9,e*8,Math.sin(a)*9,.32,.32,pick([0xffc566,0xffe2a8,0xff9a4d]),14)}
+sc.environment=new T.PMREMGenerator(g).fromScene(env,.012).texture;
+const sun=new T.DirectionalLight(0xfff0dc,2.6);sun.position.set(-4,8,9);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-10,right:10,top:8,bottom:-8,near:1,far:30});sun.shadow.bias=-.0006;sun.shadow.normalBias=.012;sun.shadow.radius=3;sc.add(sun);
+const rim=new T.DirectionalLight(ny?0xaebfff:0x9cc4ff,.9);rim.position.set(6,3,-5);sc.add(rim);
+/* materials */
+const P=(c,o={})=>new T.MeshPhysicalMaterial({color:c,metalness:1,roughness:.14,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.25,...o});
+const M=ny?{a:P(0xf0b83c),b:P(0xf4efe6,{roughness:.1}),c:P(0x1a2140,{metalness:.7}),d:P(0xd99a2a,{roughness:.42,clearcoat:0})}
+          :{a:P(0xc4101c,{metalness:.82}),b:P(0xf0b440),c:P(0x8e0a14,{roughness:.45,clearcoat:.15,metalness:.8}),d:P(0xf3e6d2,{metalness:.55,roughness:.2})};
+const gold=P(0xf2b63a,{roughness:.2}),leaf=new T.MeshPhysicalMaterial({color:0xf5b52e,metalness:.45,roughness:.34,clearcoat:.8,clearcoatRoughness:.2,envMapIntensity:1.5}),wood=new T.MeshStandardMaterial({color:0x4a2c17,roughness:.95});
+const satin=new T.MeshPhysicalMaterial({color:ny?0xd9a02f:0xb30c18,roughness:.36,metalness:ny?.75:.12,sheen:1,sheenRoughness:.3,sheenColor:new T.Color(ny?0xffe6a8:0xff6a6a),side:2,envMapIntensity:1.15});
+/* fir needles, one big instanced mesh */
+const N=[],up=new T.Vector3(0,1,0),V=(x,y,z)=>new T.Vector3(x,y,z);
+const greens=ny?[0x0d2f28,0x14443a,0x1d5a4b,0x2b7360]:[0x0a3a1c,0x115228,0x1b6b35,0x2f8a48];
+function needle(p,dir,len,w,frost){const q=new T.Quaternion().setFromUnitVectors(up,dir),m=new T.Matrix4().compose(p.clone().addScaledVector(dir,len/2),q,V(w,len,w));const c=new T.Color(pick(greens)).multiplyScalar(rr(.75,1.35));if(frost&&dir.y>.15&&R()<frost)c.lerp(new T.Color(0xf4f8ff),rr(.45,.95));N.push([m,c])}
+function twig(a,b,len,dens,frost,w=.016){const d=b.clone().sub(a),L=d.length();d.normalize();const s=V(0,0,1).cross(d).normalize();if(!s.length())s.set(1,0,0);const u=d.clone().cross(s),n=Math.ceil(L*dens);
+  for(let i=0;i<n;i++){const t=(i+R())/n,an=rr(0,6.283),o=s.clone().multiplyScalar(Math.cos(an)).addScaledVector(u,Math.sin(an));const l=len*rr(.75,1.1)*(1-.45*t*t);needle(a.clone().lerp(b,t),o.addScaledVector(d,rr(.65,1.15)).normalize(),l,w,frost)}
+  const m=new T.Mesh(new T.CylinderGeometry(.008,.016,L,5),wood);m.position.copy(a).lerp(b,.5);m.quaternion.setFromUnitVectors(up,d);sc.add(m)}
+function flush(){const G=new T.ConeGeometry(1,1,4,1),I=new T.InstancedMesh(G,new T.MeshStandardMaterial({color:0xffffff,roughness:.55,envMapIntensity:.75}),N.length);N.forEach(([m,c],i)=>{I.setMatrixAt(i,m);I.setColorAt(i,c)});I.castShadow=I.receiveShadow=true;I.frustumCulled=false;sc.add(I);return N.length}
+const add=(m,o=sc)=>{m.castShadow=m.receiveShadow=true;o.add(m);return m};
+function bauble(x,y,z,r,mat,string){const o=new T.Group();add(new T.Mesh(new T.SphereGeometry(r,96,64),mat),o);
+  const c=add(new T.Mesh(new T.CylinderGeometry(r*.2,r*.22,r*.2,32),gold),o);c.position.y=r*1.05;const h=add(new T.Mesh(new T.TorusGeometry(r*.11,r*.028,12,32),gold),o);h.position.y=r*1.24;
+  if(string){const s=add(new T.Mesh(new T.CylinderGeometry(.008,.008,string,6),gold),o);s.position.y=r*1.3+string/2}
+  o.position.set(x,y,z);o.rotation.z=rr(-.08,.08);sc.add(o);return o}
+/* satin bow: swept ribbon strips with a soft fold */
+function strip(pts,w,tilt){const c=new T.CatmullRomCurve3(pts),n=90,pos=[],idx=[];for(let i=0;i<=n;i++){const t=i/n,p=c.getPoint(t),ww=w*(.55+.45*Math.sin(Math.PI*Math.min(1,t*1.15)))*(tilt?1:1);for(let j=0;j<=8;j++){const k=j/8-.5;pos.push(p.x+k*ww*.12*Math.sin(t*5),p.y+k*ww*.42,p.z+k*ww*.9+Math.cos(k*Math.PI)*.03)}}
+  for(let i=0;i<n;i++)for(let j=0;j<8;j++){const a=i*9+j;idx.push(a,a+1,a+9,a+1,a+10,a+9)}const G=new T.BufferGeometry();G.setAttribute("position",new T.Float32BufferAttribute(pos,3));G.setIndex(idx);G.computeVertexNormals();return new T.Mesh(G,satin)}
+function flat(pts,w){const n=60,c=new T.CatmullRomCurve3(pts),pos=[],idx=[];for(let i=0;i<=n;i++){const t=i/n,p=c.getPoint(t),d=c.getTangent(t),s=V(-d.y,d.x,0).normalize(),ww=w*(.45+.55*Math.min(1,t*2.2));for(let j=0;j<=8;j++){const k=j/8-.5,cut=t>.985?Math.abs(k)*.22:0;pos.push(p.x+s.x*k*ww+d.x*cut,p.y+s.y*k*ww+d.y*cut,p.z+Math.cos(k*3.1)*.05+Math.sin(t*9+k*2)*.03)}}
+  for(let i=0;i<n;i++)for(let j=0;j<8;j++){const a=i*9+j;idx.push(a,a+1,a+9,a+1,a+10,a+9)}const G=new T.BufferGeometry();G.setAttribute("position",new T.Float32BufferAttribute(pos,3));G.setIndex(idx);G.computeVertexNormals();return new T.Mesh(G,satin)}
+function bow(x,y,z,s){const o=new T.Group();for(const k of[-1,1]){
+  add(flat([V(0,0,.12),V(k*.32,.27,.2),V(k*.74,.33,.18),V(k*.9,.08,.13),V(k*.72,-.12,.2),V(k*.34,-.07,.26),V(0,0,.2)],.36),o);
+  add(flat([V(0,-.02,.08),V(k*.16,-.34,.14),V(k*.34,-.7,.08),V(k*.4,-1.06,.14)],.27),o)}
+  const c=add(new T.Mesh(new T.SphereGeometry(.15,40,30),satin),o);c.scale.set(1,1.15,.9);c.position.z=.24;o.position.set(x,y,z);o.scale.setScalar(s);sc.add(o)}
+function star(r,d){const s=new T.Shape();for(let i=0;i<10;i++){const a=i*Math.PI/5,q=i%2?r*.42:r;s[i?"lineTo":"moveTo"](Math.sin(a)*q,Math.cos(a)*q)}return new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:r*.09,bevelThickness:r*.16,bevelSegments:5,curveSegments:4}).translate(0,0,-d/2)}
+const bulbs=[];
+if(what==="garland"){ /* a seamless tile: everything is drawn three times, one tile apart */
+  const top=1.0,sag=.55,span=8,Y=x=>{const u=((x%span)+span)%span/span;return top-sag*(1-Math.pow(2*u-1,2))};
+  const base=seed;for(const off of[-VW,0,VW]){seed=base;const X0=-VW/2+off;const vis=x=>x>-VW/2-1.6&&x<VW/2+1.6;
+    for(let i=0;i<330;i++){const x=X0+i*VW/330+rr(-.02,.02),y=Y(x+VW/2),an=rr(0,6.283),l=rr(.32,.62),a=V(x,y,rr(-.1,.1)),d=V(rr(.15,.75)*(R()<.5?-1:1),Math.sin(an)*.72,Math.cos(an)*.72).normalize();if(vis(x))twig(a,a.clone().addScaledVector(d,l),.21,125,ny?.10:.22);else for(let k=0;k<1;k++)R()}
+  }
+  for(const off of[-VW,0,VW]){seed=99;const X0=-VW/2+off;const set=[M.a,M.b,M.c,M.d];
+    for(let s=0;s<2;s++){const b=X0+s*span;bow(b,top-.2,.62,.8);
+      [[.9,.2,.27,0,.12],[1.55,.62,.35,1,.3],[2.35,.18,.24,2,.1],[3.05,.6,.3,3,.28],[4,.42,.42,s?1:0,.34],[4.95,.6,.29,2,.3],[5.7,.18,.25,s?0:3,.1],[6.45,.62,.35,s?3:0,.3],[7.15,.2,.26,1,.12]].forEach(([x,z,r,m,st])=>bauble(b+x,Y(x)-.16-r*1.3-st,z,r,set[m],st+.2));
+      for(const x of[.55,1.25,1.95,2.7,3.5,4.5,5.35,6.05,6.8,7.5])bulbs.push([b+x,Y(x)+rr(-.12,.22),.52])}}
+}else if(what==="tree"){
+  const H=4.75,y0=-2.3;const lv=24;for(let i=0;i<lv;i++){const t=i/(lv-1),y=y0+.35+t*(H-.62),r=1.72*Math.pow(1-t,.86)+.16,n=Math.round(9+12*(1-t));
+    for(let k=0;k<n;k++){const a=(k+rr(0,.6))/n*6.283+i,d=V(Math.cos(a),rr(-.32,-.12)+t*.5,Math.sin(a)*.95).normalize(),A=V(0,y,0),B=A.clone().addScaledVector(d,r*rr(.9,1.08));B.y+=r*.1;twig(A.clone().lerp(B,.12),B,.2,95,.2);
+      for(const s of[-1,1])for(const q of[.45,.68,.86]){const P0=A.clone().lerp(B,q),side=V(-d.z*s,-.08,d.x*s).add(d.clone().multiplyScalar(1.1)).normalize();if(d.z>-.35)twig(P0,P0.clone().addScaledVector(side,r*.3*(1.25-q)),.17,100,.24)}}}
+  const tk=add(new T.Mesh(new T.CylinderGeometry(.16,.2,.7,24),wood));tk.position.y=y0-.05;
+  const set=[M.a,M.b,M.a,M.d,M.c];let j=0;for(let i=0;i<7;i++){const t=i/7+.03,y=y0+.35+t*(H-.75),r=1.7*Math.pow(1-t,.86)+.1,n=Math.max(2,Math.round(6-5*t));for(let k=0;k<n;k++){const a=.35+(k+.5+(i%2)*.35)/n*2.5;bauble(Math.cos(a)*r*.93,y-.12,Math.sin(a)*r*.93+.05,.15*(1-t*.35)+.02,set[j++%5],0)}}
+  for(let i=0;i<120;i++){const t=i/120,a=t*6.283*6.5,y=y0+.35+t*(H-.75),r=(1.7*Math.pow(1-t,.86)+.1)*.93;if(Math.sin(a)>-.1)bulbs.push([Math.cos(a)*r,y,Math.sin(a)*r+.08])}
+  const s=add(new T.Mesh(star(.4,.12),leaf));s.position.set(0,y0+H+.12,.1);
+}else{
+  const gift=(x,z,w,h,d,mat,rib,ry)=>{const o=new T.Group(),b=add(new T.Mesh(new T.BoxGeometry(w,h,d),mat),o);const lid=add(new T.Mesh(new T.BoxGeometry(w*1.05,h*.2,d*1.05),mat),o);lid.position.y=h*.45;
+    for(const[a,c]of[[w*.17,d*1.075],[w*1.075,d*.17]]){const r=add(new T.Mesh(new T.BoxGeometry(a,h*1.13,c),rib),o);r.position.y=h*.005}
+    const keep=satin.color.clone();o.position.set(x,-1.62+h/2,z);o.rotation.y=ry;sc.add(o);return[x,-1.62+h*1.08,z]};
+  const paper=(c,k)=>{const q=document.createElement("canvas");q.width=q.height=512;const x=q.getContext("2d");x.fillStyle=c;x.fillRect(0,0,512,512);x.fillStyle=x.strokeStyle=k;
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++){const X=64+i*128+(j%2)*64,Y=64+j*128;x.save();x.translate(X%512,Y);x.lineWidth=5;x.lineCap="round";for(let a=0;a<6;a++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-30);x.moveTo(0,-18);x.lineTo(9,-27);x.moveTo(0,-18);x.lineTo(-9,-27);x.stroke()}x.restore();x.beginPath();x.arc((X+64)%512,Y,5,0,7);x.fill()}
+    const T0=new T.CanvasTexture(q);T0.colorSpace=T.SRGBColorSpace;T0.anisotropy=8;return T0};
+  const pr=(c,k)=>new T.MeshPhysicalMaterial({...(k?{map:paper(c,k)}:{color:c}),roughness:.42,metalness:.1,clearcoat:.5,clearcoatRoughness:.25});
+  const red=pr("#8f0a14","#e2a63a"),ivory=pr("#eadfcb",ny?"#c99433":"#b3303a"),green=pr("#0b3a20","#d9a441"),navy=pr("#141c3a","#d9a441");
+  gift(-1.25,-.5,1.7,1.35,1.4,ny?navy:green,leaf,.35);gift(.95,-.6,1.5,1.75,1.4,ny?ivory:red,leaf,-.3);gift(-.15,.95,1.35,.85,1.2,ivory,ny?leaf:pr(0xb30c18),.12);
+  const p=(x,y,z,s)=>bow(x,y,z,s);p(-1.25,.06-.1,-.1,.62);p(.95,.5-.1,-.2,.66);p(-.15,-.62,1.2,.5);
+  bauble(-2.25,-1.28,1.2,.34,M.a,0);bauble(1.55,-1.33,1.35,.29,M.b,0);bauble(2.25,-1.36,.75,.26,ny?M.c:M.a,0);bauble(-1.45,-1.4,1.75,.22,M.b,0);
+  for(let i=0;i<44;i++){const x=rr(.9,2.5)*(i%2?1:-1);twig(V(x*.8,-1.55,rr(.5,1.7)),V(x*.8+rr(-.2,.6)*Math.sign(x),-1.5+rr(0,.16),rr(1.1,2)),.2,120,.25)}
+}
+/* tiny warm lamps: glass body here, the glow goes into two extra pictures so they can twinkle */
+const cam=new T.OrthographicCamera(-VW/2,VW/2,VH/2,-VH/2,.1,60);cam.position.set(0,what==="gifts"?3.2:0,20);if(what==="gifts")cam.lookAt(0,-.2,0);
+const bm=new T.MeshStandardMaterial({color:0xfff0c8,emissive:0xffc861,emissiveIntensity:2.6});bulbs.forEach(([x,y,z])=>{const b=new T.Mesh(new T.SphereGeometry(what==="tree"?.028:.04,16,12),bm);b.position.set(x,y,z);sc.add(b)});
+const count=flush();
+const big=document.createElement("canvas"),bx=big.getContext("2d");big.width=PW;big.height=PH;
+/* supersample: 4 sub-pixel shifted renders averaged = clean edges */
+const acc=new Float32Array(PW*PH*4),tmp=document.createElement("canvas");tmp.width=PW;tmp.height=PH;const tx=tmp.getContext("2d",{willReadFrequently:true});
+const J=[[-.375,-.125],[.125,-.375],[.375,.125],[-.125,.375]];for(const[a,b]of J){cam.setViewOffset(PW,PH,a,b,PW,PH);cam.updateProjectionMatrix();g.render(sc,cam);tx.clearRect(0,0,PW,PH);tx.drawImage(g.domElement,0,0);const d=tx.getImageData(0,0,PW,PH).data;for(let i=0;i<d.length;i+=4){const A=d[i+3];acc[i]+=d[i]*A;acc[i+1]+=d[i+1]*A;acc[i+2]+=d[i+2]*A;acc[i+3]+=A}}
+const im=bx.createImageData(PW,PH);for(let i=0;i<acc.length;i+=4){const A=acc[i+3];if(A){im.data[i]=acc[i]/A;im.data[i+1]=acc[i+1]/A;im.data[i+2]=acc[i+2]/A;im.data[i+3]=A/J.length}}bx.putImageData(im,0,0);
+const save=async(c,n)=>fetch("/"+n,{method:"POST",body:await new Promise(r=>c.toBlob(r,"image/png"))});
+const id=what+(ny?"-ny":"-xmas");await save(big,id+".png");
+cam.clearViewOffset();cam.updateProjectionMatrix();
+for(const set of[0,1]){bx.clearRect(0,0,PW,PH);bulbs.forEach(([x,y,z],i)=>{if((i%2)!==set)return;const p=V(x,y,z).project(cam),X=(p.x+1)/2*PW,Y=(1-p.y)/2*PH,r=what==="tree"?26:58,G=bx.createRadialGradient(X,Y,0,X,Y,r);G.addColorStop(0,"rgba(255,246,214,.95)");G.addColorStop(.12,"rgba(255,214,120,.75)");G.addColorStop(.4,"rgba(255,170,60,.22)");G.addColorStop(1,"rgba(255,150,40,0)");bx.fillStyle=G;bx.beginPath();bx.arc(X,Y,r,0,6.3);bx.fill()});if(bulbs.length)await save(big,id+"-glow"+"ab"[set]+".png")}
+document.title="done "+count+" needles";await fetch("/"+id+".done",{method:"POST",body:document.title});
+</script></body>
