@@ -20,12 +20,6 @@ _TAPE=[("OANDA:XAUUSD","XAUUSD"),("CAPITALCOM:US500","SPX"),("CAPITALCOM:US100",
 _cfg=_json.dumps({"symbols":[{"proName":p,"title":t} for p,t in _TAPE],"showSymbolLogo":False,"isTransparent":True,"displayMode":"compact","colorTheme":"dark","locale":"en"})
 RIBBON=('<div class="ribbon" aria-label="Live markets"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>'
  '<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>'+_cfg+'</script></div></div>')
-_SESS=[("Sydney","Australia/Sydney","asia","20-24","Asian killzone","au"),("Tokyo","Asia/Tokyo","asia","20-24","Asian killzone","jp"),
-       ("London","Europe/London","west","2-5","London killzone","uk"),("New York","America/New_York","west","7-10","New York killzone","us")]
-_AX="".join('<span style="left:%s%%">%02d</span>'%(h/24*100,h) for h in (0,3,6,9,12,15,18,21))
-_ROWS="".join('<div class="ss-row %s c-%s" data-tz="%s" data-kz="%s"><div class="ss-info"><div class="n"><span class="flag f-%s" role="img" aria-label="%s flag"></span>%s</div><div class="ss-state"><b class="pill">--</b><span class="st"></span></div><div class="lt"></div></div>'
- '<div class="ss-track"><em class="seg"></em><em class="seg2"></em><em class="kzs"></em><em class="kzs2"></em><u class="nowm"></u></div>'
- '<div class="ss-kz"><b>%s</b><span></span></div></div>'%(g,c,tz,kz,c,n,n,kl) for n,tz,g,kz,kl,c in _SESS)
 _TC_FOMC=[m for m in _json.load(open("assets/newsimpact.json",encoding="utf8"))["markets"] if m["name"]=="Gold"][0]["stats"]["FOMC"]["post_x"]
 TOOLS_CARD=('<aside class="tc" aria-label="Trader tools"><div class="tc-h"><b>Trader tools</b><span>Free &middot; in your browser</span></div>'
  '<a class="tc-i" href="market-news.html"><span class="tc-k"><span class="tc-live"></span>Market news live</span><span class="tc-v">Actual results as they are released, plus live gold and forex headlines.</span><span class="tc-go">Open market news &rarr;</span></a>'
@@ -35,11 +29,11 @@ TOOLS_CARD=('<aside class="tc" aria-label="Trader tools"><div class="tc-h"><b>Tr
  '<a class="tc-i" href="gold-calculators.html#cost" data-open-tools="cost"><span class="tc-k">Trading cost calculator</span><span class="tc-v">Forex, metals, indices, crypto, oil. EURUSD 1 lot &middot; 1.2 pips &middot; $7 = <b>$19 a trade</b></span><span class="tc-go">Check your costs &rarr;</span></a>'
  '<a class="tc-i" href="gold-calculators.html#compound" data-open-tools="compound"><span class="tc-k">Compound interest</span><span class="tc-v">Example: $1,000 at 10% a year for 5 years = <b>$1,645</b></span><span class="tc-go">Run your numbers &rarr;</span></a>'
  '</aside>')
-SESSIONS_CARD=('<section class="sess"><div class="wrap sess-row"><div class="ss"><div class="ss-head"><div><div class="ss-ttl">Market sessions</div>'
- '<div class="ss-legend"><span class="lg kz"></span>Killzone (PHT) &nbsp;&middot;&nbsp; flag bars = session hours</div></div>'
- '<div class="ss-clock"><span id="utc">--:--:--</span><small id="utcd"></small></div></div>'
- '<div class="ss-body"><div class="ss-axisrow"><div></div><div class="ss-axis">'+_AX+'</div><div></div></div>'+_ROWS+'</div>'
- '<div class="ss-note">Bars show each session (weekdays 08:00-17:00 local, daylight saving followed) on a 24-hour UTC scale; the white line is now. Killzones are the common ICT windows (Asian 8pm-midnight, London 2-5am, New York 7-10am, New York time) shown in Philippine time (PHT, UTC+8) and shift an hour when US daylight saving changes. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.</div></div>'+TOOLS_CARD+'</div></section>'
+SESSIONS_CARD=('<section class="sess"><div class="wrap sess-row"><div class="ss ms" id="ms"><div class="ms-top"><div><div class="ms-ttl">Market sessions</div><div class="ms-sub">Live open and close times, worked out on your device</div></div>'
+ '<button type="button" class="ms-zone" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Times in UTC</span></button>'
+ '<div class="ms-pick" hidden><input type="search" placeholder="Search your country" aria-label="Search your country" autocomplete="off"><ul></ul></div></div>'
+ '<div class="ms-main"><div class="ms-dial"><svg viewBox="0 0 400 400" role="img"></svg><div class="ms-mid"></div></div><ul class="ms-cities"></ul></div><ul class="ms-kz"></ul>'
+ '<div class="ms-note">Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year\'s Day count as holidays here, and your broker\'s hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.</div></div>'+TOOLS_CARD+'</div></section>'
  '<script src="assets/sessions.js" defer></script>')
 
 
