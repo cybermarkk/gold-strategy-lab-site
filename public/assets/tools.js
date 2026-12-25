@@ -233,6 +233,24 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wp.hidden) wc(); });
   })();
 
+  // Phones and tablets: the side tabs stay hidden behind small golden arrows (styles: .st-arrow in style_extra.css).
+  // The left arrow slides out GSL Spotlight and GSL NEXUS for a few seconds; the right one opens Trader tools itself.
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll(".tt-tab.wt-tab, .tt-tab.ow-tab")), timer = 0;
+    if (!tabs.length) return;
+    var b = document.createElement("button"); b.type = "button"; b.id = "st-open"; b.className = "st-arrow";
+    b.setAttribute("aria-label", tabs.map(function (x) { return x.textContent.trim(); }).join(", "));
+    b.setAttribute("aria-expanded", "false"); tabs[0].parentNode.insertBefore(b, tabs[0]);
+    function set(on) { clearTimeout(timer); document.documentElement.classList.toggle("st-on", on); b.setAttribute("aria-expanded", String(on));
+      if (on) timer = setTimeout(function () { set(tabs.indexOf(document.activeElement) > -1); }, 5000); }
+    b.addEventListener("click", function () { set(b.getAttribute("aria-expanded") !== "true"); });
+    document.addEventListener("click", function (e) {
+      if (b.getAttribute("aria-expanded") !== "true" || b.contains(e.target)) return;
+      if (tabs.some(function (x) { return x.contains(e.target); })) b.focus();   /* so closing the panel returns here */
+      set(false); }, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && b.getAttribute("aria-expanded") === "true") { b.focus(); set(false); } });
+  })();
+
   // Slide-out panel: closed by default; Esc, the close button or a click on the dimmed page closes it.
   var panel = document.getElementById("tt"), tab = document.getElementById("tt-open"), shade = document.getElementById("tt-shade");
   if (!panel || !tab) return;

@@ -260,7 +260,7 @@ html.gsl-app .cb-fab,html.gsl-app .tsi{bottom:calc(80px + env(safe-area-inset-bo
 .hol-c{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
 @media(max-width:1000px){.hol-tree{left:24px}.hol-gifts{right:24px;width:190px;height:120px}.hol-s p{left:225px;right:215px}.hol-s b{font-size:38px}}
 /* phones: the greeting sits below the three side tabs; a small tree and gifts stand either side */
-@media(max-width:700px){.hol-s{height:236px}.hol-g{height:105px;background-size:600px 105px}.hol-s p{left:12px;right:12px;top:101px;gap:3px}.hol-s b{font-size:31px}.hol-s p span{font-size:14px}.hol-tree{left:10px;width:76px;height:90px;bottom:3px}.hol-gifts{right:44px;width:104px;height:66px;bottom:-4px}.hol-s button{right:6px;bottom:6px}[dir=rtl] .hol-s button{left:6px}.hol-min{height:78px}.hol-min .hol-g{height:77px;background-size:440px 77px}}
+@media(max-width:700px){.hol-s{height:236px}.hol-g{height:105px;background-size:600px 105px}.hol-s p{left:12px;right:12px;top:101px;gap:3px}.hol-s b{font-size:31px}.hol-s p span{font-size:14px}.hol-tree{left:10px;width:76px;height:90px;bottom:3px}.hol-gifts{right:44px;width:104px;height:66px;bottom:-4px}.hol-s button{right:6px;bottom:auto;top:48px}[dir=rtl] .hol-s button{left:6px}.hol-min{height:78px}.hol-min .hol-g{height:77px;background-size:440px 77px}}
 @media(max-width:374px){.hol-s b{font-size:26px}}
 /* light mode flips the whole page's colours; flip these back so red stays red and green stays green */
 [data-theme=light] .hol-s{filter:invert(1) hue-rotate(180deg)}
@@ -273,3 +273,22 @@ html.gsl-app .cb-fab,html.gsl-app .tsi{bottom:calc(80px + env(safe-area-inset-bo
 .nx-ibnew label{display:block;margin:0 0 10px;font-size:13px;color:var(--mute)}
 .nx-ibnew input,.nx-ibnew select{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:9px 10px;font:inherit;font-size:14px}
 .nx-ibnew textarea{margin-top:4px}
+
+/* Side tabs on phones and tablets: always hidden, only a small golden arrow on each edge (script: tools.js) */
+.st-arrow{display:none}
+@media(max-width:1100px),(hover:none) and (pointer:coarse) and (max-width:1400px){
+.st-arrow,#tt-open.tt-tab{display:block;position:fixed;top:50%;bottom:auto;transform:translateY(-50%);z-index:60;width:34px;height:52px;padding:0;border:0;background:none;box-shadow:none;animation:none;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st-arrow{left:0}#tt-open.tt-tab{right:0}
+.st-arrow::before,#tt-open.tt-tab::before{content:"";position:absolute;top:4px;bottom:4px;width:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23ffe07a'/%3E%3Cstop offset='.5' stop-color='%23f5b52e'/%3E%3Cstop offset='1' stop-color='%23c98712'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M18 0h-7L0 18l11 18h7L8 18zM39 0h-7L21 18l11 18h7L29 18z'/%3E%3C/svg%3E") 50% 50%/16px 15px no-repeat,rgba(12,16,23,.82);border:1px solid rgba(227,187,85,.6);box-shadow:0 3px 12px rgba(0,0,0,.4)}
+#tt-open.tt-tab::before{right:0;border-right:0;border-radius:9px 0 0 9px}
+.st-arrow::before{left:0;border-left:0;border-radius:9px 0 0 9px;transform:scaleX(-1)}
+.st-on .st-arrow::before{transform:none;border:1px solid rgba(227,187,85,.6);border-left:0;border-radius:0 9px 9px 0}
+.st-arrow:focus-visible,#tt-open.tt-tab:focus-visible{outline:2px solid #f5b52e;outline-offset:-1px}
+.tt-tab.wt-tab,.tt-tab.ow-tab{left:36px;top:50%;bottom:auto;writing-mode:horizontal-tb;padding:0 16px;height:42px;font-size:13px;letter-spacing:.04em;white-space:nowrap;border:1px solid var(--gold3);border-radius:10px;animation:none;visibility:hidden;opacity:0;transform:translate(-70px,var(--st-y));transition:transform .22s ease,opacity .22s ease,visibility 0s .22s}
+.tt-tab.wt-tab{--st-y:-46px}.tt-tab.ow-tab{--st-y:4px}.tt-tab.ow-tab svg{transform:none}
+.st-on .tt-tab.wt-tab,.st-on .tt-tab.ow-tab{visibility:visible;opacity:1;transform:translate(0,var(--st-y));transition-delay:0s}
+[data-theme=light] .st-arrow,[data-theme=light] #tt-open.tt-tab{filter:invert(1) hue-rotate(180deg)}
+}
+html.gsl-app .st-arrow{display:none!important}
+@media(prefers-reduced-motion:reduce){.tt-tab.wt-tab,.tt-tab.ow-tab{transition:none}}
+@media print{.st-arrow{display:none!important}}
