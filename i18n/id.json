@@ -1245,5 +1245,9 @@
 "Our gold strategies and indicators.": "Strategi dan indikator emas kami.",
 "Guides": "Panduan",
 "Pine Script and backtesting, explained simply.": "Pine Script dan backtesting, dijelaskan dengan sederhana.",
-"Install our apps only from this website or, once listed, from Google Play. We never send app files by e-mail or message.": "Pasang aplikasi kami hanya dari situs ini atau, setelah terbit, dari Google Play. Kami tidak pernah mengirim file aplikasi lewat email atau pesan."
+"Install our apps only from this website or, once listed, from Google Play. We never send app files by e-mail or message.": "Pasang aplikasi kami hanya dari situs ini atau, setelah terbit, dari Google Play. Kami tidak pernah mengirim file aplikasi lewat email atau pesan.",
+"Live open and close times, worked out on your device": "Waktu buka dan tutup langsung, dihitung di perangkat Anda",
+"Times in UTC": "Waktu: UTC",
+"Search your country": "Cari negara Anda",
+"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "Sesi berlangsung pada hari kerja pukul 08.00 sampai 17.00 di setiap kota, mengikuti waktu musim panas. Killzone adalah jendela umum dalam waktu New York: 20.00 sampai tengah malam, 02.00 sampai 05.00, dan 07.00 sampai 10.00. Di sini hanya Hari Natal dan Tahun Baru yang dihitung sebagai hari libur, dan jam broker Anda bisa berbeda. Ini panduan, bukan feed bursa. Kutipan indeks di pita berasal dari feed CFD dan bisa sedikit berbeda dari indeks tunai. Bukan saran."
 }

@@ -332,6 +332,8 @@ html.gsl-app .st-arrow{display:none!important}
 .ms-pick button span{display:block;font-size:12px;color:#bdb8ac}.ms-pick p{margin:10px;font-size:13px;color:#bdb8ac}
 .ms-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:center;margin-top:12px}
 .ms-dial{position:relative;width:100%;max-width:400px;aspect-ratio:1;margin:0 auto;direction:ltr}.ms-dial>svg{display:block;width:100%;height:100%}
+/* the clock sits on the app's darker shade, with a soft edge */
+.ms-dial:before{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(closest-side,#201c15 0,#1d1a15 34%,#151618 56%,#131417 90%,rgba(19,20,23,0) 100%)}.ms-dial>svg{position:relative}
 .ms-h{fill:#bdb8ac;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}.ms-h6{fill:#ffd978}
 .ms-tick{stroke:rgba(255,255,255,.25);stroke-width:1.4}.ms-ring,.ms-arc{fill:none;stroke-width:15}.ms-ring{stroke:#1e1d1b}
 .ms-arc{stroke:#55452a;stroke-linecap:round}.ms-arc.on{stroke:#e6b94f;filter:drop-shadow(0 0 6px rgba(230,185,79,.6))}
@@ -353,4 +355,5 @@ html.gsl-app .st-arrow{display:none!important}
 .ms-kz b{font-size:13px;line-height:1.3}.ms-kz span{font-size:12.5px;color:#bdb8ac;margin-top:auto}.ms-kz em{font-style:normal;font-size:12.5px;font-weight:700;color:#ffd978}
 .ms-kz .on{border-color:rgba(72,209,138,.53)}.ms-kz .on em{color:#48d18a}
 .ms-note{margin-top:12px;font-size:11.5px;line-height:1.5;color:#a09c91}
+[dir=rtl] .ms-pill{letter-spacing:0;font-size:12px}
 @media(max-width:760px){.sess .ms{padding:16px 14px 14px}.ms-main{grid-template-columns:minmax(0,1fr)}.ms-kz{grid-template-columns:1fr 1fr}.ms-sub{display:none}}

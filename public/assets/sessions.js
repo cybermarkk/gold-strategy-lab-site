@@ -4,7 +4,31 @@
 var root = document.getElementById("ms"); if (!root) return;
 var NY = "America/New_York", LDN = "Europe/London", MIN = 60000, KEY = "gsl_sessions_zone";
 var CITIES = [["Sydney", "Australia/Sydney", "au", 1], ["Tokyo", "Asia/Tokyo", "jp", 0], ["London", LDN, "uk", 1], ["New York", NY, "us", 1]];
-var ZONES = [["Argentina","","America/Argentina/Buenos_Aires"],["Australia","Adelaide","Australia/Adelaide"],["Australia","Brisbane","Australia/Brisbane"],["Australia","Perth","Australia/Perth"],["Australia","Sydney, Melbourne","Australia/Sydney"],["Austria","","Europe/Vienna"],["Bahrain","","Asia/Bahrain"],["Bangladesh","","Asia/Dhaka"],["Belgium","","Europe/Brussels"],["Brazil","Manaus","America/Manaus"],["Brazil","Sao Paulo, Rio","America/Sao_Paulo"],["Canada","Calgary, Edmonton","America/Edmonton"],["Canada","Halifax","America/Halifax"],["Canada","Toronto, Montreal","America/Toronto"],["Canada","Vancouver","America/Vancouver"],["Canada","Winnipeg","America/Winnipeg"],["Chile","","America/Santiago"],["China","","Asia/Shanghai"],["Colombia","","America/Bogota"],["Czechia","","Europe/Prague"],["Denmark","","Europe/Copenhagen"],["Egypt","","Africa/Cairo"],["Finland","","Europe/Helsinki"],["France","","Europe/Paris"],["Germany","","Europe/Berlin"],["Ghana","","Africa/Accra"],["Greece","","Europe/Athens"],["Hong Kong","","Asia/Hong_Kong"],["India","","Asia/Kolkata"],["Indonesia","Bali, Makassar","Asia/Makassar"],["Indonesia","Jakarta","Asia/Jakarta"],["Indonesia","Jayapura","Asia/Jayapura"],["Iraq","","Asia/Baghdad"],["Ireland","","Europe/Dublin"],["Israel","","Asia/Jerusalem"],["Italy","","Europe/Rome"],["Japan","","Asia/Tokyo"],["Jordan","","Asia/Amman"],["Kenya","","Africa/Nairobi"],["Kuwait","","Asia/Kuwait"],["Lebanon","","Asia/Beirut"],["Malaysia","","Asia/Kuala_Lumpur"],["Mexico","Mexico City","America/Mexico_City"],["Mexico","Tijuana","America/Tijuana"],["Morocco","","Africa/Casablanca"],["Nepal","","Asia/Kathmandu"],["Netherlands","","Europe/Amsterdam"],["New Zealand","","Pacific/Auckland"],["Nigeria","","Africa/Lagos"],["Norway","","Europe/Oslo"],["Oman","","Asia/Muscat"],["Pakistan","","Asia/Karachi"],["Peru","","America/Lima"],["Philippines","","Asia/Manila"],["Poland","","Europe/Warsaw"],["Portugal","","Europe/Lisbon"],["Qatar","","Asia/Qatar"],["Romania","","Europe/Bucharest"],["Russia","Moscow","Europe/Moscow"],["Russia","Novosibirsk","Asia/Novosibirsk"],["Russia","Vladivostok","Asia/Vladivostok"],["Russia","Yekaterinburg","Asia/Yekaterinburg"],["Saudi Arabia","","Asia/Riyadh"],["Singapore","","Asia/Singapore"],["South Africa","","Africa/Johannesburg"],["South Korea","","Asia/Seoul"],["Spain","","Europe/Madrid"],["Sri Lanka","","Asia/Colombo"],["Sweden","","Europe/Stockholm"],["Switzerland","","Europe/Zurich"],["Taiwan","","Asia/Taipei"],["Tanzania","","Africa/Dar_es_Salaam"],["Thailand","","Asia/Bangkok"],["Turkey","","Europe/Istanbul"],["Ukraine","","Europe/Kyiv"],["United Arab Emirates","Dubai, Abu Dhabi","Asia/Dubai"],["United Kingdom","","Europe/London"],["United States","Alaska","America/Anchorage"],["United States","Chicago, Dallas","America/Chicago"],["United States","Denver","America/Denver"],["United States","Hawaii","Pacific/Honolulu"],["United States","Los Angeles","America/Los_Angeles"],["United States","New York, Miami","America/New_York"],["United States","Phoenix","America/Phoenix"],["Uzbekistan","","Asia/Tashkent"],["Vietnam","","Asia/Ho_Chi_Minh"]];
+var ZONES = [["Argentina","","America/Argentina/Buenos_Aires","AR"],["Australia","Adelaide","Australia/Adelaide","AU"],["Australia","Brisbane","Australia/Brisbane","AU"],["Australia","Perth","Australia/Perth","AU"],["Australia","Sydney, Melbourne","Australia/Sydney","AU"],["Austria","","Europe/Vienna","AT"],["Bahrain","","Asia/Bahrain","BH"],["Bangladesh","","Asia/Dhaka","BD"],["Belgium","","Europe/Brussels","BE"],["Brazil","Manaus","America/Manaus","BR"],["Brazil","Sao Paulo, Rio","America/Sao_Paulo","BR"],["Canada","Calgary, Edmonton","America/Edmonton","CA"],["Canada","Halifax","America/Halifax","CA"],["Canada","Toronto, Montreal","America/Toronto","CA"],["Canada","Vancouver","America/Vancouver","CA"],["Canada","Winnipeg","America/Winnipeg","CA"],["Chile","","America/Santiago","CL"],["China","","Asia/Shanghai","CN"],["Colombia","","America/Bogota","CO"],["Czechia","","Europe/Prague","CZ"],["Denmark","","Europe/Copenhagen","DK"],["Egypt","","Africa/Cairo","EG"],["Finland","","Europe/Helsinki","FI"],["France","","Europe/Paris","FR"],["Germany","","Europe/Berlin","DE"],["Ghana","","Africa/Accra","GH"],["Greece","","Europe/Athens","GR"],["Hong Kong","","Asia/Hong_Kong","HK"],["India","","Asia/Kolkata","IN"],["Indonesia","Bali, Makassar","Asia/Makassar","ID"],["Indonesia","Jakarta","Asia/Jakarta","ID"],["Indonesia","Jayapura","Asia/Jayapura","ID"],["Iraq","","Asia/Baghdad","IQ"],["Ireland","","Europe/Dublin","IE"],["Israel","","Asia/Jerusalem","IL"],["Italy","","Europe/Rome","IT"],["Japan","","Asia/Tokyo","JP"],["Jordan","","Asia/Amman","JO"],["Kenya","","Africa/Nairobi","KE"],["Kuwait","","Asia/Kuwait","KW"],["Lebanon","","Asia/Beirut","LB"],["Malaysia","","Asia/Kuala_Lumpur","MY"],["Mexico","Mexico City","America/Mexico_City","MX"],["Mexico","Tijuana","America/Tijuana","MX"],["Morocco","","Africa/Casablanca","MA"],["Nepal","","Asia/Kathmandu","NP"],["Netherlands","","Europe/Amsterdam","NL"],["New Zealand","","Pacific/Auckland","NZ"],["Nigeria","","Africa/Lagos","NG"],["Norway","","Europe/Oslo","NO"],["Oman","","Asia/Muscat","OM"],["Pakistan","","Asia/Karachi","PK"],["Peru","","America/Lima","PE"],["Philippines","","Asia/Manila","PH"],["Poland","","Europe/Warsaw","PL"],["Portugal","","Europe/Lisbon","PT"],["Qatar","","Asia/Qatar","QA"],["Romania","","Europe/Bucharest","RO"],["Russia","Moscow","Europe/Moscow","RU"],["Russia","Novosibirsk","Asia/Novosibirsk","RU"],["Russia","Vladivostok","Asia/Vladivostok","RU"],["Russia","Yekaterinburg","Asia/Yekaterinburg","RU"],["Saudi Arabia","","Asia/Riyadh","SA"],["Singapore","","Asia/Singapore","SG"],["South Africa","","Africa/Johannesburg","ZA"],["South Korea","","Asia/Seoul","KR"],["Spain","","Europe/Madrid","ES"],["Sri Lanka","","Asia/Colombo","LK"],["Sweden","","Europe/Stockholm","SE"],["Switzerland","","Europe/Zurich","CH"],["Taiwan","","Asia/Taipei","TW"],["Tanzania","","Africa/Dar_es_Salaam","TZ"],["Thailand","","Asia/Bangkok","TH"],["Turkey","","Europe/Istanbul","TR"],["Ukraine","","Europe/Kyiv","UA"],["United Arab Emirates","Dubai, Abu Dhabi","Asia/Dubai","AE"],["United Kingdom","","Europe/London","GB"],["United States","Alaska","America/Anchorage","US"],["United States","Chicago, Dallas","America/Chicago","US"],["United States","Denver","America/Denver","US"],["United States","Hawaii","Pacific/Honolulu","US"],["United States","Los Angeles","America/Los_Angeles","US"],["United States","New York, Miami","America/New_York","US"],["United States","Phoenix","America/Phoenix","US"],["Uzbekistan","","Asia/Tashkent","UZ"],["Vietnam","","Asia/Ho_Chi_Minh","VN"]];
+/* Words for each site language, in the order of KEYS */
+var KEYS = "open closed holiday goldOpen goldClosed closes opens in left local times device deviceNote universal none asian ldnKz nyKz busy d h m dial noSession sydney tokyo london newyork".split(" ");
+var WORDS = {
+en: "OPEN|CLOSED|HOLIDAY|GOLD OPEN|GOLD CLOSED|closes in {t}|opens in {t}|in {t}|{t} left|{t} local|Times in {t}|Device time|The clock on this device|Universal time|No country found. Choose Device time instead.|Asian killzone|London killzone|New York killzone|Busiest hours: London + New York|d|h|m|24-hour dial. Open now: |no session|Sydney|Tokyo|London|New York",
+fr: "OUVERT|FERMÉ|FÉRIÉ|OR OUVERT|OR FERMÉ|ferme dans {t}|ouvre dans {t}|dans {t}|encore {t}|{t} heure locale|Heure : {t}|Heure de l'appareil|L'horloge de cet appareil|Temps universel|Aucun pays trouvé. Choisissez l'heure de l'appareil.|Killzone asiatique|Killzone de Londres|Killzone de New York|Heures les plus actives : Londres + New York|j|h|min|Cadran 24 heures. Ouvert maintenant : |aucune session|Sydney|Tokyo|Londres|New York",
+es: "ABIERTO|CERRADO|FESTIVO|ORO ABIERTO|ORO CERRADO|cierra en {t}|abre en {t}|en {t}|quedan {t}|{t} hora local|Hora: {t}|Hora del dispositivo|El reloj de este dispositivo|Hora universal|No se encontró el país. Elige la hora del dispositivo.|Killzone asiática|Killzone de Londres|Killzone de Nueva York|Horas más activas: Londres + Nueva York|d|h|min|Reloj de 24 horas. Abierto ahora: |ninguna sesión|Sídney|Tokio|Londres|Nueva York",
+ar: "مفتوح|مغلق|عطلة|الذهب مفتوح|الذهب مغلق|يغلق بعد {t}|يفتح بعد {t}|بعد {t}|متبقٍ {t}|{t} بالتوقيت المحلي|التوقيت: {t}|توقيت الجهاز|ساعة هذا الجهاز|التوقيت العالمي|لم يتم العثور على بلد. اختر توقيت الجهاز.|Killzone الآسيوية|Killzone لندن|Killzone نيويورك|أكثر الساعات نشاطًا: لندن + نيويورك|ي|س|د|ساعة 24. المفتوح الآن: |لا توجد جلسة|سيدني|طوكيو|لندن|نيويورك",
+pt: "ABERTO|FECHADO|FERIADO|OURO ABERTO|OURO FECHADO|fecha em {t}|abre em {t}|em {t}|faltam {t}|{t} hora local|Horário: {t}|Horário do dispositivo|O relógio deste dispositivo|Horário universal|Nenhum país encontrado. Escolha o horário do dispositivo.|Killzone asiática|Killzone de Londres|Killzone de Nova York|Horas mais movimentadas: Londres + Nova York|d|h|min|Relógio de 24 horas. Aberto agora: |nenhuma sessão|Sydney|Tóquio|Londres|Nova York",
+bn: "খোলা|বন্ধ|ছুটি|গোল্ড খোলা|গোল্ড বন্ধ|{t} পরে বন্ধ|{t} পরে খুলবে|{t} পরে|{t} বাকি|{t} স্থানীয়|সময়: {t}|ডিভাইসের সময়|এই ডিভাইসের ঘড়ি|সর্বজনীন সময়|কোনো দেশ পাওয়া যায়নি। ডিভাইসের সময় বেছে নিন।|এশিয়ান killzone|লন্ডন killzone|নিউ ইয়র্ক killzone|সবচেয়ে ব্যস্ত সময়: লন্ডন + নিউ ইয়র্ক|দিন|ঘ|মি|24 ঘণ্টার ডায়াল। এখন খোলা: |কোনো সেশন নেই|সিডনি|টোকিও|লন্ডন|নিউ ইয়র্ক",
+tl: "BUKAS|SARADO|HOLIDAY|GOLD: BUKAS|GOLD: SARADO|magsasara sa {t}|magbubukas sa {t}|sa {t}|{t} pa|{t} lokal|Oras: {t}|Oras ng device|Ang orasan ng device na ito|Universal na oras|Walang nakitang bansa. Piliin ang Oras ng device.|Asian killzone|London killzone|New York killzone|Pinaka-abalang oras: London + New York|d|h|m|24-oras na dial. Bukas ngayon: |walang sesyon|Sydney|Tokyo|London|New York",
+hi: "खुला|बंद|छुट्टी|गोल्ड खुला|गोल्ड बंद|{t} में बंद|{t} में खुलेगा|{t} में|{t} बाकी|{t} स्थानीय|समय: {t}|डिवाइस का समय|इस डिवाइस की घड़ी|यूनिवर्सल समय|कोई देश नहीं मिला। डिवाइस का समय चुनें।|एशियन killzone|लंदन killzone|न्यूयॉर्क killzone|सबसे व्यस्त समय: लंदन + न्यूयॉर्क|दिन|घं|मि|24 घंटे का डायल। अभी खुला: |कोई सेशन नहीं|सिडनी|टोक्यो|लंदन|न्यूयॉर्क",
+ur: "کھلا|بند|چھٹی|گولڈ کھلا|گولڈ بند|{t} میں بند|{t} میں کھلے گا|{t} میں|{t} باقی|{t} مقامی|وقت: {t}|ڈیوائس کا وقت|اس ڈیوائس کی گھڑی|عالمی وقت|کوئی ملک نہیں ملا۔ ڈیوائس کا وقت منتخب کریں۔|ایشیائی killzone|لندن killzone|نیویارک killzone|مصروف ترین اوقات: لندن + نیویارک|دن|گھ|منٹ|24 گھنٹے کا ڈائل۔ ابھی کھلا: |کوئی سیشن نہیں|سڈنی|ٹوکیو|لندن|نیویارک",
+id: "BUKA|TUTUP|LIBUR|EMAS BUKA|EMAS TUTUP|tutup dalam {t}|buka dalam {t}|dalam {t}|sisa {t}|{t} setempat|Waktu: {t}|Waktu perangkat|Jam di perangkat ini|Waktu universal|Negara tidak ditemukan. Pilih Waktu perangkat.|Killzone Asia|Killzone London|Killzone New York|Jam tersibuk: London + New York|hr|j|mnt|Dial 24 jam. Buka sekarang: |tidak ada sesi|Sydney|Tokyo|London|New York",
+tr: "AÇIK|KAPALI|TATİL|ALTIN AÇIK|ALTIN KAPALI|{t} sonra kapanır|{t} sonra açılır|{t} sonra|{t} kaldı|{t} yerel|Saat: {t}|Cihaz saati|Bu cihazın saati|Evrensel saat|Ülke bulunamadı. Cihaz saatini seçin.|Asya killzone|Londra killzone|New York killzone|En yoğun saatler: Londra + New York|g|sa|dk|24 saatlik kadran. Şu an açık: |seans yok|Sidney|Tokyo|Londra|New York",
+ru: "ОТКРЫТА|ЗАКРЫТА|ПРАЗДНИК|XAU: ОТКРЫТО|XAU: ЗАКРЫТО|до закрытия {t}|до открытия {t}|через {t}|осталось {t}|{t} местное|Время: {t}|Время устройства|Часы этого устройства|Всемирное время|Страна не найдена. Выберите время устройства.|Азиатская killzone|Лондонская killzone|Нью-йоркская killzone|Самые активные часы: Лондон + Нью-Йорк|д|ч|мин|24-часовой циферблат. Сейчас открыто: |нет сессий|Сидней|Токио|Лондон|Нью-Йорк"};
+var LANG = (document.documentElement.lang || "en").slice(0, 2); if (!WORDS[LANG]) LANG = "en";
+var L = {}; WORDS[LANG].split("|").forEach(function (w, i) { L[KEYS[i]] = w; });
+var LOC = LANG === "en" ? "en-GB" : (LANG === "tl" ? "fil" : LANG) + "-u-nu-latn", RTL = LANG === "ar" || LANG === "ur";
+function say(k, v) { return L[k].replace("{t}", v); }
+if (LANG !== "en") try {      /* country names in the page's language; the English name still works in the search */
+  var names = new Intl.DisplayNames([LOC], {type: "region", style: "short"});
+  ZONES.forEach(function (z) { z[4] = z[0]; z[0] = names.of(z[3]) || z[0]; });
+  ZONES.sort(function (a, b) { return a[0].localeCompare(b[0], LOC); });
+} catch (e) {}
 var fmts = {};
 function parts(ms, tz) {
   var f = fmts[tz] || (fmts[tz] = new Intl.DateTimeFormat("en-GB", {timeZone: tz, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23"})), o = {};
@@ -32,21 +56,22 @@ function ny(now, dayShift, from, to) { return next(now, NY, 1, function (y, m, d
 function busiest(now) { return next(now, NY, 1, function (y, m, d) { return [Math.max(at(NY, y, m, d, 8), at(LDN, y, m, d, 8)), Math.min(at(NY, y, m, d, 17), at(LDN, y, m, d, 17))]; }); }
 function holiday(now, c) { var p = parts(now, c[1]), w = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay(); return w > 0 && w < 6 && ((p.month === 1 && p.day === 1) || (c[3] && p.month === 12 && p.day === 25)); }
 function on(w, now) { return now >= w[0] && now < w[1]; }
+function unit(n, k) { return n + (L[k].length > 1 ? "\u00a0" : "") + L[k]; }
 function left(ms) {
   var m = Math.ceil(ms / MIN);
-  return m < 60 ? m + "m" : m < 1440 ? Math.floor(m / 60) + "h " + ("0" + m % 60).slice(-2) + "m" : Math.floor(m / 1440) + "d " + Math.floor(m % 1440 / 60) + "h";
+  return m < 60 ? unit(m, "m") : m < 1440 ? unit(Math.floor(m / 60), "h") + " " + unit(("0" + m % 60).slice(-2), "m") : unit(Math.floor(m / 1440), "d") + " " + unit(Math.floor(m % 1440 / 60), "h");
 }
 function known(z) { return z === "UTC" || z === "local" || ZONES.some(function (x) { return x[2] === z; }); }
 var zone = "UTC";
 try { var saved = localStorage.getItem(KEY); if (saved && known(saved)) zone = saved; } catch (e) {}
 function tzOpt(tz) { return tz === "local" ? {} : {timeZone: tz}; }
 function clock(ms, tz) {
-  var o = tzOpt(tz || zone); o.hour = zone === "UTC" ? "2-digit" : "numeric"; o.minute = "2-digit"; if (zone === "UTC") o.hourCycle = "h23";
-  return new Intl.DateTimeFormat(zone === "UTC" ? "en-GB" : undefined, o).format(new Date(ms));
+  var o = tzOpt(tz || zone); o.hour = zone === "UTC" ? "2-digit" : "numeric"; o.minute = "2-digit"; if (zone === "UTC" || RTL) o.hourCycle = "h23";
+  return new Intl.DateTimeFormat(zone === "UTC" ? "en-GB" : LANG === "en" ? undefined : LOC, o).format(new Date(ms));
 }
-function day(ms, tz) { var o = tzOpt(tz || zone); o.weekday = "short"; return new Intl.DateTimeFormat("en-GB", o).format(new Date(ms)); }
-function label() { if (zone === "UTC") return "UTC"; if (zone === "local") return "Device time"; return ZONES.filter(function (x) { return x[2] === zone; })[0][0]; }
-function span(w, now) { return (day(w[0]) === day(now) && w[0] - now < 864e5 ? "" : day(w[0]) + ", ") + clock(w[0]) + " - " + clock(w[1]); }
+function day(ms, tz) { var o = tzOpt(tz || zone); o.weekday = "short"; return new Intl.DateTimeFormat(LOC, o).format(new Date(ms)); }
+function label() { if (zone === "UTC") return "UTC"; if (zone === "local") return L.device; return ZONES.filter(function (x) { return x[2] === zone; })[0][0]; }
+function span(w, now) { return (day(w[0]) === day(now) && w[0] - now < 864e5 ? "" : day(w[0]) + (RTL ? "\u060c " : ", ")) + '<bdi dir="ltr">' + clock(w[0]) + " - " + clock(w[1]) + "</bdi>"; }
 
 function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 function star(x, y, r, n) { var p = []; for (var i = 0; i < n * 2; i++) { var a = -Math.PI / 2 + i * Math.PI / n, d = i % 2 ? r * .45 : r; p.push((x + d * Math.cos(a)).toFixed(1) + "," + (y + d * Math.sin(a)).toFixed(1)); } return '<polygon fill="#fff" points="' + p.join(" ") + '"/>'; }
@@ -72,24 +97,25 @@ function dial(now) {
   a = angle(now);
   return s + '<path class="ms-hand" d="M' + pt(82, a) + "L" + pt(177, a) + '"/><circle cx="' + pt(177, a).split(" ")[0] + '" cy="' + pt(177, a).split(" ")[1] + '" r="4.5" fill="#fff"/>';
 }
+function cityName(c) { return L[c[0].toLowerCase().replace(" ", "")]; }
 function pill(yes, text) { return '<b class="ms-pill' + (yes ? " on" : "") + '">' + text + "</b>"; }
-function when(w, now, a, b) { return on(w, now) ? a + left(w[1] - now) : b + left(w[0] - now); }
+function when(w, now, a, b) { return on(w, now) ? say(a, left(w[1] - now)) : say(b, left(w[0] - now)); }
 function q(s) { return root.querySelector(s); }
 
 function draw(now) {
   var gold = ny(now, -1, 18, 17), busy = busiest(now), g = on(gold, now), b = on(busy, now);
-  var open = CITIES.filter(function (c) { return on(session(now, c), now); }).map(function (c) { return c[0]; });
+  var open = CITIES.filter(function (c) { return on(session(now, c), now); }).map(cityName);
   q(".ms-dial svg").innerHTML = '<defs><clipPath id="ms-round"><circle cx="50" cy="50" r="49"/></clipPath></defs>' + dial(now);
-  q(".ms-dial svg").setAttribute("aria-label", "24-hour dial. Open now: " + (open.length ? open.join(" and ") : "no session"));
-  q(".ms-mid").innerHTML = "<strong>" + clock(now) + "</strong><span>" + esc(label()) + "</span>" + pill(g, g ? "GOLD OPEN" : "GOLD CLOSED") + "<span>" + when(gold, now, "closes in ", "opens in ") + "</span>";
-  q(".ms-zone span").textContent = "Times in " + label();
+  q(".ms-dial svg").setAttribute("aria-label", L.dial + (open.length ? open.join(", ") : L.noSession));
+  q(".ms-mid").innerHTML = "<strong>" + clock(now) + "</strong><span>" + esc(label()) + "</span>" + pill(g, g ? L.goldOpen : L.goldClosed) + "<span>" + when(gold, now, "closes", "opens") + "</span>";
+  q(".ms-zone span").textContent = say("times", label());
   q(".ms-cities").innerHTML = CITIES.map(function (c) {
     var w = session(now, c), o = on(w, now), pc = o ? (now - w[0]) / (w[1] - w[0]) * 100 : 0;
-    return '<li class="ms-city' + (o ? " on" : "") + '"><div class="ms-row"><svg class="ms-flag" viewBox="0 0 100 100" aria-hidden="true">' + flag(c[2], 0, 0, 100) + '</svg><div class="ms-n"><b>' + c[0] + "</b><span>" + day(now, c[1]) + " " + clock(now, c[1]) + ' local</span></div><div class="ms-s">' + pill(o, o ? "OPEN" : holiday(now, c) ? "HOLIDAY" : "CLOSED") + "<em>" + when(w, now, "closes in ", "opens in ") + '</em></div></div><div class="ms-bar"><i style="width:' + pc.toFixed(1) + '%"></i></div><small>' + span(w, now) + " " + esc(label()) + "</small></li>";
+    return '<li class="ms-city' + (o ? " on" : "") + '"><div class="ms-row"><svg class="ms-flag" viewBox="0 0 100 100" aria-hidden="true">' + flag(c[2], 0, 0, 100) + '</svg><div class="ms-n"><b>' + cityName(c) + "</b><span>" + say("local", day(now, c[1]) + " " + clock(now, c[1])) + '</span></div><div class="ms-s">' + pill(o, o ? L.open : holiday(now, c) ? L.holiday : L.closed) + "<em>" + when(w, now, "closes", "opens") + '</em></div></div><div class="ms-bar"><i style="width:' + pc.toFixed(1) + '%"></i></div><small>' + span(w, now) + " " + esc(label()) + "</small></li>";
   }).join("");
-  var kz = [["Asian killzone", ny(now, -1, 20, 0)], ["London killzone", ny(now, 0, 2, 5)], ["New York killzone", ny(now, 0, 7, 10)]];
-  q(".ms-kz").innerHTML = [["Busiest hours: London + New York", busy]].concat(kz).map(function (k) {
-    var o = on(k[1], now); return '<li class="' + (o ? "on" : "") + '"><b>' + k[0] + "</b><span>" + span(k[1], now) + "</span><em>" + (o ? left(k[1][1] - now) + " left" : "in " + left(k[1][0] - now)) + "</em></li>";
+  var kz = [[L.asian, ny(now, -1, 20, 0)], [L.ldnKz, ny(now, 0, 2, 5)], [L.nyKz, ny(now, 0, 7, 10)]];
+  q(".ms-kz").innerHTML = [[L.busy, busy]].concat(kz).map(function (k) {
+    var o = on(k[1], now); return '<li class="' + (o ? "on" : "") + '"><b>' + k[0] + "</b><span>" + span(k[1], now) + "</span><em>" + (o ? say("left", left(k[1][1] - now)) : say("in", left(k[1][0] - now))) + "</em></li>";
   }).join("");
 }
 
@@ -97,9 +123,9 @@ function draw(now) {
 var btn = q(".ms-zone"), box = q(".ms-pick"), input = box.querySelector("input"), list = box.querySelector("ul");
 function fill() {
   var t = input.value.trim().toLowerCase(), rows = [];
-  if (!t) rows = [["Universal time", "UTC", "UTC"], ["Device time", "The clock on this device", "local"]];
-  rows = rows.concat(ZONES.filter(function (z) { return (z[0] + " " + z[1]).toLowerCase().indexOf(t) >= 0; }));
-  list.innerHTML = rows.map(function (z) { return '<li><button type="button" data-z="' + z[2] + '"' + (z[2] === zone ? ' aria-current="true"' : "") + "><b>" + esc(z[0]) + "</b><span>" + esc(z[1]) + "</span></button></li>"; }).join("") || "<li><p>No country found. Choose Device time instead.</p></li>";
+  if (!t) rows = [[L.universal, "UTC", "UTC"], [L.device, L.deviceNote, "local"]];
+  rows = rows.concat(ZONES.filter(function (z) { return (z[0] + " " + z[1] + " " + (z[4] || "")).toLowerCase().indexOf(t) >= 0; }));
+  list.innerHTML = rows.map(function (z) { return '<li><button type="button" data-z="' + z[2] + '"' + (z[2] === zone ? ' aria-current="true"' : "") + "><b>" + esc(z[0]) + "</b><span>" + esc(z[1]) + "</span></button></li>"; }).join("") || "<li><p>" + L.none + "</p></li>";
 }
 function show(yes) { box.hidden = !yes; btn.setAttribute("aria-expanded", yes ? "true" : "false"); if (yes) { input.value = ""; fill(); list.scrollTop = 0; input.focus({preventScroll: true}); } }
 btn.addEventListener("click", function () { show(box.hidden); });

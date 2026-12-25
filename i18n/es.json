@@ -1245,5 +1245,9 @@
 "Our gold strategies and indicators.": "Nuestras estrategias e indicadores para el oro.",
 "Guides": "Guías",
 "Pine Script and backtesting, explained simply.": "Pine Script y backtesting, explicados de forma sencilla.",
-"Install our apps only from this website or, once listed, from Google Play. We never send app files by e-mail or message.": "Instala nuestras apps solo desde esta web o, cuando estén publicadas, desde Google Play. Nunca enviamos archivos de apps por correo ni por mensaje."
+"Install our apps only from this website or, once listed, from Google Play. We never send app files by e-mail or message.": "Instala nuestras apps solo desde esta web o, cuando estén publicadas, desde Google Play. Nunca enviamos archivos de apps por correo ni por mensaje.",
+"Live open and close times, worked out on your device": "Horas de apertura y cierre en vivo, calculadas en tu dispositivo",
+"Times in UTC": "Hora: UTC",
+"Search your country": "Busca tu país",
+"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "Las sesiones van de 8:00 a 17:00 en días laborables en cada ciudad, con horario de verano. Las killzones son las ventanas habituales en hora de Nueva York: de 20:00 a medianoche, de 2:00 a 5:00 y de 7:00 a 10:00. Aquí solo cuentan como festivos Navidad y Año Nuevo, y el horario de tu bróker puede ser distinto. Es una guía, no un feed de una bolsa. Las cotizaciones de índices de la cinta provienen de un feed CFD y pueden diferir ligeramente del índice al contado. No es asesoramiento."
 }

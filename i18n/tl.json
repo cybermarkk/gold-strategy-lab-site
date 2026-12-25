@@ -1246,5 +1246,9 @@
 "Our gold strategies and indicators.": "Ang mga gold strategy at indicator namin.",
 "Guides": "Mga gabay",
 "Pine Script and backtesting, explained simply.": "Pine Script at backtesting, ipinaliwanag nang simple.",
-"Install our apps only from this website or, once listed, from Google Play. We never send app files by e-mail or message.": "I-install ang mga app namin mula lang sa website na ito o, kapag nailista na, sa Google Play. Hindi kami nagpapadala ng app file sa e-mail o message."
+"Install our apps only from this website or, once listed, from Google Play. We never send app files by e-mail or message.": "I-install ang mga app namin mula lang sa website na ito o, kapag nailista na, sa Google Play. Hindi kami nagpapadala ng app file sa e-mail o message.",
+"Live open and close times, worked out on your device": "Live na oras ng pagbukas at pagsara, kinukuwenta sa iyong device",
+"Times in UTC": "Oras: UTC",
+"Search your country": "Hanapin ang iyong bansa",
+"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "Ang mga sesyon ay weekdays 8 am hanggang 5 pm sa bawat lungsod, sinusunod ang daylight saving. Ang mga killzone ay ang karaniwang windows sa oras ng New York: 8 pm hanggang hatinggabi, 2 hanggang 5 am at 7 hanggang 10 am. Araw ng Pasko at Bagong Taon lang ang binibilang na holiday dito, at maaaring iba ang oras ng iyong broker. Gabay lamang, hindi exchange feed. Ang mga index quote sa ribbon ay galing sa CFD feed at maaaring bahagyang iba sa cash index. Hindi payo."
 }
