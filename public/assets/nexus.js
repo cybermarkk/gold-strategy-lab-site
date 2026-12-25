@@ -339,6 +339,23 @@
       load();
     });
   }
+  function compose() {   /* new e-mail to one address; the API sends it from the chosen mailbox */
+    cur = null; list.querySelectorAll(".sel").forEach(function (x) { x.classList.remove("sel"); });
+    view.innerHTML = '<div class="nx-ibhead"><h3>New message</h3></div><form class="nx-ibreply nx-ibnew" id="nx-ibnf" autocomplete="off">' +
+      '<label>From<select name="mailbox"><option value="support">support@goldstrategyinspector.com</option><option value="admin">admin@goldstrategyinspector.com</option></select></label>' +
+      '<label>To (one address)<input name="to" type="email" required maxlength="200"></label><label>Subject<input name="subject" required maxlength="300"></label>' +
+      '<label>Message<textarea name="text" rows="10" required></textarea></label><div class="nx-ibbtns"><button class="btn" type="submit">Send message</button></div><p class="nx-out" id="nx-ibnout" hidden></p></form>';
+    var f = document.getElementById("nx-ibnf"); f.to.focus();
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault(); var b = f.querySelector("button"), out = document.getElementById("nx-ibnout"); if (b.disabled) return;
+      b.disabled = true;
+      req("/nexus/compose", { mailbox: f.mailbox.value, to: f.to.value.trim(), subject: f.subject.value.trim(), text: f.text.value.trim() }).then(function (j) {
+        b.disabled = false; out.hidden = false; out.className = "nx-out " + (j.ok ? "nx-up" : "nx-down");
+        out.textContent = j.text || j.detail || "No answer. Check with the client before sending again, it may have gone out.";
+        if (j.ok) f.to.value = "";   /* subject and text stay, so the same note can go to the next person */
+      });
+    });
+  }
   list.addEventListener("click", function (ev) { var b = ev.target.closest("[data-id]"); if (b) open(b.getAttribute("data-id")); });
   view.addEventListener("click", function (ev) {
     var b = ev.target.closest("button"); if (!b || !cur) return;
@@ -357,6 +374,7 @@
   });
   document.getElementById("nx-ibtabs").addEventListener("click", function (ev) {
     var b = ev.target.closest("button"); if (!b) return;
+    if (b.id === "nx-ib-new") { compose(); return; }
     if (b.id !== "nx-ib-ref") { box = b.getAttribute("data-box"); this.querySelectorAll("[data-box]").forEach(function (x) { x.classList.toggle("on", x === b); }); }
     load();
   });

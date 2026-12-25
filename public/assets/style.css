@@ -1264,3 +1264,10 @@ html.gsl-app .cb-fab,html.gsl-app .tsi{bottom:calc(80px + env(safe-area-inset-bo
 @media(prefers-reduced-motion:reduce){.hol-g i{animation:none}}
 @media print{.hol-g,.hol-s,.hol-c{display:none}}
 [data-theme=light] .hol-s{background-color:#141a26}
+
+/* NEXUS inbox: New message form */
+.nx-ibtabs #nx-ib-new{border-color:var(--gold3,#b8861f);color:var(--gold2)}
+.nx-ibtabs{flex-wrap:wrap}
+.nx-ibnew label{display:block;margin:0 0 10px;font-size:13px;color:var(--mute)}
+.nx-ibnew input,.nx-ibnew select{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:9px 10px;font:inherit;font-size:14px}
+.nx-ibnew textarea{margin-top:4px}
