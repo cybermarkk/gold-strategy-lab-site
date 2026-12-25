@@ -3,6 +3,8 @@
   var API = "https://api.goldstrategyinspector.com";
   var f = document.querySelector(".tst-form");
   if (!f) return;
+  var want = /[?&]a=([ir])\b/.exec(location.search);   // GS Apps links and QR codes choose the app
+  if (want) f.elements.app.value = want[1] === "i" ? "inspector" : "repair";
   var pr = document.querySelector(".tst-promo");
   if (pr) fetch(API + "/testers/promo").then(function (r) { return r.json(); }).then(function (j) { if (j && j.open === false) pr.hidden = true; }).catch(function () {});
   var btn = f.querySelector("button"), msg = f.querySelector(".tst-msg"), em = f.elements.email;

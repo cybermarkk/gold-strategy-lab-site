@@ -292,3 +292,25 @@ html.gsl-app .cb-fab,html.gsl-app .tsi{bottom:calc(80px + env(safe-area-inset-bo
 html.gsl-app .st-arrow{display:none!important}
 @media(prefers-reduced-motion:reduce){.tt-tab.wt-tab,.tt-tab.ow-tab{transition:none}}
 @media print{.st-arrow{display:none!important}}
+
+/* GS Apps page */
+.ga{padding-top:56px}.ga-hero{text-align:center;margin-bottom:34px}.ga-hero .eyebrow{justify-content:center}.ga-hero .lead,.ga-t .lead{margin:0 auto 26px;max-width:620px}.ga-t h2,.ga-t .lead,.ga-t .app-note{text-align:center}
+.ga-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ga-app{display:flex;gap:22px;justify-content:space-between;padding:26px;border-radius:20px;background:linear-gradient(180deg,#1b2330,#161d28);border:1px solid var(--line);border-top-color:var(--line2);scroll-margin-top:120px}
+.ga-app:hover{border-color:var(--gold3)}
+.ga-main{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;flex:1}.ga-main p{margin:0;color:var(--mute)}
+.ga-top{display:flex;align-items:center;gap:16px}.ga-top img{border-radius:17px;box-shadow:0 6px 18px rgba(0,0,0,.45)}.ga-top h3{margin:0;font-size:21px;line-height:1.2}.ga-by{font-size:13px;color:var(--gold2)}
+.ga-state{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid}.ga-state.on{color:var(--ok);border-color:rgba(98,214,172,.4);background:rgba(98,214,172,.08)}.ga-state.soon{color:var(--gold2);border-color:var(--gold3);background:rgba(227,187,85,.08)}
+.ga-main .ga-where{font-size:13.5px;color:var(--text)}.ga-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.ga-qr{margin:0;width:150px;flex:none;text-align:center;align-self:center}.ga-qr img{display:block;width:150px;height:150px}.ga-qr figcaption,.ga-soon p{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.ga-soon span{display:block;height:150px;border-radius:12px;border:1.5px dashed var(--gold3);background:url("/assets/brand-mark.png") center/56px auto no-repeat;opacity:.55}
+.ga-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ga-tool{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(24,32,44,.85);border:1px solid var(--line);color:var(--text)}.ga-tool:hover{border-color:var(--gold3);text-decoration:none}
+.ga-tool svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ga-tool b{display:block}.ga-tool span span{font-size:13.5px;color:var(--mute)}
+@media(max-width:1000px){.ga-grid{grid-template-columns:1fr}.ga-tools{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ga{padding-top:34px}.ga-app{flex-direction:column;padding:20px}.ga-btns{width:100%}.ga-btns .btn{flex:1 1 100%;text-align:center}.ga-qr{width:100%}.ga-qr img{margin:0 auto}.ga-soon span{width:150px;margin:0 auto}.ga-tools{grid-template-columns:1fr}}
+.ga-btns .btn{padding:10px 16px;font-size:14px}
+@media(min-width:1001px) and (max-width:1100px){.ga-app{padding:20px;gap:16px}.ga-qr,.ga-qr img{width:130px}.ga-qr img{height:130px}}
+/* header with the GS Apps link: fits from 1301px up in every language */
+@media(min-width:1301px) and (max-width:1500px){nav.main,html[lang] nav.main{gap:11px}nav.main a:not(.btn){font-size:14px}nav.main .btn{padding-left:12px;padding-right:12px}header.site .live-tab .lt-t{display:none}header.site .live-tab .lt-s{display:inline}}
+@media(min-width:1301px) and (max-width:1420px){html[lang]:not([lang=en]) nav.main{gap:7px}html[lang]:not([lang=en]) nav.main a:not(.btn){font-size:13px}html[lang]:not([lang=en]) header.site .brand{letter-spacing:.03em;font-size:15px}html[lang]:not([lang=en]) nav.main .btn{padding-left:9px;padding-right:9px;font-size:12.5px}}
