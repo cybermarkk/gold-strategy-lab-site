@@ -343,20 +343,33 @@ page("app.html","Get the free app | Gold Strategy Lab","Install Gold Strategy La
 # ---------------- GS Apps: every app and tool in one place. One entry per app; change "state", links and QR here when an app goes public. ----------------
 def _ga_btn(label,href,ghost=False,os=None):
     return f'<a class="btn{" ghost" if ghost else ""}{" app-get" if os else ""}" href="{href}"{f' data-os="{os}"' if os else ""}>{label}</a>'
-def _ga_app(ident,icon,name,state,cls,text,where,btns,qr,cap):
-    code=(f'<figure class="ga-qr"><img src="assets/{qr}" width="150" height="150" alt="QR code: {name}" loading="lazy"><figcaption>{cap}</figcaption></figure>' if qr
-          else f'<div class="ga-qr ga-soon"><span aria-hidden="true"></span><p>{cap}</p></div>')
-    return (f'<article class="ga-app" id="{ident}"><div class="ga-main"><div class="ga-top"><img src="{icon}" width="72" height="72" alt=""><div><h3>{name}</h3><span class="ga-by">by Gold Strategy Lab&trade;</span></div></div>'
-            f'<span class="ga-state {cls}">{state}</span><p>{text}</p><p class="ga-where">{where}</p>'+(f'<div class="ga-btns">{"".join(btns)}</div>' if btns else '')+f'</div>{code}</article>')
+_GA_I={"dev":'<path d="M4 5h16v14H4z"/><circle cx="12" cy="10.5" r="2.6"/><path d="M7.5 17c.8-2.2 2.5-3.3 4.5-3.3s3.7 1.1 4.5 3.3"/>',
+ "cat":'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
+ "age":'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/>',
+ "dev2":'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'}
+def _ga_slides(name,slides):
+    items="".join(f'<button type="button" class="ga-slide" data-i="{i}"><img src="assets/apps/{f}?v=2" width="720" height="1280" alt="{name}: picture {i+1}" loading="lazy"></button>' for i,f in enumerate(slides))
+    return (f'<div class="ga-shots"><button type="button" class="ga-nav prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
+            f'<div class="ga-track">{items}</div><button type="button" class="ga-nav next" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>')
+def _ga_app(ident,icon,name,sub,get,cap,extra,qr,qcap,info,slides):
+    glabel,ghref,gos=get
+    gbtn=f'<a class="ga-get{" app-get" if gos else ""}" href="{ghref}"{f' data-os="{gos}"' if gos else ""}>{glabel}</a>' if ghref else f'<span class="ga-get off">{glabel}</span>'
+    qrb=(f'<details class="ga-qrb"><summary>Scan QR code</summary><figure><img src="assets/{qr}" width="150" height="150" alt="QR code: {name}" loading="lazy"><figcaption>{qcap}</figcaption></figure></details>' if qr else '')
+    links="".join(f'<a href="{h}">{t}</a>' for t,h in extra)
+    irow="".join(f'<div><svg viewBox="0 0 24 24" aria-hidden="true">{_GA_I[k]}</svg><span>{v}</span></div>' for k,v in info)
+    return (f'<article class="ga-app" id="{ident}"><div class="ga-head"><img class="ga-icon" src="{icon}" width="120" height="120" alt="">'
+            f'<div class="ga-name"><h3>{name}</h3><p>{sub}</p></div>'
+            f'<div class="ga-act">{gbtn}<span class="ga-cap">{cap}</span>{links}{qrb}</div></div>'
+            f'<div class="ga-info">{irow}</div>'+_ga_slides(name,slides)+'</article>')
 _GA_APPS=[
- ("gold-strategy-lab","/icon-192.png","Gold Strategy Lab","Available now","on","Our whole website as an app: script audits, live gold chart, market news and tools, with its own icon.","iPhone, iPad, Android, Windows and Mac",
-  [_ga_btn("Install","#",os="web"),_ga_btn("How to install","app.html",True)],"qr-web.svg","Scan to open and install"),
- ("ai-inspector","assets/app-icon-inspector.png","AI Inspector Studio","Web: available now &middot; Android: in testing","on","Finds errors, repainting and risks in your Pine Script before you trust it.","Any browser. Android app coming to Google Play",
-  [_ga_btn("Open on the web","/audit.html"),_ga_btn("Join the Android test","app.html?a=i#testers",True)],"qr-inspector.svg","Scan to join the Android test"),
- ("ai-repair","assets/app-icon-repair.png","AI Repair Studio","Web: available now &middot; Android: in testing","on","Scans trading code, shows each fix before you apply it, then checks the result again.","Any browser. Android app coming to Google Play",
-  [_ga_btn("Open on the web","/repair.html"),_ga_btn("Join the Android test","app.html?a=r#testers",True)],"qr-repair.svg","Scan to join the Android test"),
- ("trader-tools","assets/app-icon-trader-tools-v2.png","Trader Tools","Coming soon","soon","Our next app for gold traders: strategy signals, calculators and market tools in one place.","Android first. In development",
-  [],None,"The QR code appears here when the app is ready"),
+ ("gold-strategy-lab","/icon-192.png","Gold Strategy Lab","Script audits, live gold chart &amp; tools",("Get","#","web"),"Free web app",[("How to install","app.html")],"qr-web.svg","Scan to open and install",
+  [("dev","Gold Strategy Lab&trade;"),("cat","Finance"),("dev2","iPhone &middot; Android &middot; PC")],[f"gsl-{i}.webp" for i in range(1,4)]),
+ ("ai-inspector","assets/app-icon-inspector.png","AI Inspector Studio","Pine Script error &amp; risk checks",("Open","/audit.html",None),"Android: in testing",[("Join the Android test","app.html?a=i#testers")],"qr-inspector.svg","Scan to join the Android test",
+  [("dev","Gold Strategy Lab&trade;"),("cat","Tools"),("age","Rated Everyone")],[f"inspect-{i}.webp" for i in range(1,4)]),
+ ("ai-repair","assets/app-icon-repair.png","AI Repair Studio","Fix trading code, step by step",("Open","/repair.html",None),"Android: in testing",[("Join the Android test","app.html?a=r#testers")],"qr-repair.svg","Scan to join the Android test",
+  [("dev","Gold Strategy Lab&trade;"),("cat","Tools"),("age","Rated Everyone")],[f"repair-{i}.webp" for i in range(1,4)]),
+ ("trader-tools","assets/app-icon-trader-tools-v2.png","Trader Tools","Gold BUY &amp; SELL signals",("Soon",None,None),"Coming to Android",[],None,"",
+  [("dev","Gold Strategy Lab&trade;"),("cat","Finance"),("dev2","Android")],[f"trader-{i}.webp" for i in range(1,4)]),
 ]
 _GA_TOOLS=[("live.html","LIVE gold chart","XAUUSD live, with market sessions."),("news-impact.html","News Impact Radar","How big news has moved gold and forex."),
  ("market-news.html","Market news live","Economic calendar and gold headlines."),("gold-calculators.html","Gold calculators","Lot size and risk for XAUUSD."),
@@ -370,7 +383,9 @@ page("gs-apps.html","GS Apps: all apps and tools | Gold Strategy Lab","Every app
   '<div class="ga-grid">'+"".join(_ga_app(*x) for x in _GA_APPS)+'</div></div></section>'
   '<section class="alt ga-t"><div class="wrap"><h2>Free tools on our website</h2><p class="lead">Nothing to install. They open in your browser.</p><div class="ga-tools">'
   +"".join(f'<a class="ga-tool" href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true">{_GA_ICON[h]}</svg><span><b>{t}</b><span>{d}</span></span></a>' for h,t,d in _GA_TOOLS)+'</div>'
-  '<p class="app-note">Install our apps only from this website or, once listed, from Google Play. We never send app files by e-mail or message.</p></div></section>')
+  '<p class="app-note">Install our apps only from this website or, once listed, from Google Play. We never send app files by e-mail or message.</p></div></section>'
+  '<div class="ga-lb" hidden><button type="button" class="ga-lb-x" aria-label="Close">&times;</button><button type="button" class="ga-nav prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img alt=""><button type="button" class="ga-nav next" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'
+  '<script src="assets/ga-slides.js" defer></script>')
 
 page("features.html","Features | Gold Strategy Lab","Pine Inspector, integrity analyzer, strategy audit, performance analyzer, XAUUSD module, comparison and PDF/Excel reports.",f'''
 <section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Features</div><h1>Everything needed to audit a Pine strategy</h1>

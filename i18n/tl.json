@@ -1250,5 +1250,21 @@
 "Live open and close times, worked out on your device": "Live na oras ng pagbukas at pagsara, kinukuwenta sa iyong device",
 "Times in UTC": "Oras: UTC",
 "Search your country": "Hanapin ang iyong bansa",
-"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "Ang mga sesyon ay weekdays 8 am hanggang 5 pm sa bawat lungsod, sinusunod ang daylight saving. Ang mga killzone ay ang karaniwang windows sa oras ng New York: 8 pm hanggang hatinggabi, 2 hanggang 5 am at 7 hanggang 10 am. Araw ng Pasko at Bagong Taon lang ang binibilang na holiday dito, at maaaring iba ang oras ng iyong broker. Gabay lamang, hindi exchange feed. Ang mga index quote sa ribbon ay galing sa CFD feed at maaaring bahagyang iba sa cash index. Hindi payo."
+"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "Ang mga sesyon ay weekdays 8 am hanggang 5 pm sa bawat lungsod, sinusunod ang daylight saving. Ang mga killzone ay ang karaniwang windows sa oras ng New York: 8 pm hanggang hatinggabi, 2 hanggang 5 am at 7 hanggang 10 am. Araw ng Pasko at Bagong Taon lang ang binibilang na holiday dito, at maaaring iba ang oras ng iyong broker. Gabay lamang, hindi exchange feed. Ang mga index quote sa ribbon ay galing sa CFD feed at maaaring bahagyang iba sa cash index. Hindi payo.",
+"Get": "Kunin",
+"Open": "Buksan",
+"Soon": "Malapit na",
+"Free web app": "Libreng web app",
+"Android: in testing": "Android: sinusubukan pa",
+"Coming to Android": "Darating sa Android",
+"Scan QR code": "I-scan ang QR code",
+"Finance": "Pananalapi",
+"Tools": "Mga tool",
+"Rated Everyone": "Para sa lahat",
+"Script audits, live gold chart & tools": "Audit ng script, live na gold chart at mga tool",
+"Pine Script error & risk checks": "Pagsuri ng error at panganib sa Pine Script",
+"Fix trading code, step by step": "Ayusin ang trading code, hakbang-hakbang",
+"Gold BUY & SELL signals": "Mga BUY at SELL signal sa ginto",
+"Next picture": "Susunod na larawan",
+"Previous picture": "Nakaraang larawan"
 }

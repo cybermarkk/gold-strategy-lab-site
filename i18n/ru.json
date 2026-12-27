@@ -1249,5 +1249,21 @@
 "Live open and close times, worked out on your device": "Время открытия и закрытия в реальном времени, рассчитано на вашем устройстве",
 "Times in UTC": "Время: UTC",
 "Search your country": "Найдите свою страну",
-"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "Сессии идут по будням с 8:00 до 17:00 в каждом городе, с учётом летнего времени. Killzone — это распространённые окна по нью-йоркскому времени: с 20:00 до полуночи, с 2:00 до 5:00 и с 7:00 до 10:00. Праздниками здесь считаются только Рождество (25 декабря) и Новый год, а часы вашего брокера могут отличаться. Это ориентир, а не биржевой поток данных. Котировки индексов в ленте берутся из CFD-потока и могут немного отличаться от наличного индекса. Не является рекомендацией."
+"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "Сессии идут по будням с 8:00 до 17:00 в каждом городе, с учётом летнего времени. Killzone — это распространённые окна по нью-йоркскому времени: с 20:00 до полуночи, с 2:00 до 5:00 и с 7:00 до 10:00. Праздниками здесь считаются только Рождество (25 декабря) и Новый год, а часы вашего брокера могут отличаться. Это ориентир, а не биржевой поток данных. Котировки индексов в ленте берутся из CFD-потока и могут немного отличаться от наличного индекса. Не является рекомендацией.",
+"Get": "Получить",
+"Open": "Открыть",
+"Soon": "Скоро",
+"Free web app": "Бесплатное веб-приложение",
+"Android: in testing": "Android: тестирование",
+"Coming to Android": "Скоро на Android",
+"Scan QR code": "Сканировать QR-код",
+"Finance": "Финансы",
+"Tools": "Инструменты",
+"Rated Everyone": "Для всех",
+"Script audits, live gold chart & tools": "Аудит скриптов, живой график золота и инструменты",
+"Pine Script error & risk checks": "Проверка ошибок и рисков Pine Script",
+"Fix trading code, step by step": "Исправление торгового кода, шаг за шагом",
+"Gold BUY & SELL signals": "Сигналы ПОКУПКИ и ПРОДАЖИ золота",
+"Next picture": "Следующее изображение",
+"Previous picture": "Предыдущее изображение"
 }

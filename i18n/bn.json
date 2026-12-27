@@ -1250,5 +1250,21 @@
 "Live open and close times, worked out on your device": "খোলা ও বন্ধের লাইভ সময়, আপনার ডিভাইসে হিসাব করা",
 "Times in UTC": "সময়: UTC",
 "Search your country": "আপনার দেশ খুঁজুন",
-"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "প্রতিটি শহরে সেশন সপ্তাহের কাজের দিনে সকাল 8টা থেকে বিকেল 5টা, ডেলাইট সেভিং মেনে। Killzone হলো নিউ ইয়র্ক সময়ে প্রচলিত সময়সীমা: রাত 8টা থেকে মধ্যরাত, রাত 2টা থেকে ভোর 5টা এবং সকাল 7টা থেকে 10টা। এখানে শুধু বড়দিন ও নববর্ষের দিন ছুটি হিসেবে ধরা হয়, আর আপনার ব্রোকারের সময় ভিন্ন হতে পারে। এটি একটি নির্দেশিকা, এক্সচেঞ্জ ফিড নয়। রিবনের ইনডেক্স কোট একটি CFD ফিড থেকে আসে এবং ক্যাশ ইনডেক্স থেকে সামান্য ভিন্ন হতে পারে। পরামর্শ নয়।"
+"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "প্রতিটি শহরে সেশন সপ্তাহের কাজের দিনে সকাল 8টা থেকে বিকেল 5টা, ডেলাইট সেভিং মেনে। Killzone হলো নিউ ইয়র্ক সময়ে প্রচলিত সময়সীমা: রাত 8টা থেকে মধ্যরাত, রাত 2টা থেকে ভোর 5টা এবং সকাল 7টা থেকে 10টা। এখানে শুধু বড়দিন ও নববর্ষের দিন ছুটি হিসেবে ধরা হয়, আর আপনার ব্রোকারের সময় ভিন্ন হতে পারে। এটি একটি নির্দেশিকা, এক্সচেঞ্জ ফিড নয়। রিবনের ইনডেক্স কোট একটি CFD ফিড থেকে আসে এবং ক্যাশ ইনডেক্স থেকে সামান্য ভিন্ন হতে পারে। পরামর্শ নয়।",
+"Get": "নিন",
+"Open": "খুলুন",
+"Soon": "শীঘ্রই",
+"Free web app": "ফ্রি ওয়েব অ্যাপ",
+"Android: in testing": "Android: পরীক্ষায়",
+"Coming to Android": "শীঘ্রই Android-এ",
+"Scan QR code": "QR কোড স্ক্যান করুন",
+"Finance": "ফিন্যান্স",
+"Tools": "টুলস",
+"Rated Everyone": "সবার জন্য",
+"Script audits, live gold chart & tools": "স্ক্রিপ্ট অডিট, লাইভ গোল্ড চার্ট ও টুলস",
+"Pine Script error & risk checks": "Pine Script ত্রুটি ও ঝুঁকি যাচাই",
+"Fix trading code, step by step": "ট্রেডিং কোড ঠিক করুন, ধাপে ধাপে",
+"Gold BUY & SELL signals": "গোল্ড BUY ও SELL সিগন্যাল",
+"Next picture": "পরের ছবি",
+"Previous picture": "আগের ছবি"
 }

@@ -1249,5 +1249,21 @@
 "Live open and close times, worked out on your device": "Canlı açılış ve kapanış saatleri, cihazınızda hesaplanır",
 "Times in UTC": "Saat: UTC",
 "Search your country": "Ülkenizi arayın",
-"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "Seanslar her şehirde hafta içi 08:00-17:00 arasındadır, yaz saati uygulanır. Killzone'lar New York saatiyle yaygın pencerelerdir: 20:00'den gece yarısına, 02:00-05:00 ve 07:00-10:00. Burada yalnızca Noel ve yılbaşı günü tatil sayılır; aracı kurumunuzun saatleri farklı olabilir. Bu bir rehberdir, borsa verisi değildir. Banttaki endeks fiyatları bir CFD verisinden gelir ve nakit endeksten biraz farklı olabilir. Tavsiye değildir."
+"Sessions are weekdays 8 am to 5 pm in each city, with summer time followed. Killzones are the common windows in New York time: 8 pm to midnight, 2 to 5 am and 7 to 10 am. Only Christmas Day and New Year's Day count as holidays here, and your broker's hours can differ. A guide, not an exchange feed. Index quotes in the ribbon come from a CFD feed and can differ slightly from the cash index. Not advice.": "Seanslar her şehirde hafta içi 08:00-17:00 arasındadır, yaz saati uygulanır. Killzone'lar New York saatiyle yaygın pencerelerdir: 20:00'den gece yarısına, 02:00-05:00 ve 07:00-10:00. Burada yalnızca Noel ve yılbaşı günü tatil sayılır; aracı kurumunuzun saatleri farklı olabilir. Bu bir rehberdir, borsa verisi değildir. Banttaki endeks fiyatları bir CFD verisinden gelir ve nakit endeksten biraz farklı olabilir. Tavsiye değildir.",
+"Get": "Al",
+"Open": "Aç",
+"Soon": "Yakında",
+"Free web app": "Ücretsiz web uygulaması",
+"Android: in testing": "Android: test aşamasında",
+"Coming to Android": "Yakında Android'de",
+"Scan QR code": "QR kodu tara",
+"Finance": "Finans",
+"Tools": "Araçlar",
+"Rated Everyone": "Herkes için",
+"Script audits, live gold chart & tools": "Script denetimi, canlı altın grafiği ve araçlar",
+"Pine Script error & risk checks": "Pine Script hata ve risk kontrolü",
+"Fix trading code, step by step": "Trading kodunu adım adım onarın",
+"Gold BUY & SELL signals": "Altın AL ve SAT sinyalleri",
+"Next picture": "Sonraki resim",
+"Previous picture": "Önceki resim"
 }
