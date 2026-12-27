@@ -1,5 +1,5 @@
 /* GSL NEXUS - Exercise studio (owner only: starts only after NEXUS confirms the owner's sign-in).
-   Exercise library: free-exercise-db (public domain, github.com/yuhonas/free-exercise-db) - 873 exercises,
+   Exercise library: free-exercise-db (public domain, github.com/yuhonas/free-exercise-db) - 873 exercises, photos copied to assets/fx,
    photos of the start and end position shown one after the other.
    Your profile, plan and log are saved to your own owner-only NEXUS storage (same on phone and PC),
    with a copy in this browser. */
@@ -7,7 +7,7 @@
   var root = document.getElementById("nx-fit");
   if (!root) return;
   var API = (document.getElementById("nx") || document.body).getAttribute("data-api") || "";
-  var IMG = "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/";
+  var IMG = "assets/fx/";  // photos hosted on this site (resized copies of the public-domain originals)
   var LS = "gsl-fit-data", started = false, EX = [], BYID = {}, D, saveT = null;
   document.addEventListener("nx-owner", function () { if (!started) { started = true; init(); } });
 
@@ -152,8 +152,9 @@
         (!q || x.n.toLowerCase().indexOf(q) > -1);
     });
   }
+  root.addEventListener("error", function (e) { if (e.target.tagName === "IMG") { e.target.style.visibility = "hidden"; var p = e.target.parentNode; if (p && !p.querySelector(".fx-nopic")) p.insertAdjacentHTML("beforeend", '<span class="fx-nopic">No photo</span>'); } }, true);
   function thumb(x, big) {
-    return '<div class="fx-pic' + (big ? " big" : "") + '"><img loading="lazy" alt="" src="' + IMG + x.i + '/0.jpg"><img loading="lazy" alt="' + esc(x.n) + '" class="b" src="' + IMG + x.i + '/1.jpg"></div>';
+    return '<div class="fx-pic' + (big ? " big" : "") + '"><img loading="lazy" alt="" src="' + IMG + x.i + '_0.jpg"><img loading="lazy" alt="' + esc(x.n) + '" class="b" src="' + IMG + x.i + '_1.jpg"></div>';
   }
   var LV = ["Beginner", "Intermediate", "Expert"];
 

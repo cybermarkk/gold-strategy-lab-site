@@ -291,7 +291,9 @@
     var can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
     return get("/nexus/push/status").then(function (st) {
       if (st._status !== 200) throw 0;
-      return (can ? navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }) : Promise.resolve(null)).then(function (sub) {
+      var swReady = can ? Promise.race([navigator.serviceWorker.getRegistration().then(function (r) { return r || navigator.serviceWorker.register("/sw.js"); }),
+        new Promise(function (res) { setTimeout(function () { res(null); }, 4000); })]) : Promise.resolve(null);
+      return swReady.then(function (r) { return r && r.pushManager ? r.pushManager.getSubscription().catch(function () { return null; }) : null; }).then(function (sub) {
         var on = !!sub, perm = can ? Notification.permission : "unsupported";
         var h = '<div class="pn-grid"><div class="pn-state ' + (on ? "on" : "off") + '"><span class="pn-dot"></span><div><b>' +
           (on ? "On for this device" : "Off on this device") + "</b><small>" + esc(device()) + " · " + st.devices + " device" + (st.devices === 1 ? "" : "s") + " switched on</small></div></div>";
@@ -309,7 +311,7 @@
           this.disabled = true;
           Notification.requestPermission().then(function (p) {
             if (p !== "granted") throw new Error("Permission was not given.");
-            return navigator.serviceWorker.ready.then(function (r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64key(st.key) }); });
+            return navigator.serviceWorker.register("/sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function (r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64key(st.key) }); });
           }).then(function (s) { return pst("/nexus/push/subscribe", { subscription: s.toJSON(), device: device() }); })
             .then(function (j) { if (j._status !== 200) throw new Error(j.detail || "The server did not save it."); return pst("/nexus/push/test"); })
             .then(function () { loadPush(); }).catch(function (e) { o(e.message || "Could not switch on.", false); loadPush(); });

@@ -1730,3 +1730,4 @@ html body header.site .hdr-x .mp-s.mini .mp-info .mp-note{margin:0}
 .fm-btns{display:flex;gap:8px}.fm-t{width:100%}.fm-t td,.fm-t th{padding:7px 8px;text-align:left;font-size:13px}.fm-act{white-space:nowrap;text-align:right!important}.fm-act .fx-x{margin-left:4px}
 .fm-past{margin-top:14px;color:var(--mute);font-size:13px}.fm-past summary{cursor:pointer}
 @media(max-width:700px){.fm-row{grid-template-columns:1fr}.fm-grid{grid-template-columns:1fr}}
+.fx-nopic{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:12px}
