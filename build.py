@@ -254,7 +254,7 @@ def page(fn,title,desc,body,on=None):
 <div class="bot">
 <div class="disc">Gold Strategy Lab is not a broker, investment adviser or signal service, and nothing here is financial advice. Links to third-party sites (Forex Factory, Binance, brokers) are for convenience only, are not endorsements, and carry no affiliate arrangement. Trading involves substantial risk of loss. Backtest results are historical and do not show that a strategy is or will be profitable. Not affiliated with or endorsed by TradingView, Inc.; TradingView and Pine Script are trademarks of their owner. &copy; 2026 Gold Strategy Lab&trade;. All rights reserved. The Gold Strategy Lab name, logo, design, text and graphics may not be copied or imitated.</div></div></div></footer>
 <div class="pwa-tip" id="pwa-tip" role="dialog" aria-modal="true" aria-label="Install app" hidden><div class="pwa-card"><img src="/icon-192.png" alt="" width="64" height="64"><b>Install Gold Strategy Lab</b><p data-os="ios">On iPhone or iPad: in Safari, tap the Share button, then choose Add to Home Screen.</p><p data-os="android" hidden>On Android: open the site in Chrome, tap the ⋮ menu, then choose Install app or Add to Home screen.</p><p data-os="web" hidden>On a computer: open the site in Chrome or Edge and click the install icon at the right of the address bar.</p><p data-os="done" hidden>The app is already installed on this device.</p><button type="button" class="btn" data-pwa-close>OK</button></div></div>
-{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{OWNER_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}{'<script src="assets/live.js" defer></script>' if fn=="live.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/music.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/tester-invite.js" defer></script><script src="assets/sparkle.js" defer></script><script src="assets/gtm.js" defer></script>{_CLARITY}<script src="assets/pwa.js" defer></script>{_CF_BEACON}</body></html>'''
+{"" if fn=="gold-calculators.html" else TOOLS_PANEL}{WATCH_PANEL}{OWNER_PANEL}{'<script src="assets/scripts-filter.js" defer></script>' if fn=="scripts.html" else ""}{'<script src="assets/live.js" defer></script>' if fn=="live.html" else ""}{'<script src="assets/contact.js" defer></script>' if fn=="contact.html" else ""}<script src="assets/calendar.js" defer></script><script src="assets/tools.js" defer></script><script src="assets/music.js" defer></script><script src="assets/chat.js" defer></script><script src="assets/tester-invite.js" defer></script><script src="assets/sparkle.js" defer></script><script src="assets/gtm.js" defer></script>{_CLARITY}<script src="assets/pwa.js" defer></script>{_CF_BEACON}</body></html>'''
     html=add_card_icons(html)
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
@@ -604,29 +604,47 @@ def _ch(icon,name,use,text,href,cta,ext=True):
     return (f'<a class="ct-ch" href="{href}"{t}><span class="ct-ic">{_cicon(icon)}</span><span class="ct-tx"><span class="ct-use">{use}</span>'
             f'<b>{name}</b><span class="ct-d">{text}</span></span><span class="ct-go">{cta}</span></a>')
 
-page("contact.html","Contact | Gold Strategy Lab","How to reach Gold Strategy Lab with questions, bug reports or feedback about the Pine Script inspector.",f'''
-<section class="hero pr-hero"><div class="wrap"><div class="eyebrow">Contact</div><h1>Get in touch</h1>
-<p class="lead">Questions about the inspector, a bug in a report, or an idea for a feature? Pick the channel that fits your question.</p></div></section>
-<section class="pr-sec ct-sec"><div class="wrap"><div class="ct-grid">
-<div><div class="pr-head ct-head"><div><span class="pr-step">01</span><h2>Choose a channel</h2></div></div>
-<div class="ct-list">
-{_ch("mail","Email","Questions and orders","For questions, bug reports or feedback.","mailto:"+_MAIL,"Send an email",ext=False)}
-{_ch("send","Telegram","Usually fastest","Orders, payment receipts and quick questions.",SOCIALS[1][1],"Message on Telegram")}
-{_ch("chat","WhatsApp","Questions and feedback","Message us on WhatsApp for questions or feedback. Please never send passwords or private account details.",_WA,"Chat on WhatsApp")}
-{_ch("chart","TradingView","Scripts","Our scripts and profile live here. Comment on a script page or message the profile.",SOCIALS[0][1],"Open TradingView profile")}
-</div>
-<p class="ct-mail">Email: <a href="mailto:{_MAIL}">{_MAIL}</a></p></div>
-<aside class="ct-side">
-<div class="pr-tier ct-card"><h3>Orders and payments</h3><p class="pr-tag">Paid for a report, a service or a plan? Here is what to send.</p>
-<ol class="ct-steps"><li><b>Use your login email</b><span>Write from the email you log in with, so we can find your account.</span></li>
-<li><b>Say what you bought</b><span>The plan, report or service, and your notes.</span></li>
-<li><b>Attach your files</b><span>The Pine file or trade export. Paid with GCash? Add the receipt screenshot.</span></li></ol>
-<a class="btn pr-cta" href="{SOCIALS[1][1]}" target="_blank" rel="noopener noreferrer">Message on Telegram</a></div>
-<div class="pr-tier ct-card"><h3>Need help with an audit?</h3><p class="pr-tag">Describe the problem and the rule id (for example INT003). You do not need to share your full source code.</p></div>
+_SUP="&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#103;&#111;&#108;&#100;&#115;&#116;&#114;&#97;&#116;&#101;&#103;&#121;&#105;&#110;&#115;&#112;&#101;&#99;&#116;&#111;&#114;&#46;&#99;&#111;&#109;"
+def _cx_ch(icon,name,use,val,href,ext=True):
+    t=' target="_blank" rel="noopener noreferrer"' if ext else ""
+    return (f'<a class="cx-ch" href="{href}"{t}><span class="cx-ic">{_cicon(icon)}</span><span class="cx-chx"><b>{name}</b><small>{use}</small>'
+            f'<span class="cx-v">{val}</span></span><span class="cx-ar" aria-hidden="true">&rarr;</span></a>')
+_CX_TICK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'
+page("contact.html","Contact | Gold Strategy Lab","Contact Gold Strategy Lab: questions about the inspector and audit reports, orders and payments, or our TradingView scripts.",f'''
+<section class="hero pr-hero cx-hero"><div class="wrap"><div class="eyebrow">Contact</div><h1>Talk to <span class="cx-gold">Gold Strategy Lab<sup class="cx-tm">&trade;</sup></span></h1>
+<p class="lead">Trading Technology &amp; Research. Questions about the inspector, an audit report, an order or our TradingView scripts: send us a message or use one of our official channels.</p>
+<ul class="cx-facts"><li>{_CX_TICK}Official channels only</li><li>{_CX_TICK}Secure checkout: PayPal, cards, Binance Pay, GCash</li><li>{_CX_TICK}Gold (XAU/USD) specialists</li></ul></div></section>
+<section class="pr-sec cx-sec"><div class="wrap"><div class="cx-grid">
+<div class="cx-card cx-form-card"><div class="cx-ch-h"><span class="pr-step">01</span><h2>Send us a message</h2><p>It goes straight to our support team, and we reply to the e-mail you enter.</p></div>
+<form id="cx-form" class="cx-form" novalidate autocomplete="on">
+<div class="cx-row"><label><span>Your name</span><input name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name"></label>
+<label><span>E-mail <em>*</em></span><input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></label></div>
+<label><span>Topic</span><select name="topic"><option>Inspector and audit reports</option><option>Orders and payments</option><option>TradingView scripts</option><option>Business and partnerships</option><option>Something else</option></select></label>
+<label><span>Message <em>*</em></span><textarea name="message" rows="6" maxlength="2000" required placeholder="How can we help? For an audit, include the rule id (for example INT003)."></textarea></label>
+<label class="cx-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<div class="cx-send"><button class="btn" type="submit">Send message</button><small>Please never send passwords, API keys or card numbers.</small></div>
+<p class="cx-out" role="status" hidden></p></form></div>
+<aside class="cx-side">
+<div class="cx-card"><div class="cx-ch-h"><span class="pr-step">02</span><h2>Official channels</h2></div>
+<div class="cx-chs">
+{_cx_ch("mail","E-mail","Support, orders and business",_SUP,"mailto:"+_SUP,ext=False)}
+{_cx_ch("send","Telegram","Usually the fastest reply","Message us",SOCIALS[1][1])}
+{_cx_ch("chat","WhatsApp","Questions and feedback","Chat with us",_WA)}
+{_cx_ch("chart","TradingView","Our scripts and profile","Open profile",SOCIALS[0][1])}
+</div></div>
+<div class="cx-card cx-orders"><h3>Orders and payments</h3><p>Paid for a plan, a report or a service? Send us:</p>
+<ol class="cx-steps"><li><b>Your login e-mail</b><span>So we can find your account.</span></li><li><b>What you bought</b><span>The plan, report or service, and any notes.</span></li>
+<li><b>Your files or receipt</b><span>The Pine file or trade export. Paid with GCash? Add the receipt screenshot.</span></li></ol></div>
 </aside></div></div></section>
-<section class="pr-sec alt"><div class="wrap"><div class="pr-head"><div><span class="pr-step">02</span><h2>Follow us</h2></div><p>Send a direct message or leave a comment. We read all of them, but we cannot promise a reply time.</p></div>
-<div class="ct-soc">{SOCIAL_HTML}</div></div></section>
-<section class="pr-sec pr-end"><div class="wrap"><div class="ct-warn"><b>Before you write.</b> Never post passwords, API keys or private account details in a public comment. We do not give trading or investment advice.</div></div></section>''')
+<section class="pr-sec alt cx-faq-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">03</span><h2>Before you write</h2></div><p>Quick answers to the questions we get most.</p></div>
+<div class="cx-faq">
+<details><summary>I paid with GCash. How is my plan activated?</summary><p>Send the receipt screenshot with the e-mail you log in with. We check it and activate your plan by hand; each payment adds one month.</p></details>
+<details><summary>Do I need to share my full source code for an audit question?</summary><p>No. Describe the problem and the rule id from your report (for example INT003). That is usually enough for us to help.</p></details>
+<details><summary>Do you give trading or investment advice?</summary><p>No. Gold Strategy Lab builds and audits trading tools. Nothing we send is financial advice, and trading involves a substantial risk of loss.</p></details>
+<details><summary>How do I know a message really comes from you?</summary><p>Our only website is goldstrategyinspector.com. We never ask for passwords, and payments are only made on the provider's own page linked from our site. If something looks like an imitation, tell us through this page.</p></details>
+</div></div></section>
+<section class="pr-sec"><div class="wrap"><div class="pr-head"><div><span class="pr-step">04</span><h2>Follow Gold Strategy Lab</h2></div><p>News, videos and script updates. Send a direct message or leave a comment.</p></div>
+<div class="ct-soc">{SOCIAL_HTML}</div></div></section>''')
 
 
 # ---------------- Guides ----------------
