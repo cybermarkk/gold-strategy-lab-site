@@ -170,6 +170,7 @@
   // ── Tabs: Overview, Mail, Analytics, Sales, Owner tools, Horoscope, Tai Chi (remembered in the address #tab) ──
   var nav = $("nx-nav");
   function showTab(t) {
+    if (t === "taichi") t = "fit";
     var ok = false;
     [].forEach.call(document.querySelectorAll(".nx-pane"), function (p) { var on = p.getAttribute("data-pane") === t; p.hidden = !on; ok = ok || on; });
     if (!ok) return showTab("overview");
@@ -177,7 +178,7 @@
       var on = b.getAttribute("data-tab") === t; b.classList.toggle("on", on);
       if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - 8, behavior: "smooth" });
     });
-    if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
+    if (location.hash.slice(1) !== t && !(t === "fit" && location.hash === "#taichi")) history.replaceState(null, "", "#" + t);
     document.dispatchEvent(new CustomEvent("nx-tab", { detail: t }));
   }
   nav.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { showTab(b.getAttribute("data-tab")); window.scrollTo({ top: $("nx").offsetTop - 10, behavior: "smooth" }); } });
