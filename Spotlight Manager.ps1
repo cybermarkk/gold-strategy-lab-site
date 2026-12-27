@@ -7,6 +7,8 @@ $List = Join-Path $Site 'spotlight.txt'
 $clips = New-Object System.Collections.ArrayList
 $ClipDir = Join-Path $Site 'public\assets\clips'
 $MaxMB = 50
+# Changes made in GSL NEXUS > Media are saved on GitHub: fetch them first so nothing is overwritten.
+Push-Location $Site; git pull -q --rebase --autostash 2>$null; Pop-Location
 
 function Get-ClipId([string]$s) {
   $s = $s.Trim()
@@ -141,6 +143,7 @@ $pub.Add_Click({
     if ($p.ExitCode -ne 0) { throw 'The website build failed. Nothing was published. Ask Claude to look at it.' }
     $status.Text = 'Publishing...'; $f.Refresh()
     Push-Location $Site
+    git pull -q --rebase --autostash 2>$null
     git add -- spotlight.txt public i18n 2>$null
     git commit -q -m 'GSL Spotlight: clips updated with Spotlight Manager' 2>$null
     git push -q 2>$null

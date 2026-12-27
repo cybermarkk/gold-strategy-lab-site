@@ -18,6 +18,14 @@
     { f: "07-leh-sebtni.mp3", t: "ليه سبتني؟", a: "Arabic" },
     { f: "08-brishtir-ronge-prithibi.mp3", t: "বৃষ্টির রঙে পৃথিবী", a: "Bengali" }
   ];
+  /* the built-in list is refreshed from assets/music.json (changed from GSL NEXUS > Media); the list above is the fallback */
+  fetch("/assets/music.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.items || !j.items.length) return;
+    var cur = BUILT[S.bi] && BUILT[S.bi].f;
+    BUILT.length = 0; j.items.forEach(function (x) { if (x && x.f) BUILT.push({ f: x.f, t: x.t || x.f, a: x.a || "" }); });
+    var k = BUILT.map(function (x) { return x.f; }).indexOf(cur); S.bi = k < 0 ? 0 : k;
+    try { paint(); } catch (e) {}
+  }).catch(function () {});
   var S = { src: st.src || "b", tab: st.tab || st.src || "b", i: st.i || 0, bi: st.bi || 0, rep: st.rep == null ? 1 : st.rep, shuf: !!st.shuf,
     vol: st.vol == null ? 0.8 : st.vol, list: [], st: st.st || null, rl: [], ri: -1, lang: null, tag: st.tag || "" };
   var au = new Audio(); au.preload = "metadata"; au.volume = S.vol;

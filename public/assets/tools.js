@@ -175,7 +175,26 @@
   })();
 
   // Left "Watch" panel (present only once a video link is set in build.py).
+  // The clip list is first refreshed from assets/spotlight.json (written by build.py and by GSL NEXUS > Media).
+  function spotEsc(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function spotRows(items) {
+    var ol = document.querySelector("#wt ol.wt-grid"); if (!ol || !items || !items.length) return;
+    ol.innerHTML = items.map(function (c, k) {
+      return '<li><a class="wt-card" href="' + spotEsc(c.page) + '" data-kind="' + spotEsc(c.kind) + '" data-src="' + spotEsc(c.play) + '" data-site="' + spotEsc(c.site) + '" target="_blank" rel="noopener" aria-label="Play: ' + spotEsc(c.t) + '">' +
+        '<span class="wt-no" aria-hidden="true">' + (k + 1) + '</span>' +
+        (c.kind === "yt" ? '<span class="wt-th"><img src="assets/yt/' + spotEsc(c.yt) + '.jpg" width="270" height="480" alt="" loading="lazy"><span class="wt-pl" aria-hidden="true"></span></span>'
+          : '<span class="wt-th wt-gen" aria-hidden="true"><i>' + spotEsc(String(c.site).slice(0, 9)) + '</i><span class="wt-pl"></span></span>') +
+        '<span class="wt-t">' + spotEsc(c.t) + '</span><span class="wt-go" aria-hidden="true">&#9654;</span></a></li>';
+    }).join("");
+  }
   (function () {
+    var done = false; function go() { if (done) return; done = true; spotInit(); }
+    if (!document.getElementById("wt")) return;
+    setTimeout(go, 2500);
+    fetch("/assets/spotlight.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (!done && j) spotRows(j.items); }).catch(function () {}).then(go);
+  })();
+  function spotInit() {
     var wp = document.getElementById("wt"), wb = document.getElementById("wt-open"), ws = document.getElementById("wt-shade");
     if (!wp || !wb) return;
     var wl = null;
@@ -231,7 +250,7 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) { e.stopImmediatePropagation(); pclose(); } }, true);
     }
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wp.hidden) wc(); });
-  })();
+  }
 
   // Phones and tablets: the side tabs stay hidden behind small golden arrows (styles: .st-arrow in style_extra.css).
   // The left arrow slides out GSL Spotlight and GSL NEXUS for a few seconds; the right one opens Trader tools itself.
