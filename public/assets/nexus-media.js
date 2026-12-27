@@ -53,8 +53,9 @@
       '<div class="md-grid">' +
       '<section class="nx-sec md-card" data-l="spotlight"><div class="md-h"><h3>GSL Spotlight videos</h3><span>' + D.spotlight.length + ' clips · top plays first</span></div>' +
       '<div class="md-add"><input class="md-link" placeholder="Paste a YouTube, Vimeo, TikTok, Facebook or .mp4 link" aria-label="Video link"><button type="button" class="btn ghost md-addl">Add link</button>' +
-      '<label class="btn ghost md-up">Upload video<input type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.m4v,.mov" hidden></label></div>' +
-      '<small class="md-hint">Uploaded videos: MP4 or WebM, up to ' + D.lim.clip_mb + ' MB. YouTube plays inside the site; some other sites open in a new tab.</small>' +
+      '<label class="btn ghost md-up md-upv">Upload video<input type="file" accept="video/*" hidden></label></div>' +
+      '<small class="md-hint">Uploaded videos: up to ' + D.lim.clip_mb + ' MB (about 10–30 seconds of phone video). After you choose one, the iPhone may take a minute to prepare it. ' +
+      '<b>Long videos:</b> put them on YouTube (Shorts) and use Add link: they play best on every phone and count as YouTube views.</small>' +
       '<ol class="md-list">' + sp + "</ol></section>" +
       '<section class="nx-sec md-card" data-l="music"><div class="md-h"><h3>Music player songs</h3><span>' + D.music.length + ' built-in songs</span></div>' +
       '<div class="md-add"><label class="btn ghost md-up">Upload MP3<input type="file" accept="audio/mpeg,.mp3" hidden></label></div>' +
@@ -91,12 +92,27 @@
     var t = e.target, l = t.getAttribute("data-l"); if (!l) return;
     var li = t.closest(".md-row"); D[l][+li.getAttribute("data-i")][t.getAttribute("data-f")] = t.value; if (!D.dirty) dirty();
   });
+  var waitT = 0;
+  box.addEventListener("click", function (e) {
+    if (!e.target.closest(".md-upv")) return;
+    say("Choose your video. After you pick it, the phone prepares it (this can take a minute for longer videos) and then the upload starts here.", null);
+    clearTimeout(waitT);
+    waitT = setTimeout(function () {
+      var o = box.querySelector(".md-out"), pr = box.querySelector(".md-prog");
+      if (o && /^Choose your video/.test(o.textContent) && pr && pr.hidden)
+        say("Still waiting for the phone. If nothing happens, the video may be too long: try a shorter clip, or put it on YouTube and use Add link.", false);
+    }, 90000);
+  }, true);
   box.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.classList.contains("md-link")) { e.preventDefault(); box.querySelector(".md-addl").click(); } });
   box.addEventListener("change", function (e) {
     var t = e.target; if (t.type !== "file" || !t.files[0]) return;
+    clearTimeout(waitT);
     var f = t.files[0], music = t.closest(".md-card").getAttribute("data-l") === "music", lim = (music ? D.lim.song_mb : D.lim.clip_mb) * 1048576;
     t.value = "";
-    if (f.size > lim) { say(f.name + " is " + (f.size / 1048576).toFixed(1) + " MB; the limit is " + lim / 1048576 + " MB.", false); return; }
+    if (f.size > lim) {
+      say("This " + (music ? "song" : "video") + " is " + (f.size / 1048576).toFixed(0) + " MB; the limit is " + lim / 1048576 + " MB." +
+        (music ? "" : " Try a shorter clip, or upload it to YouTube and paste the link with Add link."), false); return;
+    }
     upload(f, music);
   });
 
@@ -120,7 +136,9 @@
       }
       dirty(); draw(); say("Uploaded " + j.file + " (" + j.mb + " MB). Check the title, then press Publish.", null);
     };
-    x.onerror = function () { pr.hidden = true; say("Upload failed (connection). Try again.", false); };
+    x.timeout = 300000;
+    x.onerror = function () { pr.hidden = true; say("Upload failed (connection). Check your internet and try again, or use a shorter clip.", false); };
+    x.ontimeout = function () { pr.hidden = true; say("The upload took too long. Try a shorter clip, or put the video on YouTube and use Add link.", false); };
     x.send(f);
   }
 
