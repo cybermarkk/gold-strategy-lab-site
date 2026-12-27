@@ -76,6 +76,7 @@
       var icon = { red: "🔴", amber: "🟠", ok: "🟢" };
       var reds = j.checks.filter(function (c) { return c.level === "red"; }).length;
       var ambers = j.checks.filter(function (c) { return c.level === "amber"; }).length;
+      var hb = $("nx-health-n"); hb.hidden = !(reds + ambers); hb.textContent = reds + ambers; hb.classList.toggle("amber", !reds);
       $("nx-checks").innerHTML = '<p class="nx-banner ' + (reds ? "bad" : ambers ? "warn" : "ok") + '">' +
         (reds || ambers ? reds + " critical and " + ambers + " to fix soon." : "All checks pass. Nothing needs fixing right now.") + "</p>" +
         "<ul>" + j.checks.map(function (c) { return "<li>" + icon[c.level] + " <b>" + esc(c.area) + ":</b> " + esc(c.msg) + "</li>"; }).join("") + "</ul>";
@@ -165,8 +166,81 @@
     });
   }
 
+
+  // ── Tabs: Overview, Mail, Analytics, Sales, Owner tools, Horoscope, Tai Chi (remembered in the address #tab) ──
+  var nav = $("nx-nav");
+  function showTab(t) {
+    var ok = false;
+    [].forEach.call(document.querySelectorAll(".nx-pane"), function (p) { var on = p.getAttribute("data-pane") === t; p.hidden = !on; ok = ok || on; });
+    if (!ok) return showTab("overview");
+    [].forEach.call(nav.children, function (b) {
+      var on = b.getAttribute("data-tab") === t; b.classList.toggle("on", on);
+      if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - 8, behavior: "smooth" });
+    });
+    if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
+    document.dispatchEvent(new CustomEvent("nx-tab", { detail: t }));
+  }
+  nav.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { showTab(b.getAttribute("data-tab")); window.scrollTo({ top: $("nx").offsetTop - 10, behavior: "smooth" }); } });
+  window.addEventListener("hashchange", function () { showTab(location.hash.slice(1)); });
+  if (location.hash.length > 1) showTab(location.hash.slice(1));
+  // unread mail count on the Mail tab
+  new MutationObserver(function () {
+    var n = document.querySelectorAll("#nx-iblist .nx-ibrow.un").length, b = $("nx-mail-n");
+    b.hidden = !n; b.textContent = n > 99 ? "99+" : n;
+  }).observe($("nx-iblist"), { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+
   function fail(id) { return function () { $(id).innerHTML = '<p class="nx-banner bad">Could not load this section. Try Refresh.</p>'; }; }
+
+  // ── Daily Horoscope (owner only: the API checks the sign-in; nothing personal is in this file) ──
+  var horoOff = 0;
+  function ord(n) { return n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"); }
+  function sq(n, c) { var o = ""; for (var i = 0; i < 5; i++) o += i < n ? c : "⬜"; return o; }
+  function loadHoro() {
+    var d = new Date(); d.setDate(d.getDate() + horoOff);
+    var day = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    $("nx-horo").innerHTML = '<p class="nx-load">Reading the sky…</p>';
+    return get("/nexus/horoscope" + (horoOff ? "?day=" + day : "")).then(function (h) {
+      if (h._status !== 200 || !h.planets) throw 0;
+      var b = h.bars, t = h.tarot, m = h.moon;
+      var tr = h.transits.slice(0, 6).map(function (x) {
+        return '<li class="' + (x.good > 0 ? "g" : x.good < 0 ? "c" : "n") + '"><b>' + esc(x.t) + " " + esc(x.aspect) + " natal " + esc(x.n) +
+          "</b> <small>orb " + x.orb + "° · " + esc(x.tone) + "</small><span>" + esc(x.text.split(": ").slice(1).join(": ")) + "</span></li>";
+      }).join("") || '<li class="n">No close transits today: a quiet, steady day.</li>';
+      var pl = h.planets.map(function (p) {
+        return "<tr><td>" + esc(p.glyph + " " + p.body) + "</td><td>" + esc(p.sign_glyph + " " + p.pos) + (p.retro ? ' <em class="hz-rx">℞</em>' : "") +
+          '</td><td class="r">' + p.house + '</td><td class="hz-th">' + esc(p.theme) + "</td></tr>";
+      }).join("");
+      var nt = h.natal.map(function (p) { return "<span>" + esc(p.glyph + " " + p.body + " " + p.sign_glyph + " " + p.pos) + " · H" + p.house + "</span>"; }).join("");
+      $("nx-horo").innerHTML =
+        '<div class="hz-top"><div><b class="hz-t">🌙✨ CANCER ♋ DAILY ✨🌙</b><span>' + esc(h.header) + "</span><span>📅 " + esc(h.pretty) + "</span></div>" +
+        '<div class="hz-rate"><span>Day rating</span><b>' + "⭐".repeat(h.rating) + "</b></div></div>" +
+        '<div class="hz-grid"><div class="hz-card"><h3>🪐 Sky today</h3><p>' + esc(m.phase) + " Moon in <b>" + esc(m.sign) + "</b>, your " + ord(m.house) + " house · " + m.illum + "% lit" +
+        (m.change ? " · moves " + esc(m.change) + " today" : "") + "</p>" + (h.ingress.length ? "<p>🔄 " + esc(h.ingress.join(", ")) + "</p>" : "") +
+        '<ul class="hz-tr">' + tr + "</ul></div>" +
+        '<div class="hz-card"><h3>📊 Today\'s energy</h3><div class="hz-bars">' +
+        "<span>💼 Career</span><b>" + sq(b.career, "🟩") + "</b><span>💰 Money</span><b>" + sq(b.money, "🟨") + "</b>" +
+        "<span>❤️ Love</span><b>" + sq(b.love, "🟥") + "</b><span>🌿 Health</span><b>" + sq(b.health, "🟦") + "</b></div>" +
+        '<h3>🔮 Overall</h3><p>' + esc(h.overall) + "</p></div>" +
+        '<div class="hz-card"><h3>💼 Work &amp; money</h3><p>✅ ' + esc(h.work_do) + "</p><p>🚫 " + esc(h.work_avoid) + "</p>" +
+        "<h3>❤️ Love &amp; family</h3><p>💞 " + esc(h.love) + "</p><h3>🌿 Health</h3><p>🧘 " + esc(h.health) + "</p>" +
+        "<h3>🐉 Fire Dragon tip</h3><p>🔥 " + esc(h.dragon) + "</p></div>" +
+        '<div class="hz-card hz-tarot"><h3>🃏 Tarot card of the day</h3><p class="hz-card-n">' + esc(t.icon + " " + t.name) + " <small>(" + (t.upright ? "Upright ⬆️" : "Reversed 🔄") + ")</small></p>" +
+        "<p>🔑 Keyword: <b>" + esc(t.keyword) + "</b></p><p>💬 " + esc(t.meaning) + "</p>" +
+        '<div class="hz-lucky"><span>🍀 Lucky number <b>' + h.lucky.number + "</b></span><span>🎨 Lucky colour <b>" + esc(h.lucky.colour + " " + h.lucky.colour_icon) + "</b></span>" +
+        "<span>⏰ Best time <b>" + esc(h.best_time) + "</b></span></div><small>Lucky number and colour come from the card.</small></div></div>" +
+        '<details class="hz-more"><summary>Planet positions today</summary><div class="nx-tw"><table class="nx-tb"><tr><th>Planet</th><th>Position</th><th class="r">House</th><th>Area of life</th></tr>' + pl + "</table></div></details>" +
+        '<details class="hz-more"><summary>Your birth chart</summary><div class="hz-natal">' + nt + "</div></details>" +
+        '<p class="hz-note">' + esc(h.method) + " ✨ Your daily inspiration ✨</p>";
+    });
+  }
+  $("nx-horo-day").addEventListener("click", function (e) {
+    var bt = e.target.closest("button"); if (!bt) return;
+    [].forEach.call(this.children, function (c) { c.classList.toggle("on", c === bt); });
+    horoOff = +bt.getAttribute("data-o");
+    loadHoro().catch(fail("nx-horo"));
+  });
   function loadAll() {
+    loadHoro().catch(fail("nx-horo"));
     loadSummary().catch(fail("nx-checks"));
     loadGa().catch(fail("nx-ga"));
     loadSc().catch(fail("nx-sc"));
@@ -203,6 +277,7 @@
     $("nx-body").hidden = false;
     if (gq && gmsg[gq]) $("nx-checks").insertAdjacentHTML("beforebegin", '<p class="nx-banner ' + (gq === "connected" ? "ok" : "warn") + '">' + gmsg[gq] + "</p>");
     loadAll();
+    document.dispatchEvent(new Event("nx-owner"));
   }).catch(function () {
     $("nx-gate").innerHTML = '<div class="acc-card"><p class="acc-msg">The NEXUS service is not reachable right now. Please try again in a minute.</p></div>';
   });
