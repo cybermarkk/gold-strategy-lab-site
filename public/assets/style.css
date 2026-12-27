@@ -1775,3 +1775,7 @@ header.site .ob-pop .ob-it b{color:#f3f5f8}header.site .ob-pop .ob-h a{color:#e3
 .md-add .btn{font-size:14px;padding:9px 16px;line-height:1.2;display:inline-flex;align-items:center}
 @media(max-width:520px){.md-row{flex-wrap:wrap}.md-main{flex:1 1 calc(100% - 80px)}.md-act{flex:1 1 100%;justify-content:flex-end;margin-top:-2px}.md-add .btn{flex:1 1 auto;justify-content:center}}
 @media(max-width:520px){.md-bar{bottom:78px;gap:6px;padding:8px 10px}.md-out{flex-basis:100%;font-size:12px}.md-bar .btn{flex:1 1 0;padding:9px 8px;font-size:13px;justify-content:center}}
+/* NEXUS > Owner tools > Database backup */
+.bk-st{margin:0 0 6px;padding:10px 12px;border-radius:10px;font-size:14px}.bk-st.ok{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35)}.bk-st.warn{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.35)}
+.bk-rows,.bk-note{display:block;color:var(--mute);font-size:12.5px;margin:4px 0;line-height:1.5}
+.bk-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}

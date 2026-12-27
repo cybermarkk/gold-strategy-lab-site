@@ -871,6 +871,7 @@ page("nexus.html","GSL NEXUS - Admin Portal | Gold Strategy Lab","Private owner 
 </div>
 <div class="nx-pane" data-pane="tools" hidden><div class="nx-ph"><h2>Owner tools</h2><span>Phone notifications, plan activation and test alerts</span></div>
 <div class="nx-sec pn-sec"><h2>Phone notifications <small>mail, payments, renewals, site health, horoscope</small></h2><div id="nx-push"><p class="nx-load">Loading…</p></div></div>
+<div class="nx-sec bk-sec"><h2>Database backup <small>members, payments, mail, family, subscriptions</small></h2><div id="nx-backup"><p class="nx-load">Loading…</p></div></div>
 <div class="nx-sec"><h2>Owner tools</h2><div class="nx-tools"><form id="nx-grant" class="nx-grant" autocomplete="off"><b>Activate a plan by hand</b><small>After you have checked a GCash receipt. Each month adds 30 days.</small>
 <label>Member's sign-in email<input name="email" type="email" required placeholder="member@gmail.com"></label><div class="nx-row"><label>Plan<select name="plan"><option value="plus">Plus</option><option value="premium">Premium</option></select></label><label>Months<input name="months" type="number" min="1" max="12" value="1"></label></div><label class="nx-free"><input name="free" type="checkbox"> Free access (no payment, no receipt, e.g. the Google Play reviewer account)</label>
 <button class="btn" type="submit">Activate plan</button><p class="nx-out" id="nx-grant-out" hidden></p></form>
@@ -892,7 +893,7 @@ page("nexus.html","GSL NEXUS - Admin Portal | Gold Strategy Lab","Private owner 
 <div class="nx-sec tc-sec" hidden><div class="nx-h"><h2>Daily Tai Chi <small>animated guide · follow it like a mirror</small></h2></div><div id="nx-tc"><p class="nx-load">Loading…</p></div></div>
 </div>
 </div></div>
-</div></div></section><script src="assets/nexus.js" defer></script><script src="assets/taichi.js" defer></script><script src="assets/exercise.js" defer></script><script src="assets/nexus-media.js" defer></script>''')
+</div></div></section><script src="assets/nexus.js" defer></script><script src="assets/taichi.js" defer></script><script src="assets/exercise.js" defer></script><script src="assets/nexus-media.js" defer></script><script src="assets/nexus-backup.js" defer></script>''')
 PAGES.remove("nexus.html")  # private: never in the sitemap or translations
 _a=open("nexus.html",encoding="utf8").read().replace('<meta name="viewport"','<meta name="robots" content="noindex,nofollow"><meta name="viewport"',1)
 open("nexus.html","w",encoding="utf8").write(_a)
