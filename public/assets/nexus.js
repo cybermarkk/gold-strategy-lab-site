@@ -492,6 +492,7 @@
     $("nx-body").hidden = false;
     if (gq && gmsg[gq]) $("nx-checks").insertAdjacentHTML("beforebegin", '<p class="nx-banner ' + (gq === "connected" ? "ok" : "warn") + '">' + gmsg[gq] + "</p>");
     loadAll();
+    try { localStorage.setItem("gsl-owner", "1"); } catch (e) {}
     document.dispatchEvent(new Event("nx-owner"));
   }).catch(function () {
     $("nx-gate").innerHTML = '<div class="acc-card"><p class="acc-msg">The NEXUS service is not reachable right now. Please try again in a minute.</p></div>';

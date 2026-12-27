@@ -1,6 +1,6 @@
 import os
 # Header LIVE pill: green LIVE while the gold market is open, grey CLOSED on weekends, the daily break and holidays
-LC_JS = '<script src="/assets/live-pill.js" defer></script>'
+LC_JS = '<script src="/assets/live-pill.js" defer></script><script src="/assets/owner-bell.js" defer></script>'
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),"public"))
 SITE="https://www.goldstrategyinspector.com"
 PAGES=[]

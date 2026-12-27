@@ -1731,3 +1731,18 @@ html body header.site .hdr-x .mp-s.mini .mp-info .mp-note{margin:0}
 .fm-past{margin-top:14px;color:var(--mute);font-size:13px}.fm-past summary{cursor:pointer}
 @media(max-width:700px){.fm-row{grid-template-columns:1fr}.fm-grid{grid-template-columns:1fr}}
 .fx-nopic{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:12px}
+/* Owner notification bell (top bar, owner devices only) */
+.ob-wrap{position:relative;display:inline-flex;align-items:center;margin-right:8px}
+.ob-btn{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#1a1408,#0c0b08);color:#f0c24e;border:0;box-shadow:inset 0 0 0 1.5px #e7b53f;cursor:pointer}
+.ob-n{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#ff3b30;color:#fff;font:700 11px/19px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #0b0f15}
+.ob-n[hidden]{display:none}
+.ob-pop{position:absolute;right:0;top:48px;width:min(360px,92vw);max-height:70vh;overflow:auto;background:#121923;border:1px solid var(--line2);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:2000}
+.ob-pop[hidden]{display:none}
+.ob-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#121923}.ob-h a{font-size:13px}
+.ob-it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none!important}
+.ob-it:hover{background:var(--card)}.ob-it b{font-size:14px}.ob-it span{grid-column:1;font-size:13px;color:var(--mute);line-height:1.4}.ob-it small{grid-row:1;grid-column:2;color:var(--mute);font-size:12px}
+.ob-it.un{background:rgba(227,187,85,.07)}.ob-it.un b:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e3bb55;margin-right:7px;vertical-align:2px}
+.ob-empty{padding:16px;color:var(--mute);font-size:13px;margin:0}
+@media(max-width:700px){.ob-btn{width:34px;height:34px;border-radius:10px}.ob-wrap{margin-right:6px}.ob-pop{position:fixed;right:8px;left:8px;width:auto;top:64px}}
+header.site .ob-pop a.ob-it{display:grid!important}header.site .ob-pop .ob-h a{display:inline!important}
+header.site .ob-pop .ob-it b{color:#f3f5f8}header.site .ob-pop .ob-h a{color:#e3bb55}

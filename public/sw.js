@@ -2,7 +2,7 @@
    Pages, styles and scripts: always from the network first, so updates show at once; the saved copy is used only
    when the visitor is offline. Images: saved copy first, refreshed in the background. Music, the inspector API and
    every other site are never touched (only same-site GET requests are handled). */
-var V = "gsl-v3", CORE = ["/offline.html", "/icon-192.png", "/assets/mark.svg"];
+var V = "gsl-v4", CORE = ["/offline.html", "/icon-192.png", "/assets/mark.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });
@@ -37,19 +37,26 @@ self.addEventListener("fetch", function (e) {
 });
 
 // ── Phone notifications (sent only to the site owner's devices, switched on in GSL NEXUS) ──
+// Shows a banner like any other app, and a red count on the app icon (cleared when NEXUS is opened).
+var BADGE_N = 0;
 self.addEventListener("push", function (e) {
   var d = {};
-  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Gold Strategy Lab", {
-    body: d.body || "", icon: d.icon || "/icon-192.png", badge: d.badge || "/favicon-48.png",
-    tag: d.tag || "gsl", renotify: true, data: { url: d.url || "/nexus.html" }, vibrate: [120, 60, 120]
-  }));
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
+  BADGE_N++;
+  var shown = self.registration.showNotification(d.title || "Gold Strategy Lab", {
+    body: d.body || "", icon: "/icon-192.png", tag: d.tag || "gsl", data: { url: d.url || "/nexus.html" }
+  });
+  var badge = (self.navigator && self.navigator.setAppBadge) ? self.navigator.setAppBadge(BADGE_N).catch(function () {}) : Promise.resolve();
+  e.waitUntil(Promise.all([shown, badge]));
+});
+self.addEventListener("message", function (e) {
+  if (e.data === "gsl-clear-badge") { BADGE_N = 0; if (self.navigator && self.navigator.clearAppBadge) self.navigator.clearAppBadge().catch(function () {}); }
 });
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
   var url = new URL((e.notification.data && e.notification.data.url) || "/nexus.html", self.location.origin).href;
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) {
-    for (var i = 0; i < cs.length; i++) { if (cs[i].url.indexOf("/nexus.html") > -1 && "focus" in cs[i]) { cs[i].navigate(url); return cs[i].focus(); } }
+    for (var i = 0; i < cs.length; i++) { if ("focus" in cs[i]) { if (cs[i].navigate) cs[i].navigate(url); return cs[i].focus(); } }
     return self.clients.openWindow(url);
   }));
 });
