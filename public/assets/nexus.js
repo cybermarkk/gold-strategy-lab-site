@@ -211,7 +211,7 @@
           '</td><td class="r">' + p.house + '</td><td class="hz-th">' + esc(p.theme) + "</td></tr>";
       }).join("");
       var nt = h.natal.map(function (p) { return "<span>" + esc(p.glyph + " " + p.body + " " + p.sign_glyph + " " + p.pos) + " · H" + p.house + "</span>"; }).join("");
-      $("nx-horo").innerHTML =
+      $("nx-horo").innerHTML = (h.born ? ageCard(h.born) : "") +
         '<div class="hz-top"><div><b class="hz-t">🌙✨ CANCER ♋ DAILY ✨🌙</b><span>' + esc(h.header) + "</span><span>📅 " + esc(h.pretty) + "</span></div>" +
         '<div class="hz-rate"><span>Day rating</span><b>' + "⭐".repeat(h.rating) + "</b></div></div>" +
         '<div class="hz-grid"><div class="hz-card"><h3>🪐 Sky today</h3><p>' + esc(m.phase) + " Moon in <b>" + esc(m.sign) + "</b>, your " + ord(m.house) + " house · " + m.illum + "% lit" +
@@ -231,6 +231,7 @@
         '<details class="hz-more"><summary>Planet positions today</summary><div class="nx-tw"><table class="nx-tb"><tr><th>Planet</th><th>Position</th><th class="r">House</th><th>Area of life</th></tr>' + pl + "</table></div></details>" +
         '<details class="hz-more"><summary>Your birth chart</summary><div class="hz-natal">' + nt + "</div></details>" +
         '<p class="hz-note">' + esc(h.method) + " ✨ Your daily inspiration ✨</p>";
+      ageCalc();
     });
   }
   $("nx-horo-day").addEventListener("click", function (e) {
@@ -266,7 +267,112 @@
       $("nx-subs").innerHTML = head + '<div class="sb-grid">' + cards + '</div><p class="hz-note">' + esc(j.note) + "</p>";
     });
   }
+
+  // ── Phone notifications (Web Push to the owner's own devices) ──
+  function pst(path, body) {
+    return fetch(API + path, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+  function b64key(k) {
+    var p = "=".repeat((4 - k.length % 4) % 4), raw = atob((k + p).replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i);
+    return a;
+  }
+  function device() {
+    var u = navigator.userAgent;
+    var os = /iPhone|iPad/.test(u) ? "iPhone/iPad" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac/.test(u) ? "Mac" : "Device";
+    var app = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone ? "app" : "browser";
+    return os + " · " + app;
+  }
+  function loadPush() {
+    var box = $("nx-push");
+    var ios = /iPhone|iPad/.test(navigator.userAgent), standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+    var can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    return get("/nexus/push/status").then(function (st) {
+      if (st._status !== 200) throw 0;
+      return (can ? navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }) : Promise.resolve(null)).then(function (sub) {
+        var on = !!sub, perm = can ? Notification.permission : "unsupported";
+        var h = '<div class="pn-grid"><div class="pn-state ' + (on ? "on" : "off") + '"><span class="pn-dot"></span><div><b>' +
+          (on ? "On for this device" : "Off on this device") + "</b><small>" + esc(device()) + " · " + st.devices + " device" + (st.devices === 1 ? "" : "s") + " switched on</small></div></div>";
+        if (!st.configured) h += '<p class="nx-banner warn">The server key is not set yet. Add VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY to gsl-api on Render.</p>';
+        else if (!can) h += '<p class="nx-banner warn">' + (ios && !standalone ? "On iPhone: tap Share → Add to Home Screen, open Gold Strategy Lab from the Home Screen, then switch notifications on here." : "This browser cannot show notifications.") + "</p>";
+        else if (perm === "denied") h += '<p class="nx-banner bad">Notifications are blocked for this site. Allow them in the browser or phone settings, then reload.</p>';
+        h += '<div class="pn-btns">' + (st.configured && can && perm !== "denied" ? (on ? '<button class="btn ghost" type="button" id="pn-off">Turn off on this device</button>' :
+          '<button class="btn" type="button" id="pn-on">🔔 Turn on notifications on this device</button>') : "") +
+          (st.configured && st.devices ? '<button class="btn ghost" type="button" id="pn-test">Send a test</button>' : "") + '</div><p class="nx-out" id="pn-out" hidden></p>' +
+          '<ul class="pn-list"><li>📩 New e-mail to admin@ or support@</li><li>💰 Payments, orders and custom offers paid</li><li>💳 Subscription renewing tomorrow (9 AM)</li>' +
+          '<li>🔴 New critical Site Health problem</li><li>🌙 Daily horoscope (7 AM)</li></ul></div>';
+        box.innerHTML = h;
+        var o = function (t, ok) { var e = $("pn-out"); e.textContent = t; e.className = "nx-out " + (ok ? "nx-up" : "nx-down"); e.hidden = false; };
+        if ($("pn-on")) $("pn-on").onclick = function () {
+          this.disabled = true;
+          Notification.requestPermission().then(function (p) {
+            if (p !== "granted") throw new Error("Permission was not given.");
+            return navigator.serviceWorker.ready.then(function (r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64key(st.key) }); });
+          }).then(function (s) { return pst("/nexus/push/subscribe", { subscription: s.toJSON(), device: device() }); })
+            .then(function (j) { if (j._status !== 200) throw new Error(j.detail || "The server did not save it."); return pst("/nexus/push/test"); })
+            .then(function () { loadPush(); }).catch(function (e) { o(e.message || "Could not switch on.", false); loadPush(); });
+        };
+        if ($("pn-off")) $("pn-off").onclick = function () {
+          sub.unsubscribe().then(function () { return pst("/nexus/push/unsubscribe", { endpoint: sub.endpoint }); }).then(function () { loadPush(); });
+        };
+        if ($("pn-test")) $("pn-test").onclick = function () {
+          pst("/nexus/push/test").then(function (j) { o(j._status === 200 && j.ok ? "Sent to " + j.sent + " device(s). It should appear in a few seconds." : (j.detail || "Nothing was delivered."), j.ok); });
+        };
+      });
+    });
+  }
+
+  // ── Age calculator (Horoscope tab) ──
+  var ageTimer = null;
+  function ageParts(from, to) {
+    var y = to.getFullYear() - from.getFullYear(), m = to.getMonth() - from.getMonth(), d = to.getDate() - from.getDate();
+    if (d < 0) { m--; d += new Date(to.getFullYear(), to.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    return { y: y, m: m, d: d };
+  }
+  function nextBday(b, now) {
+    var n = new Date(now.getFullYear(), b.getMonth(), b.getDate(), b.getHours(), b.getMinutes());
+    if (n <= now) n.setFullYear(n.getFullYear() + 1);
+    return n;
+  }
+  var SIGNS = [[1, 20, "Capricorn ♑"], [2, 19, "Aquarius ♒"], [3, 20, "Pisces ♓"], [4, 20, "Aries ♈"], [5, 21, "Taurus ♉"], [6, 21, "Gemini ♊"], [7, 22, "Cancer ♋"], [8, 23, "Leo ♌"], [9, 23, "Virgo ♍"], [10, 23, "Libra ♎"], [11, 22, "Scorpio ♏"], [12, 22, "Sagittarius ♐"], [12, 31, "Capricorn ♑"]];
+  var CN = ["Monkey 🐒", "Rooster 🐓", "Dog 🐕", "Pig 🐖", "Rat 🐀", "Ox 🐂", "Tiger 🐅", "Rabbit 🐇", "Dragon 🐉", "Snake 🐍", "Horse 🐎", "Goat 🐐"];
+  function sunSign(dt) { var mo = dt.getMonth() + 1, da = dt.getDate(); for (var i = 0; i < SIGNS.length; i++) if (mo < SIGNS[i][0] || (mo === SIGNS[i][0] && da < SIGNS[i][1])) return SIGNS[i][2]; return "Capricorn ♑"; }
+  function ageCard(bornIso) {
+    var born = new Date(bornIso);
+    function tick() {
+      var el = $("ag-live"); if (!el) { clearInterval(ageTimer); return; }
+      var now = new Date(), p = ageParts(born, now), ms = now - born, nb = nextBday(born, now), left = nb - now;
+      var dl = Math.floor(left / 864e5), hl = Math.floor(left / 36e5) % 24, ml = Math.floor(left / 6e4) % 60, sl = Math.floor(left / 1e3) % 60;
+      el.innerHTML = '<div class="ag-big"><b>' + p.y + "</b><span>years</span><b>" + p.m + "</b><span>months</span><b>" + p.d + "</b><span>days</span></div>" +
+        '<div class="ag-stats"><span>⏳ <b>' + Math.floor(ms / 864e5).toLocaleString() + "</b> days lived</span><span>🗓️ <b>" + Math.floor(ms / 6048e5).toLocaleString() + "</b> weeks</span>" +
+        "<span>⏰ <b>" + Math.floor(ms / 36e5).toLocaleString() + "</b> hours</span><span>💓 ~<b>" + Math.round(ms / 6e4 * 72 / 1e6).toLocaleString() + "M</b> heartbeats</span></div>" +
+        '<div class="ag-next">🎂 Next birthday: <b>' + nb.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + "</b> · turning <b>" + (p.y + 1) + "</b>" +
+        '<span class="ag-cd">' + dl + "d " + ("0" + hl).slice(-2) + "h " + ("0" + ml).slice(-2) + "m " + ("0" + sl).slice(-2) + "s</span></div>";
+    }
+    clearInterval(ageTimer); ageTimer = setInterval(tick, 1000); setTimeout(tick, 0);
+    var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    return '<div class="hz-card ag-card"><div class="ag-h"><h3>🎂 Your age, live</h3><small>Born ' + born.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+      " · " + sunSign(born) + " · Fire " + CN[born.getFullYear() % 12] + "</small></div><div id=\"ag-live\"></div>" +
+      '<details class="ag-calc"><summary>🧮 Age calculator (any date)</summary><div class="ag-row"><label>Date of birth<input type="date" id="ag-b" value="' + iso(born) + '"></label>' +
+      '<label>Age on<input type="date" id="ag-t" value="' + iso(new Date()) + '"></label></div><p class="ag-res" id="ag-res"></p></details></div>';
+  }
+  function ageCalc() {
+    var b = $("ag-b"), t = $("ag-t"), r = $("ag-res"); if (!b) return;
+    function run() {
+      if (!b.value || !t.value) { r.textContent = ""; return; }
+      var B = new Date(b.value + "T00:00:00"), T = new Date(t.value + "T00:00:00");
+      if (T < B) { r.textContent = "The second date must be after the date of birth."; return; }
+      var p = ageParts(B, T), days = Math.round((T - B) / 864e5), nb = nextBday(B, T);
+      r.innerHTML = "<b>" + p.y + " years, " + p.m + " months, " + p.d + " days</b><br>" + days.toLocaleString() + " days · " + Math.floor(days / 7).toLocaleString() + " weeks · " +
+        (p.y * 12 + p.m).toLocaleString() + " months<br>Born on a " + B.toLocaleDateString("en-US", { weekday: "long" }) + " · " + sunSign(B) + " · " + CN[B.getFullYear() % 12] +
+        "<br>Next birthday in " + Math.ceil((nb - T) / 864e5) + " days (turning " + (p.y + 1) + ")";
+    }
+    b.oninput = t.oninput = run; run();
+  }
   function loadAll() {
+    loadPush().catch(fail("nx-push"));
     loadSubs().catch(fail("nx-subs"));
     loadHoro().catch(fail("nx-horo"));
     loadSummary().catch(fail("nx-checks"));

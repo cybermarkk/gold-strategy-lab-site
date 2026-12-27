@@ -35,3 +35,21 @@ self.addEventListener("fetch", function (e) {
     e.respondWith(fetch(r).then(function (res) { return save(r, res); }).catch(function () { return caches.match(r); }));
   }
 });
+
+// ── Phone notifications (sent only to the site owner's devices, switched on in GSL NEXUS) ──
+self.addEventListener("push", function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Gold Strategy Lab", {
+    body: d.body || "", icon: d.icon || "/icon-192.png", badge: d.badge || "/favicon-48.png",
+    tag: d.tag || "gsl", renotify: true, data: { url: d.url || "/nexus.html" }, vibrate: [120, 60, 120]
+  }));
+});
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var url = new URL((e.notification.data && e.notification.data.url) || "/nexus.html", self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) {
+    for (var i = 0; i < cs.length; i++) { if (cs[i].url.indexOf("/nexus.html") > -1 && "focus" in cs[i]) { cs[i].navigate(url); return cs[i].focus(); } }
+    return self.clients.openWindow(url);
+  }));
+});

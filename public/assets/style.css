@@ -1594,3 +1594,22 @@ html body header.site .hdr-x .mp-s.mini .mp-info .mp-note{margin:0}
 .sb-meta{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}.sb-meta a{color:var(--gold2,#e3bb55)}
 @media(max-width:760px){.sb-grid{grid-template-columns:1fr}}
 .nx-badge[hidden]{display:none!important}
+/* NEXUS phone notifications card */
+.pn-grid{display:flex;flex-direction:column;gap:12px}
+.pn-state{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pn-state div{display:flex;flex-direction:column}.pn-state small{color:var(--mute);font-size:13px}
+.pn-dot{width:12px;height:12px;border-radius:50%;background:#6b7280;flex:0 0 12px}.pn-state.on .pn-dot{background:#2ecc71;box-shadow:0 0 0 5px rgba(46,204,113,.18)}
+.pn-btns{display:flex;flex-wrap:wrap;gap:8px}
+.pn-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:13.5px;color:var(--mute)}
+@media(max-width:760px){.pn-list{grid-template-columns:1fr}}
+/* Horoscope age calculator */
+.ag-card{margin-bottom:14px;background:linear-gradient(135deg,rgba(227,187,85,.14),rgba(199,155,255,.08) 60%,transparent),var(--bg2)}
+.ag-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}.ag-h h3{margin:0!important}.ag-h small{color:var(--mute);font-size:13px}
+.ag-big{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:10px 0 6px}.ag-big b{font-size:38px;line-height:1;color:#f3d27a;font-weight:700}.ag-big span{color:var(--mute);margin-right:12px;font-size:14px}
+.ag-stats{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.ag-stats span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-size:13px}
+.ag-next{font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ag-cd{margin-left:auto;font-variant-numeric:tabular-nums;background:rgba(227,187,85,.15);border:1px solid rgba(227,187,85,.45);color:#f3d27a;border-radius:9px;padding:4px 10px;font-weight:600}
+.ag-calc{margin-top:12px}.ag-calc summary{cursor:pointer;color:#e9c766;font-size:14px}
+.ag-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.ag-row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.ag-row input{background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;font:inherit;color-scheme:dark}
+.ag-res{font-size:14px;line-height:1.6;margin:10px 0 0}
