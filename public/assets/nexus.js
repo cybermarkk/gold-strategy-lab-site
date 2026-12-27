@@ -291,7 +291,7 @@
     var can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
     return get("/nexus/push/status").then(function (st) {
       if (st._status !== 200) throw 0;
-      var swReady = can ? Promise.race([navigator.serviceWorker.getRegistration().then(function (r) { return r || navigator.serviceWorker.register("/sw.js"); }),
+      var swReady = can ? Promise.race([navigator.serviceWorker.getRegistration().then(function (r) { return r || navigator.serviceWorker.register("/sw.js"); }).catch(function () { return null; }),
         new Promise(function (res) { setTimeout(function () { res(null); }, 4000); })]) : Promise.resolve(null);
       return swReady.then(function (r) { return r && r.pushManager ? r.pushManager.getSubscription().catch(function () { return null; }) : null; }).then(function (sub) {
         var on = !!sub, perm = can ? Notification.permission : "unsupported";
