@@ -1,6 +1,6 @@
 import os
 # Header LIVE pill: green LIVE while the gold market is open, grey CLOSED on weekends, the daily break and holidays
-LC_JS = '<script>(function(){var e=document.currentScript.previousElementSibling;function t(){var o={};new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});var w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday),m=(+o.hour%24)*60+(+o.minute),hol=(o.month==="12"&&o.day==="25")||(o.month==="1"&&o.day==="1");var op=!hol&&(w===0?m>=1080:w===5?m<1020:w===6?false:(m<1020||m>=1080));e.classList.toggle("off",!op);e.lastChild.textContent=op?"LIVE":"CLOSED";e.parentNode.title=op?"Gold market open: live":"Gold market closed now: reopens at 6 PM New York time"}t();setInterval(t,30000)})()</script>'
+LC_JS = '<script src="/assets/live-pill.js" defer></script>'
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),"public"))
 SITE="https://www.goldstrategyinspector.com"
 PAGES=[]
