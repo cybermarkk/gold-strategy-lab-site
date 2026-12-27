@@ -1,5 +1,5 @@
 /* Gold Strategy Lab holiday look. It switches itself on and off by the visitor's own calendar, every year:
-     Christmas  15 to 26 December      New Year  1 to 7 January
+     Christmas  15 to 26 December      New Year  27 December to 7 January, with a live countdown to midnight until 1 January
    A page left open at midnight changes over by itself. Preview any day: ?holiday=christmas, ?holiday=newyear, ?holiday=off
    It only adds a layer on top: the page background, price ribbon and side tabs are not changed.
    Loaded right after the header so nothing on the page jumps. Styles: style_extra.css, artwork: rendered in 3D by tools/holiday_art */
@@ -20,7 +20,13 @@
     tr: ["Mutlu Noeller", "Mutlu Yıllar", "Gold Strategy Lab'dan", "Kapat"],
     ru: ["С Рождеством", "С Новым годом", "от Gold Strategy Lab", "Закрыть"]
   };
-  var t = T[(d.lang || "en").slice(0, 2)] || T.en;
+  var C = { /* countdown: [days, hours, minutes, seconds] */
+    en: ["Days", "Hours", "Minutes", "Seconds"], fr: ["Jours", "Heures", "Minutes", "Secondes"], es: ["Días", "Horas", "Minutos", "Segundos"],
+    ar: ["أيام", "ساعات", "دقائق", "ثوانٍ"], pt: ["Dias", "Horas", "Minutos", "Segundos"], bn: ["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"],
+    tl: ["Araw", "Oras", "Minuto", "Segundo"], hi: ["दिन", "घंटे", "मिनट", "सेकंड"], ur: ["دن", "گھنٹے", "منٹ", "سیکنڈ"],
+    id: ["Hari", "Jam", "Menit", "Detik"], tr: ["Gün", "Saat", "Dakika", "Saniye"], ru: ["Дней", "Часов", "Минут", "Секунд"]
+  };
+  var lg = (d.lang || "en").slice(0, 2), t = T[lg] || T.en, cl = C[lg] || C.en, cdT = 0;
   var force = (/[?&]holiday=(christmas|newyear|off)\b/.exec(location.search) || [])[1];
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var now = "", strip, garland, cv, cx, raf = 0, bits = [], sparks = [], last = 0, shows = 0, nextShow = 0, W, H;
@@ -28,11 +34,11 @@
   function season() {
     if (force) return force === "off" ? "" : force;
     var n = new Date(), m = n.getMonth(), day = n.getDate();
-    return m === 11 && day >= 15 && day <= 26 ? "christmas" : m === 0 && day <= 7 ? "newyear" : "";
+    return m === 11 && day >= 15 && day <= 26 ? "christmas" : (m === 11 && day >= 27) || (m === 0 && day <= 7) ? "newyear" : "";
   }
   function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; }
   function stop() { cancelAnimationFrame(raf); raf = 0; if (cv) { cv.remove(); cv = null; } bits = []; sparks = []; }
-  function clear() { stop(); if (strip) strip.remove(); strip = garland = null; d.removeAttribute("data-holiday"); }
+  function clear() { stop(); clearInterval(cdT); cdT = 0; if (strip) strip.remove(); strip = garland = null; d.removeAttribute("data-holiday"); }
 
   function show(s) {
     clear(); now = s; if (!s) return;
@@ -48,6 +54,18 @@
     var x = el("button", "", "×"); x.type = "button"; x.setAttribute("aria-label", t[3]);
     x.addEventListener("click", function () { strip.classList.add("hol-min"); strip.querySelectorAll("p,button,.hol-tree,.hol-gifts").forEach(function (e) { e.remove(); }); stop(); try { localStorage.setItem(key, id); } catch (e) {} });
     strip.appendChild(p); strip.appendChild(x);
+    var goal = new Date(y, 0, 1);                                   /* midnight on 1 January, on the visitor's own clock */
+    if (s === "newyear" && goal - new Date() > 0) {
+      var cd = el("div", "hol-cd"); cd.setAttribute("role", "timer"); var nums = [];
+      cl.forEach(function (lbl) { var c = el("span", ""), v = el("strong", "", "00"); c.appendChild(v); c.appendChild(el("small", "", lbl)); cd.appendChild(c); nums.push(v); });
+      p.insertBefore(cd, p.lastChild); strip.classList.add("hol-cdon");
+      var tickCd = function () {
+        var left = Math.max(0, Math.floor((goal - new Date()) / 1000));
+        [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60].forEach(function (n, i) { nums[i].textContent = (n < 10 ? "0" : "") + n; });
+        if (!left) { clearInterval(cdT); cdT = 0; cd.remove(); strip.classList.remove("hol-cdon"); shows = 0; nextShow = 0; }   /* midnight: fireworks again */
+      };
+      tickCd(); cdT = setInterval(tickCd, 1000);
+    }
     if (!still) start();
   }
 

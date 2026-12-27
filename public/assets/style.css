@@ -1263,12 +1263,18 @@ html.gsl-app .cb-fab,html.gsl-app .tsi{bottom:calc(80px + env(safe-area-inset-bo
 .hol-s button{position:absolute;right:62px;bottom:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(10,14,20,.6);color:#fff3d6;font-size:21px;line-height:1;cursor:pointer}
 .hol-s button:hover{background:rgba(10,14,20,.9)}
 [dir=rtl] .hol-s button{right:auto;left:62px}
+.hol-s.hol-cdon{height:340px}.hol-cdon p{top:132px;gap:10px}
+.hol-cd{display:flex;gap:12px;justify-content:center;direction:ltr}
+.hol-cd span{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:10px 8px 8px;border-radius:14px;background:rgba(7,10,24,.62);border:1px solid rgba(255,215,106,.55);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(3px)}
+.hol-cd strong{font:800 36px/1 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#ffe08c;text-shadow:0 0 12px rgba(255,200,80,.45)}
+.hol-cd small{margin-top:5px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff3d6}
 .hol-min{height:104px;background:none!important;border:0}.hol-min .hol-g{height:102px;background-size:583px 102px}
 .hol-c{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
 @media(max-width:1000px){.hol-tree{left:24px}.hol-gifts{right:24px;width:190px;height:120px}.hol-s p{left:225px;right:215px}.hol-s b{font-size:38px}}
 /* phones: the greeting sits below the three side tabs; a small tree and gifts stand either side */
 @media(max-width:700px){.hol-s{height:236px}.hol-g{height:105px;background-size:600px 105px}.hol-s p{left:12px;right:12px;top:101px;gap:3px}.hol-s b{font-size:31px}.hol-s p span{font-size:14px}.hol-tree{left:10px;width:76px;height:90px;bottom:3px}.hol-gifts{right:44px;width:104px;height:66px;bottom:-4px}.hol-s button{right:6px;bottom:auto;top:48px}[dir=rtl] .hol-s button{left:6px}.hol-min{height:78px}.hol-min .hol-g{height:77px;background-size:440px 77px}}
-@media(max-width:374px){.hol-s b{font-size:26px}}
+@media(max-width:700px){.hol-s.hol-cdon{height:296px}.hol-cdon p{top:96px;gap:6px}.hol-cd{gap:6px}.hol-cd span{min-width:60px;padding:7px 4px 6px;border-radius:11px}.hol-cd strong{font-size:24px}.hol-cd small{font-size:9.5px;letter-spacing:.04em}}
+@media(max-width:374px){.hol-s b{font-size:26px}.hol-cd span{min-width:54px}}
 /* light mode flips the whole page's colours; flip these back so red stays red and green stays green */
 [data-theme=light] .hol-s{filter:invert(1) hue-rotate(180deg)}
 @media(prefers-reduced-motion:reduce){.hol-s i{animation:none;opacity:.7}}
