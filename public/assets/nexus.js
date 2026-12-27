@@ -239,7 +239,35 @@
     horoOff = +bt.getAttribute("data-o");
     loadHoro().catch(fail("nx-horo"));
   });
+
+  // ── Subscriptions (owner only: dates and amounts come from the API) ──
+  function loadSubs() {
+    return get("/nexus/subscriptions").then(function (j) {
+      if (j._status !== 200 || !j.items) throw 0;
+      var soon = j.items.filter(function (x) { return x.days <= 3; }).length, bd = $("nx-subs-n");
+      bd.hidden = !soon; bd.textContent = soon;
+      var money = function (v) { return v == null ? "—" : "$" + Number(v).toFixed(2); };
+      var nextOne = j.items[0];
+      var head = '<div class="nx-tiles nx-3">' +
+        tile("Next renewal", esc(nextOne.name), esc(nextOne.next_pretty) + " · " + (nextOne.days === 0 ? "today" : nextOne.days === 1 ? "tomorrow" : "in " + nextOne.days + " days")) +
+        tile("Active subscriptions", j.items.length, "all on auto-renew") +
+        tile("Known cost per month", money(j.monthly_known), "yearly plans spread over 12 months") + "</div>";
+      var cards = j.items.map(function (x) {
+        var pct = Math.max(3, Math.min(100, Math.round((1 - x.days / x.period) * 100)));
+        var cls = x.days <= 1 ? "now" : x.days <= 7 ? "soon" : "ok";
+        var when = x.days === 0 ? "Renews today" : x.days === 1 ? "Renews tomorrow" : "Renews in " + x.days + " days";
+        return '<div class="sb-card ' + cls + '"><div class="sb-top"><span class="sb-ic">' + x.icon + '</span><div><b>' + esc(x.name) + "</b><small>" + esc(x.plan) + "</small></div>" +
+          '<span class="sb-amt">' + money(x.amount) + "<small>" + esc(x.billing) + "</small></span></div>" +
+          '<div class="sb-when"><b>' + when + "</b><span>" + esc(x.next_pretty) + "</span></div>" +
+          '<div class="sb-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<ul class="sb-meta"><li>🔔 Reminder: ' + esc(x.reminder) + " (" + esc(x.remind_on) + ")</li><li>💳 " + esc(x.pay) + (x.auto ? " · auto-renew on" : "") + "</li>" +
+          "<li>⚙️ " + (x.manage ? '<a href="' + esc(x.manage) + '" target="_blank" rel="noopener">' + esc(x.manage_txt) + "</a>" : esc(x.manage_txt)) + "</li></ul></div>";
+      }).join("");
+      $("nx-subs").innerHTML = head + '<div class="sb-grid">' + cards + '</div><p class="hz-note">' + esc(j.note) + "</p>";
+    });
+  }
   function loadAll() {
+    loadSubs().catch(fail("nx-subs"));
     loadHoro().catch(fail("nx-horo"));
     loadSummary().catch(fail("nx-checks"));
     loadGa().catch(fail("nx-ga"));

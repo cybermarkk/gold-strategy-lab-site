@@ -1580,3 +1580,17 @@ html body header.site .hdr-x .mp-s.mini .mp-info .mp-note{margin:0}
 .nx-pane>.nx-sec:nth-child(2):last-child>h2,.nx-pane>.nx-sec:nth-child(2):last-child>.nx-h>h2{display:none}
 .nx-pane>.nx-sec:nth-child(2):last-child>.nx-h{justify-content:flex-end;margin-bottom:12px}
 .nx-navf{white-space:nowrap}
+/* NEXUS Subscriptions tab */
+.sb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sb-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:3px solid #2E9E6E}
+.sb-card.soon{border-top-color:#d99a1e}.sb-card.now{border-top-color:#e5534b;box-shadow:0 0 0 1px rgba(229,83,75,.25)}
+.sb-top{display:flex;align-items:center;gap:12px}.sb-top>div{flex:1;display:flex;flex-direction:column}.sb-top b{font-size:16px}.sb-top small{color:var(--mute);font-size:13px}
+.sb-ic{width:40px;height:40px;border-radius:11px;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.sb-amt{text-align:right;font-size:19px;font-weight:600;display:flex;flex-direction:column}.sb-amt small{font-size:12px;color:var(--mute);font-weight:400}
+.sb-when{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px;font-size:14px}.sb-when span{color:var(--mute);font-size:13px}
+.sb-card.soon .sb-when b{color:#e9b04a}.sb-card.now .sb-when b{color:#ff7a6b}
+.sb-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.sb-bar i{display:block;height:100%;background:linear-gradient(90deg,#2E9E6E,#e3bb55)}
+.sb-card.now .sb-bar i{background:linear-gradient(90deg,#e3bb55,#e5534b)}
+.sb-meta{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}.sb-meta a{color:var(--gold2,#e3bb55)}
+@media(max-width:760px){.sb-grid{grid-template-columns:1fr}}
+.nx-badge[hidden]{display:none!important}
