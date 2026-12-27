@@ -1,5 +1,5 @@
 /* Gold Strategy Lab holiday look. It switches itself on and off by the visitor's own calendar, every year:
-     Christmas  15 to 31 December      New Year  1 to 7 January
+     Christmas  15 to 26 December      New Year  1 to 7 January
    A page left open at midnight changes over by itself. Preview any day: ?holiday=christmas, ?holiday=newyear, ?holiday=off
    It only adds a layer on top: the page background, price ribbon and side tabs are not changed.
    Loaded right after the header so nothing on the page jumps. Styles: style_extra.css, artwork: rendered in 3D by tools/holiday_art */
@@ -28,7 +28,7 @@
   function season() {
     if (force) return force === "off" ? "" : force;
     var n = new Date(), m = n.getMonth(), day = n.getDate();
-    return m === 11 && day >= 15 ? "christmas" : m === 0 && day <= 7 ? "newyear" : "";
+    return m === 11 && day >= 15 && day <= 26 ? "christmas" : m === 0 && day <= 7 ? "newyear" : "";
   }
   function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; }
   function stop() { cancelAnimationFrame(raf); raf = 0; if (cv) { cv.remove(); cv = null; } bits = []; sparks = []; }
