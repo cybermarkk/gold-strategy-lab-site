@@ -64,6 +64,7 @@
       '<button type="button" class="btn md-pub"' + (D.dirty ? "" : " disabled") + '>Publish to website</button>' +
       '<button type="button" class="btn ghost md-undo"' + (D.dirty ? "" : " hidden") + '>Undo changes</button></div>';
     if (D.dirty) dirty();
+    else if (D.note) { say(D.note, true); D.note = ""; }
   }
 
   function move(list, i, d) { var j = i + d; if (j < 0 || j >= list.length) return; var t = list[i]; list[i] = list[j]; list[j] = t; dirty(); draw(); }
@@ -131,8 +132,8 @@
       .then(function (j) {
         if (!j.ok) { b.disabled = false; say(j.detail || "Could not publish just now.", false); return; }
         D.dirty = false;
+        D.note = j.changed ? "Published: " + j.clips + " clips, " + j.songs + " songs" + (j.removed ? ", " + j.removed + " old file(s) removed" : "") + ". The website updates in about a minute." : "Nothing had changed.";
         load();
-        setTimeout(function () { say(j.changed ? "Published: " + j.clips + " clips, " + j.songs + " songs" + (j.removed ? ", " + j.removed + " old file(s) removed" : "") + ". The website updates in about a minute." : "Nothing had changed.", true); }, 600);
       });
   }
 
