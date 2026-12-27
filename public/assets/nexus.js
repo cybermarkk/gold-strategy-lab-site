@@ -372,7 +372,85 @@
     }
     b.oninput = t.oninput = run; run();
   }
+
+  // ── Family reminders (owner only: birthdays, document renewals, family dates) ──
+  var FAM = null, famEdit = null;
+  var FK = { birthday: ["🎂", "Birthday"], anniversary: ["💍", "Anniversary"], document: ["🛂", "Document"], event: ["📅", "Event"] };
+  function famSave(items) {
+    return fetch(API + "/nexus/family", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: items }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.detail || "Could not save."); return j; }); });
+  }
+  function famWhen(x) {
+    if (x.when.length === 5) { var d = new Date(2000, +x.when.slice(0, 2) - 1, +x.when.slice(3)); return "Every year · " + d.toLocaleDateString("en-US", { day: "numeric", month: "long" }); }
+    if (x.when.length === 7) return "Once · " + new Date(+x.when.slice(0, 4), +x.when.slice(5) - 1, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    return "Once · " + new Date(x.when + "T00:00:00").toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
+  }
+  function loadFamily() {
+    return get("/nexus/family").then(function (j) { if (j._status !== 200 || !j.items) throw 0; FAM = j; drawFamily(); });
+  }
+  function drawFamily(msg) {
+    var j = FAM, box = $("nx-fam");
+    var soon = j.items.filter(function (x) { return x.days <= 7; }).length, bd = $("nx-fam-n"); bd.hidden = !soon; bd.textContent = soon;
+    var bdays = j.items.filter(function (x) { return x.kind === "birthday"; }), docs = j.items.filter(function (x) { return x.kind === "document"; });
+    var first = j.items[0];
+    function card(x) {
+      var k = FK[x.kind] || FK.event, d = x.days, cls = d === 0 ? "now" : d <= 7 ? "soon" : d <= 30 ? "near" : "";
+      var left = d === 0 ? (x.month_only ? "This month" : "Today 🎉") : x.month_only && d < 31 ? "Next month" : d === 1 ? "Tomorrow" : d + " days";
+      return '<div class="fm-card ' + cls + '"><div class="fm-ic">' + k[0] + '</div><div class="fm-b"><b>' + esc(x.who || x.title) + "</b><span>" + esc(x.kind === "birthday" ? "Birthday" + (x.turning ? " · turns " + x.turning : "") : x.title) +
+        "</span><small>" + esc(x.next_pretty) + (x.note ? " · " + esc(x.note) : "") + '</small></div><div class="fm-left"><b>' + left + "</b>" + (d > 0 && !x.month_only ? "<small>to go</small>" : "") + "</div></div>";
+    }
+    var h = '<div class="nx-tiles">' + tile("Next up", first ? (first.days === 0 ? "Today" : first.days + " days") : "—", first ? esc((first.kind === "birthday" ? "Birthday" : first.title) + " · " + first.who) : "") +
+      tile("This month", j.items.filter(function (x) { return x.days <= 30; }).length, "dates in the next 30 days") +
+      tile("Birthdays", bdays.length, "people") + tile("Documents", docs.length, "renewals and expiry dates") + "</div>" +
+      (msg ? '<p class="nx-banner ' + (msg[1] ? "ok" : "bad") + '">' + esc(msg[0]) + "</p>" : "") +
+      '<p class="fm-note">🔔 Phone notification 7 days before and on the day (8 AM). Document numbers are never stored here.</p>' +
+      '<div class="fm-grid">' + j.items.map(card).join("") + "</div>" +
+      '<div class="fm-tools"><button type="button" class="btn" id="fm-add">＋ Add a reminder</button><button type="button" class="btn ghost" id="fm-man">✎ Edit list</button></div><div id="fm-form"></div>' +
+      (j.past.length ? '<details class="fm-past"><summary>Past dates (' + j.past.length + ")</summary><ul>" + j.past.map(function (x) { return "<li>" + esc(x.title) + " · " + esc(x.who) + " · " + esc(famWhen(x)) + "</li>"; }).join("") + "</ul></details>" : "");
+    box.innerHTML = h;
+    $("fm-add").onclick = function () { famForm(null); };
+    $("fm-man").onclick = famManage;
+  }
+  function famForm(x) {
+    var f = $("fm-form"), yearly = !x || x.when.length === 5, v = x ? x.when : "";
+    var dv = yearly ? (v ? "2000-" + v : "") : (v.length === 7 ? v + "-01" : v);
+    f.innerHTML = '<div class="fm-form"><h4>' + (x ? "Edit reminder" : "New reminder") + '</h4><div class="fm-row">' +
+      '<label>Type<select id="fm-k">' + Object.keys(FK).map(function (k) { return '<option value="' + k + '"' + ((x ? x.kind : "birthday") === k ? " selected" : "") + ">" + FK[k][0] + " " + FK[k][1] + "</option>"; }).join("") + "</select></label>" +
+      '<label>Who<input id="fm-w" maxlength="120" placeholder="e.g. Aunt Rosa" value="' + esc(x ? x.who : "") + '"></label>' +
+      '<label>What<input id="fm-t" maxlength="120" placeholder="e.g. Birthday, Passport expires" value="' + esc(x ? x.title : "Birthday") + '"></label></div><div class="fm-row">' +
+      '<label>Date<input type="date" id="fm-d" value="' + dv + '"></label>' +
+      '<label>Repeats<select id="fm-y"><option value="1"' + (yearly ? " selected" : "") + '>Every year</option><option value="0"' + (yearly ? "" : " selected") + ">Once</option></select></label>" +
+      '<label>Birth year (optional)<input id="fm-b" inputmode="numeric" maxlength="4" placeholder="e.g. 1985" value="' + (x && x.born ? x.born : "") + '"></label></div>' +
+      '<label>Note (optional)<input id="fm-n" maxlength="120" placeholder="e.g. call in the evening, gift idea" value="' + esc(x ? x.note : "") + '"></label>' +
+      '<div class="fm-btns"><button type="button" class="btn" id="fm-s">Save</button><button type="button" class="btn ghost" id="fm-c">Cancel</button></div></div>';
+    $("fm-c").onclick = function () { f.innerHTML = ""; };
+    $("fm-s").onclick = function () {
+      var d = $("fm-d").value; if (!d) { alert("Pick a date."); return; }
+      var y = $("fm-y").value === "1", item = { id: x ? x.id : "u" + Date.now().toString(36), kind: $("fm-k").value, who: $("fm-w").value.trim(), title: $("fm-t").value.trim() || "Reminder",
+        when: y ? d.slice(5) : d, born: $("fm-b").value.trim() || null, note: $("fm-n").value.trim() };
+      var all = FAM.all.filter(function (q) { return !x || q.id !== x.id; }).concat([item]);
+      this.disabled = true;
+      famSave(all).then(function (j) { FAM = j; drawFamily(["Saved.", 1]); }, function (e) { FAM && drawFamily([e.message, 0]); });
+    };
+    f.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  function famManage() {
+    var f = $("fm-form");
+    f.innerHTML = '<div class="fm-form"><h4>All reminders (' + FAM.all.length + ')</h4><table class="nx-t fm-t"><tr><th></th><th>Who</th><th>What</th><th>When</th><th></th></tr>' +
+      FAM.all.map(function (x) { return "<tr><td>" + (FK[x.kind] || FK.event)[0] + "</td><td>" + esc(x.who) + "</td><td>" + esc(x.title) + "</td><td>" + esc(famWhen(x)) + '</td><td class="fm-act"><button type="button" class="fx-x" data-fe="' + esc(x.id) + '" title="Edit">✎</button><button type="button" class="fx-x" data-fd="' + esc(x.id) + '" title="Delete">✕</button></td></tr>'; }).join("") +
+      '</table><div class="fm-btns"><button type="button" class="btn ghost" id="fm-c">Close</button></div></div>';
+    $("fm-c").onclick = function () { f.innerHTML = ""; };
+    f.querySelectorAll("[data-fe]").forEach(function (b) { b.onclick = function () { famForm(FAM.all.filter(function (q) { return q.id === b.getAttribute("data-fe"); })[0]); }; });
+    f.querySelectorAll("[data-fd]").forEach(function (b) {
+      b.onclick = function () {
+        var x = FAM.all.filter(function (q) { return q.id === b.getAttribute("data-fd"); })[0];
+        if (!confirm("Delete this reminder?\n\n" + x.who + " · " + x.title)) return;
+        famSave(FAM.all.filter(function (q) { return q.id !== x.id; })).then(function (j) { FAM = j; drawFamily(["Deleted.", 1]); famManage(); }, function (e) { drawFamily([e.message, 0]); });
+      };
+    });
+  }
   function loadAll() {
+    loadFamily().catch(fail("nx-fam"));
     loadPush().catch(fail("nx-push"));
     loadSubs().catch(fail("nx-subs"));
     loadHoro().catch(fail("nx-horo"));
