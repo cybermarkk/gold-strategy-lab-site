@@ -45,7 +45,13 @@
     d.setAttribute("data-holiday", s);
     var n = new Date(), y = n.getFullYear() + (n.getMonth() === 11 ? 1 : 0), key = "gsl-holiday-closed", id = s + y;
     var small = false; try { small = !force && localStorage.getItem(key) === id; } catch (e) {}   /* closed before: garland only */
-    strip = el("div", "hol-s" + (small ? " hol-min" : "")); header.insertAdjacentElement("afterend", strip);
+    strip = el("div", "hol-s" + (small ? " hol-min" : ""));
+    /* home page: the banner sits below the main headline (#hol-slot), other pages: under the header */
+    var slot = document.getElementById("hol-slot");
+    if (slot) slot.appendChild(strip);
+    else if (document.readyState === "loading") { strip.style.display = "none"; header.insertAdjacentElement("afterend", strip);
+      document.addEventListener("DOMContentLoaded", function () { var sl = document.getElementById("hol-slot"), st = strip; if (!st) return; if (sl) sl.appendChild(st); st.style.display = ""; }); }
+    else header.insertAdjacentElement("afterend", strip);
     garland = el("div", "hol-g"); garland.setAttribute("aria-hidden", "true");
     garland.appendChild(el("i", "hol-a")); garland.appendChild(el("i", "hol-b")); strip.appendChild(garland);
     if (small) return;

@@ -828,3 +828,13 @@ html body header.site .hdr-x .mp-s.mini .mp-info .mp-note{margin:0}
 @media(max-width:900px){.cx-grid{grid-template-columns:1fr}.cx-faq{grid-template-columns:1fr}}
 @media(max-width:560px){.cx-row{grid-template-columns:1fr}.cx-card{padding:20px 16px;border-radius:16px}.cx-ch-h h2{font-size:22px}.cx-facts li{font-size:13px;padding:7px 12px}.cx-send .btn{width:100%}}
 .cx-tm{font-size:.38em;vertical-align:1.4em;margin-left:2px;-webkit-text-fill-color:#e3bb55}
+
+/* home page product showcase (replaces the Pine audit demo card) */
+.t-gsl{background:rgba(232,190,90,.12);color:#e8be5a;border:1px solid rgba(232,190,90,.38)}
+.panel.gp .gp-row{text-decoration:none;color:inherit;transition:background .2s}
+.panel.gp .gp-row:hover{background:rgba(232,190,90,.06)}
+.panel.gp .gp-go{margin-top:6px;font-size:12.5px;font-weight:700;color:#e8be5a}
+.panel.gp .gp-row:hover .gp-go{text-decoration:underline}
+/* word under the logo: longer line, so a little less letter spacing */
+.brand small{letter-spacing:.16em}
+@media(max-width:1180px){header.site .brand small{letter-spacing:.1em;font-size:9px}}
