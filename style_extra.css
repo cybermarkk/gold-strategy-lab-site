@@ -840,3 +840,19 @@ html body header.site .hdr-x .mp-s.mini .mp-info .mp-note{margin:0}
 @media(max-width:1180px){header.site .brand small{letter-spacing:.1em;font-size:9px}}
 /* wide screens: keep a clear gap between the logo block and the menu links */
 @media(min-width:1301px){header.site .brand{margin-right:26px;flex-shrink:0}header.site .brand small{letter-spacing:.06em;font-size:9.5px}}
+
+/* footer disclaimer: four labelled cards + copyright line */
+footer.site .dz-wrap{font-size:12.5px;line-height:1.6}
+.dz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dz{position:relative;padding:14px 16px 14px 18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.dz:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dzc)}
+.dz-h{display:flex;align-items:center;gap:8px;margin-bottom:6px;font:700 11px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dzc)}
+.dz p{margin:0;color:#aab3c2}
+.dz-adv{--dzc:#e8be5a}.dz-risk{--dzc:#ff7a6b}.dz-link{--dzc:#6fa8ff}.dz-tm{--dzc:#58d6a0}
+.dz-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid rgba(232,190,90,.18);color:#8a93a3}
+.dz-foot b{color:#e8be5a;font-weight:700}
+footer.site .dz-foot a{color:#e8be5a;font-weight:700;white-space:nowrap;text-decoration:none}
+footer.site .dz-foot a:hover{text-decoration:underline}
+@media(max-width:1100px){.dz-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.dz-grid{grid-template-columns:1fr}.dz-foot{flex-direction:column;align-items:flex-start}}
+html[data-theme=light] .dz{background:rgba(0,0,0,.025);border-color:rgba(0,0,0,.09)}html[data-theme=light] .dz p{color:#4a5160}html[data-theme=light] .dz-foot{color:#5b6372}html[data-theme=light] .dz-adv{--dzc:#a87a12}html[data-theme=light] .dz-tm{--dzc:#1f9a68}html[data-theme=light] .dz-link{--dzc:#2f6fd6}html[data-theme=light] .dz-risk{--dzc:#d2483a}html[data-theme=light] .dz-foot b,html[data-theme=light] footer.site .dz-foot a{color:#a87a12}
