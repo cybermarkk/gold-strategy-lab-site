@@ -866,3 +866,25 @@ html[data-theme=light] .dz p{color:#5a6170}
 html[data-theme=light] .dz-foot{color:#626a78;border-color:rgba(0,0,0,.08)}
 html[data-theme=light] .dz-adv{--dzc:#9a7420}html[data-theme=light] .dz-risk{--dzc:#b5584c}html[data-theme=light] .dz-link{--dzc:#46689e}html[data-theme=light] .dz-tm{--dzc:#3f8566}
 html[data-theme=light] .dz-foot b,html[data-theme=light] footer.site .dz-foot a{color:#9a7420}
+
+/* GSL NEXUS Analytics: tables as tidy cards; two side by side on wide screens, one under the other on phones */
+.nx-card{min-width:0;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;padding:4px 14px 8px}
+.nx-card .nx-cap{margin:12px 0 6px}
+.nx-2,.nx-3c{margin-top:16px;align-items:start}
+.nx-cap{font-family:inherit;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#aab3c2;font-weight:600}
+.nx-tb td:first-child{overflow-wrap:anywhere;word-break:normal}
+.nx-tb td:first-child{max-width:0;width:55%}
+@media (max-width:1100px){.nx-2,.nx-3c{grid-template-columns:1fr}}
+.nx-2.nx-1w{grid-template-columns:1fr}  /* 5-column Search Console tables: always full width */
+@media (max-width:600px){
+ .nx-card{padding:2px 10px 6px;border-radius:10px}
+ .nx-tb{font-size:13px}.nx-tb th,.nx-tb td{padding:7px 6px}
+ .nx-tb th{white-space:normal}
+ .nx-src .nx-share{width:44px;margin-right:5px}
+ [data-pane=analytics] .nx-per button{padding:7px 8px;font-size:12.5px}
+ #nx-sc .nx-tb th:nth-child(4),#nx-sc .nx-tb td:nth-child(4){display:none}  /* phones: Click rate % hidden (clicks / times shown) */
+ .nx-tb td:first-child{max-width:none;width:auto;overflow-wrap:break-word}  /* phones: names keep whole words */
+ .nx-tb th.r{font-size:12px;line-height:1.25}
+}
+html[data-theme=light] .nx-card{background:rgba(0,0,0,.015)}
+html[data-theme=light] .nx-cap{color:#5d6675}

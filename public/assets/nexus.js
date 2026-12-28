@@ -29,13 +29,15 @@
   }
   function table(head, rows, opts) {
     opts = opts || {};
-    if (!rows || !rows.length) return '<p class="nx-empty">' + esc(opts.empty || "Nothing yet.") + "</p>";
+    if (!rows || !rows.length) return '<div class="nx-card">' + (opts.title ? '<h3 class="nx-cap">' + esc(opts.title) + "</h3>" : "") + '<p class="nx-empty">' + esc(opts.empty || "Nothing yet.") + "</p></div>";
     var h = "<tr>" + head.map(function (c, i) { return "<th" + (i ? ' class="r"' : "") + ">" + esc(c) + "</th>"; }).join("") + "</tr>";
     var b = rows.map(function (r) {
       return "<tr>" + r.map(function (c, i) { return "<td" + (i ? ' class="r"' : "") + ">" + (i && typeof c !== "string" ? num(c) : esc(c)) + "</td>"; }).join("") + "</tr>";
     }).join("");
-    return (opts.title ? '<h3 class="nx-cap">' + esc(opts.title) + "</h3>" : "") + '<div class="nx-tw"><table class="nx-tb">' + h + b + "</table></div>";
+    // title and table stay together in one box, so side-by-side grids put them in the same column
+    return '<div class="nx-card">' + (opts.title ? '<h3 class="nx-cap">' + esc(opts.title) + "</h3>" : "") + '<div class="nx-tw"><table class="nx-tb">' + h + b + "</table></div></div>";
   }
+  var ISO3 = {are:"United Arab Emirates",arg:"Argentina",aus:"Australia",aut:"Austria",bel:"Belgium",bgd:"Bangladesh",bra:"Brazil",can:"Canada",che:"Switzerland",chn:"China",col:"Colombia",cze:"Czechia",deu:"Germany",dnk:"Denmark",egy:"Egypt",esp:"Spain",fin:"Finland",fra:"France",gbr:"United Kingdom",gha:"Ghana",grc:"Greece",hkg:"Hong Kong",idn:"Indonesia",ind:"India",irl:"Ireland",irn:"Iran",irq:"Iraq",isr:"Israel",ita:"Italy",jpn:"Japan",jor:"Jordan",ken:"Kenya",kor:"South Korea",kwt:"Kuwait",lka:"Sri Lanka",ltu:"Lithuania",mar:"Morocco",mex:"Mexico",mys:"Malaysia",nga:"Nigeria",nld:"Netherlands",nor:"Norway",npl:"Nepal",nzl:"New Zealand",omn:"Oman",pak:"Pakistan",per:"Peru",phl:"Philippines",pol:"Poland",prt:"Portugal",qat:"Qatar",rou:"Romania",rus:"Russia",sau:"Saudi Arabia",sgp:"Singapore",swe:"Sweden",tha:"Thailand",tur:"Turkey",twn:"Taiwan",tza:"Tanzania",ukr:"Ukraine",usa:"United States",vnm:"Vietnam",zaf:"South Africa",ury:"Uruguay",chl:"Chile",ven:"Venezuela",khm:"Cambodia",mmr:"Myanmar",bhr:"Bahrain",lbn:"Lebanon",dza:"Algeria",tun:"Tunisia",uga:"Uganda",zmb:"Zambia",zwe:"Zimbabwe",eth:"Ethiopia",hun:"Hungary",svk:"Slovakia",svn:"Slovenia",hrv:"Croatia",srb:"Serbia",bgr:"Bulgaria",lva:"Latvia",est:"Estonia",kaz:"Kazakhstan",uzb:"Uzbekistan",aze:"Azerbaijan",geo:"Georgia",arm:"Armenia",cyp:"Cyprus",mlt:"Malta",lux:"Luxembourg",isl:"Iceland"};
   function md(d) { var x = new Date(d + "T00:00:00Z"); return x.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
   function addDays(d, n) { var x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
 
@@ -121,13 +123,14 @@
         return '<button type="button" class="nx-t nx-tb-k' + (state.trend === k ? " on" : "") + '" data-k="' + k + '"><span>' + names[k] + "</span><b>" + num(n[k]) + "</b><small>" + delta(n[k], b[k]) + "</small></button>";
       }).join("") + "</div>" +
       '<h3 class="nx-cap">Trend of ' + names[state.trend] + "</h3>" +
-      lineChart(labels, [{ name: "Current period", color: "#4c8dff", values: g.trend[state.trend].now },
-                         { name: "Previous period", color: "#8a94a6", dash: true, values: g.trend[state.trend].before }]) +
+      lineChart(labels, [{ name: "Current period", color: "#4c8dff", values: g.trend[state.trend].now }].concat(
+        g.trend[state.trend].before.some(function (v) { return +v > 0; })      // no earlier data yet: leave out the flat 0 line
+          ? [{ name: "Previous period", color: "#8a94a6", dash: true, values: g.trend[state.trend].before }] : [])) +
       '<div class="nx-rt"><b><i class="nx-dot"></i>Realtime</b><span>Active users in the last 30 minutes</span><strong>' + (g.live == null ? "–" : num(g.live)) + "</strong>" +
       (g.live_countries.length ? "<ul>" + g.live_countries.map(function (c) { return "<li>" + esc(c[0]) + "<b>" + num(c[1]) + "</b></li>"; }).join("") + "</ul>" : "") + "</div>" +
-      '<h3 class="nx-cap">Where visitors come from</h3>' + (g.sources_named.length ? '<div class="nx-tw"><table class="nx-tb nx-src"><tr><th>Source</th><th class="r">Visitors</th><th class="r">Visits</th><th>Share of visits</th></tr>' +
+      '<div class="nx-card nx-wide"><h3 class="nx-cap">Where visitors come from</h3>' + (g.sources_named.length ? '<div class="nx-tw"><table class="nx-tb nx-src"><tr><th>Source</th><th class="r">Visitors</th><th class="r">Visits</th><th>Share of visits</th></tr>' +
         g.sources_named.map(function (r) { var p = Math.round(r[2] / srcTot * 100); return "<tr><td>" + esc(r[0]) + '</td><td class="r">' + num(r[1]) + '</td><td class="r">' + num(r[2]) + '</td><td><span class="nx-share"><i style="width:' + p + '%"></i></span>' + p + "%</td></tr>"; }).join("") +
-        "</table></div>" : '<p class="nx-empty">No visits in this period yet.</p>') +
+        "</table></div>" : '<p class="nx-empty">No visits in this period yet.</p>') + "</div>" +
       '<div class="nx-2">' + table(["Page", "Views", "Visitors"], g.pages.map(function (r) { return [r[0], +r[1], +r[2]]; }), { title: "Most viewed pages" }) +
       table(["Country", "Visitors"], g.countries.map(function (r) { return [r[0], +r[1]]; }), { title: "Countries" }) + "</div>" +
       "<details class=nx-more><summary>More: visits, new users, engagement, devices, channels, events</summary>" +
@@ -154,7 +157,9 @@
       if (sc.error) { el.innerHTML = '<p class="nx-banner bad">Could not read Search Console: ' + esc(sc.error) + "</p>"; return; }
       var n = sc.now, b = sc.before;
       var cols = ["Clicks", "Times shown", "Click rate %", "Position"];
-      var rows = function (a) { return a.map(function (r) { return [r[0], +r[1], +r[2], String(r[3]), String(r[4])]; }); };
+      // busiest first (times shown, then clicks), country codes as names
+      var rows = function (a) { return a.slice().sort(function (x, y) { return (+y[2]) - (+x[2]) || (+y[1]) - (+x[1]); }).map(function (r) { return [r[0], +r[1], +r[2], String(r[3]), String(r[4])]; }); };
+      var cty = function (a) { return rows(a).map(function (r) { r[0] = ISO3[String(r[0]).toLowerCase()] || String(r[0]).toUpperCase(); return r; }); };
       el.innerHTML = '<p class="nx-dates">' + md(sc.from) + " – " + md(sc.to) + " <small>(Google shows search data about 3 days late)</small></p>" +
         '<div class="nx-tiles">' + tile("Clicks from Google", num(n.clicks), delta(n.clicks, b.clicks)) + tile("Times shown in results", num(n.impressions), delta(n.impressions, b.impressions)) +
         tile("Click rate", (n.ctr * 100).toFixed(1) + "%") + tile("Average position", n.position ? n.position.toFixed(1) : "–") + "</div>" +
@@ -162,7 +167,7 @@
           [{ name: "Clicks", color: "#e3bb55", values: sc.daily.map(function (r) { return +r[1]; }) },
            { name: "Times shown", color: "#4c8dff", values: sc.daily.map(function (r) { return +r[2]; }) }]) : "") +
         table(["Search term"].concat(cols), rows(sc.queries), { title: "What people searched on Google", empty: "No search terms yet. New sites usually need a few weeks before Google shows them in results." }) +
-        '<div class="nx-2">' + table(["Page"].concat(cols), rows(sc.pages), { title: "Pages" }) + table(["Country"].concat(cols), rows(sc.countries), { title: "Countries" }) + "</div>";
+        '<div class="nx-2 nx-1w">' + table(["Page"].concat(cols), rows(sc.pages).map(function (r) { r[0] = String(r[0]).replace(/^https?:\/\/[^\/]+/, "") || "/"; return r; }), { title: "Pages" }) + table(["Country"].concat(cols), cty(sc.countries), { title: "Countries" }) + "</div>";
     });
   }
 
