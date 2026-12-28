@@ -1845,3 +1845,5 @@ html body header.site .hdr-x .mp-s.mini .mp-info .mp-note{margin:0}
 /* word under the logo: longer line, so a little less letter spacing */
 .brand small{letter-spacing:.16em}
 @media(max-width:1180px){header.site .brand small{letter-spacing:.1em;font-size:9px}}
+/* wide screens: keep a clear gap between the logo block and the menu links */
+@media(min-width:1301px){header.site .brand{margin-right:26px;flex-shrink:0}header.site .brand small{letter-spacing:.06em;font-size:9.5px}}
