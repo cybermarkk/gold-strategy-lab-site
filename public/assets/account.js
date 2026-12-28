@@ -256,6 +256,17 @@
       });
       return;
     }
+    if (t.id === "acc-logout-all") {
+      if (!confirm("Sign out on every device?\n\nThis signs you out on every phone, tablet and computer, including this one, and in the Gold Strategy Lab phone apps. You can sign in again any time.")) return;
+      t.disabled = true;
+      call("/auth/logout-all", { method: "POST" }).then(function (j) {
+        t.disabled = false;
+        if (!j.ok) { alert(j.error || "Could not sign out everywhere just now. Please try again."); return; }
+        S.me = null; show("acc-out"); renderShop(); $("acc-mine").innerHTML = "";
+        msg("You are signed out on every device.", "ok");
+      });
+      return;
+    }
     if (t.id === "acc-logout") {
       call("/auth/logout", { method: "POST" }).then(function () { msg(""); S.me = null; show("acc-out"); renderShop(); $("acc-mine").innerHTML = ""; });
     }
