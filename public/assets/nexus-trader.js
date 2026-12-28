@@ -95,17 +95,40 @@
     var b = document.getElementById("nx-trader-n"); if (b) { b.hidden = !D.due_soon; b.textContent = D.due_soon; }
   }
   function load() {
-    if (loading) return; loading = true;
-    call("/nexus/trader").then(function (j) { D = j; draw(); }).catch(function () { if (!D) box.innerHTML = '<p class="nx-load">Could not load the Trader Tools costs. Press Refresh now to try again.</p>'; }).then(function () { loading = false; });
+    if (loading || queue.length) return; loading = true;
+    call("/nexus/trader").then(function (j) { if (queue.length) return; D = j; draw(); }).catch(function () { if (!D) box.innerHTML = '<p class="nx-load">Could not load the Trader Tools costs. Press Refresh now to try again.</p>'; }).then(function () { loading = false; });
   }
   box.addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { view = b.getAttribute("data-v"); draw(); } });
+  // a tick shows at once and is saved in the background, one after the other, so quick ticks cannot overwrite each other
+  var queue = [], saving = false;
+  function mark(id, on) {
+    D.checks.forEach(function (g) {
+      g.items.forEach(function (x) { if (x.id === id) { x.done = on; if (!on) x.last = ""; } });
+      g.done = g.items.filter(function (x) { return x.active && x.done; }).length;
+    });
+  }
+  function show(msg) {
+    if (view !== "check") return;
+    var a = document.activeElement, id = a && a.getAttribute && a.getAttribute("data-c"); draw();
+    var n = id && box.querySelector('[data-c="' + id + '"]'); if (n) n.focus({ preventScroll: true });
+    if (msg) box.querySelector(".nxt-msg").textContent = msg;
+  }
+  function save() {
+    if (saving || !queue.length) return; saving = true; var q = queue[0];
+    call("/nexus/trader/check", q).then(function (j) {
+      queue.shift(); saving = false;
+      if (queue.length) save(); else { D.checks = j.checks; show(); }
+    }).catch(function () {
+      queue = []; saving = false;
+      call("/nexus/trader").then(function (j) { D = j; }).catch(function () { mark(q.id, !q.done); }).then(function () { show("Not saved. Check your connection and try again."); });
+    });
+  }
   box.addEventListener("change", function (e) {
     var c = e.target; if (!c.hasAttribute("data-c")) return;
-    var id = c.getAttribute("data-c"), on = c.checked; c.disabled = true;
-    call("/nexus/trader/check", { id: id, done: on }).then(function (j) {
-      D.checks = j.checks; draw(); var n = box.querySelector('[data-c="' + id + '"]'); if (n) n.focus({ preventScroll: true });
-    }).catch(function () { c.checked = !on; c.disabled = false; box.querySelector(".nxt-msg").textContent = "Not saved. Check your connection and try again."; });
+    var id = c.getAttribute("data-c"), on = c.checked;
+    mark(id, on); queue.push({ id: id, done: on }); show(); save();
   });
+  window.addEventListener("beforeunload", function (e) { if (queue.length) e.preventDefault(); });
   // the owner's sign-in is checked by nexus.js, which then shows #nx-body
   var body = document.getElementById("nx-body");
   if (!body.hidden) load();
