@@ -261,11 +261,11 @@ def page(fn,title,desc,body,on=None):
 
 page("index.html","Gold Strategy Lab™ | Gold Trading Technology & Research","Gold Strategy Lab™ builds gold (XAU/USD) trading technology: TradingView strategies, live gold signals, AI script inspection and repair, market tools and trader apps.",f'''
 <section class="hero"><div class="wrap"><div class="cols"><div>
-<div class="eyebrow">Pine Script audit lab</div>
-<h1>Know what's inside your trading strategy before you <em>trust</em> its results.</h1>
-<p class="lead">Independent Pine Script auditing, repainting analysis, backtest reliability checks and professional strategy reports.</p>
-<div class="cta"><a class="btn" href="/audit.html">Audit your strategy</a><a class="btn ghost" href="scripts.html">Explore our strategies</a><a class="btn ghost" href="pricing.html#reports">Request a professional audit</a></div>
-<p class="note">Start with the free plan. No sign-up needed for a free audit. Your files are analysed in memory and never modified. <a href="trust.html">How we handle your files</a>.</p></div>
+<div class="eyebrow">Gold Trading Technology &amp; Research</div>
+<h1>Trading technology built for <em>gold</em> traders.</h1>
+<p class="lead">Gold Strategy Lab&trade; builds and tests gold (XAU/USD) trading tools: TradingView strategies, live gold signals, AI script inspection and repair, market tools and trader apps.</p>
+<div class="cta"><a class="btn" href="scripts.html">Explore our strategies</a><a class="btn ghost" href="/audit.html">Audit your strategy</a><a class="btn ghost" href="gs-apps.html">Get our apps</a></div>
+<p class="note">Every tool here is a Gold Strategy Lab&trade; product. Start free: no sign-up needed for a free script audit. <a href="trust.html">How we handle your files</a>.</p></div>
 <div class="panel" aria-label="Illustrative audit output"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;demo_strategy.pine<b>Audit readout</b></div>
 <div class="body">
 <div class="row"><div class="id">INT002</div><div><div class="t"><span class="tag t-conf">Confirmed</span>Look-ahead on <code>close</code> with no offset</div><div class="m">request.security &middot; line 41 &middot; fix: add [1]</div></div></div>
