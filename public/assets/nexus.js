@@ -193,14 +193,15 @@
   function fail(id) { return function () { $(id).innerHTML = '<p class="nx-banner bad">Could not load this section. Try Refresh.</p>'; }; }
 
   // ── Daily Horoscope (owner only: the API checks the sign-in; nothing personal is in this file) ──
-  var horoOff = 0;
+  var horoOff = 0, horoWho = "me";
   function ord(n) { return n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"); }
   function sq(n, c) { var o = ""; for (var i = 0; i < 5; i++) o += i < n ? c : "⬜"; return o; }
   function loadHoro() {
     var d = new Date(); d.setDate(d.getDate() + horoOff);
     var day = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     $("nx-horo").innerHTML = '<p class="nx-load">Reading the sky…</p>';
-    return get("/nexus/horoscope" + (horoOff ? "?day=" + day : "")).then(function (h) {
+    var q = []; if (horoOff) q.push("day=" + day); if (horoWho !== "me") q.push("who=" + encodeURIComponent(horoWho));
+    return get("/nexus/horoscope" + (q.length ? "?" + q.join("&") : "")).then(function (h) {
       if (h._status !== 200 || !h.planets) throw 0;
       var b = h.bars, t = h.tarot, m = h.moon;
       var tr = h.transits.slice(0, 6).map(function (x) {
@@ -212,8 +213,11 @@
           '</td><td class="r">' + p.house + '</td><td class="hz-th">' + esc(p.theme) + "</td></tr>";
       }).join("");
       var nt = h.natal.map(function (p) { return "<span>" + esc(p.glyph + " " + p.body + " " + p.sign_glyph + " " + p.pos) + " · H" + p.house + "</span>"; }).join("");
-      $("nx-horo").innerHTML = (h.born ? ageCard(h.born) : "") +
-        '<div class="hz-top"><div><b class="hz-t">🌙✨ CANCER ♋ DAILY ✨🌙</b><span>' + esc(h.header) + "</span><span>📅 " + esc(h.pretty) + "</span></div>" +
+      var me = !h.who || h.who === "me", nm = h.name || "";
+      var who = (h.people || []).length > 1 ? '<div class="nx-per hz-who" id="hz-who" role="group" aria-label="Whose horoscope">' + h.people.map(function (p) {
+        return '<button type="button" data-w="' + esc(p.id) + '"' + (p.id === (h.who || "me") ? ' class="on"' : "") + ">" + esc(p.id === "me" ? "Me" : p.name) + "</button>"; }).join("") + "</div>" : "";
+      $("nx-horo").innerHTML = who + (h.born ? ageCard(h.age_from || h.born, me ? "" : nm, h.zodiac_year) : "") +
+        '<div class="hz-top"><div><b class="hz-t">🌙✨ ' + esc(((h.sun_sign || "Cancer") + " " + (h.sun_glyph || "♋")).toUpperCase()) + " DAILY" + (me ? "" : " · " + esc(nm.toUpperCase())) + ' ✨🌙</b><span>' + esc(h.header) + "</span><span>📅 " + esc(h.pretty) + "</span></div>" +
         '<div class="hz-rate"><span>Day rating</span><b>' + "⭐".repeat(h.rating) + "</b></div></div>" +
         '<div class="hz-grid"><div class="hz-card"><h3>🪐 Sky today</h3><p>' + esc(m.phase) + " Moon in <b>" + esc(m.sign) + "</b>, your " + ord(m.house) + " house · " + m.illum + "% lit" +
         (m.change ? " · moves " + esc(m.change) + " today" : "") + "</p>" + (h.ingress.length ? "<p>🔄 " + esc(h.ingress.join(", ")) + "</p>" : "") +
@@ -224,15 +228,16 @@
         '<h3>🔮 Overall</h3><p>' + esc(h.overall) + "</p></div>" +
         '<div class="hz-card"><h3>💼 Work &amp; money</h3><p>✅ ' + esc(h.work_do) + "</p><p>🚫 " + esc(h.work_avoid) + "</p>" +
         "<h3>❤️ Love &amp; family</h3><p>💞 " + esc(h.love) + "</p><h3>🌿 Health</h3><p>🧘 " + esc(h.health) + "</p>" +
-        "<h3>🐉 Fire Dragon tip</h3><p>🔥 " + esc(h.dragon) + "</p></div>" +
+        "<h3>" + esc(h.tip_title || "🐉 Fire Dragon tip") + "</h3><p>" + (me ? "🔥 " : "🌟 ") + esc(h.dragon) + "</p></div>" +
         '<div class="hz-card hz-tarot"><h3>🃏 Tarot card of the day</h3><p class="hz-card-n">' + esc(t.icon + " " + t.name) + " <small>(" + (t.upright ? "Upright ⬆️" : "Reversed 🔄") + ")</small></p>" +
         "<p>🔑 Keyword: <b>" + esc(t.keyword) + "</b></p><p>💬 " + esc(t.meaning) + "</p>" +
         '<div class="hz-lucky"><span>🍀 Lucky number <b>' + h.lucky.number + "</b></span><span>🎨 Lucky colour <b>" + esc(h.lucky.colour + " " + h.lucky.colour_icon) + "</b></span>" +
         "<span>⏰ Best time <b>" + esc(h.best_time) + "</b></span></div><small>Lucky number and colour come from the card.</small></div></div>" +
         '<details class="hz-more"><summary>Planet positions today</summary><div class="nx-tw"><table class="nx-tb"><tr><th>Planet</th><th>Position</th><th class="r">House</th><th>Area of life</th></tr>' + pl + "</table></div></details>" +
-        '<details class="hz-more"><summary>Your birth chart</summary><div class="hz-natal">' + nt + "</div></details>" +
+        '<details class="hz-more"><summary>' + (me ? "Your birth chart" : esc(nm) + "\u2019s birth chart") + '</summary><div class="hz-natal">' + nt + "</div></details>" +
         '<p class="hz-note">' + esc(h.method) + " ✨ Your daily inspiration ✨</p>";
       ageCalc();
+      var wb = $("hz-who"); if (wb) wb.onclick = function (e) { var bt = e.target.closest("button"); if (!bt || bt.dataset.w === horoWho) return; horoWho = bt.dataset.w; loadHoro(); };
     });
   }
   $("nx-horo-day").addEventListener("click", function (e) {
@@ -342,7 +347,7 @@
   var SIGNS = [[1, 20, "Capricorn ♑"], [2, 19, "Aquarius ♒"], [3, 20, "Pisces ♓"], [4, 20, "Aries ♈"], [5, 21, "Taurus ♉"], [6, 21, "Gemini ♊"], [7, 22, "Cancer ♋"], [8, 23, "Leo ♌"], [9, 23, "Virgo ♍"], [10, 23, "Libra ♎"], [11, 22, "Scorpio ♏"], [12, 22, "Sagittarius ♐"], [12, 31, "Capricorn ♑"]];
   var CN = ["Monkey 🐒", "Rooster 🐓", "Dog 🐕", "Pig 🐖", "Rat 🐀", "Ox 🐂", "Tiger 🐅", "Rabbit 🐇", "Dragon 🐉", "Snake 🐍", "Horse 🐎", "Goat 🐐"];
   function sunSign(dt) { var mo = dt.getMonth() + 1, da = dt.getDate(); for (var i = 0; i < SIGNS.length; i++) if (mo < SIGNS[i][0] || (mo === SIGNS[i][0] && da < SIGNS[i][1])) return SIGNS[i][2]; return "Capricorn ♑"; }
-  function ageCard(bornIso) {
+  function ageCard(bornIso, name, zy) {
     var born = new Date(bornIso);
     function tick() {
       var el = $("ag-live"); if (!el) { clearInterval(ageTimer); return; }
@@ -356,8 +361,8 @@
     }
     clearInterval(ageTimer); ageTimer = setInterval(tick, 1000); setTimeout(tick, 0);
     var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
-    return '<div class="hz-card ag-card"><div class="ag-h"><h3>🎂 Your age, live</h3><small>Born ' + born.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
-      " · " + sunSign(born) + " · Fire " + CN[born.getFullYear() % 12] + "</small></div><div id=\"ag-live\"></div>" +
+    return '<div class="hz-card ag-card"><div class="ag-h"><h3>🎂 ' + (name ? esc(name) + "\u2019s age, live" : "Your age, live") + '</h3><small>Born ' + born.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+      " · " + sunSign(born) + " · " + (zy ? esc(zy) : "Fire " + CN[born.getFullYear() % 12]) + "</small></div><div id=\"ag-live\"></div>" +
       '<details class="ag-calc"><summary>🧮 Age calculator (any date)</summary><div class="ag-row"><label>Date of birth<input type="date" id="ag-b" value="' + iso(born) + '"></label>' +
       '<label>Age on<input type="date" id="ag-t" value="' + iso(new Date()) + '"></label></div><p class="ag-res" id="ag-res"></p></details></div>';
   }
