@@ -1040,7 +1040,7 @@ page("live.html","LIVE gold chart (XAUUSD) | Gold Strategy Lab",
   '<div class="lx-g lx-act"><button type="button" data-draw aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Draw</span></button>'
   '<button type="button" data-lv-fs aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>'
   '</div>'
-  '<div class="lx-chart" id="lv-chart"><div class="lx-load" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>'
+  '<div class="lx-chart" id="lv-chart"><div class="lx-load" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="lx-guard"><span>Click or tap the chart to use it</span></button></div>'
   '<div class="lx-sess" aria-label="Market sessions"><div class="lx-sh"><span class="lx-l">Market sessions</span><span class="lx-clk" data-v="clk"></span></div><div class="lx-hrs" data-hrs aria-hidden="true"></div>'
   +"".join(f'<div class="lx-row" data-city="{k}"><span class="n">{n}</span><span class="t"></span><span class="x"></span></div>' for k,n in _LX_CITIES)+
   '<div class="lx-now" data-now aria-hidden="true"></div></div>'

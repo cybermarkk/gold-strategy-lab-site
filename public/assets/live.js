@@ -49,14 +49,39 @@ function widget(box, name, cfg) {
   s.src = "https://s3.tradingview.com/external-embedding/embed-widget-" + name + ".js"; s.async = true; s.type = "text/javascript";
   s.textContent = JSON.stringify(cfg);
   c.appendChild(i); c.appendChild(s);
-  Array.prototype.slice.call(box.children).forEach(function (e) { if (!e.classList.contains("lx-load")) box.removeChild(e); });
+  Array.prototype.slice.call(box.children).forEach(function (e) { if (!e.matches(".lx-load,.lx-guard")) box.removeChild(e); });
   box.appendChild(c);
 }
+/* our own candle colours: gold up, silver-blue down. Only TradingView's tv.js loader takes them, so the chart uses it;
+   if tv.js cannot load, the plain embed (standard colours) is shown instead. */
+var UP = "#f0c24e", DN = "#7d95ba", TV = null;
+var COLORS = {"mainSeriesProperties.lineStyle.colorType": "solid", "mainSeriesProperties.lineStyle.color": UP};
+["candleStyle", "haStyle"].forEach(function (k) {
+  ["upColor", "borderUpColor", "wickUpColor"].forEach(function (n) { COLORS["mainSeriesProperties." + k + "." + n] = UP; });
+  ["downColor", "borderDownColor", "wickDownColor"].forEach(function (n) { COLORS["mainSeriesProperties." + k + "." + n] = DN; });
+});
+function tvjs() {
+  if (!TV) TV = new Promise(function (ok, no) {
+    var s = document.createElement("script"); s.src = "https://s3.tradingview.com/tv.js"; s.async = true;
+    s.onload = function () { window.TradingView && window.TradingView.widget ? ok() : no(); }; s.onerror = no;
+    document.head.appendChild(s);
+  });
+  return TV;
+}
+var drawNo = 0;
 function chart() {
-  widget($("#lv-chart"), "advanced-chart", {autosize: true, symbol: SYM, interval: S.tf, timezone: myTz, theme: "dark", style: S.st, locale: TVL,
+  var box = $("#lv-chart"), n = ++drawNo;
+  var cfg = {autosize: true, symbol: SYM, interval: S.tf, timezone: myTz, theme: "dark", style: S.st, locale: TVL,
     backgroundColor: "#0a0d13", gridColor: "rgba(227,187,85,0.07)", hide_top_toolbar: true, hide_side_toolbar: !S.draw, hide_legend: false,
     hide_volume: true, allow_symbol_change: false, save_image: true, withdateranges: false, calendar: false, details: false,
-    studies: S.ind.map(function (k) { return STUDY[k]; }), support_host: "https://www.tradingview.com"});
+    studies: S.ind.map(function (k) { return STUDY[k]; }), support_host: "https://www.tradingview.com"};
+  tvjs().then(function () {
+    if (n !== drawNo) return;                                   /* a newer click already draws its own chart */
+    Array.prototype.slice.call(box.children).forEach(function (e) { if (!e.matches(".lx-load,.lx-guard")) box.removeChild(e); });
+    var d = document.createElement("div"); d.id = "lv-tv" + n; d.style.cssText = "height:100%;width:100%"; box.appendChild(d);
+    cfg.container_id = d.id; cfg.useWidgetHost = true; cfg.overrides = COLORS;
+    new window.TradingView.widget(cfg);
+  }).catch(function () { if (n === drawNo) widget(box, "advanced-chart", cfg); });
 }
 function meter() {
   put("tm", tfName());
@@ -87,6 +112,23 @@ function slide() {
   });
 }
 window.addEventListener("resize", slide);
+/* The chart sleeps behind a clear cover, so the mouse wheel and a finger scroll the page. A click or tap wakes it.
+   It goes back to sleep when the mouse leaves the chart panel, or when the page is scrolled or touched elsewhere. */
+var cbox = $("#lv-chart"), term = cbox.closest(".lx-term"), guard = $(".lx-guard"), awake = false, wokeY = 0;
+function big() { return !!document.fullscreenElement || term.classList.contains("lx-max"); }
+function inChart(a) { return a && a.tagName === "IFRAME" && cbox.contains(a); }
+function wake(on) {
+  on = on || big(); if (on === awake) return;
+  awake = on; wokeY = window.scrollY; cbox.classList.toggle("on", on);
+  var f = cbox.querySelector("iframe"); if (on) { if (f) f.focus({preventScroll: true}); } else if (inChart(document.activeElement)) document.activeElement.blur();
+}
+guard.addEventListener("click", function () { wake(true); });
+term.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") wake(false); });
+document.addEventListener("pointerdown", function (e) { if (!term.contains(e.target)) wake(false); });
+window.addEventListener("scroll", function () { if (awake && Math.abs(window.scrollY - wokeY) > 90) wake(false); }, {passive: true});
+document.addEventListener("fullscreenchange", function () { wake(big()); });
+new MutationObserver(function () { wake(big()); }).observe(term, {attributes: true, attributeFilter: ["class"]});
+window.addEventListener("blur", function () { setTimeout(function () { if (!awake && inChart(document.activeElement)) document.activeElement.blur(); }, 0); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(slide);
 /* soft light that follows the mouse over the small panels */
 if (window.matchMedia("(hover:hover)").matches) $$(".lx-tile,.lx-box").forEach(function (c) {
