@@ -106,7 +106,7 @@ ANALYTICS_NOTE=('<h2>Visitor statistics</h2><p>We use Cloudflare Web Analytics t
 
 import json as _json
 _JSONLD='<script type="application/ld+json">'+_json.dumps({"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":SITE+"/#org","name":"Gold Strategy Lab","alternateName":"Gold Strategy Lab™","url":SITE+"/","logo":{"@type":"ImageObject","url":SITE+"/assets/logo-round-512.png","width":512,"height":512},"image":SITE+"/assets/og.jpg","slogan":"Gold Trading Technology & Research","description":"Gold (XAU/USD) trading technology and research: TradingView strategies, live gold signals, AI script inspection and repair, market tools and trader apps.","sameAs":[u for _,u in SOCIALS]},
+ {"@type":"Organization","@id":SITE+"/#org","name":"Gold Strategy Lab","alternateName":"Gold Strategy Lab™","url":SITE+"/","logo":{"@type":"ImageObject","url":SITE+"/assets/logo-round-512.png","width":512,"height":512},"image":SITE+"/assets/og.jpg","slogan":"Gold Trading Technology & Research","description":"Gold (XAU/USD) trading technology and research: gold strategies and indicators, live gold signals, AI script inspection and repair, market tools and trader apps.","sameAs":[u for _,u in SOCIALS]},
  {"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"Gold Strategy Lab","alternateName":"Gold Strategy Lab™ | Gold Trading Technology & Research","publisher":{"@id":SITE+"/#org"}},
  {"@type":"SoftwareApplication","name":"Gold Strategy Lab Inspector","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":SITE+"/inspector.html",
   "description":"AI inspection of TradingView Pine Script strategies: repainting and look-ahead checks, strategy logic review and backtest statistics.",
@@ -250,7 +250,7 @@ def page(fn,title,desc,body,on=None):
 {SESSIONS_CARD if fn=='index.html' else ''}
 {body}
 <footer class="site"><div class="wrap"><div class="cols">
-<div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Trading Technology &amp; Research</small></span></a><p style="max-width:340px">Gold trading technology and research: TradingView strategies, live gold signals, AI script inspection and repair, market tools and trader apps.</p></div>
+<div><a class="brand" href="/">{LOGO}<span>GOLD STRATEGY LAB<sup style="font-size:.5em;margin-left:2px">&trade;</sup><small>Trading Technology &amp; Research</small></span></a><p style="max-width:340px">Gold trading technology and research: gold strategies and indicators, live gold signals, AI script inspection and repair, market tools and trader apps.</p></div>
 <div class="fl"><b style="color:#e8ecf4">Product</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="scripts.html">Scripts</a><a href="pricing.html">Pricing</a><a href="insights.html">Insights (articles)</a><a href="pine-script-repainting.html">Repainting guide</a><a href="gold-calculators.html">Gold calculators</a><a href="/audit.html">Open the inspector</a><a href="/repair.html">AI Repair Studio</a><a href="gs-apps.html">GS Apps</a><a href="app.html">Get the app</a></div>
 <div class="fl"><b style="color:#e8ecf4">Follow</b>{SOCIAL_HTML}</div>
 <div class="fl"><b style="color:#e8ecf4">Markets &amp; tools</b><a href="market-news.html">Market news live</a><a href="news-impact.html">News Impact Radar</a>{MARKET_LINKS}</div>
@@ -263,14 +263,14 @@ def page(fn,title,desc,body,on=None):
     open(fn,"w",encoding="utf8").write(html)
     PAGES.append(fn)
 
-page("index.html","Gold Strategy Lab™ | Gold Trading Technology & Research","Gold Strategy Lab™ builds gold (XAU/USD) trading technology: TradingView strategies, live gold signals, AI script inspection and repair, market tools and trader apps.",f'''
+page("index.html","Gold Strategy Lab™ | Gold Trading Technology & Research","Gold Strategy Lab™ builds gold (XAU/USD) trading technology: gold strategies and indicators, live gold signals, AI script inspection and repair, market tools and trader apps.",f'''
 <section class="hero"><div class="wrap"><div class="cols"><div>
 <div class="eyebrow">Gold Trading Technology &amp; Research</div>
 <h1>Trading technology built for <em>gold</em> traders.</h1>
-<p class="lead">Gold Strategy Lab&trade; builds and tests gold (XAU/USD) trading tools: TradingView strategies, live gold signals, AI script inspection and repair, market tools and trader apps.</p>
+<p class="lead">Gold Strategy Lab&trade; builds and tests gold (XAU/USD) trading tools: gold strategies and indicators, live gold signals, AI script inspection and repair, market tools and trader apps.</p>
 <div class="cta"><a class="btn" href="scripts.html">Explore our strategies</a><a class="btn ghost" href="/audit.html">Audit your strategy</a><a class="btn ghost" href="gs-apps.html">Get our apps</a></div>
 <p class="note">Every tool here is a Gold Strategy Lab&trade; product. Start free: no sign-up needed for a free script audit. <a href="trust.html">How we handle your files</a>.</p></div>
-<div class="panel gp" aria-label="Gold Strategy Lab products"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;Gold Strategy Lab&trade;<b>Our products</b></div><div class="body"><a class="row gp-row" href="scripts.html"><div class="id">01</div><div><div class="t"><span class="tag t-gsl">Strategies</span>TradingView strategies for gold</div><div class="m">AM Pro Q1 &middot; AM Pro &middot; AM Lite &middot; k-NN 5 Day &middot; XAUUSD SEZ</div><div class="gp-go">See the strategies &rarr;</div></div></a><a class="row gp-row" href="https://t.me/+PXSPa7eeyeU1Y2Zl" target="_blank" rel="noopener noreferrer"><div class="id">02</div><div><div class="t"><span class="tag t-gsl">Signals</span>Live gold buy/sell signals</div><div class="m">Free Telegram channel and VIP, Monday to Friday</div><div class="gp-go">Join on Telegram &rarr;</div></div></a><a class="row gp-row" href="/audit.html"><div class="id">03</div><div><div class="t"><span class="tag t-gsl">AI Inspector</span>AI script inspection and repair</div><div class="m">Audit a Pine Script strategy, then fix it in the Repair Studio</div><div class="gp-go">Audit a script &rarr;</div></div></a><a class="row gp-row" href="gs-apps.html"><div class="id">04</div><div><div class="t"><span class="tag t-gsl">Apps &amp; tools</span>Trader apps and market tools</div><div class="m">Market sessions, news radar, gold calculators and phone apps</div><div class="gp-go">Get our apps &rarr;</div></div></a></div><div class="foot">Every product is built and tested by Gold Strategy Lab&trade;</div></div></div></div></section>
+<div class="panel gp" aria-label="Gold Strategy Lab products"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;Gold Strategy Lab&trade;<b>Our products</b></div><div class="body"><a class="row gp-row" href="scripts.html"><div class="id">01</div><div><div class="t"><span class="tag t-gsl">Strategies</span>Strategies and indicators for gold</div><div class="m">AM Pro Q1 &middot; AM Pro &middot; AM Lite &middot; k-NN 5 Day &middot; XAUUSD SEZ</div><div class="gp-go">See the strategies &rarr;</div></div></a><a class="row gp-row" href="https://t.me/+PXSPa7eeyeU1Y2Zl" target="_blank" rel="noopener noreferrer"><div class="id">02</div><div><div class="t"><span class="tag t-gsl">Signals</span>Live gold buy/sell signals</div><div class="m">Free Telegram channel and VIP, Monday to Friday</div><div class="gp-go">Join on Telegram &rarr;</div></div></a><a class="row gp-row" href="/audit.html"><div class="id">03</div><div><div class="t"><span class="tag t-gsl">AI Inspector</span>AI script inspection and repair</div><div class="m">Audit a Pine Script strategy, then fix it in the Repair Studio</div><div class="gp-go">Audit a script &rarr;</div></div></a><a class="row gp-row" href="gs-apps.html"><div class="id">04</div><div><div class="t"><span class="tag t-gsl">Apps &amp; tools</span>Trader apps and market tools</div><div class="m">Market sessions, news radar, gold calculators and phone apps</div><div class="gp-go">Get our apps &rarr;</div></div></a></div><div class="foot">Every product is built and tested by Gold Strategy Lab&trade;</div></div></div></div></section>
 <section class="alt"><div class="wrap"><div class="grid g3">
 <div class="card"><h3>Honest by design</h3><p>Findings are labelled <span class="tag t-conf">Confirmed</span> or <span class="tag t-pot">Potential</span> so you can tell a proven defect from a warning. Unsupported features are listed, never silently skipped.</p></div>
 <div class="card"><h3>Reproducible</h3><p>The same file always gives the same result. Each report carries the file hash, the ruleset version and a manifest, so you can trace any number back to its source.</p></div>
@@ -564,9 +564,9 @@ print(sorted(os.listdir(".")))
 
 # ---------------- Scripts page ----------------
 SCRIPTS=[
-("Strategy","AM Pro Q1 · XAUUSD 5M–4H Strategy [Gold Strategy Lab™]","Our most advanced gold (XAUUSD) strategy, for the 15M, 30M, 1H and 4H charts, with 5M available. It runs 20 different entry strategies from one shared account, and every trade has its own stop loss and take profit. Invite-only on TradingView, for paid subscribers.","https://www.tradingview.com/script/A50E8CX8-AM-Pro-Q1-XAUUSD-5M-4H-Advanced-Strategy-Gold-Strategy-Lab-TM/"),
-("Strategy","AM Pro · XAUUSD 20-Engine Strategy [Gold Strategy Lab™]","A gold (XAUUSD) strategy that runs up to 20 entry models side by side from one shared account. Signals are checked against the daily trend, trades are sized from a fixed percentage risk, and exits aim at validated price levels. Invite-only on TradingView.","https://www.tradingview.com/script/QaJ7finy-Aurum-Matrix-20-XAUUSD-20-Engine-Strategy-Vol2-0/"),
-("Strategy","AM Lite · XAUUSD 5-Engine Strategy [Gold Strategy Lab™]","A ready-to-use gold (XAUUSD) strategy for the 15M and 1H charts. It runs five selected entry models on each timeframe from one shared account, with fixed risk per trade. Nothing to set up: add it to a 15M or 1H XAUUSD chart. Free and public on TradingView.","https://www.tradingview.com/script/4PEh6RT0-Aurum-Matrix-20-XAUUSD-20-Engine-Strategy/"),
+("Strategy","AM Pro Q1 · XAUUSD 5M–4H Strategy [Gold Strategy Lab™]","Our most advanced gold (XAUUSD) strategy, for the 15M, 30M, 1H and 4H charts, with 5M available. It runs 20 different entry strategies from one shared account, and every trade has its own stop loss and take profit. Invite-only, for paid subscribers.","https://www.tradingview.com/script/A50E8CX8-AM-Pro-Q1-XAUUSD-5M-4H-Advanced-Strategy-Gold-Strategy-Lab-TM/"),
+("Strategy","AM Pro · XAUUSD 20-Engine Strategy [Gold Strategy Lab™]","A gold (XAUUSD) strategy that runs up to 20 entry models side by side from one shared account. Signals are checked against the daily trend, trades are sized from a fixed percentage risk, and exits aim at validated price levels. Invite-only.","https://www.tradingview.com/script/QaJ7finy-Aurum-Matrix-20-XAUUSD-20-Engine-Strategy-Vol2-0/"),
+("Strategy","AM Lite · XAUUSD 5-Engine Strategy [Gold Strategy Lab™]","A ready-to-use gold (XAUUSD) strategy for the 15M and 1H charts. It runs five selected entry models on each timeframe from one shared account, with fixed risk per trade. Nothing to set up: add it to a 15M or 1H XAUUSD chart. Free and public.","https://www.tradingview.com/script/4PEh6RT0-Aurum-Matrix-20-XAUUSD-20-Engine-Strategy/"),
 ("Strategy","k-NN 5 Day Strategy [Gold Strategy Lab™]","A multi-session gold strategy with a separate plan for each weekday, Smart Money Concepts and market-structure analysis, and an adaptive k-nearest-neighbours score. Built mainly for the 1H chart, with 15M and 30M support.","https://www.tradingview.com/script/0Ckswz6w-XAUUSD-Adaptive-Machine-Learning-5-Day-Strategy-k-NN-v2-6/"),
 ("Strategy","XAUUSD SEZ Strategy [Gold Strategy Lab™]","A multi-layer testing framework for gold with six independent entry models, from displacement candles to liquidity sweeps, plus a Market Trap Detector that marks ten kinds of trap on the chart.","https://www.tradingview.com/script/jhbWUHWS-XAUUSD-Smart-Entry-Zones-Strategy/"),
 ("Indicator","Karat Liquidity Map [Gold Strategy Lab™]","A liquidity map for gold. It draws the levels where stop orders tend to gather, ranks them by importance, and marks when price sweeps one and closes back. A context tool, not a signal.","https://www.tradingview.com/script/tkSPCnye-Karat-Liquidity-Map/"),
@@ -574,23 +574,33 @@ SCRIPTS=[
 ("Indicator","XAUUSD Smart Entry Zones","A charting tool for gold combining Smart Money and ICT concepts: fair value gaps, displacement, market structure, liquidity sweeps and volatility-based trade management.","https://www.tradingview.com/script/hAjSoH8j-XAUUSD-SMART-ENTRY-ZONES/")]
 _THUMB={"A50E8CX8":1798180980,"tkSPCnye":1797504929,"QaJ7finy":1797605300,"jhbWUHWS":1797248425,"0Ckswz6w":1797247024,"4PEh6RT0":1797605125,"VygeHS5g":1796660954,"hAjSoH8j":1797343011}
 _TAGS={"A50E8CX8":"multi","QaJ7finy":"multi","4PEh6RT0":"multi","0Ckswz6w":"ml structure","jhbWUHWS":"liquidity structure","tkSPCnye":"liquidity","VygeHS5g":"volatility","hAjSoH8j":"liquidity structure"}
-_FILTERS=[("all","All"),("strategy","Strategies"),("indicator","Indicators"),("ml","Machine learning"),("liquidity","Liquidity"),("structure","Market structure"),("multi","Multi-engine"),("volatility","Volatility")]
+_INVITE={"A50E8CX8","QaJ7finy","jhbWUHWS","VygeHS5g","hAjSoH8j"}  # invite-only on TradingView (checked 29 Dec 2026); the others are free to use
+_PRICE={}  # price tag of an invite-only script, set by the owner only, for example {"A50E8CX8":"$00 / month"}; empty = the tag says "Invite-only"
+_FILTERS=[("all","All"),("free","Free to use"),("invite","Invite-only"),("strategy","Strategies"),("indicator","Indicators"),("ml","Machine learning"),("liquidity","Liquidity"),("structure","Market structure"),("multi","Multi-engine"),("volatility","Volatility")]
 def _card(t,n,d,u):
     cls="t-pot" if t=="Strategy" else "t-info"
     sid=u.split("/script/")[1].split("-")[0]
-    img='<img src="https://s3.tradingview.com/%s/%s_mid.webp?v=%d" alt="%s chart preview on TradingView" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="360">'%(sid[0].lower(),sid,_THUMB[sid],n.replace('"',"&quot;"))
-    tags=t.lower()+" "+_TAGS.get(sid,"")
-    return ('<a class="sc" data-tags="'+tags+'" href="%s" target="_blank" rel="noopener noreferrer"><div class="sc-img">%s<span class="sc-tag %s">%s</span></div>'
-            '<div class="sc-body"><h3>%s</h3><p>%s</p><div class="sc-foot"><span>by markdemillionairex</span><b>View on TradingView &rarr;</b></div></div></a>') % (u,img,"st" if t=="Strategy" else "in",t,n,d)
+    img='<img src="https://s3.tradingview.com/%s/%s_mid.webp?v=%d" alt="%s chart preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="360">'%(sid[0].lower(),sid,_THUMB[sid],n.replace('"',"&quot;"))
+    tags=t.lower()+" "+_TAGS.get(sid,"")+(" invite" if sid in _INVITE else " free")
+    price='<span class="sc-price%s"><b>%s</b></span>'%(("",_PRICE.get(sid,"Invite-only")) if sid in _INVITE else (" free","Free to use"))
+    inv=sid in _INVITE  # invite-only: ask us on our own contact page; free: opens where it is published
+    u='contact.html' if inv else u+'" target="_blank" rel="noopener noreferrer'
+    return ('<a class="sc" data-tags="'+tags+'" href="%s"><div class="sc-img">%s<span class="sc-tag %s">%s</span>'+price+'</div>'
+            '<div class="sc-body"><h3>%s</h3><p>%s</p><div class="sc-foot"><span>by markdemillionairex</span><b>'+("Ask for access" if inv else "Open it free")+' &rarr;</b></div></div></a>') % (u,img,"st" if t=="Strategy" else "in",t,n,d)
 _strat="".join(_card(*s) for s in SCRIPTS if s[0]=="Strategy")
 _ind="".join(_card(*s) for s in SCRIPTS if s[0]=="Indicator")
 _fbar='<div class="sc-filter" role="toolbar" aria-label="Filter scripts">'+"".join('<button type="button" data-f="%s"%s>%s</button>'%(k,' aria-pressed="true"' if k=="all" else ' aria-pressed="false"',v) for k,v in _FILTERS)+'</div>' 
-_body=('<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">TradingView scripts</div><h1>Strategies and indicators for <em>gold</em></h1>'
- '<p class="lead">Built by Gold Strategy Lab&trade; and published on TradingView. The inspector is how we check our own work.</p>'
- '<div class="cta"><a class="btn" href="'+SOCIALS[0][1]+'" target="_blank" rel="noopener noreferrer">See our TradingView profile</a></div></div></section>'
+_body=('<section class="hero" style="padding-bottom:30px"><div class="wrap"><div class="eyebrow">Made by Gold Strategy Lab&trade;</div><h1>Strategies and indicators for <em>gold</em></h1>'
+ '<p class="lead">Built by Gold Strategy Lab&trade;. The inspector is how we check our own work.</p>'
+ '<div class="cta"><a class="btn" href="#access">How to get access</a></div></div></section>'
  '<section><div class="wrap"><h2>All scripts</h2><div class="rule"></div>'+_fbar+'<div class="sc-grid" id="scgrid">'+_strat+_ind+'</div><p class="sc-empty" hidden>No scripts in this group yet.</p></div></section>'
+ '<section class="alt" id="access"><div class="wrap"><h2>How to get access</h2><div class="rule"></div><div class="steps sc-steps">'
+ '<div class="step"><div><h3>Pick a script</h3><p>A green tag means free: open it and use it straight away. A gold tag means invite-only.</p></div></div>'
+ '<div class="step"><div><h3>Send us a message</h3><p>Use our contact page. Tell us which script you want and your TradingView username.</p></div></div>'
+ '<div class="step"><div><h3>Find it on your chart</h3><p>After we add you, it is on your chart under Indicators, then Invite-only scripts.</p></div></div></div>'
+ '<div class="cta"><a class="btn" href="contact.html">Ask for access</a></div></div></section>'
  '<section><div class="wrap"><div class="banner"><b>Read this first.</b> These scripts are analysis tools for education and information only. They are not personal financial advice and do not promise any result. Backtest results are historical and do not show that a strategy is or will be profitable. Trading carries a high risk of loss. Scripts run on TradingView and are not affiliated with or endorsed by it. See the <a href="disclaimer.html">risk disclaimer</a>.</div></div></section>')
-page("scripts.html","Scripts | Gold Strategy Lab™","TradingView strategies and indicators by Gold Strategy Lab™: AM Pro Q1, AM Pro, AM Lite, k-NN 5 Day Strategy, XAUUSD SEZ Strategy, Karat Liquidity Map and Gold Heat Clock.",_body)
+page("scripts.html","Scripts | Gold Strategy Lab™","Gold strategies and indicators by Gold Strategy Lab™: AM Pro Q1, AM Pro, AM Lite, k-NN 5 Day Strategy, XAUUSD SEZ Strategy, Karat Liquidity Map and Gold Heat Clock.",_body)
 
 _CI={"mail":'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',
      "chat":'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
@@ -1003,26 +1013,50 @@ page("repair.html","AI Repair Studio: fix Pine Script, Python, Java, MQL5 and Ja
 </div></section><script src="assets/ui-i18n.js"></script><script src="assets/repair.js" defer></script>''')
 
 # ---------------- LIVE page: live gold chart + market open/closed countdown ----------------
-_LV_CFG=_json.dumps({"autosize":True,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":True,"calendar":False,"hide_volume":True,"support_host":"https://www.tradingview.com"})
 _LV_STRATS=[("AM Pro Q1","https://www.tradingview.com/script/A50E8CX8-AM-Pro-Q1-XAUUSD-5M-4H-Advanced-Strategy-Gold-Strategy-Lab-TM/"),
             ("AM Pro","https://www.tradingview.com/script/QaJ7finy-Aurum-Matrix-20-XAUUSD-20-Engine-Strategy-Vol2-0/"),
             ("k-NN 5 Day Strategy","https://www.tradingview.com/script/0Ckswz6w-XAUUSD-Adaptive-Machine-Learning-5-Day-Strategy-k-NN-v2-6/"),
             ("XAUUSD SEZ Strategy","https://www.tradingview.com/script/jhbWUHWS-XAUUSD-Smart-Entry-Zones-Strategy/")]
+def _lx_ring(k): return f'<svg class="lx-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle class="v" data-ring="{k}" cx="24" cy="24" r="20" pathLength="100"/></svg>'
+def _lx_btns(group,items,multi=False): return "".join(f'<button type="button" data-{group}="{v}" aria-pressed="false"{" translate=no" if multi else ""}>{n}</button>' for v,n in items)
+_LX_CITIES=[("sydney","Sydney"),("tokyo","Tokyo"),("london","London"),("newyork","New York")]
 page("live.html","LIVE gold chart (XAUUSD) | Gold Strategy Lab",
-  "Live XAUUSD gold chart with market open or closed status and a countdown, plus quick links to the Exness terminal and our TradingView strategies.",
-  '<section class="lv"><div class="wrap">'
-  '<div class="lv-top"><div><div class="eyebrow">Live gold market</div><h1>XAUUSD live chart</h1></div>'
-  '<div class="lv-status" data-live-status><b class="lv-pill">--</b><span class="lv-txt"></span><span hidden data-lbl="open">Market open</span><span hidden data-lbl="closed">Market closed</span><span hidden data-lbl="closes">Closes in</span><span hidden data-lbl="opens">Opens in</span></div></div>'
-  '<div class="lv-bar"><button type="button" class="btn ghost lv-fs" data-lv-fs>&#x26F6; Full screen</button><a class="btn" href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">Open full chart on TradingView &#8599;</a></div>'
-  '<div class="lv-chart" id="lv-chart"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>'
-  '<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>'+_LV_CFG+'</script></div></div>'
+  "Live XAUUSD gold chart with timeframes, indicators and drawing tools, plus candle countdown, market sessions and the next red-news event.",
+  '<section class="lv lx" id="lx" data-news="/assets/rednews.json"><div class="lx-wrap">'
+  '<div class="lx-head"><div class="lx-ttl"><div class="eyebrow">Live gold market</div><h1>XAUUSD live chart</h1>'
+  '<p>Real-time gold candles. Pick a timeframe, switch indicators on or off, and draw on the chart.</p></div>'
+  '<div class="lx-price lx-dk"><div class="lx-w" data-widget="symbol-info"></div></div></div>'
+  '<div class="lx-tiles lx-dk">'
+  '<div class="lx-tile" data-live-status>'+_lx_ring("mk")+'<div><span class="k">Gold market</span><b class="v" data-v="mk">--</b><span class="s" data-v="mk2"></span></div></div>'
+  '<div class="lx-tile">'+_lx_ring("cd")+'<div><span class="k">Candle closes in</span><b class="v num" data-v="cd">--</b><span class="s" data-v="cd2"></span></div></div>'
+  '<div class="lx-tile">'+_lx_ring("ss")+'<div><span class="k">Session now</span><b class="v" data-v="ss">--</b><span class="s" data-v="ss2"></span></div></div>'
+  '<div class="lx-tile red">'+_lx_ring("nw")+'<div><span class="k">Next red news</span><b class="v num" data-v="nw">--</b><span class="s" data-v="nw2"></span></div></div>'
+  '</div>'
+  '<div class="lx-term lx-dk" id="lx-term">'
+  '<div class="lx-bar">'
+  '<div class="lx-g lx-seg" role="group" aria-label="Timeframe">'+_lx_btns("tf",[("1","1m"),("5","5m"),("15","15m"),("30","30m"),("60","1H"),("240","4H"),("D","1D")])+'</div>'
+  '<div class="lx-g lx-seg" role="group" aria-label="Chart type">'+_lx_btns("st",[("1","Candles"),("8","Heikin Ashi"),("2","Line")])+'</div>'
+  '<div class="lx-g lx-chips" role="group" aria-label="Indicators"><span class="lx-l">Indicators</span>'+_lx_btns("in",[("ma20","MA 20"),("ma50","MA 50"),("ma200","MA 200"),("bb","BB 20"),("rsi","RSI 14"),("macd","MACD")],True)+'</div>'
+  '<div class="lx-g lx-act"><button type="button" data-draw aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Draw</span></button>'
+  '<button type="button" data-lv-fs aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>'
+  '</div>'
+  '<div class="lx-chart" id="lv-chart"><div class="lx-load" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>'
+  '<div class="lx-sess" aria-label="Market sessions"><div class="lx-sh"><span class="lx-l">Market sessions</span><span class="lx-clk" data-v="clk"></span></div><div class="lx-hrs" data-hrs aria-hidden="true"></div>'
+  +"".join(f'<div class="lx-row" data-city="{k}"><span class="n">{n}</span><span class="t"></span><span class="x"></span></div>' for k,n in _LX_CITIES)+
+  '<div class="lx-now" data-now aria-hidden="true"></div></div>'
+  '</div>'
+  '<div class="lx-two">'
+  '<div class="lx-box lx-dk"><div class="lx-bh"><h2>Technical meter</h2><span data-v="tm"></span></div><div class="lx-w" data-widget="technical-analysis" style="height:400px"></div><p>TradingView&rsquo;s own reading of common indicators for the timeframe above. It is not a signal from us.</p></div>'
+  '<div class="lx-box lx-dk"><div class="lx-bh"><h2>Coming up: red news</h2><span>USD</span></div><ul class="lx-news" data-list></ul><p>High-impact US releases for gold, from the official BLS, BEA and Federal Reserve schedules. Shown in your own time.</p></div>'
+  '</div>'
   '<div class="lv-grid">'
   '<div class="card lv-c"><h2>Trade on Exness</h2><p>Exness does not allow its trading terminal to be shown inside other websites, for your account&rsquo;s security. It opens in a new tab, where you log in on Exness itself.</p>'
   '<a class="btn" href="https://my.exness.com/webtrading/" target="_blank" rel="noopener">Open the Exness terminal &#8599;</a></div>'
-  '<div class="card lv-c"><h2>Our strategies on the chart</h2><p>How to add our strategies: open the full chart on TradingView, sign in, click Indicators, then Invite-only scripts (or search the name), and add it. TradingView does not allow invite-only scripts inside charts shown on other websites.</p>'
-  '<div class="lv-links">'+"".join(f'<a class="btn ghost" href="{u}" target="_blank" rel="noopener">{n} &#8599;</a>' for n,u in _LV_STRATS)+'</div></div>'
+  '<div class="card lv-c"><h2>Our strategies on the chart</h2><p>See every strategy and indicator we build for gold, with pictures.</p>'
+  '<div class="lv-links"><a class="btn" href="scripts.html">See our strategies and indicators</a></div></div>'
   '</div>'
   '<p class="lv-note">Spot gold trades Sunday 18:00 to Friday 17:00 New York time, with a daily one-hour break at 17:00. The chart is a TradingView OANDA feed and can differ slightly from your broker&rsquo;s price. For information only: not advice and not a signal service.</p>'
+  '<div hidden id="lx-words"><i data-k="open">Market open</i><i data-k="closed">Market closed</i><i data-k="closes">Closes in</i><i data-k="opens">Opens in</i><i data-k="cndl">candle</i><i data-k="none">No session open</i><i data-k="your">Your time</i><i data-k="son">Open</i><i data-k="soff">Closed</i><i data-k="nonews">No date set yet</i></div>'
   '</div></section>')
 
 # robots.txt and sitemap.xml (generated from the pages built above)
